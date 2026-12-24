@@ -3,8 +3,8 @@ import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s7 = importlib.import_module("07_second"); s8 = importlib.import_module("08_oil")
 from brain import *
 jam = lambda f, n: [cond(f, ">=", n, R)]                    # the refinery's own box fills only when its pipe is full: that reads as a level
-CHEM = ["sulfur", "plastic-bar", ("solid-fuel-from-heavy-oil", 1, 1, jam("heavy-oil", 60)), ("solid-fuel-from-light-oil", 1, 1, jam("light-oil", 90)), ("solid-fuel-from-petroleum-gas", 1, 1, jam("petroleum-gas", 100)), "sulfuric-acid", "lubricant"]
-TC = {"sulfur": 20, "plastic-bar": 60, "solid-fuel": 2000, "sulfuric-acid": 3000, "lubricant": 1}
+CHEM = ["sulfur", "plastic-bar", ("lubricant", 1, 1, [cond("electric-engine-unit", "<", "electric-engine-unit", R, G), cond("engine-unit", ">=", 1, R)]), ("solid-fuel-from-heavy-oil", 1, 1, jam("heavy-oil", 60)), ("solid-fuel-from-light-oil", 1, 1, jam("light-oil", 90)), ("solid-fuel-from-petroleum-gas", 1, 1, jam("petroleum-gas", 100)), "sulfuric-acid"]
+TC = {"sulfur": 20, "plastic-bar": 60, "solid-fuel": 2000, "sulfuric-acid": 3000, "lubricant": 1, "electric-engine-unit": 0}      # lubricant is made while electric engines are asked for and engines lie there
 AM2 = ["advanced-circuit", "engine-unit", "pump", "storage-tank", "electric-furnace", "processing-unit", "electric-engine-unit", "rocket-fuel", "concrete", "low-density-structure", "inserter", "fast-inserter", "chemical-science-pack", "logistic-science-pack", "automation-science-pack"]
 T2 = {"advanced-circuit": 15, "engine-unit": 6, "inserter": 15, "chemical-science-pack": 30, "logistic-science-pack": 30, "automation-science-pack": 20}
 def ptg(b, x, y, d): return E(b, "pipe-to-ground", x, y, d)       # d: the side its open end looks to
@@ -22,14 +22,15 @@ def fluids(b, B, a2):
     rf = E(b, "oil-refinery", 7, -19, 8, w=5, h=5, recipe="advanced-oil-processing", control_behavior=dict(read_contents=True, include_in_crafting=False))
     pipes(b, [(-12, -8), (-1, -8), (-1, -3)]); pipes(b, [(-7, -9), (-7, -20), (6, -20)]); ptg(b, 7, -20, 12); ptg(b, 9, -20, 4); pipes(b, [(10, -20), (10, -20)])
     # mains: gas x 7, light x 9, heavy x 11
-    pipes(b, [(7, -14), (7, -4), (4, -4)]); pipes(b, [(9, -14), (9, -6)]); pipes(b, [(11, -14), (11, -8)])
-    ptg(b, 4, -6, 12); ptg(b, 8, -6, 4); ptg(b, 4, -8, 12); ptg(b, 10, -8, 4)
+    pipes(b, [(7, -14), (7, -5), (4, -5)]); pipes(b, [(9, -14), (9, -6)]); pipes(b, [(11, -14), (11, -9)])
+    ptg(b, 4, -7, 12); ptg(b, 8, -7, 4); ptg(b, 4, -9, 12); ptg(b, 10, -9, 4)
     # the chemical plant
     m = B.row(0, CHEM, 1, TC, ox=-2)
     c = E(b, "chemical-plant", -1, -2, w=3, h=3, control_behavior=dict(set_recipe=True, read_contents=True, include_in_crafting=False, read_ingredients=True))
     q = E(b, "requester-chest", -3, -1, **req(circuit=True)); E(b, "inserter", -2, -1, 12); E(b, "inserter", 2, -1, 12); E(b, "passive-provider-chest", 3, -1)
-    pipes(b, [(1, -3), (1, -8)])
-    v = [B.valve((3, y+.5), 12, f, (0, dy), h) for y, f, dy, h in ((-4, "petroleum-gas", -4, 60), (-6, "light-oil", -6, 20), (-8, "heavy-oil", -8, 30))]
+    # an open pump at the port is a one-way door: acid takes water alone, which joins both ports, and it ran out backwards into the shared pipe
+    b.add("pump", 1.5, -3, 8); pipes(b, [(1, -5), (1, -9)])
+    v = [B.valve((3, y+.5), 12, f, (0, dy), h) for y, f, dy, h in ((-5, "petroleum-gas", -5, 60), (-7, "light-oil", -7, 20), (-9, "heavy-oil", -9, 30))]
     t = B.pulse(4, -3, 3, -2); b.wire(t, 3, v[0], 1)
     b.wire(m["recipe"], 3, pole(-13, 1), 1); b.wire(m["parts"], 4, pole(-13, 1), 2)
     for u, w in (((-13, 1), (-9, -1)), ((-9, -1), (-4, 1))):
@@ -53,7 +54,7 @@ def fluids(b, B, a2):
     b.wire(tk, 1, j, 1); e = [(8, 11), (12, 7), (13, -1), (13, -10), (5, -14)]; P[(8, 11)] = find(8, 11)
     for u, z in zip(e, e[1:]): b.wire(pole(*u), 5, pole(*z), 5); b.wire(pole(*u), 1, pole(*z), 1)
     b.wire(pole(5, -14), 1, rf, 1)
-    for u, z in (((-4, 1), (2, -5)), ((-4, 1), (4, 1)), ((-4, 1), (-4, 5)), ((-4, 5), (-1, 9))): b.wire(pole(*u), 5, pole(*z), 5)
+    for u, z in (((4, 1), (2, -6)), ((-4, 1), (4, 1)), ((-4, 1), (-4, 5)), ((-4, 5), (-1, 9))): b.wire(pole(*u), 5, pole(*z), 5)
 def whole():
     b = BP(); B, a2 = rows(b); fluids(b, B, a2); cells = {}
     for e in b.ents:
@@ -61,7 +62,7 @@ def whole():
         if k in cells: print("  !! twice at", k, cells[k], e["name"])
         cells[k] = e["name"]
     return b
-OLD = [(1, -3), (1, -4), (2, -4), (3, -4)]                       # step 8's gas pipes at the port: out first, a shared pipe must start empty
+OLD = [(1, -3), (1, -4), (2, -4), (3, -4), (4, -4), (5, -4), (6, -4), (7, -4)]                       # step 8's gas pipes at the port: out first, a shared pipe must start empty
 def orders(g, b, **k):
     """what the building needs, said after the paste"""
     n = s7.count(b); have = lambda x: int(g.lua(f"rcon.print(S.count_entities_filtered{{name='{x}'}})")); st = Hand(g).stock()
@@ -72,7 +73,13 @@ def orders(g, b, **k):
 if __name__ == "__main__":
     g = Game(sys.argv[1]); h = Hand(g); learn(g); b = whole(); print(s7.count(b))
     if len(sys.argv) > 2 and sys.argv[2] == "go":
+        import play; play.fill(g, play.RESEARCH)
         g.until("F.technologies['advanced-oil-processing'].researched and F.technologies['lubricant'].researched and F.technologies['processing-unit'].researched", 36000, 60, "studies for the fluids")
         for x, y in OLD: g.lua(f"local e=S.find_entity('pipe',{{{x+.5},{y+.5}}}) if e then e.order_deconstruction(F) end")
-        g.until("(function() for _,p in pairs{{1.5,-2.5},{1.5,-3.5},{2.5,-3.5},{3.5,-3.5}} do if S.find_entity('pipe',p) then return false end end return true end)()", 600, 5, "old pipes out")
+        g.until("(function() for _,p in pairs{{1.5,-2.5},{1.5,-3.5},{2.5,-3.5},{3.5,-3.5},{4.5,-3.5},{5.5,-3.5},{6.5,-3.5},{7.5,-3.5}} do if S.find_entity('pipe',p) then return false end end return true end)()", 600, 5, "old pipes out")
         g.paste(b); tidy(g, b); orders(g, b); built(g, 14400, "fluid works"); g.save("s09")
+        # pumps set down before their wires ran open for a moment: the shared pipes come up once more, now that all is wired
+        for area in ("{{1.1,-8.9},{1.9,-4.1}}", "{{-9.9,8.1},{1.9,8.9}}"):
+            g.lua(f"for _,e in pairs(S.find_entities_filtered{{name='pipe',area={area}}}) do e.order_deconstruction(F) end")
+            g.until(f"S.count_entities_filtered{{name='pipe',area={area}}}==0", 300, 2, "shared pipe up")
+        g.paste(b); built(g, 600, "shared pipes relaid"); targets(g, 5, decider_combinator=2, constant_combinator=1, pipe_to_ground=0, pipe=20); targets(g, 10, pump=0, storage_tank=0); g.save("s09")

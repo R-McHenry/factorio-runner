@@ -2,8 +2,8 @@
 Stops early when /tmp/stop_GAME exists (so a next step can be laid in)."""
 import sys, os; sys.path.insert(0, 'challenge/lib')
 from brain import *
-RESEARCH = """plastics sulfur-processing advanced-circuit chemical-science-pack advanced-oil-processing processing-unit flammables lubricant electric-engine concrete low-density-structure battery
-modules speed-module productivity-module robotics rocket-fuel advanced-material-processing-2 logistic-robotics rocket-silo research-speed-3 mining-productivity-1 research-speed-4 mining-productivity-2""".split()
+RESEARCH = """plastics sulfur-processing advanced-circuit chemical-science-pack advanced-oil-processing processing-unit modules speed-module flammables lubricant electric-engine concrete low-density-structure battery
+productivity-module robotics rocket-fuel advanced-material-processing-2 logistic-robotics rocket-silo research-speed-3 mining-productivity-1 research-speed-4 mining-productivity-2""".split()
 KEYS = "iron-ore copper-ore coal stone iron-plate copper-plate steel-plate electronic-circuit advanced-circuit engine-unit plastic-bar sulfur automation-science-pack logistic-science-pack chemical-science-pack".split()
 def fill(g, names):
     g.lua("if #F.research_queue<5 then for _,n in pairs{" + ",".join(f"'{n}'" for n in names) + "} do local t=F.technologies[n] if t and not t.researched and #F.research_queue<7 then local q=false for _,k in pairs(F.research_queue) do if k.name==n then q=true end end if not q then F.add_research(n) end end end end")
