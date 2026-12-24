@@ -9,6 +9,7 @@ import Refinery, ChemPlant, Pumpjack from "machines.fk"
 import FluidMaker from "lib.fk"
 import Tank from "power.fk"
 import GunTurret from "defence.fk"
+import Silo, Pad from "lib.fk"
 
 # --- day 1: the kit
 plant = StarterPlant @(-12, -14)
@@ -305,6 +306,11 @@ steel2 = Stack<cell=SmeltCell, entity=steel-furnace, recipe=steel-plate, ore=iro
 cs4 = Stack<cell=SmeltCell, recipe=copper-plate, ore=copper-ore, fuel=coal, out=copper-plate, n=10> @(-78, 14)
 pump4 = OffshorePump @(-11, -55, rot 3)
 
+# --- day 10: the silo among the pipes, and a pad by the labs
+silo = Silo @(40, -81)
+pad = Pad<item=space-science-pack> @(63, -1)
+
+
 
 # the long nets
 net water: pump.out -> plant.water
@@ -385,9 +391,11 @@ net cuore9: cu_r0_0.out, cu_r0_1.out, cu_r1_0.out, cu_r1_1.out, cu_r2_0.out, cu_
 net coal10: co_t0_0.out, co_t0_1.out -> cs4[0].fuel_in
 net cuplate9: cs4[-1].p_out -> lds1.feed, lds2.feed, lds3.feed, lds4.feed
 net solid: solid.take -> rfu1.feed, rfu2.feed
-net rocketstuff: lds1.take, lds2.take, lds3.take, lds4.take -> rocket.fill
-net rfuel: rfu1.take, rfu2.take -> rocket.fill
-net pu: pu1.take, pu2.take -> pubox.fill
+net rocketstuff: lds1.take, lds2.take, lds3.take, lds4.take -> rocket.fill, silo.feed
+net rfuel: rfu1.take, rfu2.take -> rocket.fill, silo.feed
+net pu: pu1.take, pu2.take -> pubox.fill, silo.feed
 net ee: ee1.take, ee2.take -> eebox.fill
 net water9: pump4.out -> conc.fin
 net conc: conc.take -> cbox.fill
+net white: pad.take -> labs[0].i7
+net white2: labs[-1].o7 -> labs2[0].i7

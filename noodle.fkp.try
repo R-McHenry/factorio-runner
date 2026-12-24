@@ -832,6 +832,8 @@ inst lds4 module origin 49,-45 rot 0 box -1,-1,1,1
 inst lds4/m literal origin 49,-45 rot 0
 inst lub module origin -9,-36 rot 0 box -1,-1,1,1
 inst lub/m literal origin -9,-36 rot 0
+inst pad module origin 63,-1 rot 0 box -4,-4,3,3
+inst pad/m literal origin 63,-1 rot 0
 inst peng1 module origin -45,-6 rot 0 box -1,-1,1,1
 inst peng1/m literal origin -45,-6 rot 0
 inst pj1 module origin 6,-10 rot 2 box -1,-1,1,1
@@ -914,6 +916,8 @@ inst rp_north module origin 24,-58 rot 0 box -2,-2,1,1
 inst rp_north/m literal origin 24,-58 rot 0
 inst rp_stone module origin 49,-9 rot 0 box -2,-2,1,1
 inst rp_stone/m literal origin 49,-9 rot 0
+inst silo module origin 40,-81 rot 0 box -4,-4,4,4
+inst silo/m literal origin 40,-81 rot 0
 inst solid module origin 5,-68 rot 0 box -1,-1,1,1
 inst solid/m literal origin 5,-68 rot 0
 inst steel stack origin -30,43 rot 0
@@ -1889,6 +1893,8 @@ net water
 net water2
 net water3
 net water9
+net white
+net white2
 e acid/m/m chemical-plant -6,-41 recipe=sulfuric-acid
 e am1/m/m requester-chest -26,-4 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"assembling-machine-1","quality":"normal"}],"index":1}]}'
 e b1/h/box passive-provider-chest 30,3
@@ -3004,6 +3010,7 @@ e lds2/m/m assembling-machine-2 40,-50 recipe=low-density-structure
 e lds3/m/m assembling-machine-2 63,-23 recipe=low-density-structure
 e lds4/m/m assembling-machine-2 49,-45 recipe=low-density-structure
 e lub/m/m chemical-plant -9,-36 recipe=lubricant
+e pad/m/m cargo-landing-pad 63,-1
 e peng1/m/m assembling-machine-1 -45,-6 recipe=pipe
 e pj1/m/m pumpjack 6,-10 S
 e pj2/m/m pumpjack 11,-10 S
@@ -3056,6 +3063,7 @@ e rp_cu/m/m roboport -27,14
 e rp_iron/m/m roboport -4,48
 e rp_north/m/m roboport 24,-58
 e rp_stone/m/m roboport 49,-9
+e silo/m/m rocket-silo 40,-81 recipe=rocket-part use_transitional_requests=true
 e solid/m/m chemical-plant 5,-68 recipe=solid-fuel-from-light-oil
 e steel0/m/m passive-provider-chest -10,47
 e steel2/0/c/3 transport-belt -30,96 E
@@ -7757,17 +7765,45 @@ e ~plastic/u16 underground-belt 40,-42 net=plastic ug=in
 e ~plastic/u17 underground-belt 40,-47 net=plastic ug=out
 e ~plastic/u18 underground-belt 55,-43 E net=plastic ug=in
 e ~plastic/u19 underground-belt 60,-43 E net=plastic ug=out
-e ~pu/b0 transport-belt 8,-64 net=pu
-e ~pu/b1 transport-belt 8,-65 net=pu
-e ~pu/b2 transport-belt 18,-65 net=pu
+e ~pu/b0 transport-belt 34,-74 E net=pu
+e ~pu/b1 transport-belt 35,-74 E net=pu
+e ~pu/b2 transport-belt 36,-74 E net=pu
+e ~pu/b3 transport-belt 16,-67 E net=pu
+e ~pu/b4 transport-belt 17,-67 E net=pu
+e ~pu/b5 transport-belt 18,-67 net=pu
+e ~pu/b6 transport-belt 18,-68 net=pu
+e ~pu/b7 transport-belt 18,-69 net=pu
+e ~pu/b8 transport-belt 18,-70 net=pu
+e ~pu/b9 transport-belt 18,-71 net=pu
+e ~pu/b10 transport-belt 18,-72 net=pu
+e ~pu/b11 transport-belt 18,-73 net=pu
+e ~pu/b12 transport-belt 18,-74 E net=pu
+e ~pu/b13 transport-belt 19,-74 E net=pu
+e ~pu/b14 transport-belt 20,-74 E net=pu
+e ~pu/b15 transport-belt 21,-74 E net=pu
+e ~pu/b16 transport-belt 22,-74 E net=pu
+e ~pu/b17 transport-belt 23,-74 E net=pu
+e ~pu/b18 transport-belt 24,-74 E net=pu
+e ~pu/b19 transport-belt 25,-74 E net=pu
+e ~pu/b20 transport-belt 26,-74 E net=pu
+e ~pu/b21 transport-belt 27,-74 E net=pu
+e ~pu/b22 transport-belt 28,-74 E net=pu
+e ~pu/b23 transport-belt 29,-74 E net=pu
+e ~pu/b24 transport-belt 30,-74 E net=pu
+e ~pu/b25 transport-belt 8,-64 W net=pu
+e ~pu/b26 transport-belt 7,-64 net=pu
+e ~pu/b27 transport-belt 7,-65 E net=pu
+e ~pu/b28 transport-belt 18,-65 net=pu
+e ~pu/b29 transport-belt 18,-66 net=pu
 e ~pu/i0 inserter 17,-69 E net=pu
-e ~pu/i1 long-handed-inserter 8,-62 S net=pu
-e ~pu/i2 long-handed-inserter 10,-65 W net=pu
-e ~pu/i3 long-handed-inserter 16,-67 S net=pu
-e ~pu/u0 underground-belt 12,-65 E net=pu ug=in
-e ~pu/u1 underground-belt 17,-65 E net=pu ug=out
-e ~pu/u2 underground-belt 18,-66 net=pu ug=in
-e ~pu/u3 underground-belt 18,-69 net=pu ug=out
+e ~pu/i1 long-handed-inserter 36,-76 S net=pu
+e ~pu/i2 long-handed-inserter 8,-62 S net=pu
+e ~pu/i3 long-handed-inserter 32,-74 W net=pu
+e ~pu/i4 inserter 16,-66 S net=pu
+e ~pu/u0 underground-belt 8,-65 E net=pu ug=in
+e ~pu/u1 underground-belt 12,-65 E net=pu ug=out
+e ~pu/u2 underground-belt 13,-65 E net=pu ug=in
+e ~pu/u3 underground-belt 17,-65 E net=pu ug=out
 e ~rcirc/b0 transport-belt 37,-40 E net=rcirc
 e ~rcirc/b1 transport-belt 38,-40 S net=rcirc
 e ~rcirc/b2 transport-belt 38,-39 S net=rcirc
@@ -8058,104 +8094,158 @@ e ~red/b13 transport-belt 10,25 E net=red
 e ~red/i0 inserter 18,26 W net=red
 e ~red/i1 inserter 5,25 W net=red
 e ~red/i2 inserter 10,26 W net=red
-e ~rfuel/b0 transport-belt 7,-68 E net=rfuel
-e ~rfuel/b1 transport-belt 8,-68 E net=rfuel
-e ~rfuel/b2 transport-belt 9,-68 E net=rfuel
-e ~rfuel/b3 transport-belt 10,-68 E net=rfuel
-e ~rfuel/b4 transport-belt 11,-68 E net=rfuel
-e ~rfuel/b5 transport-belt 12,-68 E net=rfuel
-e ~rfuel/b6 transport-belt 13,-68 E net=rfuel
-e ~rfuel/b7 transport-belt 14,-68 E net=rfuel
-e ~rfuel/b8 transport-belt 15,-68 E net=rfuel
-e ~rfuel/b9 transport-belt 16,-68 E net=rfuel
-e ~rfuel/b10 transport-belt 17,-68 E net=rfuel
-e ~rfuel/b11 transport-belt 18,-68 E net=rfuel
-e ~rfuel/b12 transport-belt 19,-68 E net=rfuel
-e ~rfuel/b13 transport-belt 20,-68 E net=rfuel
-e ~rfuel/b14 transport-belt 21,-68 E net=rfuel
-e ~rfuel/b15 transport-belt 22,-68 E net=rfuel
-e ~rfuel/b16 transport-belt 23,-68 E net=rfuel
-e ~rfuel/b17 transport-belt 24,-68 E net=rfuel
-e ~rfuel/b18 transport-belt 25,-68 E net=rfuel
-e ~rfuel/b19 transport-belt 26,-68 S net=rfuel
-e ~rfuel/b20 transport-belt 26,-67 S net=rfuel
-e ~rfuel/b21 transport-belt 26,-66 S net=rfuel
-e ~rfuel/b22 transport-belt 26,-59 S net=rfuel
-e ~rfuel/b23 transport-belt 26,-58 S net=rfuel
-e ~rfuel/b24 transport-belt 9,-69 S net=rfuel
-e ~rfuel/i0 long-handed-inserter 28,-58 W net=rfuel
-e ~rfuel/i1 long-handed-inserter 7,-70 net=rfuel
-e ~rfuel/i2 inserter 10,-69 E net=rfuel
-e ~rfuel/u0 underground-belt 26,-65 S net=rfuel ug=in
-e ~rfuel/u1 underground-belt 26,-60 S net=rfuel ug=out
-e ~rocketstuff/b0 transport-belt 60,-22 net=rocketstuff
-e ~rocketstuff/b1 transport-belt 60,-23 net=rocketstuff
-e ~rocketstuff/b2 transport-belt 60,-24 net=rocketstuff
-e ~rocketstuff/b3 transport-belt 60,-25 net=rocketstuff
-e ~rocketstuff/b4 transport-belt 64,-25 E net=rocketstuff
-e ~rocketstuff/b5 transport-belt 65,-25 net=rocketstuff
-e ~rocketstuff/b6 transport-belt 65,-26 net=rocketstuff
-e ~rocketstuff/b7 transport-belt 65,-27 net=rocketstuff
-e ~rocketstuff/b8 transport-belt 65,-28 net=rocketstuff
-e ~rocketstuff/b9 transport-belt 65,-29 net=rocketstuff
-e ~rocketstuff/b10 transport-belt 65,-30 net=rocketstuff
-e ~rocketstuff/b11 transport-belt 65,-31 net=rocketstuff
-e ~rocketstuff/b12 transport-belt 65,-32 net=rocketstuff
-e ~rocketstuff/b13 transport-belt 65,-33 net=rocketstuff
-e ~rocketstuff/b14 transport-belt 65,-34 net=rocketstuff
-e ~rocketstuff/b15 transport-belt 65,-35 net=rocketstuff
-e ~rocketstuff/b16 transport-belt 65,-36 net=rocketstuff
-e ~rocketstuff/b17 transport-belt 65,-37 net=rocketstuff
-e ~rocketstuff/b18 transport-belt 65,-38 net=rocketstuff
-e ~rocketstuff/b19 transport-belt 65,-39 net=rocketstuff
-e ~rocketstuff/b20 transport-belt 65,-40 net=rocketstuff
-e ~rocketstuff/b21 transport-belt 65,-41 net=rocketstuff
-e ~rocketstuff/b22 transport-belt 65,-42 net=rocketstuff
-e ~rocketstuff/b23 transport-belt 65,-43 net=rocketstuff
-e ~rocketstuff/b24 transport-belt 65,-44 net=rocketstuff
-e ~rocketstuff/b25 transport-belt 65,-45 net=rocketstuff
-e ~rocketstuff/b26 transport-belt 65,-46 net=rocketstuff
-e ~rocketstuff/b27 transport-belt 65,-47 W net=rocketstuff
-e ~rocketstuff/b28 transport-belt 64,-47 W net=rocketstuff
-e ~rocketstuff/b29 transport-belt 63,-47 W net=rocketstuff
-e ~rocketstuff/b30 transport-belt 62,-47 W net=rocketstuff
-e ~rocketstuff/b31 transport-belt 61,-47 W net=rocketstuff
-e ~rocketstuff/b32 transport-belt 60,-47 W net=rocketstuff
-e ~rocketstuff/b33 transport-belt 59,-47 W net=rocketstuff
-e ~rocketstuff/b34 transport-belt 46,-46 net=rocketstuff
-e ~rocketstuff/b35 transport-belt 46,-47 E net=rocketstuff
-e ~rocketstuff/b36 transport-belt 47,-47 net=rocketstuff
-e ~rocketstuff/b37 transport-belt 47,-48 W net=rocketstuff
-e ~rocketstuff/b38 transport-belt 55,-47 net=rocketstuff
-e ~rocketstuff/b39 transport-belt 55,-48 net=rocketstuff
-e ~rocketstuff/b40 transport-belt 51,-48 W net=rocketstuff
-e ~rocketstuff/b41 transport-belt 43,-51 net=rocketstuff
-e ~rocketstuff/b42 transport-belt 43,-52 W net=rocketstuff
-e ~rocketstuff/b43 transport-belt 42,-52 W net=rocketstuff
-e ~rocketstuff/b44 transport-belt 38,-52 net=rocketstuff
-e ~rocketstuff/b45 transport-belt 38,-53 net=rocketstuff
-e ~rocketstuff/b46 transport-belt 47,-52 W net=rocketstuff
-e ~rocketstuff/b47 transport-belt 46,-52 W net=rocketstuff
-e ~rocketstuff/b48 transport-belt 45,-52 W net=rocketstuff
-e ~rocketstuff/b49 transport-belt 44,-52 W net=rocketstuff
-e ~rocketstuff/b50 transport-belt 38,-57 net=rocketstuff
-e ~rocketstuff/b51 transport-belt 38,-58 W net=rocketstuff
-e ~rocketstuff/b52 transport-belt 37,-58 W net=rocketstuff
-e ~rocketstuff/b53 transport-belt 36,-58 W net=rocketstuff
-e ~rocketstuff/b54 transport-belt 35,-58 W net=rocketstuff
-e ~rocketstuff/b55 transport-belt 34,-58 W net=rocketstuff
-e ~rocketstuff/i0 long-handed-inserter 32,-58 E net=rocketstuff
-e ~rocketstuff/i1 inserter 59,-23 W net=rocketstuff
-e ~rocketstuff/i2 long-handed-inserter 62,-25 W net=rocketstuff
-e ~rocketstuff/i3 long-handed-inserter 57,-47 E net=rocketstuff
-e ~rocketstuff/i4 long-handed-inserter 53,-48 E net=rocketstuff
-e ~rocketstuff/i5 long-handed-inserter 49,-48 E net=rocketstuff
-e ~rocketstuff/i6 long-handed-inserter 47,-50 S net=rocketstuff
-e ~rocketstuff/i7 long-handed-inserter 40,-52 E net=rocketstuff
-e ~rocketstuff/i8 long-handed-inserter 38,-55 S net=rocketstuff
-e ~rocketstuff/i9 inserter 42,-51 W net=rocketstuff
-e ~rocketstuff/i10 inserter 61,-22 E net=rocketstuff
-e ~rocketstuff/i11 inserter 47,-46 E net=rocketstuff
+e ~rfuel/b0 transport-belt 7,-78 E net=rfuel
+e ~rfuel/b1 transport-belt 8,-78 E net=rfuel
+e ~rfuel/b2 transport-belt 9,-78 E net=rfuel
+e ~rfuel/b3 transport-belt 10,-78 E net=rfuel
+e ~rfuel/b4 transport-belt 11,-78 E net=rfuel
+e ~rfuel/b5 transport-belt 12,-78 E net=rfuel
+e ~rfuel/b6 transport-belt 13,-78 E net=rfuel
+e ~rfuel/b7 transport-belt 14,-78 E net=rfuel
+e ~rfuel/b8 transport-belt 15,-78 E net=rfuel
+e ~rfuel/b9 transport-belt 16,-78 E net=rfuel
+e ~rfuel/b10 transport-belt 17,-78 E net=rfuel
+e ~rfuel/b11 transport-belt 18,-78 E net=rfuel
+e ~rfuel/b12 transport-belt 19,-78 E net=rfuel
+e ~rfuel/b13 transport-belt 20,-78 E net=rfuel
+e ~rfuel/b14 transport-belt 21,-78 E net=rfuel
+e ~rfuel/b15 transport-belt 22,-78 E net=rfuel
+e ~rfuel/b16 transport-belt 23,-78 E net=rfuel
+e ~rfuel/b17 transport-belt 24,-78 E net=rfuel
+e ~rfuel/b18 transport-belt 25,-78 E net=rfuel
+e ~rfuel/b19 transport-belt 26,-78 E net=rfuel
+e ~rfuel/b20 transport-belt 27,-78 E net=rfuel
+e ~rfuel/b21 transport-belt 28,-78 E net=rfuel
+e ~rfuel/b22 transport-belt 29,-78 E net=rfuel
+e ~rfuel/b23 transport-belt 30,-78 E net=rfuel
+e ~rfuel/b24 transport-belt 31,-78 E net=rfuel
+e ~rfuel/b25 transport-belt 32,-78 E net=rfuel
+e ~rfuel/b26 transport-belt 33,-78 S net=rfuel
+e ~rfuel/b27 transport-belt 33,-77 S net=rfuel
+e ~rfuel/b28 transport-belt 33,-76 S net=rfuel
+e ~rfuel/b29 transport-belt 33,-75 S net=rfuel
+e ~rfuel/b30 transport-belt 33,-74 S net=rfuel
+e ~rfuel/b31 transport-belt 33,-73 S net=rfuel
+e ~rfuel/b32 transport-belt 33,-72 S net=rfuel
+e ~rfuel/b33 transport-belt 33,-71 S net=rfuel
+e ~rfuel/b34 transport-belt 33,-70 S net=rfuel
+e ~rfuel/b35 transport-belt 33,-69 S net=rfuel
+e ~rfuel/b36 transport-belt 33,-68 S net=rfuel
+e ~rfuel/b37 transport-belt 33,-67 S net=rfuel
+e ~rfuel/b38 transport-belt 33,-66 S net=rfuel
+e ~rfuel/b39 transport-belt 33,-59 W net=rfuel
+e ~rfuel/b40 transport-belt 32,-59 W net=rfuel
+e ~rfuel/b41 transport-belt 31,-59 net=rfuel
+e ~rfuel/b42 transport-belt 31,-60 W net=rfuel
+e ~rfuel/b43 transport-belt 30,-60 W net=rfuel
+e ~rfuel/b44 transport-belt 13,-75 net=rfuel
+e ~rfuel/b45 transport-belt 13,-76 net=rfuel
+e ~rfuel/b46 transport-belt 13,-77 net=rfuel
+e ~rfuel/i0 long-handed-inserter 35,-78 W net=rfuel
+e ~rfuel/i1 inserter 30,-59 net=rfuel
+e ~rfuel/i2 long-handed-inserter 7,-76 S net=rfuel
+e ~rfuel/i3 long-handed-inserter 13,-73 S net=rfuel
+e ~rfuel/u0 underground-belt 33,-65 S net=rfuel ug=in
+e ~rfuel/u1 underground-belt 33,-60 S net=rfuel ug=out
+e ~rocketstuff/b0 transport-belt 44,-62 net=rocketstuff
+e ~rocketstuff/b1 transport-belt 44,-63 net=rocketstuff
+e ~rocketstuff/b2 transport-belt 44,-64 net=rocketstuff
+e ~rocketstuff/b3 transport-belt 44,-65 net=rocketstuff
+e ~rocketstuff/b4 transport-belt 44,-66 net=rocketstuff
+e ~rocketstuff/b5 transport-belt 44,-67 net=rocketstuff
+e ~rocketstuff/b6 transport-belt 44,-68 net=rocketstuff
+e ~rocketstuff/b7 transport-belt 44,-69 net=rocketstuff
+e ~rocketstuff/b8 transport-belt 44,-70 net=rocketstuff
+e ~rocketstuff/b9 transport-belt 44,-71 net=rocketstuff
+e ~rocketstuff/b10 transport-belt 44,-72 net=rocketstuff
+e ~rocketstuff/b11 transport-belt 44,-73 net=rocketstuff
+e ~rocketstuff/b12 transport-belt 44,-74 net=rocketstuff
+e ~rocketstuff/b13 transport-belt 41,-54 net=rocketstuff
+e ~rocketstuff/b14 transport-belt 41,-55 net=rocketstuff
+e ~rocketstuff/b15 transport-belt 41,-56 net=rocketstuff
+e ~rocketstuff/b16 transport-belt 41,-57 E net=rocketstuff
+e ~rocketstuff/b17 transport-belt 42,-57 E net=rocketstuff
+e ~rocketstuff/b18 transport-belt 43,-57 E net=rocketstuff
+e ~rocketstuff/b19 transport-belt 44,-57 net=rocketstuff
+e ~rocketstuff/b20 transport-belt 44,-58 W net=rocketstuff
+e ~rocketstuff/b21 transport-belt 43,-58 W net=rocketstuff
+e ~rocketstuff/b22 transport-belt 42,-58 W net=rocketstuff
+e ~rocketstuff/b23 transport-belt 41,-58 W net=rocketstuff
+e ~rocketstuff/b24 transport-belt 40,-58 W net=rocketstuff
+e ~rocketstuff/b25 transport-belt 39,-58 W net=rocketstuff
+e ~rocketstuff/b26 transport-belt 38,-58 W net=rocketstuff
+e ~rocketstuff/b27 transport-belt 37,-58 W net=rocketstuff
+e ~rocketstuff/b28 transport-belt 36,-58 W net=rocketstuff
+e ~rocketstuff/b29 transport-belt 35,-58 W net=rocketstuff
+e ~rocketstuff/b30 transport-belt 34,-58 W net=rocketstuff
+e ~rocketstuff/b31 transport-belt 33,-58 W net=rocketstuff
+e ~rocketstuff/b32 transport-belt 32,-58 W net=rocketstuff
+e ~rocketstuff/b33 transport-belt 53,-46 net=rocketstuff
+e ~rocketstuff/b34 transport-belt 53,-47 net=rocketstuff
+e ~rocketstuff/b35 transport-belt 53,-48 net=rocketstuff
+e ~rocketstuff/b36 transport-belt 53,-49 net=rocketstuff
+e ~rocketstuff/b37 transport-belt 53,-50 net=rocketstuff
+e ~rocketstuff/b38 transport-belt 53,-51 net=rocketstuff
+e ~rocketstuff/b39 transport-belt 53,-52 net=rocketstuff
+e ~rocketstuff/b40 transport-belt 53,-53 net=rocketstuff
+e ~rocketstuff/b41 transport-belt 53,-54 net=rocketstuff
+e ~rocketstuff/b42 transport-belt 53,-55 net=rocketstuff
+e ~rocketstuff/b43 transport-belt 53,-56 net=rocketstuff
+e ~rocketstuff/b44 transport-belt 53,-57 net=rocketstuff
+e ~rocketstuff/b45 transport-belt 53,-58 W net=rocketstuff
+e ~rocketstuff/b46 transport-belt 52,-58 W net=rocketstuff
+e ~rocketstuff/b47 transport-belt 51,-58 W net=rocketstuff
+e ~rocketstuff/b48 transport-belt 50,-58 W net=rocketstuff
+e ~rocketstuff/b49 transport-belt 49,-58 W net=rocketstuff
+e ~rocketstuff/b50 transport-belt 48,-58 W net=rocketstuff
+e ~rocketstuff/b51 transport-belt 47,-58 W net=rocketstuff
+e ~rocketstuff/b52 transport-belt 46,-58 W net=rocketstuff
+e ~rocketstuff/b53 transport-belt 45,-58 W net=rocketstuff
+e ~rocketstuff/b54 transport-belt 58,-26 E net=rocketstuff
+e ~rocketstuff/b55 transport-belt 59,-26 S net=rocketstuff
+e ~rocketstuff/b56 transport-belt 59,-25 E net=rocketstuff
+e ~rocketstuff/b57 transport-belt 65,-25 net=rocketstuff
+e ~rocketstuff/b58 transport-belt 65,-26 net=rocketstuff
+e ~rocketstuff/b59 transport-belt 65,-27 net=rocketstuff
+e ~rocketstuff/b60 transport-belt 65,-28 net=rocketstuff
+e ~rocketstuff/b61 transport-belt 65,-29 net=rocketstuff
+e ~rocketstuff/b62 transport-belt 65,-30 net=rocketstuff
+e ~rocketstuff/b63 transport-belt 65,-31 net=rocketstuff
+e ~rocketstuff/b64 transport-belt 65,-32 net=rocketstuff
+e ~rocketstuff/b65 transport-belt 65,-33 net=rocketstuff
+e ~rocketstuff/b66 transport-belt 65,-34 net=rocketstuff
+e ~rocketstuff/b67 transport-belt 65,-35 net=rocketstuff
+e ~rocketstuff/b68 transport-belt 65,-36 net=rocketstuff
+e ~rocketstuff/b69 transport-belt 65,-37 net=rocketstuff
+e ~rocketstuff/b70 transport-belt 65,-38 net=rocketstuff
+e ~rocketstuff/b71 transport-belt 65,-39 net=rocketstuff
+e ~rocketstuff/b72 transport-belt 65,-40 net=rocketstuff
+e ~rocketstuff/b73 transport-belt 65,-41 net=rocketstuff
+e ~rocketstuff/b74 transport-belt 65,-42 net=rocketstuff
+e ~rocketstuff/b75 transport-belt 65,-43 net=rocketstuff
+e ~rocketstuff/b76 transport-belt 65,-44 net=rocketstuff
+e ~rocketstuff/b77 transport-belt 65,-45 net=rocketstuff
+e ~rocketstuff/b78 transport-belt 65,-46 net=rocketstuff
+e ~rocketstuff/b79 transport-belt 65,-47 W net=rocketstuff
+e ~rocketstuff/b80 transport-belt 64,-47 W net=rocketstuff
+e ~rocketstuff/b81 transport-belt 63,-47 W net=rocketstuff
+e ~rocketstuff/b82 transport-belt 62,-47 W net=rocketstuff
+e ~rocketstuff/b83 transport-belt 61,-47 W net=rocketstuff
+e ~rocketstuff/b84 transport-belt 60,-47 W net=rocketstuff
+e ~rocketstuff/b85 transport-belt 60,-22 net=rocketstuff
+e ~rocketstuff/b86 transport-belt 60,-23 net=rocketstuff
+e ~rocketstuff/b87 transport-belt 60,-24 net=rocketstuff
+e ~rocketstuff/i0 inserter 31,-58 E net=rocketstuff
+e ~rocketstuff/i1 long-handed-inserter 44,-76 S net=rocketstuff
+e ~rocketstuff/i2 inserter 58,-25 S net=rocketstuff
+e ~rocketstuff/i3 long-handed-inserter 44,-60 S net=rocketstuff
+e ~rocketstuff/i4 long-handed-inserter 41,-52 S net=rocketstuff
+e ~rocketstuff/i5 inserter 61,-22 E net=rocketstuff
+e ~rocketstuff/i6 long-handed-inserter 51,-46 W net=rocketstuff
+e ~rocketstuff/u0 underground-belt 60,-25 E net=rocketstuff ug=in
+e ~rocketstuff/u1 underground-belt 64,-25 E net=rocketstuff ug=out
+e ~rocketstuff/u2 underground-belt 59,-47 W net=rocketstuff ug=in
+e ~rocketstuff/u3 underground-belt 54,-47 W net=rocketstuff ug=out
 e ~solid/b0 transport-belt 8,-73 E net=solid
 e ~solid/b1 transport-belt 9,-73 S net=solid
 e ~solid/b2 transport-belt 9,-72 S net=solid
