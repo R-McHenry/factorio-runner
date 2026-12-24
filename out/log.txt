@@ -89,3 +89,94 @@
 0:17:41  ok: built benches
 0:17:41  saved s0
 0:17:41  {'construction-robot': 10, 'iron-chest': 1, 'transport-belt': 196, 'underground-belt': 20, 'splitter': 10, 'inserter': 25, 'long-handed-inserter': 20, 'fast-inserter': 20, 'medium-electric-pole': 56, 'pipe': 149, 'active-provider-chest': 1, 'passive-provider-chest': 2, 'storage-chest': 1, 'roboport': 2, 'heat-pipe': 21, 'heat-exchanger': 6, 'steam-turbine': 6, 'burner-mining-drill': 1, 'offshore-pump': 3, 'stone-furnace': 11, 'coal': 95, 'stone': 150, 'iron-ore': 400, 'copper-ore': 400, 'iron-plate': -1, 'copper-plate': 56, 'iron-gear-wheel': -1, 'electronic-circuit': -1, 'uranium-fuel-cell': 92, 'automation-science-pack': -1, '_': 0}
+0:17:41  bench 4: automation-science-pack -> automation-science-pack, up to 30
+0:17:41  bench 5: nothing -> transport-belt, up to 260
+0:17:41  bench 6: nothing -> inserter, up to 40
+0:17:41  bench 7: nothing -> stone-furnace, up to 24
+0:21:21  ok: drills known
+0:21:21  bench 0: assembling-machine-1 -> electric-mining-drill, up to 6
+0:21:21  lay iron frame import 0 entities 154 ghosts 154 revived 0 bad 0
+0:21:21  lay coal import 0 entities 76 ghosts 75 revived 0 bad 0
+0:21:21  lay iron a import 0 entities 41 ghosts 40 revived 0 bad 0
+0:21:21  lay iron mine import 0 entities 93 ghosts 92 revived 0 bad 0
+1:03:21  ok: coal, iron mine and first half
+1:03:21  lay iron b import 0 entities 41 ghosts 40 revived 0 bad 0
+1:03:21  lay copper import 0 entities 169 ghosts 167 revived 0 bad 0
+1:10:21  ok: second half and copper
+1:10:21  saved s1
+1:10:21  {'construction-robot': 10, 'iron-chest': 1, 'transport-belt': 9, 'underground-belt': 18, 'splitter': 8, 'inserter': 40, 'long-handed-inserter': 20, 'fast-inserter': 17, 'medium-electric-pole': 33, 'pipe': 149, 'active-provider-chest': 1, 'roboport': 2, 'heat-pipe': 21, 'heat-exchanger': 6, 'steam-turbine': 6, 'burner-mining-drill': 1, 'electric-mining-drill': 3, 'offshore-pump': 3, 'stone-furnace': 5, 'assembling-machine-1': 4, 'wood': 54, 'coal': 236, 'iron-ore': 400, 'copper-ore': 400, 'iron-plate': 1529, 'iron-gear-wheel': -1, 'copper-cable': 50, 'electronic-circuit': 40, 'uranium-fuel-cell': 92, '_': 0}
+0:17:41  bench 4: automation-science-pack -> automation-science-pack, up to 30
+0:17:41  bench 5: nothing -> transport-belt, up to 260
+0:17:41  bench 6: nothing -> inserter, up to 40
+0:17:41  bench 7: nothing -> stone-furnace, up to 24
+0:21:21  ok: drills known
+0:21:21  bench 0: assembling-machine-1 -> electric-mining-drill, up to 6
+0:21:21  lay iron frame import 0 entities 154 ghosts 154 revived 0 bad 0
+0:21:21  lay coal import 0 entities 76 ghosts 75 revived 0 bad 0
+0:21:21  lay iron a import 0 entities 41 ghosts 40 revived 0 bad 0
+0:21:21  lay iron mine import 0 entities 94 ghosts 93 revived 0 bad 0
+1:02:21  ok: coal, iron mine and first half
+1:02:21  lay iron b import 0 entities 41 ghosts 40 revived 0 bad 0
+1:02:21  lay copper import 0 entities 170 ghosts 168 revived 0 bad 0
+1:10:41  ok: second half and copper
+1:10:41  saved s1
+1:10:41  {'construction-robot': 10, 'iron-chest': 1, 'transport-belt': 7, 'underground-belt': 18, 'splitter': 8, 'inserter': 40, 'long-handed-inserter': 20, 'fast-inserter': 17, 'medium-electric-pole': 31, 'pipe': 149, 'active-provider-chest': 1, 'roboport': 2, 'heat-pipe': 21, 'heat-exchanger': 6, 'steam-turbine': 6, 'burner-mining-drill': 1, 'electric-mining-drill': 4, 'offshore-pump': 3, 'stone-furnace': 5, 'assembling-machine-1': 4, 'wood': 54, 'coal': 236, 'iron-ore': 400, 'copper-ore': 400, 'iron-plate': 1625, 'iron-gear-wheel': -1, 'copper-cable': 49, 'electronic-circuit': 40, 'uranium-fuel-cell': 92, '_': 0}
+1:10:41  bench 0: electric-mining-drill -> lab, up to 8
+1:10:41  bench 1: electronic-circuit -> electronic-circuit, up to 60
+1:10:41  bench 3: copper-cable -> copper-cable, up to 100
+1:10:41  bench 5: transport-belt -> transport-belt, up to 150
+1:10:41  bench 6: inserter -> inserter, up to 60
+1:10:41  lay stone import 0 entities 13 ghosts 12 revived 0 bad 0
+1:10:41  lay red quad import 0 entities 17 ghosts 17 revived 0 bad 0
+1:10:41  lay steel import 0 entities 132 ghosts 129 revived 0 bad 0
+1:10:41  lay quads import 0 entities 36 ghosts 17 revived 0 bad 0
+1:10:41  lay labs import 0 entities 23 ghosts 18 revived 0 bad 0
+1:21:41  ok: stone
+1:21:41  bench 0: lab -> stone-furnace, up to 13
+1:21:41  ok: steel furnaces
+1:21:41  bench 0: stone-furnace -> assembling-machine-1, up to 6
+1:24:41  quad 0: 4 machines -> automation-science-pack, up to 80
+1:24:41  ok: machines
+1:24:41  bench 0: assembling-machine-1 -> lab, up to 8
+1:24:56  ok: built stage 2
+1:24:56  quad 0: 4 machines -> automation-science-pack, up to 80
+1:34:56  ok: green packs known
+1:34:56  quad 1: 4 machines -> logistic-science-pack, up to 80
+1:34:56  saved s2
+1:34:56  {'construction-robot': 10, 'passive-provider-chest': 2, 'iron-chest': 1, 'transport-belt': 151, 'underground-belt': 18, 'splitter': 8, 'inserter': 62, 'long-handed-inserter': 20, 'fast-inserter': 16, 'medium-electric-pole': 13, 'pipe': 149, 'active-provider-chest': 1, 'storage-chest': 2, 'roboport': 1, 'heat-pipe': 21, 'heat-exchanger': 6, 'steam-turbine': 6, 'burner-mining-drill': 10, 'electric-mining-drill': 2, 'offshore-pump': 3, 'assembling-machine-1': 5, 'lab': 8, 'wood': 54, 'coal': 236, 'stone': 1387, 'iron-ore': 400, 'copper-ore': 400, 'iron-plate': 7560, 'copper-plate': 3283, 'iron-gear-wheel': -1, 'copper-cable': 99, 'uranium-fuel-cell': 92, '_': 0}
+1:10:41  bench 0: electric-mining-drill -> lab, up to 8
+1:10:41  bench 1: electronic-circuit -> electronic-circuit, up to 120
+1:10:41  bench 3: copper-cable -> copper-cable, up to 200
+1:10:41  bench 2: iron-gear-wheel -> iron-gear-wheel, up to 200
+1:10:41  bench 5: transport-belt -> transport-belt, up to 150
+1:10:41  bench 6: inserter -> inserter, up to 60
+1:10:41  lay stone import 0 entities 13 ghosts 12 revived 0 bad 0
+1:10:41  lay red quad import 0 entities 17 ghosts 17 revived 0 bad 0
+1:10:41  lay steel import 0 entities 130 ghosts 129 revived 0 bad 0
+1:11:19  lay 2 splitters import 0 entities 2 ghosts 2 revived 0 bad 0
+1:11:19  lay quads import 0 entities 36 ghosts 17 revived 0 bad 0
+1:11:19  lay labs import 0 entities 23 ghosts 18 revived 0 bad 0
+1:21:59  ok: stone
+1:21:59  bench 0: lab -> stone-furnace, up to 13
+1:21:59  ok: steel furnaces
+1:21:59  bench 0: stone-furnace -> assembling-machine-1, up to 6
+1:24:59  quad 0: 4 machines -> automation-science-pack, up to 80
+1:24:59  ok: machines
+1:24:59  bench 0: assembling-machine-1 -> lab, up to 8
+1:25:14  ok: built stage 2
+1:25:14  bench 0: lab -> iron-gear-wheel, up to 300
+1:25:14  quad 0: 4 machines -> automation-science-pack, up to 80
+1:29:54  ok: green packs known
+1:29:54  quad 1: 4 machines -> logistic-science-pack, up to 80
+1:29:54  saved s2
+1:29:54  {'construction-robot': 10, 'passive-provider-chest': 2, 'iron-chest': 1, 'transport-belt': 174, 'underground-belt': 18, 'splitter': 6, 'inserter': 62, 'long-handed-inserter': 20, 'fast-inserter': 16, 'medium-electric-pole': 13, 'pipe': 149, 'active-provider-chest': 1, 'storage-chest': 2, 'roboport': 1, 'heat-pipe': 21, 'heat-exchanger': 6, 'steam-turbine': 6, 'burner-mining-drill': 10, 'electric-mining-drill': 2, 'offshore-pump': 3, 'assembling-machine-1': 5, 'lab': 2, 'wood': 54, 'coal': 244, 'stone': 1096, 'iron-ore': 400, 'copper-ore': 400, 'iron-plate': 5864, 'copper-plate': 2549, 'steel-plate': 145, 'iron-gear-wheel': 50, 'copper-cable': 201, 'electronic-circuit': 126, 'uranium-fuel-cell': 92, 'automation-science-pack': -2, '_': 0}
+1:29:54  bench 0: iron-gear-wheel -> iron-gear-wheel, up to 300
+1:29:54  bench 2: iron-gear-wheel -> iron-gear-wheel, up to 300
+1:29:54  bench 1: electronic-circuit -> electronic-circuit, up to 200
+1:29:54  bench 3: copper-cable -> copper-cable, up to 300
+1:29:54  bench 5: transport-belt -> transport-belt, up to 400
+1:29:54  bench 6: inserter -> inserter, up to 120
+1:30:14  ok: turrets known
+1:36:14  ok: fast hands, engines
+1:36:14  saved s3a
+1:36:14  {'transport-belt': 348, 'pipe': 149, 'wood': 54, 'coal': 244, 'stone': 1476, 'iron-ore': 400, 'copper-ore': 400, 'iron-plate': 6774, 'copper-plate': 3270, 'steel-plate': 432, 'copper-cable': 282, 'electronic-circuit': 101, 'uranium-fuel-cell': 90}

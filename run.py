@@ -37,7 +37,7 @@ class Sheet2(Sheet):
 
 class Run(G):
     def __init__(s, folder=".game/main", log=True):
-        super().__init__(folder); s.logf = open(os.path.join(H, "out", "log.txt"), "a") if log else None
+        super().__init__(folder); s.agenda = []; s.tended = 0; s.logf = open(os.path.join(H, "out", "log.txt"), "a") if log else None
     @property
     def tick(s): return s.g.tick()
     def clock(s): t = s.tick; return f"{t // 216000}:{t // 3600 % 60:02d}:{t // 60 % 60:02d}"
@@ -50,6 +50,7 @@ class Run(G):
         t0 = s.tick
         while not cond():
             if s.tick - t0 >= limit: s.say("GAVE UP waiting:", why); return False
+            if s.agenda and s.tick - s.tended > MIN: s.tended = s.tick; s.study()
             s.go(every)
         s.say("ok:", why) if why else None; return True
     def js(s, code): return json.loads(s.lua("rcon.print(helpers.table_to_json((function() " + code + " end)()))"))
@@ -69,6 +70,13 @@ class Run(G):
         c = clashes(sheet) if check else []
         if c: s.say("CLASH in", what, c[:4])
         r = super().lay(sheet); s.say("lay", what, r); return r
+    def splice(s, *spl, name="splitter"):
+        """Splitters into running belts, each (x, y, d) by its upper left tile: robots lift the belt first, or the game refuses the ghost."""
+        S = Sheet2(); n = 0
+        for x, y, d in spl:
+            k = S.tile(name, x, y, d); c = tiles(*k); n += int(s.decon(min(a for a, _ in c), min(b for _, b in c), max(a for a, _ in c), max(b for _, b in c), ["transport-belt", "fast-transport-belt"]))
+        s.go(8 * SEC); s.wait(lambda: s.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='transport-belt',to_be_deconstructed=true}) do n=n+1 end rcon.print(n)") == "0", "", every=3 * SEC, limit=3 * MIN)
+        s.lay(S, f"{len(spl)} splitters")
     def built(s, what="", limit=30 * MIN, leave=0, area=None):
         a = f",area={{{{{area[0]},{area[1]}}},{{{area[2]},{area[3]}}}}}" if area else ""
         n = lambda: int(s.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{name='entity-ghost'{a}}})"))
@@ -76,6 +84,9 @@ class Run(G):
         if not ok: s.say("  still ghosts:", s.ghosts())
         return ok
     def research(s, *t): s.say("research", s.lua(f"local f=game.forces.player local n=0 for _,t in pairs({{{','.join(repr(x) for x in t)}}}) do if not f.technologies[t].researched and f.add_research(t) then n=n+1 end end rcon.print(n..' queued, now '..#f.research_queue)"))
+    def study(s):
+        """Keeps the game's research queue (seven places) filled from the agenda, in order."""
+        s.agenda = s.js(f"local f=game.forces.player local left={{}} for _,t in ipairs({{{','.join(repr(x) for x in s.agenda)}}}) do local k=f.technologies[t] if not k.researched then left[#left+1]=t if #f.research_queue<7 then f.add_research(t) end end end left[#left+1]='' return left")[:-1]
     def carry(s, x, y, item, n, name=None):
         """Robots bring n of an item to the entity standing on tile x, y."""
         r = W.carry(s.g, (x, y), item, n, "in", name=name)
@@ -84,6 +95,7 @@ class Run(G):
     def decon(s, x0, y0, x1, y1, names=None):
         f = f",name={{{','.join(repr(n) for n in names)}}}" if names else ",force='player'"
         return s.lua(f"local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{area={{{{{x0},{y0}}},{{{x1 + 1},{y1 + 1}}}}}{f}}}) do if e.type~='character' and e.type~='spider-vehicle' and e.type~='spider-leg' and e.type~='construction-robot' and e.type~='logistic-robot' and e.type~='resource' then if e.name=='entity-ghost' then e.destroy() elseif e.order_deconstruction('player') then n=n+1 end end end rcon.print(n)")
+    def load(s, name): s.g.load(name); s.tended = 0
     def save(s, name): s.g.save(name); s.say("saved", name)
     def recipe(s, item):
         return _recipes()[item]
@@ -120,4 +132,21 @@ local n=math.min({cap},math.max(1,math.ceil({secs}*sp/{t})))
 {''.join(f"sec.set_slot({k + 1},{{value={{type='item',name='{a}',quality='normal',comparator='='}},min=math.min({b}*n,2000)}}) " for k, (a, b) in enumerate(ing.items()))}
 local c=o.get_or_create_control_behavior() c.connect_to_logistic_network=true c.logistic_condition={{first_signal={{type='item',name='{item}'}},comparator='<',constant={target}}}
 rcon.print('bench {i}: '..(old or 'nothing')..' -> {item}, up to {target}')"""
+        s.job[i] = (item, target); r.say(r.lua(code))
+
+class Quads(Benches):
+    """Four machines round one requester (parts.quad), by its chest's tile. All four make one thing."""
+    def set(s, i, item, target, secs=60, cap=100000):
+        r = s.r; t, out, ing = r.recipe(item); x, y = s.plots[i]
+        code = f"""local S=game.surfaces.nauvis local A={{{{{x - 4},{y - 4}}},{{{x + 5},{y + 5}}}}} local ms=S.find_entities_filtered{{type='assembling-machine',area=A}}
+local q=S.find_entities_filtered{{name='requester-chest',position={{{x}.5+0,{y}.5}},radius=0.4}}[1] or S.find_entities_filtered{{name='requester-chest',area=A}}[1] if not q or #ms==0 then rcon.print('quad {i} is not there') return end
+local box=S.find_entities_filtered{{type='logistic-container',name={{'storage-chest','passive-provider-chest'}},area=A}}[1] local sw=false
+for _,m in pairs(ms) do local old=m.get_recipe() if not old or old.name~='{item}' then for _,k in pairs(m.set_recipe('{item}') or {{}}) do box.insert(k) end sw=sw or old~=nil end end
+for _,h in pairs(S.find_entities_filtered{{type='inserter',area=A}}) do if (h.pickup_target==q) then
+ if sw then local p,d=h.position,h.direction h.order_deconstruction('player') S.create_entity{{name='entity-ghost',inner_name='inserter',position=p,direction=d,force='player'}} end
+else local c=h.get_or_create_control_behavior() c.connect_to_logistic_network=true c.logistic_condition={{first_signal={{type='item',name='{item}'}},comparator='<',constant={target}}} end end
+local p=q.get_requester_point() p.trash_not_requested=true while p.sections_count>0 do p.remove_section(1) end local sec=p.add_section()
+local n=math.min({cap},math.max(1,math.ceil({secs}*#ms*ms[1].crafting_speed/{t})))
+{''.join(f"sec.set_slot({k + 1},{{value={{type='item',name='{a}',quality='normal',comparator='='}},min=math.min({b}*n,2000)}}) " for k, (a, b) in enumerate(ing.items()))}
+rcon.print('quad {i}: '..#ms..' machines -> {item}, up to {target}')"""
         s.job[i] = (item, target); r.say(r.lua(code))

@@ -15,7 +15,7 @@ def half_row(S, x0, y0, n, up, furnace="stone-furnace", hand="inserter", pole=MP
     return ps
 def mine(S, x0, y, pairs, sides="ab", drill="electric-mining-drill", pole=MP):
     """Drills in pairs of two either side of a belt row y: 7 tiles a pair, the pole in the gap. Returns the poles."""
-    ps = []
+    ps = [S.tile(pole, x0 - 1, y - 1)]                    # a pole reaches 3 tiles: the first drill needs one of its own
     for i in range(pairs):
         for j in (0, 3):
             if "a" in sides: S.tile(drill, x0 + 7 * i + j, y - 3, 8)
@@ -23,3 +23,12 @@ def mine(S, x0, y, pairs, sides="ab", drill="electric-mining-drill", pole=MP):
         ps.append(S.tile(pole, x0 + 7 * i + 6, y - 1))
     for a, b in zip(ps, ps[1:]): S.wire(a, b)
     return ps
+
+def quad(S, x, y, item=None, machine="assembling-machine-1", out="storage-chest"):
+    """Four assemblers round one requester chest at tile x, y; two chests at the corners take what they make. x-4..x+4 each way."""
+    S.tile("requester-chest", x, y)
+    for dx, dy, d in ((1, 0, 12), (-1, 0, 4), (0, 1, 0), (0, -1, 8)):
+        S.tile("inserter", x + dx, y + dy, d); S.tile(machine, x + 3 * dx - 1, y + 3 * dy - 1)
+    S.tile(out, x + 3, y - 3); S.tile("inserter", x + 3, y - 2, 8); S.tile("inserter", x + 2, y - 3, 12)
+    S.tile(out, x - 3, y + 3); S.tile("inserter", x - 3, y + 2, 0); S.tile("inserter", x - 2, y + 3, 4)
+    p = [S.tile(MP, x + 2, y - 2), S.tile(MP, x - 2, y + 2)]; S.wire(*p); return p
