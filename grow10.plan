@@ -16,27 +16,38 @@ on keep repeat 20s when alert no-research do research stone-wall military-2 modu
 ]
 [ paste out/whiteway.fkp @0,0 ghosts
   recipe @17,46 assembling-machine-2 steel-chest
-  carry steel-plate 520 in @14,45 --name iron-chest
-  when have steel-chest >= 62
+  carry steel-plate 680 in @14,45 --name iron-chest
+  when have steel-chest >= 84
   recipe @17,46 assembling-machine-2 passive-provider-chest
-  carry steel-chest 20 in @14,45 --name iron-chest
-  carry electronic-circuit 60 in @14,46 --name iron-chest
-  carry advanced-circuit 20 in @14,47 --name iron-chest
-  when have passive-provider-chest >= 15 and research logistic-system
+  carry steel-chest 28 in @14,45 --name iron-chest
+  carry electronic-circuit 84 in @14,46 --name iron-chest
+  carry advanced-circuit 28 in @14,47 --name iron-chest
+  when have passive-provider-chest >= 30 and research logistic-system
   recipe @17,46 assembling-machine-2 requester-chest
-  carry steel-chest 42 in @14,45 --name iron-chest
-  carry electronic-circuit 126 in @14,46 --name iron-chest
-  carry advanced-circuit 42 in @14,47 --name iron-chest
-  when have requester-chest >= 40
+  carry steel-chest 56 in @14,45 --name iron-chest
+  carry electronic-circuit 168 in @14,46 --name iron-chest
+  carry advanced-circuit 56 in @14,47 --name iron-chest
+  when have requester-chest >= 55
   decon -16,59,-16,59
   decon -9,57,-9,57
   decon -15,37,-15,37
   at +1m
   paste out/battery.fkp @0,0 ghosts
   yard: paste out/yard1.fkp @0,0 ghosts
+  more: paste out/yard2.fkp @0,0 ghosts
   side: paste out/labs_side.fkp @0,0 ghosts
   save yard
-  when built yard and built side
+  paste out/yardjoin.fkp @0,0 ghosts          # both yards stood dark: no pole of theirs reached the base's
+  recipe @17,46 assembling-machine-2 passive-provider-chest
+  carry steel-chest 8 in @14,45 --name iron-chest
+  carry electronic-circuit 24 in @14,46 --name iron-chest
+  carry advanced-circuit 8 in @14,47 --name iron-chest
+  at +5m
+  recipe @17,46 assembling-machine-2 roboport
+  carry steel-plate 90 in @14,45 --name iron-chest
+  carry iron-gear-wheel 90 in @14,46 --name iron-chest
+  carry advanced-circuit 90 in @14,47 --name iron-chest
+  when built yard and built more and built side
   save yard2
   when research space-platform-thruster and made utility-science-pack >= 3 and made production-science-pack >= 3
   save robots

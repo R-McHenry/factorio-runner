@@ -1,0 +1,11 @@
+from ful0
+on see repeat 1m when ghosts >= 0 do game --file lua/f_tech.lua
+[ game --file lua/f_spider.lua
+  at +5s
+  game --file spider.lua go unit=fs -120,-90 -80,-95 -50,-100
+  at +3m
+  game --file lua/ruins.lua fulgora -50 -110 -30 -90 vault
+  at +10m
+  stop
+]
+end +15m

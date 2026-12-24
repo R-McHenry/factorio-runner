@@ -33,6 +33,12 @@ def lab_side():
     off = cells_of("rg", "blue", "guard_home", "whiteway", "pad")
     print("clash", off & set(L.at)); st = [p for p in poles_of("rg") if p[1] < -112 and -12 < p[2] < 12]
     L.save(pole="medium-electric-pole", stand=st, off=off)
+def yard2():
+    """what the ship and the first camp on Fulgora are made of, a small store of each; the port west of both yards"""
+    L = Lay("yard2"); st = "storage-chest"
+    r4 = [("steel-chest", 60, None, 4), (st, 50, None, 4), ("active-provider-chest", 20, None, 3), ("requester-chest", 30, None, 3), ("passive-provider-chest", 30, None, 3), ("accumulator", 60, None, 4), ("roboport", 4, None, 1), ("concrete", 1, None, 1)][:7] + [("asteroid-collector", 4, None, 1)]
+    r5 = [("boiler", 3, None, 1), ("steam-engine", 5, None, 1), ("cargo-bay", 6, None, 1), ("gun-turret", 60, None, 3), ("fast-inserter", 60, None, 4), ("medium-electric-pole", 150, None, 6), ("electric-mining-drill", 50, None, 3), ("solar-panel", 20, None, 2)]
+    cells(L, -34, 117, r4); cells(L, -34, 126, r5); L.put("roboport", -39, 112); L.put("medium-electric-pole", -35, 114); L.put("roboport", 2, 120); L.put("medium-electric-pole", 0, 121); L.wire_poles(); dark(L); L.save()
 def battery():
     """batteries off the acid pipe's second joint, fed and emptied by robots; and iron for the acid by a chest that asks"""
     L = Lay("battery"); L.put("pipe-to-ground", -15, 36, "S"); L.pipe((-15, 37), (-14, 37)); L.pipe((-14, 36), (-14, 36))
@@ -48,4 +54,7 @@ if __name__ == "__main__":
     cells(L, -34, 108, row3); L.put("roboport", 0, 94); L.put("medium-electric-pole", 0, 92)
     L.wire_poles(); dark(L); L.save(); show(L)
     from collections import Counter
-    lab_side(); battery()
+    lab_side(); battery(); yard2()
+    J = Lay("yardjoin")          # the yards' poles joined to the base's
+    for p in ((8, 79), (4, 86), (0, 92), (-34, 113), (-35, 114)): J.put("medium-electric-pole", *p)
+    J.wire_poles(); J.save()

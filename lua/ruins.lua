@@ -1,0 +1,2 @@
+-- ruins, rocks and such in a box marked for the robots to take down, as a player's deconstruction planner would. ARGS SURFACE x0 y0 x1 y1 [name part]
+local w=ARGS.words local n=0 for _,e in pairs(game.surfaces[w[1]].find_entities_filtered{area={{tonumber(w[2]),tonumber(w[3])},{tonumber(w[4]),tonumber(w[5])}},force='neutral'}) do if e.type~='resource' and (not w[6] or e.name:find(w[6])) and e.minable and not e.to_be_deconstructed() and e.order_deconstruction('player') then n=n+1 end end rcon.print(n..' marked')

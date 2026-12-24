@@ -1,0 +1,10 @@
+fkp 3 yardjoin
+inst m literal origin -35,79 rot 0 box 0,0,43,35
+e m/e1 medium-electric-pole 8,79
+e m/e2 medium-electric-pole 4,86
+e m/e3 medium-electric-pole 0,92
+e m/e4 medium-electric-pole -34,113
+e m/e5 medium-electric-pole -35,114
+w 0 copper m/e4 m/e5
+w 0 copper m/e2 m/e3
+w 0 copper m/e1 m/e2

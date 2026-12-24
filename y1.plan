@@ -1,0 +1,6 @@
+# bench: do the yards stand on their ground?
+from mid2
+paste out/yard1.fkp @0,0 ghosts
+paste out/yard2.fkp @0,0 ghosts
+paste out/labs_side.fkp @0,0 ghosts
+end +1m
