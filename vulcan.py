@@ -68,7 +68,7 @@ for y in (-221, -218, -214, -211):
             except Clash: pass
 V.autopole(g); print('panels', n)
 # ---- the silo there: its maker, the silo, the chest of its parts; more panels
-g = 'v_silomaker'; V.add(g, A2, -106, -254, recipe='rocket-silo'); ask(g, -102, -254, steel_plate=200, concrete=200, pipe=100, processing_unit=100, electric_engine_unit=100); hand(g, -104, -254, 'E', 'fast-inserter', **ing('rocket-silo'))
+g = 'v_silomaker'; V.add(g, A2, -106, -254, recipe='rocket-silo'); ask(g, -103, -254, steel_plate=200, concrete=200, pipe=100, processing_unit=100, electric_engine_unit=100); hand(g, -104, -254, 'E', 'fast-inserter', **ing('rocket-silo'))
 hand(g, -108, -254, 'E', **limit('rocket-silo', 1)); give(g, -109, -254); V.autopole(g)
 g = 'v_silo'; V.add(g, 'rocket-silo', -88, -252, recipe='rocket-part', use_transitional_requests=True)
 ask(g, -82, -252, processing_unit=60, low_density_structure=60, rocket_fuel=60); hand(g, -83, -252, 'E', 'fast-inserter'); V.autopole(g)

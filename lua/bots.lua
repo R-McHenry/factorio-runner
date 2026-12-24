@@ -1,0 +1,5 @@
+-- what the logistic robots do: order kinds, cargo, low charge
+local s=game.surfaces.nauvis local o,c,low,n={}, {},0,0 local x={}
+for _,r in pairs(s.find_entities_filtered{name='logistic-robot'}) do n=n+1 local q=r.robot_order_queue[1] local k=q and tostring(q.type) or 'none' o[k]=(o[k] or 0)+1 local v=r.get_inventory(defines.inventory.robot_cargo) if v and not v.is_empty() then local z=v[1].name c[z]=(c[z] or 0)+1 end if r.energy<3e5 then low=low+1 end local a=math.floor(r.position.x/50)*50 ..','..math.floor(r.position.y/50)*50 x[a]=(x[a] or 0)+1 end
+rcon.print('in the air '..n..' orders '..serpent.line(o)..' cargo '..serpent.line(c)..' low '..low) rcon.print(serpent.line(x)) for k,v in pairs(defines.robot_order_type) do if v<9 then rcon.print(k..'='..v) end end
+local ch=0 for _,p in pairs(s.find_entities_filtered{name='roboport'}) do local c=p.logistic_cell if c and c.to_charge_robot_count>0 then rcon.print('queue at '..p.position.x..','..p.position.y..' '..c.to_charge_robot_count..' charging '..c.charging_robot_count) end end

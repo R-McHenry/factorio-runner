@@ -76,3 +76,10 @@ for cx, m in ((118, 1), (150, -1)):
 W.autopole(g); W.connect(g); trim(g)
 job('job_asm2c', R4, 'S', 'assembling-machine-2', 40); W.flush()
 job('job_fastb', R4, 'W', 'fast-inserter', 80, mach=A2); job('job_logb', R4, 'E', 'logistic-robot', 200, mach=A2); W.flush()
+g = 'gears2'
+for y in (-60, -56): cell(g, 88, y, 'iron-gear-wheel', 'iron-gear-wheel', 2000, iron_plate=200)
+W.autopole(g); W.connect(g); trim(g)
+g = 'mil'      # military packs, for the damage studies: the ship's guns spend a third of the magazines after them
+cell(g, 106, -57, 'piercing-rounds-magazine', 'piercing-rounds-magazine', 400, firearm_magazine=100, steel_plate=50, copper_plate=50); cell(g, 114, -57, 'grenade', 'grenade', 100, coal=100, iron_plate=100)
+cell(g, 106, -62, 'stone-wall', 'stone-wall', 200, stone_brick=100); cell(g, 114, -62, 'military-science-pack', 'military-science-pack', 1000, piercing_rounds_magazine=20, grenade=20, stone_wall=40)
+W.autopole(g); W.connect(g); trim(g)
