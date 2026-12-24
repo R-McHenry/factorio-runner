@@ -1,0 +1,6 @@
+fkp 3 tune
+e w/Loilsu_m_m chemical-plant 27,-37 S recipe=sulfur circuit_enabled=true circuit_condition='{"comparator":">","constant":3000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}'
+e w/transport3460 transport-belt 79,-21 N circuit_enabled=true circuit_condition='{"comparator":"<","constant":90,"first_signal":{"name":"iron-plate","type":"item"}}'
+e w/transport3276 transport-belt 41,-33 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":65,"first_signal":{"name":"plastic-bar","type":"item"}}'
+e w/transport2431 transport-belt 43,32 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":85,"first_signal":{"name":"iron-plate","type":"item"}}'
+e w/transport2430 transport-belt 43,26 E circuit_enabled=true circuit_condition='{"comparator":"<","constant":75,"first_signal":{"name":"copper-plate","type":"item"}}'
