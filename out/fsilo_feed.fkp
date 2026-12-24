@@ -1,5 +1,5 @@
 fkp 3 fsilo_feed
-e w/fsilo_feed0 fast-inserter -40,-87 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electromagnetic-science-pack"},"comparator":">","constant":0}'
+e w/fsilo_feed0 fast-inserter -40,-87 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":">","constant":200}'
 e w/fsilo_feed1 requester-chest -39,-87 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","count":50,"comparator":"=","quality":"normal"},{"index":2,"name":"low-density-structure","count":50,"comparator":"=","quality":"normal"},{"index":3,"name":"rocket-fuel","count":50,"comparator":"=","quality":"normal"}]}]}'
-e w/fsilo_feed2 fast-inserter -40,-82 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electromagnetic-science-pack"},"comparator":">","constant":0}'
+e w/fsilo_feed2 fast-inserter -40,-82 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":">","constant":200}'
 e w/fsilo_feed3 requester-chest -39,-82 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"rocket-fuel","count":40,"comparator":"=","quality":"normal"},{"index":2,"name":"low-density-structure","count":20,"comparator":"=","quality":"normal"},{"index":3,"name":"processing-unit","count":20,"comparator":"=","quality":"normal"}]}]}'

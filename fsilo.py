@@ -37,7 +37,7 @@ d = S("frfuel")         # light oil under the ring to the third bench, which tur
 d.e("pipe-to-ground", -40, -111, "N"); d.e("pipe-to-ground", -40, -102, "S"); d.e("pipe", -40, -101); d.e("pipe", -39, -101); d.e("pipe", -39, -100)
 d.write()
 z = S("fsilo"); z.e("rocket-silo", -45, -84); z.write()
-h = S("fsilo_feed")     # two chests and hands east of the silo; the hands work only while there are EM packs in the store to lift
+h = S("fsilo_feed")     # two chests and hands east of the silo; the hands work while more than 200 blue chips lie in the store (they first read the EM packs, and stopped when the last had flown)
 for y in (-87, -82):
-    h.e("fast-inserter", -40, y, "E " + G("electromagnetic-science-pack", 0, ">")); h.e("requester-chest", -39, y, Q({"processing-unit": 50, "low-density-structure": 50, "rocket-fuel": 50} if y == -87 else {"rocket-fuel": 40, "low-density-structure": 20, "processing-unit": 20}))
+    h.e("fast-inserter", -40, y, "E " + G("processing-unit", 200, ">")); h.e("requester-chest", -39, y, Q({"processing-unit": 50, "low-density-structure": 50, "rocket-fuel": 50} if y == -87 else {"rocket-fuel": 40, "low-density-structure": 20, "processing-unit": 20}))
 h.write()
