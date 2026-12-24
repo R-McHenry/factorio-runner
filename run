@@ -1,0 +1,3 @@
+#!/bin/bash
+# run NAME ...: play these plans one after another (each resumes from its checkpoint when nothing changed), stop at the first that fails; then the state
+cd "$(dirname "$0")"; for n in "$@"; do ./p $n > /tmp/run.$n || { tail -8 /tmp/run.$n; break; }; tail -2 /tmp/run.$n; done; ./fg state; ./fg alerts | tail -n +2

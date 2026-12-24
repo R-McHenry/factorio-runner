@@ -1,0 +1,92 @@
+fkp 3 s4c_red
+w 0 copper P_-42_-111 P_-42_-114
+w 0 copper P_-50_-114 P_-51_-111
+w 0 copper P_-36_-111 P_-38_-114
+w 0 copper P_-38_-114 P_-38_-118
+w 0 copper P_-38_-114 P_-42_-114
+w 0 copper P_-38_-118 P_-42_-118
+w 0 copper P_-42_-114 P_-46_-114
+w 0 copper P_-42_-118 P_-46_-118
+w 0 copper P_-46_-114 P_-50_-114
+w 0 copper P_-46_-118 P_-50_-118
+w 0 copper P_-51_-111 P_-55_-111
+w 0 copper P_-57_-81 P_-57_-85
+w 0 copper P_-34_-80 P_-34_-85
+w 0 copper P_-42_-80 P_-42_-85
+w 0 copper P_-47_-103 P_-47_-108
+w 0 copper P_-47_-108 P_-51_-111
+w 0 copper P_-50_-80 P_-50_-85
+w 0 copper P_-32_-90 P_-34_-85
+w 0 copper P_-55_-90 P_-57_-85
+w 0 copper P_-39_-103 P_-42_-98
+w 0 copper P_-39_-90 P_-42_-85
+w 0 copper P_-47_-103 P_-50_-98
+w 0 copper P_-47_-90 P_-50_-85
+w 0 copper P_-55_-103 P_-58_-98
+w 0 copper P_-58_-98 P_-63_-101
+w 0 copper P_-63_-109 P_-63_-115
+w 0 copper P_-63_-93 P_-69_-94
+w 0 copper P_-57_-118 P_-63_-115
+w 0 copper P_-32_-90 P_-39_-90
+w 0 copper P_-50_-118 P_-57_-118
+w 0 copper P_-50_-85 P_-57_-85
+w 0 copper P_-34_-98 P_-39_-103
+w 0 copper P_-42_-85 P_-47_-90
+w 0 copper P_-42_-98 P_-47_-103
+w 0 copper P_-50_-98 P_-55_-103
+w 0 copper P_-58_-98 P_-63_-93
+w 0 copper P_-32_-90 P_-34_-98
+e P_-50_-85 medium-electric-pole -50,-85
+e P_-42_-85 medium-electric-pole -42,-85
+e P_-34_-85 medium-electric-pole -34,-85
+e k4 assembling-machine-1 -52,-82 recipe=automation-science-pack
+e k5 inserter -52,-80 S
+e k6 inserter -52,-84 S
+e k7 passive-provider-chest -52,-85 bar=4
+e k8 assembling-machine-1 -48,-82 recipe=automation-science-pack
+e k9 inserter -48,-80 S
+e k10 inserter -48,-84 S
+e k11 passive-provider-chest -48,-85 bar=4
+e k12 assembling-machine-1 -44,-82 recipe=automation-science-pack
+e k13 inserter -44,-80 S
+e k14 inserter -44,-84 S
+e k15 passive-provider-chest -44,-85 bar=4
+e k16 assembling-machine-1 -40,-82 recipe=automation-science-pack
+e k17 inserter -40,-80 S
+e k18 inserter -40,-84 S
+e k19 passive-provider-chest -40,-85 bar=4
+e P_-57_-118 medium-electric-pole -57,-118
+e P_-63_-115 medium-electric-pole -63,-115
+e P_-63_-109 medium-electric-pole -63,-109
+e P_-63_-101 medium-electric-pole -63,-101
+e P_-63_-93 medium-electric-pole -63,-93
+e P_-55_-90 medium-electric-pole -55,-90
+e P_-47_-90 medium-electric-pole -47,-90
+e P_-39_-90 medium-electric-pole -39,-90
+e P_-55_-111 medium-electric-pole -55,-111
+e P_-69_-94 medium-electric-pole -69,-94
+e P_-58_-98 medium-electric-pole -58,-98
+e P_-50_-98 medium-electric-pole -50,-98
+e P_-32_-90 medium-electric-pole -32,-90
+e P_-55_-103 medium-electric-pole -55,-103
+e P_-47_-103 medium-electric-pole -47,-103
+e P_-47_-108 medium-electric-pole -47,-108
+e P_-46_-114 medium-electric-pole -46,-114
+e P_-46_-118 medium-electric-pole -46,-118
+e P_-42_-118 medium-electric-pole -42,-118
+e P_-50_-118 medium-electric-pole -50,-118
+e P_-38_-118 medium-electric-pole -38,-118
+e P_-50_-114 medium-electric-pole -50,-114
+e P_-42_-114 medium-electric-pole -42,-114
+e P_-38_-114 medium-electric-pole -38,-114
+e P_-51_-111 medium-electric-pole -51,-111
+e P_-39_-103 medium-electric-pole -39,-103
+e P_-42_-111 medium-electric-pole -42,-111
+e P_-36_-111 medium-electric-pole -36,-111
+e P_-57_-85 medium-electric-pole -57,-85
+e P_-57_-81 medium-electric-pole -57,-81
+e P_-50_-80 medium-electric-pole -50,-80
+e P_-42_-80 medium-electric-pole -42,-80
+e P_-34_-80 medium-electric-pole -34,-80
+e P_-42_-98 medium-electric-pole -42,-98
+e P_-34_-98 medium-electric-pole -34,-98

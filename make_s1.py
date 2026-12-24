@@ -13,7 +13,7 @@ if __name__ == "__main__":
     L.add("roboport", -67, -103)
     L.add(REQ, -72, -95, **reqs(scrap=200)); L.ins(-71, -95, "W", FAST)
     for y in (-88, -87): L.ins(-57, y, "W", FAST); L.add(STORE, -56, y)
-    slot(L, -60, recipe="stone-furnace"); slot(L, -56, recipe="lightning-rod"); slot(L, -52, recipe="lab", bar=1)
+    slot(L, -60, recipe="stone-furnace"); slot(L, -56, recipe="lightning-rod"); slot(L, -52, recipe="lab", bar=4)
     L.add("stone-furnace", -33, -87); L.ins(-35, -88, "W"); L.add(REQ, -36, -88, **reqs(stone=100, coal=5)); L.ins(-32, -88, "W"); L.add(STORE, -31, -88)
     L.pole((-69, -94), (-58, -98), (-50, -98), (-32, -90))
     L.write()

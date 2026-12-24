@@ -1,0 +1,75 @@
+fkp 3 s3b_drills
+w 0 copper P_-42_-111 P_-42_-114
+w 0 copper P_-50_-114 P_-51_-111
+w 0 copper P_-36_-111 P_-38_-114
+w 0 copper P_-38_-114 P_-38_-118
+w 0 copper P_-38_-114 P_-42_-114
+w 0 copper P_-38_-118 P_-42_-118
+w 0 copper P_-42_-114 P_-46_-114
+w 0 copper P_-42_-118 P_-46_-118
+w 0 copper P_-46_-114 P_-50_-114
+w 0 copper P_-46_-118 P_-50_-118
+w 0 copper P_-51_-111 P_-55_-111
+w 0 copper P_-47_-103 P_-47_-108
+w 0 copper P_-47_-108 P_-51_-111
+w 0 copper P_-47_-103 P_-50_-98
+w 0 copper P_-55_-103 P_-58_-98
+w 0 copper P_-58_-98 P_-63_-101
+w 0 copper P_-63_-109 P_-63_-115
+w 0 copper P_-63_-93 P_-69_-94
+w 0 copper P_-57_-118 P_-63_-115
+w 0 copper P_-32_-90 P_-39_-90
+w 0 copper P_-50_-118 P_-57_-118
+w 0 copper P_-50_-98 P_-55_-103
+w 0 copper P_-58_-98 P_-63_-93
+w 0 copper P_-39_-103 P_-47_-103
+w 0 copper P_-39_-90 P_-47_-90
+w 0 copper P_-47_-90 P_-55_-90
+w 0 copper P_-47_-90 P_-50_-98
+e k1 transport-belt -33,-107 W
+e k2 transport-belt -34,-107 W
+e k3 transport-belt -35,-107 W
+e k4 transport-belt -36,-107 W
+e k5 transport-belt -37,-107 W
+e k6 transport-belt -38,-107 W
+e k7 transport-belt -39,-107 W
+e k8 transport-belt -40,-107 W
+e k9 transport-belt -41,-107 W
+e k10 transport-belt -42,-107 W
+e k11 electric-mining-drill -42,-109 S
+e k12 electric-mining-drill -39,-105
+e k13 electric-mining-drill -39,-109 S
+e k14 electric-mining-drill -36,-105
+e k15 electric-mining-drill -36,-109 S
+e k16 electric-mining-drill -33,-105
+e k17 electric-mining-drill -33,-109 S
+e k18 electric-mining-drill -52,-105
+e k19 electric-mining-drill -52,-109 S
+e P_-42_-111 medium-electric-pole -42,-111
+e P_-36_-111 medium-electric-pole -36,-111
+e P_-57_-118 medium-electric-pole -57,-118
+e P_-63_-115 medium-electric-pole -63,-115
+e P_-63_-109 medium-electric-pole -63,-109
+e P_-63_-101 medium-electric-pole -63,-101
+e P_-63_-93 medium-electric-pole -63,-93
+e P_-55_-90 medium-electric-pole -55,-90
+e P_-47_-90 medium-electric-pole -47,-90
+e P_-39_-90 medium-electric-pole -39,-90
+e P_-55_-111 medium-electric-pole -55,-111
+e P_-69_-94 medium-electric-pole -69,-94
+e P_-58_-98 medium-electric-pole -58,-98
+e P_-50_-98 medium-electric-pole -50,-98
+e P_-32_-90 medium-electric-pole -32,-90
+e P_-55_-103 medium-electric-pole -55,-103
+e P_-47_-103 medium-electric-pole -47,-103
+e P_-47_-108 medium-electric-pole -47,-108
+e P_-46_-114 medium-electric-pole -46,-114
+e P_-46_-118 medium-electric-pole -46,-118
+e P_-42_-118 medium-electric-pole -42,-118
+e P_-50_-118 medium-electric-pole -50,-118
+e P_-38_-118 medium-electric-pole -38,-118
+e P_-50_-114 medium-electric-pole -50,-114
+e P_-42_-114 medium-electric-pole -42,-114
+e P_-38_-114 medium-electric-pole -38,-114
+e P_-51_-111 medium-electric-pole -51,-111
+e P_-39_-103 medium-electric-pole -39,-103

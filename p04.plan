@@ -1,0 +1,17 @@
+# five drills on the vault's scrap, assemblers
+from p03
+[
+  carry processing-unit 10 in @-72,-95 --name requester-chest
+  paste out/s3a_drills.fkp @0,0 ghosts
+  recipe @-52,-99 assembling-machine-1 electric-mining-drill
+  request @-51,-102 requester-chest iron-gear-wheel=20 electronic-circuit=12 iron-plate=40
+  decon -51,-101,-51,-101
+  at +20s
+  paste inserter @-51,-101 N ghosts
+  when made electric-mining-drill >= 5
+  recipe @-52,-99 assembling-machine-1 assembling-machine-1
+  at +5m
+  read
+  save p04
+]
+end +25m

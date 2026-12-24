@@ -1,26 +1,28 @@
 fkp 3 s2a_lab
-w 0 copper P_-46_-110 P_-50_-107
+w 0 copper P_-46_-114 P_-46_-118
+w 0 copper P_-47_-103 P_-47_-108
+w 0 copper P_-47_-103 P_-50_-98
 w 0 copper P_-55_-103 P_-58_-98
 w 0 copper P_-58_-98 P_-63_-101
 w 0 copper P_-63_-109 P_-63_-115
+w 0 copper P_-46_-114 P_-47_-108
 w 0 copper P_-63_-93 P_-69_-94
-w 0 copper P_-50_-107 P_-55_-103
-w 0 copper P_-50_-107 P_-55_-111
 w 0 copper P_-57_-118 P_-63_-115
 w 0 copper P_-32_-90 P_-39_-90
 w 0 copper P_-50_-98 P_-55_-103
 w 0 copper P_-58_-98 P_-63_-93
 w 0 copper P_-55_-111 P_-57_-118
 w 0 copper P_-39_-90 P_-47_-90
-w 0 copper P_-46_-110 P_-46_-118
 w 0 copper P_-47_-90 P_-55_-90
+w 0 copper P_-55_-103 P_-55_-111
 w 0 copper P_-47_-90 P_-50_-98
 e k1 requester-chest -44,-116 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"automation-science-pack","quality":"normal"}],"index":1}]}'
 e k2 inserter -45,-116 E
 e k3 lab -47,-116
 e P_-55_-103 medium-electric-pole -55,-103
-e P_-50_-107 medium-electric-pole -50,-107
-e P_-46_-110 medium-electric-pole -46,-110
+e P_-47_-103 medium-electric-pole -47,-103
+e P_-47_-108 medium-electric-pole -47,-108
+e P_-46_-114 medium-electric-pole -46,-114
 e P_-46_-118 medium-electric-pole -46,-118
 e P_-57_-118 medium-electric-pole -57,-118
 e P_-63_-115 medium-electric-pole -63,-115
