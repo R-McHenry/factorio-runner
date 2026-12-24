@@ -1,7 +1,7 @@
 # Growth, part nine: the first platform. A starter pack, its floor, a station that makes white science, and the pad it comes down on.
 from rocket
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
-on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 12
+on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 25
 on bench repeat 10s when ghosts >= 0 do game --file lua/bench.lua
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
 on sky repeat 6m when ghosts >= 0 do game --file lua/space.lua
@@ -55,7 +55,9 @@ on keep repeat 20s when alert no-research do research space-platform space-scien
   carry concrete 200 in @14,53 --name iron-chest
   carry processing-unit 10 in @20,52 --name iron-chest
   when made cargo-landing-pad >= 1
-  paste out/pad.fkp @0,0 ghosts
+  pad: paste out/pad.fkp @0,0 ghosts
+  when built pad
+  request @-118,45 cargo-landing-pad space-science-pack=2000
   when made space-science-pack >= 20
   save white
   stop
@@ -64,15 +66,18 @@ on keep repeat 20s when alert no-research do research space-platform space-scien
   when have steel-plate >= 1700
   carry steel-plate 1600 in @14,45 --name iron-chest
   when have steel-plate >= 1700
+  at +2m
   carry steel-plate 1500 in @14,45 --name iron-chest
   carry copper-cable 1500 in @14,46 --name iron-chest
 ]
 [ # stone for the pad's concrete
   when have stone >= 700
   carry stone 600 in @14,40 --name iron-chest
+  at +2m
   carry coal 60 in @14,40 --name iron-chest
   when have stone-brick >= 160 and have iron-ore >= 40
   carry stone-brick 125 in @20,60 --name iron-chest
+  at +2m
   carry iron-ore 25 in @20,60 --name iron-chest
 ]
 end +360m

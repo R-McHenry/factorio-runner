@@ -1,3 +1,12 @@
 fkp 3 pad
-inst m literal origin -26,26 rot 0 box 0,0,7,7
-e m/e1 cargo-landing-pad -22,30
+inst m literal origin -122,40 rot 0 box 0,0,20,8
+cover power
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p2 m/e3
+e +power/p0 medium-electric-pole -119,40 power=0
+e +power/p1 medium-electric-pole -111,42 power=0
+e +power/p2 medium-electric-pole -106,38 power=0
+e m/e1 cargo-landing-pad -118,45
+e m/e2 fast-inserter -118,40 S filters='[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"="}]' use_filters=true
+e m/e3 medium-electric-pole -102,46

@@ -8,3 +8,4 @@
 - Two `carry` orders for one entity: the second silently replaces the first's request.
 - `fk game --file` in `--sim` mode reads the path from the toolkit's folder, in a plan from the plan's folder.
 - **A play that is killed (or stopped with `fk sim stop`) writes over the save it began from.** The planner's server is started on `blue.zip`; the game saves on exit into the file it was started with. So `blue` became a state 75 game minutes later, silently, and `from blue` would have gone on from there. Keep copies of named saves outside the folder (`chain.sh` now does).
+- **`carry A in @X,Y` followed at once by `carry B in @X,Y` loses the second**: both lines report success, but only the first item ever comes (a chest takes one item-request proxy at a time). `at +2m` between the two is the way round; a line that says "the first is still on its way" would have saved an hour of game time twice.

@@ -47,7 +47,9 @@ def silo(x=8, y=30):
     for k in range(2): B2.ins(19, 52 + k, "E"); B2.put("iron-chest", 20, 52 + k)
     B2.ins(19, 54, "W"); B2.put("passive-provider-chest", 20, 54)
     B2.save(pole=MED, stand=[(MED, -8, 52)], off=cells_of("chem_all", "wells") | B.at.keys() | {(x, y) for x in range(2, 6) for y in range(46, 52)})
-    PAD = Lay("pad"); PAD.put("cargo-landing-pad", -26, 26); PAD.save()
+    # the pad stands beside the blue packs' belt: one hand puts the white packs on its free lane, so they need no robot and no chest that asks
+    PAD = Lay("pad"); PAD.put("cargo-landing-pad", -122, 41); PAD.ins(-118, 40, "S", kind="fast-inserter", use_filters=True, filters=[{"index": 1, "name": "space-science-pack", "quality": "normal", "comparator": "="}])
+    PAD.save(pole=MED, stand=[p for p in poles_of("blue") if p[1] < -100 and p[2] > 36], off=cells_of("blue", "bus2") | {(x, y) for x in range(-112, -108) for y in range(43, 47)})
     S = Lay("silo"); S.put("rocket-silo", 2, 30, recipe="rocket-part"); S.ask(12, 34, {"processing-unit": 20, "low-density-structure": 20, "rocket-fuel": 20}); S.ins(11, 34, "E", kind=FI)
     return S, B
 if __name__ == "__main__":

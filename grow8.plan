@@ -1,16 +1,23 @@
 # Growth, part eight: the silo's thousand of everything, the silo, and the first rocket.
 from works
 on crawl repeat 5s when ghosts >= 0 do game --file lua/crawl.lua
-on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 12
+on arm repeat 1m when ghosts >= 0 do game --file lua/arm.lua 25
 on bench repeat 10s when ghosts >= 0 do game --file lua/bench.lua
 on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
 on adv when research advanced-oil-processing do game --file lua/recipe.lua oil-refinery basic-oil-processing advanced-oil-processing
-on keep repeat 20s when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine low-density-structure processing-unit rocket-fuel rocket-silo robotics logistic-robotics worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 advanced-material-processing-2 mining-productivity-1 mining-productivity-2
+on keep repeat 20s when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine low-density-structure processing-unit rocket-fuel rocket-silo military-2 stone-wall logistic-robotics worker-robots-speed-1 worker-robots-speed-2 worker-robots-storage-1 advanced-material-processing-2 mining-productivity-1 mining-productivity-2
+[ recipe @17,46 assembling-machine-2 firearm-magazine
+  carry iron-plate 900 in @14,45 --name iron-chest
+  at +4m
+  carry iron-plate 900 in @14,46 --name iron-chest
+]
 [ carry coal 100 in @14,40 --name iron-chest
   when have stone >= 1000
+  at +2m
   carry stone 1200 in @14,40 --name iron-chest
   when have stone-brick >= 520 and research concrete and have iron-ore >= 100
   carry stone-brick 510 in @20,60 --name iron-chest
+  at +2m
   carry iron-ore 102 in @20,60 --name iron-chest
 ]
 [ when research processing-unit
@@ -18,12 +25,15 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
 ]
 [ when research electric-engine and research lubricant and have engine-unit >= 100 and have electronic-circuit >= 250
   carry engine-unit 100 in @-9,57 --name iron-chest
+  at +2m
   carry electronic-circuit 200 in @-9,57 --name iron-chest
   when have engine-unit >= 105 and have electronic-circuit >= 250
+  at +2m
   carry engine-unit 105 in @-9,57 --name iron-chest
+  at +2m
   carry electronic-circuit 210 in @-9,57 --name iron-chest
 ]
-[ when research rocket-silo and have concrete >= 1000 and have steel-plate >= 1000 and have processing-unit >= 200 and have electric-engine-unit >= 200
+[ when made firearm-magazine >= 900 and research rocket-silo and have concrete >= 1000 and have steel-plate >= 1000 and have processing-unit >= 200 and have electric-engine-unit >= 200
   recipe @17,46 assembling-machine-2 rocket-silo
   carry steel-plate 1000 in @14,45 --name iron-chest
   carry concrete 1000 in @14,46 --name iron-chest

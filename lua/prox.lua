@@ -1,0 +1,3 @@
+for _,g in pairs(game.surfaces.nauvis.find_entities_filtered{name='item-request-proxy'}) do rcon.print(math.floor(g.position.x)..','..math.floor(g.position.y)..' on '..(g.proxy_target and g.proxy_target.name or '-')..' '..serpent.line(g.item_requests)) end
+local s=game.surfaces.nauvis for _,e in pairs(s.find_entities_filtered{type='logistic-container'}) do local n=e.get_item_count('iron-ore') if n>0 then rcon.print('ore '..e.name..' '..math.floor(e.position.x)..','..math.floor(e.position.y)..' '..n..' net '..tostring(e.logistic_network and e.logistic_network.network_id)) end end
+local a=s.find_entity('assembling-machine-2',{20.5,63.5}) rcon.print(serpent.line(a.get_inventory(2).get_contents()),serpent.line(a.get_fluid_contents()))
