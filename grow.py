@@ -30,17 +30,21 @@ def grow_by(d, lay, t, skip, groups, off, eff, surface, work, state):
     todo = [n for n in d.nets if n not in skip and "/" not in n]; done = set(d.nets) - set(todo); r = None
     order = [tuple(x for x in g if x in todo) for g in groups]; order = [g for g in order if g]
     order += [(n,) for n in todo if not any(n in g for g in order)]
+    again = []
     for g in order:
         s = time.time()
-        opt = Options(share=Scoped(len(g) > 1), skip=tuple(skip) + tuple(n for o in order if o is not g for n in o), keep_off=off, work=work, effort=Scoped(eff, nets=tuple((n, dataclasses.replace(eff, ground=False)) for n in surface)))
+        opt = Options(share=Scoped(len(g) > 1), skip=tuple(skip) + tuple(n for o in order if o != g for n in o), keep_off=off, work=work, effort=Scoped(eff, nets=tuple((n, dataclasses.replace(eff, ground=False)) for n in surface)))
         r1 = route(d, lay, t, options=opt); j = judge(d, r1.layout, t, routed=r1)
         whole = [f for f in j.findings if not f.warning]
-        known = {n for o in order if o is not g for n in o}; whole = [f for f in whole if f.where not in known and not any(f"net {n} " in f.msg for n in known)]; mine = whole
+        known = {n for o in order if o != g for n in o}; whole = [f for f in whole if f.where not in known and not any(f"net {n} " in f.msg for n in known)]; mine = whole
         others = []
         ok = not mine and not others
         print(f"    {'+'.join(g)}: {'laid' if ok else 'NOT LAID'} {time.time()-s:.0f}s", "" if ok else " | ".join(f"{f.code} {f.where} {f.msg[:260]}" for f in (mine or others)[:2]), flush=True)
-        if ok: lay = r1.layout; write_layout(lay, P(state + ".try")); r = r1
-        elif r is None: r = dataclasses.replace(r1, layout=lay) if dataclasses.is_dataclass(r1) else r1
+        if ok:
+            try: write_layout(r1.layout, P(state + ".try")); lay = r1.layout; r = r1
+            except Exception as x: ok = False; print("      but two pieces on one cell:", str(x)[:300])
+        if not ok and g not in again: again.append(g); order.append(g)      # once more at the end, when the others lie
+        if not ok and r is None: r = dataclasses.replace(r1, layout=lay)
     if r is None: r = route(d, lay, t, options=Options(skip=tuple(skip), keep_off=off))
     return dataclasses.replace(r, layout=lay)
 

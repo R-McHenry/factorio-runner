@@ -20,31 +20,33 @@ fs4 = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal, out=iron
 brick = Stack<cell=SmeltCell, recipe=stone-brick, ore=stone, fuel=coal, out=stone-brick, n=2> @(46, -22)
 brick0 = Provider @(43, -13)
 gear3 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(-31, 0)
-stick = Assembler<entity=assembling-machine-1, recipe=iron-stick> @(-17, 7)
+gear4 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(34, -9)
+stick = Assembler<entity=assembling-machine-1, recipe=iron-stick> @(-31, 7)
 kc = Knot<n=pipe, nn=100, e=pipe-to-ground, ne=40, s=medium-electric-pole, ns=60, w=long-handed-inserter, nw=50, chest=storage-chest> @(-24, 3)
 kc_n = Assembler<entity=assembling-machine-1, recipe=pipe> @(-24, 0)
 kc_e = Assembler<entity=assembling-machine-1, recipe=pipe-to-ground> @(-21, 3)
 kc_s = Assembler<entity=assembling-machine-1, recipe=medium-electric-pole> @(-24, 6)
 kc_w = Assembler<entity=assembling-machine-1, recipe=long-handed-inserter> @(-27, 3)
-kd = Knot<n=gun-turret, nn=20, e=firearm-magazine, ne=200, s=assembling-machine-2, ns=10, w=chemical-plant, nw=6, chest=storage-chest> @(-24, -8)
-kd_n = Assembler<entity=assembling-machine-1, recipe=gun-turret> @(-24, -11)
-kd_e = Assembler<entity=assembling-machine-1, recipe=firearm-magazine> @(-21, -8)
-kd_s = Assembler<entity=assembling-machine-1, recipe=assembling-machine-2> @(-24, -5)
-kd_w = Assembler<entity=assembling-machine-1, recipe=chemical-plant> @(-27, -8)
-ke = Knot<n=oil-refinery, nn=3, e=pumpjack, ne=3, s=storage-tank, ns=4, w=steel-furnace, nw=20, chest=storage-chest> @(26, -6)
-ke_n = Assembler<entity=assembling-machine-1, recipe=oil-refinery> @(26, -9)
-ke_e = Assembler<entity=assembling-machine-1, recipe=pumpjack> @(29, -6)
-ke_s = Assembler<entity=assembling-machine-1, recipe=storage-tank> @(26, -3)
-ke_w = Assembler<entity=assembling-machine-1, recipe=steel-furnace> @(23, -6)
-am1 = Requester<item=assembling-machine-1, count=4> @(-18, -2)
+kd = Knot<n=gun-turret, nn=20, e=firearm-magazine, ne=200, s=assembling-machine-2, ns=10, w=chemical-plant, nw=6, chest=storage-chest> @(-26, -10)
+kd_n = Assembler<entity=assembling-machine-1, recipe=gun-turret> @(-26, -13)
+kd_e = Assembler<entity=assembling-machine-1, recipe=firearm-magazine> @(-23, -10)
+kd_s = Assembler<entity=assembling-machine-1, recipe=assembling-machine-2> @(-26, -7)
+kd_w = Assembler<entity=assembling-machine-1, recipe=chemical-plant> @(-29, -10)
+ke = Knot<n=oil-refinery, nn=3, e=pumpjack, ne=3, s=storage-tank, ns=4, w=steel-furnace, nw=20, chest=storage-chest> @(25, -8)
+ke_n = Assembler<entity=assembling-machine-1, recipe=oil-refinery> @(25, -11)
+ke_e = Assembler<entity=assembling-machine-1, recipe=pumpjack> @(28, -8)
+ke_s = Assembler<entity=assembling-machine-1, recipe=storage-tank> @(25, -5)
+ke_w = Assembler<entity=assembling-machine-1, recipe=steel-furnace> @(22, -8)
+am1 = Requester<item=assembling-machine-1, count=4> @(-26, -4)
 more feore4: fe_g0.out, fe_g1.out, fe_g2.out, fe_g3.out, fe_g4.out, fe_g5.out, fe_g6.out, fe_g7.out -> fs4[0].ore_in
 more coal4: co_g0.out, co_g1.out -> fs4[0].fuel_in
 more coal5: co_h0.out, co_h1.out -> brick[0].fuel_in
 more stone5: stone_g0.out, stone_g1.out, stone_g2.out, stone_g3.out -> brick[0].ore_in
 more brick: brick[-1].p_out -> brick0.fill, ke_n.feed rate=0.1/s, ke_w.feed rate=0.2/s
-more feplate4: fs4[-1].p_out -> gear3.feed, stick.feed rate=0.2/s, kc_n.feed rate=0.5/s, kc_e.feed rate=0.1/s, kc_w.feed rate=0.1/s, kd_n.feed rate=0.2/s, kd_e.feed rate=0.4/s, ke_s.feed rate=0.1/s
+more feplate4: fs4[-1].p_out -> gear3.feed, stick.feed rate=0.2/s, kc_n.feed rate=0.5/s, kc_e.feed rate=0.1/s, kc_w.feed rate=0.1/s, kd_n.feed rate=0.2/s, kd_e.feed rate=0.4/s, ke_s.feed rate=0.1/s, gear4.feed rate=0.4/s
 more sticks: stick.take -> kc_s.feed rate=0.3/s
-more gear3: gear3.take -> kc_w.feed rate=0.1/s, kd_n.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s
+more gear3: gear3.take -> kc_w.feed rate=0.1/s, kd_n.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s
+more gear4: gear4.take -> ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s
 more circuit: -> kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s
 more steel: -> kc_s.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s, ke_s.feed rate=0.05/s, ke_w.feed rate=0.1/s
 more pipes: kc_n.take -> kc_e.feed rate=0.2/s, kd_w.feed rate=0.1/s, ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s

@@ -29,5 +29,7 @@ game --file lua/limit.lua 0 37 assembling-machine-1 40
   save s04
   stop
 ]
+[ at 94m
+  save s04x ]
 end 95m
 """)
