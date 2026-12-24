@@ -19,6 +19,10 @@ from p5
   when built c
   when built f
   save chips
+  when have logistic-robot >= 40
+  carry logistic-robot 40 in @-12,-24 --name roboport
+  when have construction-robot >= 20
+  carry construction-robot 20 in @-12,17 --name roboport
   when research rocket-silo
   when have solar-panel >= 6
   decon -26,4,-18,12

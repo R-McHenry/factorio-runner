@@ -13,15 +13,14 @@ from silo
   when used space-platform-starter-pack >= 1
   at +1m
   save pack
-  h1: game --file lua/hub.lua hub=spark gun-turret=5 space-platform-foundation=100:50 iron-plate=1000 medium-electric-pole=9:9 inserter=18:18 assembling-machine-2=2:2 solar-panel=10:10
+  h1: game --file lua/hub.lua hub=spark iron-plate=1000 gun-turret=5:5 space-platform-foundation=100:50 medium-electric-pole=9:9 inserter=18:18 assembling-machine-2=2:2 solar-panel=10:10
+  f1: game --file out/guns_floor.lua name=spark
   gp: paste out/guns.fkp @0,0 ghosts on platform-1
   wi: wire @-1,-1 space-platform-hub @-4,4 inserter red on platform-1
-  d1: game --file lua/dedup.lua name=spark
   at +20m
-  d2: game --file lua/dedup.lua name=spark
-  h2: game --file lua/hub.lua hub=spark gun-turret=2:1 space-platform-foundation=100:50 iron-plate=1000 medium-electric-pole=3:3 inserter=12:6 assembling-machine-2=1:1 solar-panel=6:6 asteroid-collector=3:3 crusher=2:2 electric-furnace=1:1 carbon=300:100
+  h2: game --file lua/hub.lua hub=spark iron-plate=1000 gun-turret=2:1 space-platform-foundation=100:50 medium-electric-pole=3:3 inserter=12:6 assembling-machine-2=1:1 solar-panel=6:6 asteroid-collector=3:3 crusher=2:2 electric-furnace=1:1 carbon=300:100
+  f2: game --file out/station_floor.lua name=spark
   st: paste out/station.fkp @0,0 ghosts on platform-1
-  d3: game --file lua/dedup.lua name=spark
   at +60m
   save station
   h3: game --file lua/hub.lua hub=spark gun-turret=2:1 space-platform-foundation=50:50 iron-plate=1000 inserter=4:4 solar-panel=2:2 carbon=300:100

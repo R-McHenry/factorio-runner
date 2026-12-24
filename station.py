@@ -48,3 +48,28 @@ print("guns first:", Counter(r.split()[2] for r in G))
 F = {(x, y) for x, y in space.cells if not (-5 <= x <= 4 and -5 <= y <= 4)}
 print("foundation beyond the starter floor:", len(F))
 print(Counter(r.split()[2] for r in s.rows))
+# the floor: solid. A hub never lays a tile that would close a ring round empty space (found on the bench: the same cells stayed ghosts
+# for ever), so every hole is floor too. Written as two Lua files, one for each stage; a cell that has a tile or a ghost is left alone
+def solid(cells):
+    cells = set(cells)
+    while True:
+        new = set()
+        for y in {c[1] for c in cells}:
+            xs = [c[0] for c in cells if c[1] == y]; new |= {(x, y) for x in range(min(xs), max(xs) + 1)}
+        for x in {c[0] for c in cells}:
+            ys = [c[1] for c in cells if c[0] == x]; new |= {(x, y) for y in range(min(ys), max(ys) + 1)}
+        if new <= cells: return cells
+        cells |= new
+def cells_of(rows):
+    t = Site().layer("t")
+    for r in rows: w = r.split(); t.add(w[2], *map(int, w[3].split(",")), *( [w[4]] if len(w) > 4 and w[4] in "NESW" else []))
+    return set(t.site.cells)
+start = {(x, y) for x in range(-5, 5) for y in range(-5, 5)}
+for name, rows in (("guns", G), ("station", s.rows)):
+    fl = sorted(solid(start | cells_of(rows)), key=lambda c: (max(abs(c[0]), abs(c[1])), c))
+    open(os.path.join(OUT, name + "_floor.lua"), "w").write(f"-- the solid floor of {name} (written by station.py). ARGS name=PLATFORM\n" + "local C = {" + ",".join(f"{{{x},{y}}}" for x, y in fl) + """}
+for _, p in pairs(game.forces.player.platforms) do if p.name == ARGS.kv.name and p.surface then local s, n = p.surface, 0
+  for _, c in ipairs(C) do if s.get_tile(c[1], c[2]).name ~= 'space-platform-foundation' and s.count_entities_filtered{type = 'tile-ghost', position = {c[1] + .5, c[2] + .5}} == 0 then
+    s.create_entity{name = 'tile-ghost', inner_name = 'space-platform-foundation', position = c, force = 'player'} n = n + 1 end end rcon.print('floor ghosts ' .. n) end end
+""")
+    print(name, "floor beyond the starter's:", len(fl) - 100)

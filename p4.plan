@@ -16,7 +16,7 @@ from p3
   when research chemical-science-pack
   q: paste out/qblue.fkp @0,0 ghosts
   when research concrete
-  when have stone-brick >= 500 and have steel-plate >= 400
+  when have stone-brick >= 450 and have steel-plate >= 200
   decon -6,-6,2,2
   at +45s
   w: paste out/wet.fkp @0,0 ghosts

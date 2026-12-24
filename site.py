@@ -334,8 +334,8 @@ mend("mend", -40, -34, 24, 40)
 # -- 17b: bricks: an electric furnace that picks stone off the belt to the lava
 site.free(-26, 4, -18, 12)
 f = site.layer("mall4")
-f.quad(-22, 8, {"N": ("electric-furnace", 2), "E": ("steel-chest", 10), "S": ("solar-panel", 60), "W": ("passive-provider-chest", 10)},
-       {"steel-plate": 60, "advanced-circuit": 20, "stone-brick": 20, "steel-chest": 10, "electronic-circuit": 60, "copper-plate": 40}, asm="assembling-machine-2")
+f.quad(-22, 8, {"N": ("electric-furnace", 2), "E": ("logistic-robot", 60), "S": ("solar-panel", 60), "W": ("construction-robot", 30)},
+       {"steel-plate": 60, "advanced-circuit": 40, "stone-brick": 20, "flying-robot-frame": 10, "electronic-circuit": 60, "copper-plate": 40}, asm="assembling-machine-2")
 f.write()
 f = site.layer("brick")
 f.add("inserter", -11, -51, "W"); f.add("electric-furnace", -9, -51); f.add("inserter", -9, -53, "S", **below("stone-brick", 1000)); f.add("passive-provider-chest", -9, -54); f.pole(-11, -53)

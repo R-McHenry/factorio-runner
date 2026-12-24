@@ -28,6 +28,6 @@ from p4
 [ on kee1 repeat 1m when alert no-research do research electric-energy-distribution-1 plastics advanced-circuit sulfur-processing
   on kee2 repeat 1m when alert no-research do research chemical-science-pack advanced-oil-processing concrete lubricant electric-engine
   on kee3 repeat 1m when alert no-research do research advanced-material-processing battery robotics advanced-material-processing-2 logistic-robotics
-  on kee4 repeat 1m when alert no-research do research processing-unit low-density-structure flammables rocket-fuel rocket-silo
+  on kee4 repeat 1m when alert no-research do research research-speed-1 worker-robots-speed-2 research-speed-2 processing-unit low-density-structure flammables rocket-fuel rocket-silo solar-energy
 ] ) ]
 end +2500m
