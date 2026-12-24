@@ -1,0 +1,2 @@
+local s=game.surfaces.fulgora local t={} for _,b in pairs(s.find_entities_filtered{type="transport-belt",area={{-67,-111},{-46,-106}}}) do for i=1,2 do for _,c in pairs(b.get_transport_line(i).get_contents()) do t[c.name]=(t[c.name] or 0)+c.count end end end rcon.print("ring "..serpent.line(t,{comment=false}))
+local names={} for k,v in pairs(defines.entity_status) do names[v]=k end for _,e in pairs(s.find_entities_filtered{name={"recycler","big-mining-drill"}}) do rcon.print(e.name.." "..e.position.x..","..e.position.y.." "..names[e.status]) end

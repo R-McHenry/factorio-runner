@@ -1,0 +1,9 @@
+fkp 3 flat
+cover w
+e +w/rc_r_0 recycler -54,-105
+e +w/rc_r_1 transport-belt -55,-108
+e +w/rc_r_2 inserter -54,-108
+e +w/rc_r_3 recycler -53,-113 S recipe=scrap-recycling
+e +w/rc_r_4 inserter -56,-108 filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' use_filters=true
+e +w/rc_r_5 inserter -51,-108 filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e +w/rc_r_6 passive-provider-chest -51,-107

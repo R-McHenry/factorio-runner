@@ -79,13 +79,13 @@ e +w/g_r_75 inserter -60,-108 filters='[{"index":1,"name":"processing-unit","qua
 e +w/g_r_76 passive-provider-chest -60,-107
 e +w/g_r_77 inserter -59,-108 filters='[{"index":1,"name":"concrete","quality":"normal","comparator":"="}]' use_filters=true
 e +w/g_r_78 passive-provider-chest -59,-107
-e +w/g_r_79 inserter -56,-108 filters='[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_79 inserter -56,-108 filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
 e +w/g_r_80 passive-provider-chest -56,-107
-e +w/g_r_81 inserter -55,-108 filters='[{"index":1,"name":"advanced-circuit","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_81 inserter -55,-108 filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' use_filters=true
 e +w/g_r_82 passive-provider-chest -55,-107
 e +w/g_r_83 inserter -54,-108 filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' use_filters=true
 e +w/g_r_84 passive-provider-chest -54,-107
 e +w/g_r_85 inserter -51,-108 filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]' use_filters=true
 e +w/g_r_86 passive-provider-chest -51,-107
-e +w/g_r_87 inserter -50,-108 filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_87 inserter -50,-108 filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]' use_filters=true
 e +w/g_r_88 passive-provider-chest -50,-107

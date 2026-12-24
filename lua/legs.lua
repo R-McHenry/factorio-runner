@@ -1,12 +1,12 @@
 -- !ITEM: none of it is left in the hold.
 -- @ITEM>N asks the network at the next planet's silo (kv.sx, kv.sy): she is called when her load lies there.
 -- the raft's round, one leg at a time (storage.leg): each leg waits for what must be aboard at a planet, then sets her timetable to the next. ARGS.words: PLANET:ITEM>N,...:NEXT in order
--- rounds: 1,750 whatever is written, for with the whole camp aboard her hold is full at 1,830; over Vulcanus the pad may take what it asks for (sulfur, packs), which makes room
+-- iron plate is never waited for: her press eats it. rounds: 1,750 whatever is written, for with the whole camp aboard her hold is full at 1,830; over Vulcanus the pad may take what it asks for (sulfur, packs), which makes room
 local p for _,q in pairs(game.forces.player.platforms) do if q.name==ARGS.kv.platform then p=q end end if not p then return end
 local L=storage.leg or 1 local w=ARGS.words[L] if not w then rcon.print("round done") return end
 local at,cond,nxt=w:gsub('"',""):match("^([%w-]+):(.*):([%w-]+)$")
 if not (p.space_location and p.space_location.name==at) then rcon.print("leg "..L..": not at "..at) return end
-local miss={} local net=ARGS.kv.sx and game.surfaces.vulcanus.find_logistic_network_by_position({tonumber(ARGS.kv.sx),tonumber(ARGS.kv.sy)},"player") for a,i,n in cond:gmatch("(@?)([%w-]+)>(%d+)") do if i=="firearm-magazine" then n="1750" end local h=a=="@" and net.get_item_count(i) or a=="" and p.hub.get_item_count(i) if h<tonumber(n) then miss[#miss+1]=i.."="..(tonumber(n)-h) end end
+local miss={} local net=ARGS.kv.sx and game.surfaces.vulcanus.find_logistic_network_by_position({tonumber(ARGS.kv.sx),tonumber(ARGS.kv.sy)},"player") for a,i,n in cond:gmatch("(@?)([%w-]+)>(%d+)") do if i=="firearm-magazine" then n="1750" elseif i=="iron-plate" then n="0" elseif i=="pipe" then n="50" end local h=a=="@" and net.get_item_count(i) or a=="" and p.hub.get_item_count(i) if h<tonumber(n) then miss[#miss+1]=i.."="..(tonumber(n)-h) end end
 for i in cond:gmatch('!([%w-]+)') do local h=p.hub.get_item_count(i) if h>0 then miss[#miss+1]=i..' still aboard' end end
 if #miss>0 then rcon.print("leg "..L.." at "..at.." waits: "..table.concat(miss," ")) return end
 storage.leg=L+1 p.schedule={current=1,records={{station=nxt,wait_conditions={{type="inactivity",compare_type="and",ticks=60*36000}},allows_unloading=(nxt~="nauvis")}}} p.paused=false rcon.print("leg "..L.." done, off to "..nxt)

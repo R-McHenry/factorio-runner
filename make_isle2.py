@@ -25,7 +25,7 @@ ring.put("r", "transport-belt", X0 + L - 1, Y0, "S"); ring.put("r", "transport-b
 B = (X0 + 4, X0 + 9, X0 + 14)
 for x in B: ring.put("r", "recycler", x, Y0 + 5, "N"); ring.put("r", "transport-belt", x - 1, Y0 + 2, "N"); ring.put("r", "inserter", x, Y0 + 2, "N")
 top = [x for x in range(X0 + 1, X0 + L - 1) if all(x not in (X0 + 2 + 5 * k, X0 + 3 + 5 * k) for k in range(3))]; low = [x for x in range(X0 + 1, X0 + L - 1) if all(x not in (b - 1, b) for b in B)]
-want_top = ["holmium-ore", "ice", "solid-fuel", "holmium-ore", "ice", "solid-fuel", "holmium-ore", "stone", "battery"]; want_low = ["holmium-ore", "ice", "solid-fuel", "processing-unit", "concrete", "low-density-structure", "advanced-circuit", "steel-plate", "iron-gear-wheel", "copper-cable", "ice"]
+want_top = ["holmium-ore", "ice", "solid-fuel", "holmium-ore", "ice", "solid-fuel", "holmium-ore", "stone", "battery"]; want_low = ["holmium-ore", "ice", "solid-fuel", "processing-unit", "concrete", "iron-plate", "electronic-circuit", "steel-plate", "iron-gear-wheel", "copper-plate"]
 for x, i in zip(top, want_top): ring.put("r", "inserter", x, Y0 - 1, "S", only_(i)); ring.put("r", "passive-provider-chest", x, Y0 - 2)
 for x, i in zip(low, want_low): ring.put("r", "inserter", x, Y0 + 2, "N", only_(i)); ring.put("r", "passive-provider-chest", x, Y0 + 3)
 ask = lambda x, y, **k: core.put("c", "requester-chest", x, y, attrs=asks_attr({n.replace("_", "-"): c for n, c in k.items()})); H = lambda x, y, f, a="": core.put("c", "inserter", x, y, f, a)
@@ -35,8 +35,8 @@ for x in (-31, -29, -26, -24):
     for y in range(-102, -91, 2): core.put("c", "accumulator", x, y)
 for x, y in ((-69, -112), (-48, -119), (-69, -100), (-32, -105), (-29, -86), (-50, -106)): core.put("c", "lightning-rod", x, y)
 core.put("c", "roboport", -51, -98); core.put("c", "roboport", -53, -90); core.put("c", "inserter", -56, -90, "W", "use_filters=true filters=" + js([{"index": 1, "name": "logistic-robot", "quality": "normal", "comparator": "="}, {"index": 2, "name": "construction-robot", "quality": "normal", "comparator": "="}])); core.put("c", "storage-chest", -48, -90); core.put("c", "storage-chest", -48, -89)
-PAD = Draw("gp_"); PAD.put("p", "cargo-landing-pad", -60, -88, attrs=asks_attr({"roboport": 1, "logistic-robot": 15, "construction-robot": 10, "concrete": 60, "steel-plate": 60, "iron-gear-wheel": 150, "processing-unit": 36, "substation": 7, "inserter": 32,
-    "passive-provider-chest": 22, "big-mining-drill": 3, "requester-chest": 6, "storage-chest": 2, "transport-belt": 42, "chemical-plant": 2, "assembling-machine-2": 4, "boiler": 1, "steam-engine": 2, "pipe": 25, "pipe-to-ground": 8, "solar-panel": 4, "rocket-fuel": 10,
+PAD = Draw("gp_"); PAD.put("p", "cargo-landing-pad", -60, -88, attrs=asks_attr({"roboport": 1, "logistic-robot": 15, "construction-robot": 10, "concrete": 60, "steel-plate": 60, "iron-gear-wheel": 150, "processing-unit": 36, "substation": 7, "inserter": 36,
+    "passive-provider-chest": 22, "big-mining-drill": 3, "requester-chest": 6, "storage-chest": 2, "transport-belt": 42, "chemical-plant": 2, "assembling-machine-2": 5, "boiler": 1, "steam-engine": 2, "pipe": 25, "pipe-to-ground": 8, "solar-panel": 4, "rocket-fuel": 10,
     "lightning-rod": 6, "accumulator": 24, "ice": 80}))
 hub(works, "w", -42, -81, {"steel-plate": 40, "iron-gear-wheel": 80, "processing-unit": 12, "concrete": 40}); arm(works, "w", -42, -81, "E", "recycler", 6, machine="assembling-machine-2")
 for x in range(-66, -52, 4): core.put("s", "solar-panel", x, -83 + 0)
