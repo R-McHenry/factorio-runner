@@ -9,12 +9,12 @@ w 0 copper b/54 b/57
 w 0 copper b/56 b/57
 e b/1 assembling-machine-2 135,-7 recipe=logistic-robot
 e b/2 fast-inserter 134,-5 S
-e b/3 requester-chest 134,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"flying-robot-frame","quality":"normal","comparator":"=","count":2},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":4}]}]}'
+e b/3 requester-chest 134,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"flying-robot-frame","quality":"normal","comparator":"=","count":12},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":24}]}]}'
 e b/4 fast-inserter 136,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"logistic-robot"},"comparator":"<","constant":60}'
 e b/5 passive-provider-chest 136,-4 bar=5
 e b/6 assembling-machine-2 139,-7 recipe=accumulator
 e b/7 fast-inserter 138,-5 S
-e b/8 requester-chest 138,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":8},{"index":2,"name":"battery","quality":"normal","comparator":"=","count":20}]}]}'
+e b/8 requester-chest 138,-4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":16},{"index":2,"name":"battery","quality":"normal","comparator":"=","count":40}]}]}'
 e b/9 fast-inserter 140,-5 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"accumulator"},"comparator":"<","constant":120}'
 e b/10 passive-provider-chest 140,-4 bar=5
 e b/11 assembling-machine-2 143,-7 recipe=solar-panel

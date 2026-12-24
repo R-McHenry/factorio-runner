@@ -12,4 +12,9 @@ for _,g in pairs(s.find_entities_filtered{name="gun-turret",force=f}) do local v
 local L=s.find_entities_filtered{name="lab",force=f}
 for _,k in pairs{{"military-science-pack",8},{"space-science-pack",20}} do local low={} for _,l in pairs(L) do if not asked[l.unit_number] and l.get_inventory(defines.inventory.lab_input).get_item_count(k[1])<k[2]/2 then low[#low+1]=l end end
  local n=math.min(k[2],math.floor((stock[k[1]] or 0)/math.max(1,#low))) if #low>0 and n>=2 then for _,l in pairs(low) do if ask(l,defines.inventory.lab_input,k[1],n) then asked[l.unit_number]=true end end end end
+-- finished logistic robots go into a roboport in the middle; construction robots too while the ports hold under 300
+local P=s.find_entities_filtered{name="roboport",force=f,position={166,60},radius=90} local cons=0 for _,l in pairs(f.logistic_networks) do for _,n in pairs(l) do cons=cons+n.all_construction_robots end end
+for _,k in pairs{{"logistic-robot",5,0},{"construction-robot",20,20}} do local have=0 for _,l in pairs(f.logistic_networks) do for _,n in pairs(l) do have=have+n.get_item_count(k[1]) end end
+ have=have-k[3] if k[1]=="construction-robot" and cons>=300 then have=0 end
+ if have>=k[2] then for _,p in pairs(P) do if not asked[p.unit_number] and p.get_inventory(defines.inventory.roboport_robot).count_empty_stacks()>2 then stock[k[1]]=have if ask(p,defines.inventory.roboport_robot,k[1],math.min(have,40)) then asked[p.unit_number]=true break end end end end end
 rcon.print("supply "..serpent.line(out))

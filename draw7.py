@@ -4,7 +4,7 @@ AM2 = "assembling-machine-2"
 def shelf(l, bx, by, d="E", up=True):
     """a provider chest at a belt's end: one more belt, a hand over it, the chest above (or below)"""
     s = -1 if up else 1
-    l.put("transport-belt", bx, by, d); l.put("fast-inserter", bx, by + s, "S" if up else "N"); l.put("passive-provider-chest", bx, by + 2 * s, bar=20)
+    l.put("transport-belt", bx, by, d); l.put("fast-inserter", bx, by + s, "S" if up else "N"); l.put("passive-provider-chest", bx, by + 2 * s, bar=20 if by != 120 else 48)
 def bench(l, x, y, recipe, limit, asks, m=AM2, chest="passive-provider-chest", out=None, bar=None):
     """a machine at x,y with its asking chest and its product's chest under it"""
     l.put(m, x, y, recipe=recipe)
@@ -20,8 +20,8 @@ sh.put("inserter", -19, 63, "W"); sh.put("passive-provider-chest", -18, 63, bar=
 sh.cover(MP); sh.write()
 # ---- benches north of the chest makers
 bn = W.layer("benches")
-B = [("construction-robot", 60, dict(flying_robot_frame=2, electronic_circuit=4)), ("logistic-robot", 60, dict(flying_robot_frame=2, advanced_circuit=4)),
-     ("accumulator", 120, dict(iron_plate=8, battery=20)), ("solar-panel", 120, dict(copper_plate=20, steel_plate=20, electronic_circuit=60)),
+B = [("construction-robot", 60, dict(flying_robot_frame=2, electronic_circuit=4)), ("logistic-robot", 60, dict(flying_robot_frame=12, advanced_circuit=24)),
+     ("accumulator", 120, dict(iron_plate=16, battery=40)), ("solar-panel", 120, dict(copper_plate=20, steel_plate=20, electronic_circuit=60)),
      ("big-electric-pole", 40, dict(iron_stick=16, steel_plate=10, copper_cable=20)), ("substation", 40, dict(steel_plate=20, advanced_circuit=10, copper_cable=12)),
      ("iron-stick", 200, dict(iron_plate=10)), ("copper-cable", 400, dict(copper_plate=20)),
      ("fast-transport-belt", 400, dict(iron_gear_wheel=20, transport_belt=8)), ("iron-gear-wheel", 400, dict(iron_plate=40)), ("speed-module", 40, dict(advanced_circuit=10, electronic_circuit=10))]
