@@ -2,6 +2,8 @@
 # after2 went on from a hand save at 12h03 (h12): the hundred `on ... carry` rules became one rule (lua/supply.lua)
 from h12
 [ put z4 lasers4
+  put ce coaleast
+  put cr crack
 ]
 [ when time >= 12h40m
   save h1240

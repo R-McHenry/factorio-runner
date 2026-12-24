@@ -1,0 +1,58 @@
+fkp 3 coaleast
+inst b literal origin 0,0 rot 0
+e b/1 splitter 62,50
+e b/2 transport-belt 62,49
+e b/3 transport-belt 62,48
+e b/4 transport-belt 62,47 E
+e b/5 transport-belt 63,47
+e b/6 transport-belt 63,46 W
+e b/7 underground-belt 62,46 W ug=in
+e b/8 underground-belt 60,46 W ug=out
+e b/9 transport-belt 59,46 W
+e b/10 transport-belt 58,46 W
+e b/11 transport-belt 57,46 W
+e b/12 transport-belt 56,46
+e b/13 transport-belt 56,45
+e b/14 transport-belt 56,44
+e b/15 transport-belt 56,43
+e b/16 underground-belt 56,42 ug=in
+e b/17 underground-belt 56,37 ug=out
+e b/18 transport-belt 56,36
+e b/19 underground-belt 56,35 ug=in
+e b/20 underground-belt 56,33 ug=out
+e b/21 transport-belt 56,32
+e b/22 transport-belt 56,31
+e b/23 underground-belt 56,30 ug=in
+e b/24 underground-belt 56,28 ug=out
+e b/25 transport-belt 56,27
+e b/26 underground-belt 56,26 ug=in
+e b/27 underground-belt 56,23 ug=out
+e b/28 transport-belt 56,22
+e b/29 transport-belt 56,21
+e b/30 transport-belt 56,20
+e b/31 transport-belt 56,19
+e b/32 transport-belt 56,18
+e b/33 transport-belt 56,17
+e b/34 transport-belt 56,16
+e b/35 transport-belt 56,15
+e b/36 transport-belt 56,14
+e b/37 transport-belt 56,13
+e b/38 transport-belt 56,12
+e b/39 transport-belt 56,11
+e b/40 transport-belt 56,10
+e b/41 transport-belt 56,9
+e b/42 transport-belt 56,8
+e b/43 transport-belt 56,7
+e b/44 transport-belt 56,6
+e b/45 transport-belt 56,5
+e b/46 transport-belt 56,4
+e b/47 transport-belt 56,3
+e b/48 transport-belt 56,2
+e b/49 transport-belt 56,1
+e b/50 transport-belt 56,0
+e b/51 transport-belt 56,-1
+e b/52 transport-belt 56,-2 E
+e b/53 transport-belt 57,-2 E
+e b/54 transport-belt 58,-2 E
+e b/55 transport-belt 59,-2 E
+e b/56 transport-belt 60,-2

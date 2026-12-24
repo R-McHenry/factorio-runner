@@ -18,3 +18,10 @@ ck_ = Layer(W, "crack")                 # two of the three crackers taken out co
 for k, (n, x, y, d, a) in W.layers["oil2"].e.items():
     if n == "chemical-plant" and a.get("recipe") == "light-oil-cracking" and x in (192, 199): ck_.e[k] = (n, x, y, d, a)
 print("crack", ck_.e); ck_.write()
+ce = W.layer("coaleast")                # the southern coal row had eleven of its twelve drills standing: half of it joins the trunk's coal lane from the south
+swap(ce, "splitter", 62, 50, "N")
+for x in range(60, 79):
+    if (x, -2) in W.occ or (x, -1) in W.occ or W.occ.get((x, -3), "?")[0] != "transport-belt": continue
+    try: wander(ce, (62, 49), (x, -2), last="N", first="N", box=(36, -2, 100, 60)); break
+    except SystemExit as e: print(e)
+ce.write()
