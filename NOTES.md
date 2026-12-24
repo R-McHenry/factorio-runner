@@ -7,7 +7,11 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
   **wrecked at 12.3 % of the last leg** (spare foundries and a reactor used up, rounds ran dry). Its folder is `.game/real1`.
 - **REAL attempt 2** (`.game/main`, `log/real2.txt`, `log/real2b.txt`): from an empty map again, not from a save. Floor whole at tick 34,225, ship and stores full at
   tick 301,345 (84 min; much of it was waiting for a full hold of spares), left at once, last leg from about tick 335,000 at 300 km/s, from 25 % on at full throttle (336 km/s).
-  **Flying; see the last line of `log/real2b.txt`.**
+  **Lost at 39.7 % of the last leg** (tick ~640,000): spare walls ran out near 30 %, after that spare floor (1427 -> 0 within 10 % of the way). Guns, works and power were sound to the end.
+- **REAL attempt 3** (`.game/real3`, `log/real3.txt`): 16 silos had the ship whole at tick 81,745 (22.7 min; 8 silos: 53 min), but it left with empty tanks and drifted. Stopped.
+- (`.game/real4` first try: the kit did not fit its chests; void. Second try, **attempt 4**, `log/real4*.txt`: left at tick 186,145 with 4000 walls, 3900 floor, 120 railguns to spare;
+  at full throttle it burned its 380 carbon in 170 s, the inner legs have few carbon rocks, and it drifted back to Aquilo. Stopped.)
+- **REAL attempt 5** (`.game/real5`, `log/real5.txt`): from an empty map, as attempt 4 with 3000 carbon aboard. Running.
 - BENCH: the same ship put at 95 % of the last leg at full throttle (337 km/s) arrived at the shattered planet; so did one from 97 %.
 - Real means: the kit (`start/kit.lua`) gave research and a counted stock once. After that robots built the pad, silos lifted everything, the platform's hub
   built the ship from ghosts. The script only did what a player does by hand: paste, order goods, wire the pumps, put coolant barrels in, set the route, save.

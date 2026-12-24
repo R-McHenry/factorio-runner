@@ -15,7 +15,7 @@ SPARE = {"thruster": 40, "railgun-turret": 120, "rocket-turret": 60, "gun-turret
          "assembling-machine-3": 50, "crusher": 20, "foundry": 60, "stone-wall": 4000, "substation": 50, "pump": 10, "long-handed-inserter": 10, "chemical-plant": 10, "cryogenic-plant": 10, "solar-panel": 10}
 PLAIN = {"space-platform-foundation": 4000, "repair-pack": 3000, "turbo-transport-belt": 600, "pipe": 400, "pipe-to-ground": 100, "turbo-underground-belt": 10, "turbo-splitter": 10, "fusion-power-cell": 50}
 # raw goods for the first load of ammunition, fuel and oxidizer: Nauvis' orbit has too few asteroids. (what the hub keeps, what the base has, a rocketful)
-RAW = {"iron-ore": (380, 6000, 500), "copper-ore": (140, 900, 500), "carbon": (380, 9000, 500), "sulfur": (380, 5000, 500), "ice": (280, 9000, 500), "calcite": (190, 3000, 500)}
+RAW = {"iron-ore": (380, 6000, 500), "copper-ore": (140, 900, 500), "carbon": (3000, 12000, 500), "sulfur": (380, 5000, 500), "ice": (280, 9000, 500), "calcite": (190, 3000, 500)}
 def main():
     ship = bill(HERE + "/../ship/out/ship.txt"); one = bill(HERE + "/../ship/out/stage1.txt"); ground = bill(HERE + "/out/power.txt") + bill(HERE + "/out/silos.txt")
     more = Counter({(k, "legendary"): v for k, v in SPARE.items()}) + Counter({(k, "normal"): v for k, v in PLAIN.items()})
@@ -31,7 +31,7 @@ def main():
     i, j = src.index("local KIT = {"), src.index("local ON ="); know = open(HERE + "/know.json").read()
     src = src[:i] + "local KIT = {" + ",\n  ".join(f"{{'{n}', {v}, '{q}'}}" for (n, q), v in sorted(kit.items())) + "}\n" + src[j:]
     src = src.replace("name = k[1], count = left}", "name = k[1], count = left, quality = k[3]}").replace("local ROBOTS = {{'construction-robot', 50}, {'logistic-robot', 50}}", "local ROBOTS = {{'construction-robot', 100}, {'logistic-robot', 250}}")
-    chests = ", ".join("{%s, %s}" % (x + .5, y + .5) for y in (4, 5, 6, 7, 8, 9, 10) for x in (1, 2, 3, 4)); a = src.index("local CHESTS = "); b = src.index("\n", a); src = src[:a] + "local CHESTS = {" + chests + "}" + src[b:]
+    chests = ", ".join("{%s, %s}" % (x + .5, y + .5) for y in (4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19) for x in (1, 2, 3, 4)); a = src.index("local CHESTS = "); b = src.index("\n", a); src = src[:a] + "local CHESTS = {" + chests + "}" + src[b:]
     src = src.replace("local e = S.create_entity{name = 'storage-chest', position = c, force = F,", "local e = S.create_entity{name = 'storage-chest', quality = 'legendary', position = c, force = F,")
     a = src.index("for _, name in ipairs(ON) do"); b = src.index("F.reset_technology_effects()")
     src = src[:a] + "-- run 26: the research is given, once, at the start\nF.research_all_technologies()\nfor n, l in pairs(helpers.json_to_table('" + know.strip() + "')) do F.technologies[n].level = l + 1 end\n" + src[b:]

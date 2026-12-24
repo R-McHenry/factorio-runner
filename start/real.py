@@ -64,13 +64,13 @@ def until():
 @step
 def limit(): v = int(sys.argv[3]); print(lua(WIRE % (v, v)))
 ROUTE = SHIP + r'''p.schedule={current=1,records={{station="shattered-planet",wait_conditions={{type="time",compare_type="and",ticks=3600}}}}} p.paused=false rcon.print("route set; "..tostring(p.state))'''
-READY = SHIP + r'''local i=p.hub.get_inventory(1) local lo=1 for _,e in pairs(p.surface.find_entities_filtered{name="thruster"}) do for k=1,2 do local f=e.fluidbox[k] lo=math.min(lo,(f and f.amount or 0)/e.fluidbox.get_capacity(k)) end end local short={} local n=0
+READY = SHIP + r'''local i=p.hub.get_inventory(1) local lo=1 for _,e in pairs(p.surface.find_entities_filtered{name="thruster"}) do for _,k in pairs{"thruster-fuel","thruster-oxidizer"} do lo=math.min(lo,e.get_fluid_count(k)/1000) end end local short={} local n=0
 for _,w in ipairs(helpers.json_to_table('%s')) do local a=i.get_item_count{name=w.name,quality=w.quality} if a<w.want*0.95 then short[w.name]=a.."/"..w.want n=n+1 end end
 rcon.print((n==0 and lo>0.8 and i.get_item_count("explosive-rocket")>=%d and "READY " or "waiting ")..game.tick.." tanks "..string.format("%%.2f",lo).." rockets "..i.get_item_count("explosive-rocket").." rounds "..i.get_item_count("railgun-ammo").." mags "..i.get_item_count("firearm-magazine").." short "..serpent.line(short,{comment=false}))'''
 @step
 def ready():
     """FOLDER ready ROCKETS MINUTES: waits until the spares are aboard, the engines' tanks full and so many rockets made"""
-    want = [dict(name=w["name"], quality=w["quality"], want=w["count"]) for w in json.load(open(HERE + "/out/orders.json"))["rest"]]
+    want = [dict(name=n, quality=q, want=w) for n, q, w in (("space-platform-foundation", "normal", 3900), ("stone-wall", "legendary", 3900), ("railgun-turret", "legendary", 120), ("repair-pack", "normal", 3000), ("carbon", "normal", 2400), ("thruster", "legendary", 40))]
     for i in range(int(sys.argv[4])):
         go("60s"); a = lua(READY % (json.dumps(want), int(sys.argv[3]))); print(a, flush=True)
         if a.startswith("READY"): break
@@ -79,7 +79,7 @@ def sulfur(): print(lua(open(HERE + '/sulfur.lua').read()))      # carbon and su
 @step
 def depart(): print(lua(ROUTE))
 FLY = SHIP + r'''local s=p.surface local g,t=0,0 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do if e.type=="tile-ghost" then t=t+1 else g=g+1 end end local i=p.hub.get_inventory(1) local dry={} for _,e in pairs(s.find_entities_filtered{type="ammo-turret"}) do if e.get_inventory(defines.inventory.turret_ammo).is_empty() then dry[e.name]=(dry[e.name] or 0)+1 end end local c=p.space_connection
-local st={} for k,v in pairs(defines.space_platform_state) do st[v]=k end rcon.print("tick "..game.tick.." "..st[p.state].." at "..tostring(p.space_location and p.space_location.name).." on "..tostring(c and c.name).." d "..string.format("%%.4f",p.distance or 0).." v "..math.floor(p.speed*60).." tiles "..s.count_tiles_filtered{name="space-platform-foundation"}.." lost "..g.."+"..t.." hub "..p.hub.health.." rounds "..i.get_item_count("railgun-ammo").." rockets "..i.get_item_count("explosive-rocket").." mags "..i.get_item_count("firearm-magazine").." Fe "..i.get_item_count("iron-ore").." C "..i.get_item_count("carbon").." Cu "..i.get_item_count("copper-ore").." floor "..i.get_item_count("space-platform-foundation").." repair "..i.get_item_count("repair-pack").." dry "..serpent.line(dry,{comment=false}))'''
+local st={} for k,v in pairs(defines.space_platform_state) do st[v]=k end rcon.print("tick "..game.tick.." "..st[p.state].." at "..tostring(p.space_location and p.space_location.name).." on "..tostring(c and c.name).." d "..string.format("%%.4f",p.distance or 0).." v "..math.floor(p.speed*60).." tiles "..s.count_tiles_filtered{name="space-platform-foundation"}.." lost "..g.."+"..t.." hub "..p.hub.health.." rounds "..i.get_item_count("railgun-ammo").." rockets "..i.get_item_count("explosive-rocket").." mags "..i.get_item_count("firearm-magazine").." Fe "..i.get_item_count("iron-ore").." C "..i.get_item_count("carbon").." Cu "..i.get_item_count("copper-ore").." floor "..i.get_item_count("space-platform-foundation").." walls "..i.get_item_count{name="stone-wall",quality="legendary"}.." rails "..i.get_item_count{name="railgun-turret",quality="legendary"}.." repair "..i.get_item_count("repair-pack").." dry "..serpent.line(dry,{comment=false}))'''
 @step
 def fly():
     """FOLDER fly STEP COUNT: lets the game run and writes a line a step to log.txt"""
