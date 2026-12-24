@@ -37,4 +37,7 @@ fr.cover(MP); fr.write()
 rl_ = W.layer("rails")                  # one long hand took 50 rails a minute off their maker, a pack in five seconds needs 200: the rest goes by robot
 for x in (204, 206): rl_.put("fast-inserter", x, 34, "N", **below("rail", 600)); rl_.put("passive-provider-chest", x, 35)
 rl_.cover(MP); rl_.write()
-sq = W.layer("sunport"); sq.put("roboport", 97, 300); sq.cover(MP); sq.write()
+sq = W.layer("sunport"); sq.put("roboport", 97, 300); sq.put("substation", 101, 297); sq.wires += [((101, 297), (111, 295))]; sq.write()
+sk = W.layer("sunlink")                 # the first tile hung on a medium pole 9.5 away: 24 MW of sun fed nothing for two hours
+sk.put("substation", 157, 208); sk.wires += [((157, 208), (147, 205)), ((157, 208), (165, 207))]; sk.write()
+z6 = W.layer("lasers6"); guns_at(z6, [(-426, 212, 6), (-424, 236, 3), (296, -36, 8), (322, -56, 4), (192, -68, 4), (100, 240, 3), (99, 330, 3), (160, 330, 3), (161, 285, 3), (226, -76, 3), (-90, 108, 4)]); z6.cover(MP); z6.write()
