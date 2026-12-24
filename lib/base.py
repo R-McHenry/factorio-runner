@@ -55,8 +55,9 @@ class Hand:
         if depth: n -= s.stock(item)[0]
         if n <= 0: return True
         runs = -(-n//r["n"])
-        for i, c in r["ing"].items():
-            if i not in RAW and not s.craft(i, c*runs, stop, depth+1, kind, y, x): return False
+        for _ in range(3):                      # a part may eat another part's stock (circuits eat cable): look again until all lie there
+            for i, c in r["ing"].items():
+                if i not in RAW and not s.craft(i, c*runs, stop, depth+1, kind, y, x): return False
         s.smelt({i: c*runs for i, c in r["ing"].items()})
         for i, c in r["ing"].items():
             if i in RAW and not s.g.until(f"({stop}) or S.find_logistic_network_by_position({{8,8}},F).get_item_count('{i}')>={min(c*runs, 60)}", 7200, 20, f"{i} for {item}"): return False
@@ -78,3 +79,16 @@ class Hand:
         return s.g.lua("""local st={} for k,v in pairs(defines.entity_status) do st[v]=k end
 for _,e in pairs(S.find_entities_filtered{force=F}) do if e.name=='entity-ghost' then rcon.print('GHOST '..e.ghost_name..' '..e.position.x..','..e.position.y) elseif e.status and e.status~=1 and e.type~='solar-panel' and not (e.type=='inserter' and e.status~=defines.entity_status.no_power) and st[e.status]~='normal' then rcon.print(e.name..' '..e.position.x..','..e.position.y..' '..st[e.status]) end end""")
 RAW = {"iron-plate", "copper-plate", "steel-plate", "stone", "coal", "iron-ore", "copper-ore", "stone-brick", "plastic-bar", "sulfur"}
+def packs(h, tech, items=("automation-science-pack",), lot=10):
+    """lots of packs until the study is done"""
+    done = f"F.technologies['{tech}'].researched"
+    while h.g.lua(f"rcon.print(tostring({done}))") != "true":
+        for i in items:
+            if h.stock(i)[0] < lot: h.craft(i, lot, stop=done)
+        h.g.run(10)
+    print(h.g.clock(), "KNOWN", tech, flush=True)
+def capped(item, n): return dict(control_behavior=dict(connect_to_logistic_network=True, logistic_condition=dict(first_signal=sig(item), comparator="<", constant=n)))
+def spid(g, *w): return g.fk("game", "--sim", "--file", "fk/library/spider.lua", *w)
+def aboard(items): return "(function() local s=S.find_entities_filtered{name='spidertron'}[1] return "+" and ".join(f"s.get_item_count('{n}')>={c}" for n, c in items.items())+" end)()"
+def fetch(g, items, limit=300):
+    spid(g, "requests", "clear", *[f"{n}={c}:{c}" for n, c in items.items()]); ok = g.until(aboard(items), limit, 5, "aboard"); spid(g, "requests", "clear"); return ok
