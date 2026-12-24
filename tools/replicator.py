@@ -6,6 +6,8 @@ it digs, smelts and assembles itself: drills, furnaces, assemblers, inserters, p
 Goods go by robots, so nothing in the cell needs a belt.
 """
 import json, os, sys, math
+
+FAST = "fast" in sys.argv   # no lock on ghosts elsewhere, and three cells' worth of parts wanted in stock instead of one
 from cells import *
 from organs import bench, stock_below
 M, P = "medium-electric-pole", 48
@@ -103,14 +105,14 @@ def cell():
     """the cell carries four brains that wait for its own bill, so the bill is found by drawing it twice"""
     want = {k: 1 for k in D_ITEMS + E_ITEMS + ("stone-furnace", M)}
     for _ in range(2):
-        c = body(want)
+        c = body({k: v * 3 for k, v in want.items()} if FAST else want)
         for i, (k, (sx, sy)) in enumerate(SIDES.items()):
             y = -5 - i
             d, a, e, f = k + "dep", k + "say", k + "eye", k + "if"
             c.add(d, "blueprint-deployer", -2, y)
             c.add(a, "constant-combinator", -3, y, **constant(dict(X=sx + 2, Y=sy - y, P=1, C=1, D=300, S=400)))
             c.add(e, "area-scanner", -4, y, **scanner(sx + 4 - 4, sy - y - 6, 12, 12))
-            conds = [(n, ">=", v, "red") for n, v in want.items()] + [("L", "=", 0, "red"), ("N", "=", 0, "green"), ("B", "=", 0, "green")]
+            conds = [(n, ">=", v, "red") for n, v in want.items()] + ([] if FAST else [("L", "=", 0, "red")]) + [("N", "=", 0, "green"), ("B", "=", 0, "green")]
             c.add(f, "decider-combinator", -6, y, W, **decider(conds, count=True))
             c.ents[f]["kw"]["control_behavior"]["decider_conditions"]["outputs"][0]["networks"] = {"red": False, "green": True}
             c.wire(f, RED, "port", RED), c.wire(f, GREEN, e, GREEN), c.wire(f, OGREEN, f, GREEN), c.wire(f, OGREEN, d, GREEN)
@@ -136,7 +138,7 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         raise SystemExit
     minutes, R = int(sys.argv[1]), 4
-    g = G("rep", fresh=True)
+    g = G("rep2" if FAST else "rep", fresh=True)
     fields = " ".join(f"o('{n}',{x},{y},{w},{h})" for n, v in ORE.items() for x, y, w, h in sorted(set(v)))
     g.lua(f"""local F=game.forces.player F.research_all_technologies() game.map_settings.pollution.enabled=false
       local S=game.create_surface('tiled',{{default_enable_all_autoplace_controls=false,property_expression_names={{elevation=10000}},autoplace_settings={{entity={{treat_missing_as_default=false}},decorative={{treat_missing_as_default=false}}}},starting_area=0}})
@@ -162,5 +164,5 @@ if __name__ == "__main__":
           return {t=game.tick/3600,cells=S.count_entities_filtered{name='roboport'},ghosts=S.count_entities_filtered{type='entity-ghost'},drills=S.count_entities_filtered{name='electric-mining-drill'},ams=S.count_entities_filtered{name='assembling-machine-1'},have=h,laid=remote.call('seed','count')} end)()"""))
         r = rows[-1]
         print(m + 2, "cells", r["cells"], "ghosts", r["ghosts"], "drills", r["drills"], "ams", r["ams"], " ".join(f"{k[:9]}{v}" for k, v in r["have"].items()), flush=True)
-        json.dump(rows, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "replicator.json"), "w"))
+        json.dump(rows, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "replicator_fast.json" if FAST else "replicator.json"), "w"))
     g.g.save("end")

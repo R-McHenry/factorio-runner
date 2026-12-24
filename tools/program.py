@@ -102,6 +102,8 @@ def nerve():
 
 
 REDS = {"plastic-bar": 20, "copper-cable": 40, "electronic-circuit": 20}
+ENGINE = ("engine-unit", {"steel-plate": 10, "iron-gear-wheel": 10, "pipe": 20}, 50)
+BLUE = ("chemical-science-pack", {"advanced-circuit": 12, "engine-unit": 8, "sulfur": 4}, 30)
 HEAVY = {"steel-plate": 10, "iron-gear-wheel": 20, "electronic-circuit": 20, "pipe": 20}
 
 
@@ -123,24 +125,23 @@ def steps():
         ("ground", all_of(first[1][0], first[2][0], first[3][0]), {}),
         ("works", all_of(P["wafer"], P["makers"], P["kiln"], P["cablemaker"]), {}),
         ("minds of the iron", all_of(nerve(), first[1][1], first[2][1]), {}),
-        ("minds of the rest", all_of(first[3][1], mind["coal"], mind["copper"], P["steel"]), {1: T[10]}),
+        ("minds of the rest", all_of(first[3][1], mind["coal"], mind["copper"], P["steel"]), {1: T[9]}),
         ("packs", all_of(body["packs"], mind["packs"]), {}),
         ("minds of the labs", all_of(mind["labs"]), {0: T[11]}),
         ("port east", all_of(P["east"]), {}),
         ("port west, pipes", all_of(P["westport"], P["pipes"]), {}),
         ("coal B", all_of(P["bcoal"]), {}, (-20, 58, 5, 5)),      # the old western port goes
-        ("iron B", all_of(P["biron"]), {5: T[9]}),   # by now the packs organ feeds the labs
+        ("iron B", all_of(P["biron"]), {5: T[10]}),   # by now the packs organ feeds the labs
         ("steel", all_of(P["bsteel"]), {}, (59, -10, 3, 7)),       # the furnace works go, bricks come there
         ("bench 2: jacks", Cell(), {2: ("pumpjack", HEAVY, 3)}, (15, 45, 1, 1)),   # the first steel chest goes to the plastic
         ("wells, bricks", all_of(P["wells"], P["bricks"]), {2: ("chemical-plant", HEAVY, 2)}, (9, 43, 1, 3)),   # the red packs' requester goes to the oil
         ("bench 2: refinery", Cell(), {2: ("oil-refinery", dict(HEAVY, **{"stone-brick": 10}), 1)}, None, {"chemical-plant": 2}),
         ("oil", all_of(P["oil"]), {}),
-        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100),
-                                           1: ("engine-unit", {"steel-plate": 10, "iron-gear-wheel": 10, "pipe": 20}, 50)}, None, {"plastic-bar": 10}),
-        ("blue packs", all_of(P["blue"]), {5: ("chemical-science-pack", {"advanced-circuit": 12, "engine-unit": 8, "sulfur": 4}, 30),
-                                             4: ("advanced-circuit", REDS, 100)}, None,
+        ("red circuits, engines", all_of(P["coaltap2"]), {2: ("advanced-circuit", REDS, 100), 1: ENGINE}, None, {"plastic-bar": 10}),
+        ("blue packs", all_of(P["blue"]), {5: BLUE, 7: BLUE, 4: ("advanced-circuit", REDS, 100), 0: ENGINE}, None,
          {"advanced-circuit": 6, "engine-unit": 4, "sulfur": 2}),
-        ("roboports", Cell(), {7: ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2)}, None, {"advanced-circuit": 60}),
+        # packs lie about when the labs have nothing left to do with them: then there is a tech for roboports, or never
+        ("roboports", Cell(), {7: ("roboport", {"steel-plate": 45, "iron-gear-wheel": 45, "advanced-circuit": 45}, 2), 0: T[11]}, None, {"chemical-science-pack": 10}),
         ("territory", all_of(P["territory"]), {}),
     ]
     return P, body, out
