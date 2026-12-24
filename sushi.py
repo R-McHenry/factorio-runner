@@ -49,6 +49,29 @@ def js(v): return json.dumps(v, separators=(",", ":"))
 def cond(item, cmp, n, typ="item"): return {"first_signal": {"name": item, "type": typ}, "comparator": cmp, "constant": n}
 def filt(items): return [{"index": i + 1, "name": n, "quality": "normal", "comparator": "="} for i, n in enumerate(items)]
 
+def floor_lua(cells, name, what):
+    """A platform's floor as ghosts its hub lays. No hole may stay inside: the hub never lays the cell that would close one."""
+    base = {(x, y) for x in range(-5, 5) for y in range(-5, 5)}; F = set(cells) | base; near = ((1, 0), (-1, 0), (0, 1), (0, -1))
+    xs = [c[0] for c in F]; ys = [c[1] for c in F]; seen = {(min(xs) - 1, min(ys) - 1)}; st = list(seen)
+    while st:
+        x, y = st.pop()
+        for a, b in near:
+            c = (x + a, y + b)
+            if min(xs) - 1 <= c[0] <= max(xs) + 1 and min(ys) - 1 <= c[1] <= max(ys) + 1 and c not in F and c not in seen: seen.add(c); st.append(c)
+    F |= {(x, y) for x in range(min(xs), max(xs) + 1) for y in range(min(ys), max(ys) + 1) if (x, y) not in seen}
+    got = set(base); todo = F - got
+    while True:
+        more = {c for c in todo if any((c[0] + a, c[1] + b) in got for a, b in near)}
+        if not more: break
+        got |= more; todo -= more
+    F -= base; print(f"  floor of {name}: {len(F)} cells beside the hub's own; cut off: {sorted(todo)}")
+    open(f"{OUT}/{name}_floor.lua", "w").write(f"-- foundation ghosts of {what}, laid by its hub (written by a make script). ARGS name=PLATFORM\nlocal n, C = 0, {{" + ",".join("{%d,%d}" % c for c in sorted(F)) + """}
+for _, p in pairs(game.forces.player.platforms) do if p.name == ARGS.kv.name and p.surface then local s = p.surface p.paused = false
+  for _, g in pairs(s.find_entities_filtered{type = "tile-ghost"}) do g.destroy() end
+  for _, c in pairs(C) do if s.get_tile(c[1], c[2]).name == "empty-space" and s.create_entity{name = "tile-ghost", inner_name = "space-platform-foundation", position = {c[1] + .5, c[2] + .5}, force = "player"} then n = n + 1 end end end end
+rcon.print(n .. " cells of floor asked")
+""")
+
 class Lay:
     def __init__(s): s.e = {}; s.at = {}; s.w = []; s.bad = []; s.poles = {}
     def put(s, name, x, y, d="N", tag="", ring=None, wired=False, **a):

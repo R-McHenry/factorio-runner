@@ -69,6 +69,8 @@ w 0 red ship.frame/medium-electric-pole@-21,-7 ship.crush/inserter@-22,-5
 w 0 red ship.frame/medium-electric-pole@-18,-7 ship.crush/inserter@-19,-5
 w 0 red ship.frame/medium-electric-pole@-18,-7 ship.melt/inserter@-16,-5
 w 0 red ship.frame/medium-electric-pole@-11,-7 ship.ammo/inserter@-12,-5
+w 0 red ship.frame/medium-electric-pole@-5,-3 ship.hub/fast-inserter@-5,0
+w 0 red ship.frame/medium-electric-pole@-8,1 ship.hub/fast-inserter@-5,1
 w 0 green ship.catch/inserter@-24,-7 ship.belt/transport-belt@-24,-6
 w 0 green ship.catch/inserter@-23,-7 ship.belt/transport-belt@-23,-6
 w 0 green ship.catch/inserter@-22,-7 ship.belt/transport-belt@-20,-6
@@ -83,6 +85,7 @@ w 0 green ship.crush/inserter@-22,-5 ship.belt/transport-belt@-20,-6
 w 0 green ship.crush/inserter@-19,-5 ship.belt/transport-belt@-19,-6
 w 0 green ship.melt/inserter@-16,-5 ship.belt/transport-belt@-16,-6
 w 0 green ship.ammo/inserter@-12,-5 ship.belt/transport-belt@-12,-6
+w 0 green ship.hub/fast-inserter@-5,0 ship.belt/transport-belt@-6,0
 w 0 red ship.belt/transport-belt@-6,-3 ship.guard/decider-combinator@-8,-3.in
 w 0 red ship.guard/constant-combinator@-8,-2 ship.guard/decider-combinator@-8,-3.in
 w 0 red ship.guard/decider-combinator@-8,-3.out ship.frame/medium-electric-pole@-10,-3
@@ -108,15 +111,21 @@ w 0 green ship.belt/transport-belt@-6,-6 ship.belt/transport-belt@-6,-5
 w 0 green ship.belt/transport-belt@-6,-5 ship.belt/transport-belt@-6,-4
 w 0 green ship.belt/transport-belt@-6,-4 ship.belt/transport-belt@-6,-2
 w 0 green ship.belt/transport-belt@-6,-2 ship.belt/transport-belt@-6,-1
+w 0 green ship.belt/transport-belt@-6,0 ship.belt/transport-belt@-7,0
+w 0 green ship.belt/transport-belt@-7,0 ship.belt/transport-belt@-8,0
+w 0 green ship.belt/transport-belt@-8,0 ship.belt/transport-belt@-9,0
+w 0 green ship.belt/transport-belt@-9,0 ship.belt/transport-belt@-10,0
+w 0 green ship.belt/transport-belt@-10,0 ship.belt/transport-belt@-11,0
+w 0 green ship.belt/transport-belt@-11,0 ship.belt/transport-belt@-12,0
 e ship.ammo/assembling-machine-2@-12,-3 assembling-machine-2 -12,-3 recipe=firearm-magazine
-e ship.ammo/inserter@-12,-5 inserter -12,-5 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"firearm-magazine","type":"item"},"comparator":"<","constant":4}'
+e ship.ammo/inserter@-12,-5 inserter -12,-5 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"firearm-magazine","type":"item"},"comparator":"<","constant":6}'
 e ship.ammo/inserter@-13,-5 inserter -13,-5 use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
 e ship.belt/transport-belt@-10,-6 transport-belt -10,-6 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e ship.belt/transport-belt@-10,0 transport-belt -10,0 W
+e ship.belt/transport-belt@-10,0 transport-belt -10,0 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-11,-6 transport-belt -11,-6 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e ship.belt/transport-belt@-11,0 transport-belt -11,0 W
+e ship.belt/transport-belt@-11,0 transport-belt -11,0 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-12,-6 transport-belt -12,-6 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e ship.belt/transport-belt@-12,0 transport-belt -12,0 W
+e ship.belt/transport-belt@-12,0 transport-belt -12,0 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-13,-6 transport-belt -13,-6 E circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-13,0 transport-belt -13,0 W
 e ship.belt/transport-belt@-14,-6 transport-belt -14,-6 E circuit_read_hand_contents=true circuit_contents_read_mode=1
@@ -158,13 +167,13 @@ e ship.belt/transport-belt@-6,-3 transport-belt -6,-3 S circuit_read_hand_conten
 e ship.belt/transport-belt@-6,-4 transport-belt -6,-4 S circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-6,-5 transport-belt -6,-5 S circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-6,-6 transport-belt -6,-6 S circuit_read_hand_contents=true circuit_contents_read_mode=1
-e ship.belt/transport-belt@-6,0 transport-belt -6,0 W
+e ship.belt/transport-belt@-6,0 transport-belt -6,0 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-7,-6 transport-belt -7,-6 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e ship.belt/transport-belt@-7,0 transport-belt -7,0 W
+e ship.belt/transport-belt@-7,0 transport-belt -7,0 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-8,-6 transport-belt -8,-6 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e ship.belt/transport-belt@-8,0 transport-belt -8,0 W
+e ship.belt/transport-belt@-8,0 transport-belt -8,0 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.belt/transport-belt@-9,-6 transport-belt -9,-6 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e ship.belt/transport-belt@-9,0 transport-belt -9,0 W
+e ship.belt/transport-belt@-9,0 transport-belt -9,0 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e ship.catch/asteroid-collector@-16,-9 asteroid-collector -16,-9
 e ship.catch/asteroid-collector@-23,-9 asteroid-collector -23,-9
 e ship.catch/asteroid-collector@-9,-9 asteroid-collector -9,-9
@@ -184,7 +193,7 @@ e ship.crush/inserter@-19,-5 inserter -19,-5 S circuit_enabled=true circuit_cond
 e ship.crush/inserter@-20,-5 inserter -20,-5 use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]'
 e ship.crush/inserter@-22,-5 inserter -22,-5 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"carbon","type":"item"},"comparator":"<","constant":5}'
 e ship.crush/inserter@-23,-5 inserter -23,-5 use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]'
-e ship.crush/inserter@-25,-5 inserter -25,-5 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":8}'
+e ship.crush/inserter@-25,-5 inserter -25,-5 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-ore","type":"item"},"comparator":"<","constant":9}'
 e ship.crush/inserter@-26,-5 inserter -26,-5 use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]'
 e ship.drive/chemical-plant@-10,3 chemical-plant -10,3 E recipe=ice-melting
 e ship.drive/chemical-plant@-13,3 chemical-plant -13,3 E recipe=thruster-oxidizer
@@ -219,7 +228,7 @@ e ship.frame/medium-electric-pole@3,-9 medium-electric-pole 3,-9
 e ship.frame/medium-electric-pole@3,6 medium-electric-pole 3,6
 e ship.frame/medium-electric-pole@3,9 medium-electric-pole 3,9
 e ship.frame/medium-electric-pole@5,0 medium-electric-pole 5,0
-e ship.guard/constant-combinator@-8,-2 constant-combinator -8,-2 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"carbon","quality":"normal","comparator":"=","type":"item","count":-40},{"index":2,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"=","type":"item","count":-26},{"index":3,"name":"firearm-magazine","quality":"normal","comparator":"=","type":"item","count":-30},{"index":4,"name":"ice","quality":"normal","comparator":"=","type":"item","count":-50},{"index":5,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-60},{"index":6,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-20},{"index":7,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"=","type":"item","count":-26},{"index":8,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"=","type":"item","count":-26}]}]}'
+e ship.guard/constant-combinator@-8,-2 constant-combinator -8,-2 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"carbon","quality":"normal","comparator":"=","type":"item","count":-40},{"index":2,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"=","type":"item","count":-26},{"index":3,"name":"firearm-magazine","quality":"normal","comparator":"=","type":"item","count":-45},{"index":4,"name":"ice","quality":"normal","comparator":"=","type":"item","count":-50},{"index":5,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-70},{"index":6,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-30},{"index":7,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"=","type":"item","count":-26},{"index":8,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"=","type":"item","count":-26}]}]}'
 e ship.guard/decider-combinator@-8,-3 decider-combinator -8,-3 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":true}]}'
 e ship.gun/gun-turret@-12,-8 gun-turret -12,-8
 e ship.gun/gun-turret@-19,-8 gun-turret -19,-8
@@ -237,8 +246,10 @@ e ship.gun/inserter@-28,-1 inserter -28,-1 E use_filters=true filters='[{"index"
 e ship.gun/inserter@-28,-5 inserter -28,-5 E use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
 e ship.gun/inserter@-6,-7 inserter -6,-7 S use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
 e ship.gun/inserter@-6,1 inserter -6,1 use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+e ship.hub/fast-inserter@-5,0 fast-inserter -5,0 E use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"firearm-magazine","type":"item"},"comparator":"<","constant":6}'
+e ship.hub/fast-inserter@-5,1 fast-inserter -5,1 E use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"name":"firearm-magazine","type":"item"},"comparator":"<","constant":45}'
 e ship.melt/electric-furnace@-16,-3 electric-furnace -16,-3
-e ship.melt/inserter@-16,-5 inserter -16,-5 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":3}'
+e ship.melt/inserter@-16,-5 inserter -16,-5 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-plate","type":"item"},"comparator":"<","constant":4}'
 e ship.melt/inserter@-17,-5 inserter -17,-5 use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]'
 e ship.sun/solar-panel@-2,-6 solar-panel -2,-6
 e ship.sun/solar-panel@-2,-9 solar-panel -2,-9

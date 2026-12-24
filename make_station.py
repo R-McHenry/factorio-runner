@@ -32,16 +32,6 @@ if __name__ == "__main__":
     L.wire_up(); L.even(O); L.check()
     # a hand that throws overboard reads the belt it takes from: `even` gives it the one it "drops" on
     n = L.write("station"); print(dict(n), sum(len(cells_of(e["name"], e["x"], e["y"], e["d"])) for e in L.e.values()), "cells")
-    # every cell has to touch the rest along an edge, or the hub never lays it
-    floor = {(x, y) for x in range(-5, 5) for y in range(-5, 5)}; todo = set(L.at); more = True
-    while more:
-        more = {c for c in todo if any((c[0] + a, c[1] + b) in floor for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))}; floor |= more; todo -= more
-    # the floor goes first and whole, holes too: a collector that stands while floor is laid round it jams the hub
-    ring = {(x, y) for x in range(X0 - 1, X1 + 1) for y in range(YT - 1, YL + 5) if x > X0 - 2}; hull = {c for c in ring if c[1] <= YL + 1} | set(L.at)
-    open(OUT + "/station_floor.lua", "w").write("-- foundation ghosts of the station, laid by its hub (written by make_station.py). ARGS name=PLATFORM\nlocal n, C = 0, {" + ",".join("{%d,%d}" % c for c in sorted(hull)) + """}
-for _, p in pairs(game.forces.player.platforms) do if p.name == ARGS.kv.name and p.surface then local s = p.surface
-  for _, c in pairs(C) do if s.get_tile(c[1], c[2]).name == "empty-space" and s.create_entity{name = "tile-ghost", inner_name = "space-platform-foundation", position = {c[1] + .5, c[2] + .5}, force = "player"} then n = n + 1 end end end end
-rcon.print(n .. " cells of floor asked")
-""")
-    L.write("station1", lambda k, e: e["name"] != "asteroid-collector"); print("floor", len(hull))
-    print("cut off:", sorted(todo), {L.at[c] for c in todo})
+    ring = {(x, y) for x in range(X0 - 1, X1 + 1) for y in range(YT - 1, YL + 2) if x > X0 - 2}
+    floor_lua(ring | set(L.at), "station", "the station")      # the floor goes first; collectors last: one that stands while floor is laid round it jams the hub
+    L.write("station1", lambda k, e: e["name"] != "asteroid-collector")

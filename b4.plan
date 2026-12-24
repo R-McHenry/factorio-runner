@@ -1,0 +1,11 @@
+from start
+game --file lua/bench.lua name=ship techs=all space-platform-foundation:900
+[ at +5s
+  game --file out/ship_floor.lua name=ship
+  at +4m
+  save b4a
+  at +8m
+  save b4b
+  stop
+]
+end +30m

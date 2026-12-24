@@ -1,0 +1,8 @@
+# TEST BENCH: ghosts of floor the hub never lays: asked again
+from b2n
+[ game --file out/ship_floor.lua name=ship
+  at +4m
+  save b3
+  stop
+]
+end +10m

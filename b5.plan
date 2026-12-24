@@ -1,0 +1,7 @@
+from b4b
+[ game --file out/ship_floor.lua name=ship
+  at +2m
+  save b5
+  stop
+]
+end +30m
