@@ -20,6 +20,25 @@ from rg
   when built i4
   l3: paste out/labs3.fkp @0,0 ghosts
 ]
+[ # the first steel's coal
+  s0t: paste out/st0.fkp @0,0 ghosts
+  when built s0t and research steel-processing
+  when have coal >= 125
+  carry coal 20 in @61,0
+  carry coal 20 in @63,0
+  carry coal 20 in @65,0
+  carry coal 20 in @67,0
+  carry coal 20 in @69,0
+  carry coal 20 in @71,0
+  at +8m
+  when have coal >= 125
+  carry coal 20 in @61,0
+  carry coal 20 in @63,0
+  carry coal 20 in @65,0
+  carry coal 20 in @67,0
+  carry coal 20 in @69,0
+  carry coal 20 in @71,0
+]
 [ # medium poles as soon as they are known
   when research electric-energy-distribution-1
   recipe @35,11 assembling-machine-1 medium-electric-pole
