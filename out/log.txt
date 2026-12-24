@@ -8259,3 +8259,54 @@
 38:36:10    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
 38:36:10  turrets ask for rounds: 0
 38:37:30  quad 1: 4 machines -> laser-turret, up to 17
+38:40:50  oil wants {'pipe': 49, 'pipe-to-ground': 76, 'big-electric-pole': 8, 'medium-electric-pole': 4, 'pumpjack': 7, 'gun-turret': 32, 'piercing-rounds-magazine': 320}
+38:40:50  quad 1: 4 machines -> rocket, up to 502
+38:40:50  bench 0: firearm-magazine -> firearm-magazine, up to 136
+38:40:50  town 1 lacks 3 {'transport-belt': 3}
+38:40:50  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+38:40:50    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+38:40:50  north lacks 1 {'electric-mining-drill': 1}
+38:40:50  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+38:40:50    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+38:40:50  turrets ask for rounds: 0
+38:43:30  quad 1: 4 machines -> laser-turret, up to 9
+38:44:50  quad 1: 4 machines -> repair-pack, up to 43
+38:45:30  quad 1: 4 machines -> pumpjack, up to 9
+38:46:10  quad 1: 4 machines -> piercing-rounds-magazine, up to 674
+38:50:50  bench 0: firearm-magazine -> pipe, up to 51
+38:50:53  spider: asked 1
+39:00:53  GAVE UP waiting: spider loaded
+39:00:53  spider lacks {'rocket': 400}
+39:00:53  strike at (353, -157) 13 spawners and worms, rockets 472 health 3000
+39:01:19  lay a stand at 297,-143 import 0 entities 16 ghosts 16 revived 0 bad 0
+39:02:09  struck (353, -157) rockets 327 health 2593 in 76 s
+39:03:07  spider: asked 1
+39:13:07  GAVE UP waiting: spider loaded
+39:13:07  spider lacks {'rocket': 253}
+39:13:07  strike at (409, 132) 20 spawners and worms, rockets 327 health 3000
+39:13:37  lay a stand at 367,118 import 0 entities 16 ghosts 0 revived 0 bad 0
+39:13:37    REFUSED by the ground: 16 [('gun-turret', 364, 115, 0), ('gun-turret', 364, 117, 0), ('gun-turret', 364, 119, 0), ('gun-turret', 364, 121, 0), ('gun-turret', 366, 115, 0), ('gun-turret', 366, 117, 0), ('gun-turret', 366, 119, 0), ('gun-turret', 366, 121, 0)]
+39:14:15  the nest stands, 20 -> 18 (409, 132) rockets 208 health 1151 in 68 s
+39:14:15  the spider is hurt and goes home 1151.0010986328 {'x': 387.20703125, 'y': 123.671875}
+39:16:41  too big for the spider: (54, 115) 26
+39:16:41  too big for the spider: (152, -158) 22
+39:16:41  too big for the spider: (-63, -67) 25
+39:16:44  spider: asked 1
+39:26:44  GAVE UP waiting: spider loaded
+39:26:44  spider lacks {'rocket': 251}
+39:26:44  strike at (458, 118) 18 spawners and worms, rockets 251 health 3000
+39:27:14  lay a stand at 384,120 import 0 entities 16 ghosts 12 revived 0 bad 0
+39:27:14    REFUSED by the ground: 4 [('gun-turret', 383, 117, 0), ('gun-turret', 383, 119, 0), ('gun-turret', 383, 121, 0), ('gun-turret', 383, 123, 0)]
+39:27:44  GAVE UP waiting: 
+39:28:48  the nest stands, 18 -> 10 (458, 118) rockets 19 health 2672 in 124 s
+39:29:41  hunt over: 1 nests struck, 47 spawners left in reach, rockets 16
+39:29:41  town 1 lacks 3 {'transport-belt': 3}
+39:29:41  lay town 1 import 0 entities 3 ghosts 0 revived 0 bad 0
+39:29:41    REFUSED by the ground: 3 [('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+39:29:41  north lacks 1 {'electric-mining-drill': 1}
+39:29:41  lay north import 0 entities 1 ghosts 0 revived 0 bad 0
+39:29:41    REFUSED by the ground: 1 [('electric-mining-drill', 521.5, -76.5, 8)]
+39:29:41  depots lacks 2 {'straight-rail': 2}
+39:29:41  lay depots import 0 entities 2 ghosts 2 revived 0 bad 0
+39:29:41  turrets ask for rounds: 0
+39:29:41  to bring {'rail': 16, 'transport-belt': 93, 'big-electric-pole': 1, 'inserter': 6, 'medium-electric-pole': 17, 'electric-furnace': 21, 'fast-inserter': 21, 'electric-mining-drill': 8, 'gun-turret': 1, 'piercing-rounds-magazine': 33}

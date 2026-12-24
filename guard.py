@@ -49,7 +49,7 @@ class Guard:
         want = min(1000, 14 * len(al) + 100); s.tubes(); big = len(al) > 6; KIT = {"gun-turret": 16, "piercing-rounds-magazine": 160} if big else {}
         t = sp.trunk()
         if s.rockets() < want or any(t.get(k, 0) < n for k, n in KIT.items()):
-            crew(r, sp); sp.load({**{k: 2 * n for k, n in KIT.items() if r.stock(k) >= 2 * n}, "rocket": max(0, min(want + 200, 1000, r.stock("rocket") + s.rockets()) - s.rockets() + t.get("rocket", 0))}, limit=10 * MIN); s.tubes()
+            crew(r, sp); sp.load({**{k: 2 * n for k, n in KIT.items() if r.stock(k) >= 2 * n}, "rocket": max(0, min(want + 200, 1000, r.stock("rocket") + s.rockets()) - s.rockets() + t.get("rocket", 0))}, limit=4 * MIN); s.tubes()
         if s.rockets() < 100: r.say("no rockets for", nest); s.pause[nest] = r.tick + 15 * MIN; return False
         r.say("strike at", nest, len(al), "spawners and worms, rockets", s.rockets(), "health", int(sp.hp())); sp.crew_in(); t0 = r.tick; stand = None; n0 = len(al)
         def near():
