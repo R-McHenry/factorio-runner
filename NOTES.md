@@ -34,12 +34,20 @@ All pastes are ghosts built by robots from stock; packs are paid in labs; rocks 
 | 75 h | the tungsten road (288 belts) runs: plates, carbide and **metallurgic packs**; damage 5, speed 5 (save `metal`) |
 | 76.8 h | **station three** complete in one game hour (save `station3`); it nearly died three times (see below) and has given over 3,500 white packs since |
 | 84.5 h | Fulgora known (save `fulg` at 89 h); by 92 h also Gleba, asteroid reprocessing, cliff explosives, robot speed 4, damage 6 |
+| ~99 h | the ship `skip` stands whole in orbit, 12 guns, built rocket by rocket |
+| 99-102 h | **blackout**: the new oil block drank the acid the turbines burn, then the calcite ran out. The ship above ran out of rounds and was lost with its hub at ~105 h |
+| 102-110 h | black start (calcite off a belt), seven more acid wells, 32 steam engines, two new calcite rows, ten big drills on coal; blue, green, red, engine and production benches fed by robots |
+| 111-117 h | the second ship, `skip2`: starter pack to finished ship in ~5 game hours, 30-odd rockets |
+| **118.5 h** | **Nauvis reached**, hull whole, twelve guns (save `nauvis`) |
+| **119.3 h** | **Fulgora reached**, hull whole, twelve guns (save `fulgora`, taken as it turned for home) |
+| 119.6 h | on the way back to Nauvis the rounds ran out and the ship was destroyed |
 
 ## Played by hand between the plans
 `p11` only keeps the game running and the labs busy; since save `free4` the base is changed live while it plays. To build it again: `python site.py; python station.py; python skip.py; python engines.py; python mods.py`,
-then paste in this order what stands: ... `battery("battle4")` and `battle3` (guns; taken up after the kill), `tungports`, `tungroad`, `tungmine`, `tung`, `tungpipe`, `waste`, `yard`, `yard2`, `calc3`, `caltap`, `plas`, `advs`, `qchip2`, `circ2`, `modo1`, `modo2`, `mods1`-`mods3`.
+then paste in this order what stands: ... `battery("battle4")` and `battle3` (guns; taken up after the kill), `tungports`, `tungroad`, `tungmine`, `tung`, `tungpipe`, `waste`, `yard`, `yard2`, `calc3`, `caltap`, `plas`, `advs`, `qchip2`, `circ2`, `modo1`, `modo2`, `mods1`-`mods3`, `oil3`, `acid3`, `eng` (then `python island.py`, which keeps the well pumps on a net of their own), `calc4`, `calc5`, `coal4`, `coal5`, `blu2`, `eng2`, `blu3`, `prod2`, `grn2`, `red2`, `chunks`, `cable`, `iron2`.
+`skip2.sh FOLDER NAME` builds the ship from nothing; `parked.fkp` lets its hands touch only plain rounds, `underway.fkp` piercing ones too.
 `swap.sh OLDDIR LAYER` takes up what a redrawn layer no longer has and pastes the new one. `engines.py` names every bench turned over to something else for a while, with the `recipe` line it needs.
-Rockets by hand: `station.sh`, `station2.sh`, `feed.sh` (supplies), `skip.sh` (the ship). After any paste of `pad.fkp`: `fk request @-68,16 cargo-landing-pad space-science-pack=1000`.
+Rockets by hand: `station.sh`, `station2.sh`, `feed.sh` (supplies), `skip.sh` (the ship). After any paste of `pad.fkp`: `fk request @-68,16 cargo-landing-pad space-science-pack=9000`.
 **Saves gone back to**: `arms` twice (battery 4 was lost with its guns on the animal's ground, then once with guns unloaded; the third try stood). Everything else ran forward.
 
 ## What went wrong, what tends to work
@@ -59,7 +67,14 @@ Rockets by hand: `station.sh`, `station2.sh`, `feed.sh` (supplies), `skip.sh` (t
 - A feed from the side fills one lane. Two dead belt stubs halved the coal of the base for thirty hours; taking them up made the corner a curve.
 - A deck laid rocket by rocket is shot away before its guns have a floor. Fill the bare hub's hold first (it stands an hour), then lay everything at once.
 - Script files that are running must not be edited: bash reads them as it goes.
-- Coal is the end of this place: about 480,000 left at 95 h, the next field 400 tiles off behind demolishers. Productivity modules in refineries, crackers, plastic, silo and hull foundry stretch it.
+- **A ship in orbit over Vulcanus eats ~300 magazines an hour doing nothing** (652 tiles draw a lot of rock). Over Nauvis it eats none. Load, go, and do the waiting there.
+  Rounds used: Vulcanus to Nauvis ~170, Nauvis to Fulgora ~200, over Fulgora ~100 an hour. A round trip wants 1,000 rounds, or a furnace aboard: it came home with 450 iron ore and nothing to melt it.
+- A rocket carries 50 piercing magazines, or iron for 225 plain ones. The press aboard needs plates: ore from the crusher is no use without a furnace.
+- The landing pad fills with chunks as well (52 of 80 slots), and then white packs stop coming down. A chest that asks for chunks and a hand onto the stone belt sends them into the lava.
+- New oil works need their acid and calcite counted first: seven refineries with 2,000 steam/s of turbines on the same wells put the lights out for three hours.
+- Finished logistic robots do nothing in a chest: 42 of them lay there while not one of 184 was free.
+- After a block is fixed, look for the next one along the same chain: calcite, then coal, then a missing belt tile, then cable, then iron, each hid behind the one before.
+- Coal is the end of this place: about 480,000 left at 95 h, 420,000 at 108 h, the next field 400 tiles off behind demolishers. Productivity modules in refineries, crackers, plastic, silo and hull foundry stretch it.
 
 ## Benches (free parts, another game, nothing of it enters the run)
 - `bench_station.py`: the station over Vulcanus, 80 minutes at a time. What it taught:
