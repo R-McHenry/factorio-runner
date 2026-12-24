@@ -1,0 +1,2 @@
+-- marks for the robots, as a player's planner does: chest x= y= is taken up (what it holds goes to whoever takes it)
+local s=game.surfaces.nauvis local n=0 for _,w in ipairs(ARGS.words) do local x,y=w:match("([^,]+),([^,]+)") for _,e in pairs(s.find_entities_filtered{position={tonumber(x),tonumber(y)},radius=.4,type={"container","logistic-container"}}) do if e.order_deconstruction("player") then n=n+1 end end end rcon.print(n.." marked")

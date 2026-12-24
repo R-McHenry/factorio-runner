@@ -1,0 +1,1 @@
+local v=game.surfaces.nauvis.find_entities_filtered{name="spidertron"}[1] local r={} for _,i in pairs(v.get_inventory(defines.inventory.spider_trunk).get_contents()) do r[#r+1]=i.name.."="..i.count end rcon.print(math.floor(v.position.x)..","..math.floor(v.position.y).." t"..game.tick.." "..table.concat(r," "))

@@ -1,0 +1,12 @@
+fkp 3 grid1
+w 0 copper w/h w/a
+w 1 copper w/a w/b
+w 2 copper w/b w/c
+w 3 copper w/c w/d
+w 4 copper w/d w/n
+e w/h medium-electric-pole 47,42
+e w/a big-electric-pole 53,43
+e w/b big-electric-pole 73,30
+e w/c big-electric-pole 89,7
+e w/d big-electric-pole 106,-17
+e w/n medium-electric-pole 111,-15

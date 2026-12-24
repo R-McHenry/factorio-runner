@@ -1,0 +1,2 @@
+-- sets the recipe of the machine at X,Y
+local w=ARGS.words local e=game.surfaces.nauvis.find_entities_filtered{type="assembling-machine",position={tonumber(w[1]),tonumber(w[2])},radius=1}[1] local r=e.get_recipe() e.set_recipe(w[3]) local b=e.get_control_behavior() local c=b and (b.circuit_condition or b.logistic_condition) rcon.print((r and r.name or "-").." -> "..w[3].." gate "..serpent.line(b and {b.circuit_condition,b.logistic_condition}))

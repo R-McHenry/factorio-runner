@@ -1,0 +1,2 @@
+-- asks robots to bring NAME COUNT into the fuel place of every boiler in reach of X,Y (as a player's ghost request)
+local s=game.surfaces.nauvis local n=0 local w=ARGS.words for _,b in pairs(s.find_entities_filtered{name="boiler",position={tonumber(w[3]),tonumber(w[4])},radius=tonumber(w[5])}) do s.create_entity{name="item-request-proxy",position=b.position,force="player",target=b,modules={{id={name=w[1]},items={in_inventory={{inventory=defines.inventory.fuel,stack=0,count=tonumber(w[2])}}}}}} n=n+1 end rcon.print(n.." asked")

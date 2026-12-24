@@ -1,0 +1,10 @@
+fkp 3 grid3
+w 0 copper w/base w/sw.left
+w 1 copper w/sw.right w/n
+w 2 red w/n w/latch.in
+w 3 green w/latch.out w/latch.in
+w 4 green w/latch.out w/sw
+e w/base big-electric-pole 97,-36
+e w/n medium-electric-pole 98,-33
+e w/latch decider-combinator 100,-33 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-A"},"comparator":">","constant":240},{"first_signal":{"type":"virtual","name":"signal-S"},"comparator":">","constant":0,"compare_type":"or"},{"first_signal":{"type":"virtual","name":"signal-A"},"comparator":">","constant":80,"compare_type":"and"}],"outputs":[{"signal":{"type":"virtual","name":"signal-S"},"copy_count_from_input":false}]}'
+e w/sw power-switch 96,-33 circuit_enabled=true circuit_condition='{"first_signal":{"type":"virtual","name":"signal-S"},"comparator":">","constant":0}'
