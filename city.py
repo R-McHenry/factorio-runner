@@ -11,7 +11,7 @@ def field(ore):
             n, x, y = ln.split(); FIELD.setdefault(n, set()).add((int(x), int(y)))
     return FIELD[ore]
 def coalmine(i, j):
-    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82, tier=RED); fuel(b, 87, field('coal'), 'N', 14, 48); west_coal(b); return b
+    b = mine(i, j, 'coal', field('coal'), ss=(69, 77), y0=33, y1=82, tier=RED); fuel(b, 87, field('coal'), 'N', 14, 48); return b
 def west_coal(b, c=62, y0=33, y1=82, port=(56, 60, 63, 66)):
     """a second loading place, on the west side, with a shaft of its own (what the first gives was less than is burnt)"""
     F = field('coal'); w, inn = b.cells('W'); dx, dy = VEC[inn]; b.st.append(('W', 'L', ['coal'])); ys = []; ok = []
