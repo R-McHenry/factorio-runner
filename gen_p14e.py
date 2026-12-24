@@ -10,7 +10,7 @@ have = lambda i, n: f"have {i} >= {n}"
 P = ["# all on the ground first: power that does not run out, a field of accumulators, the goods of the outpost, and the parts of twenty rockets by the silo; the ship is built last,\n# because over Fulgora her guns eat 1,800 magazines an hour (p14d)\nfrom p14c",
  "decon -55,-102,-55,-102                            # the floor shop stops: 570 are enough, and it eats all the steel",
  "paste out/s26_silochest.fkp @0,0 ghosts\ncarry uranium-fuel-cell 8 in @-31,-115 --name passive-provider-chest",
- track("unit 4", "-23,-108", [("pipe", have("pipe", 60)), ("turret3", have("gun-turret", 25)), ("rchest", have("requester-chest", 25)), ("pchest", have("passive-provider-chest", 33)), ("stchest", have("storage-chest", 4)),
+ track("unit 4", "-23,-108", [("pipe", have("pipe", 60)), ("turret3", have("gun-turret", 25)), ("rchest", have("requester-chest", 25)), ("pchest", have("passive-provider-chest", 33)), ("stchest", have("storage-chest", 4)), ("pipe", have("pipe", 90)),
    ("!when done n_f", ""), ("crobot", have("construction-robot", 32)), ("am2", have("assembling-machine-2", 11))], last='  n_b: warn "turrets, chests, robots are in stock"'),
  track("unit 3", "-23,-113", [("!when have pipe >= 40", ""), ("!paste out/s24_solidfuel.fkp @0,0 ghosts", ""), ("boiler", have("boiler", 5)), ("!when have solid-fuel >= 20", ""),
    *[("!decon " + d, "") for d in ("-30,-110,-28,-108", "-26,-110,-24,-108", "-28,-110,-27,-110", "-29,-112,-29,-111", "-25,-112,-25,-111")], ("!at +20s", ""), ("!paste out/_s22_boilers.fkp @0,0 ghosts", ""),

@@ -25,6 +25,10 @@ carry uranium-fuel-cell 8 in @-31,-115 --name passive-provider-chest
   at +1m
   paste out/_m_stchest.fkp @0,0 ghosts
   when have storage-chest >= 4
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_pipe.fkp @0,0 ghosts
+  when have pipe >= 90
   when done n_f
   decon -23,-108,-23,-108
   at +1m
