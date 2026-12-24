@@ -13,8 +13,8 @@ b = Lay("t_bench"); x, y = T; b.ins(x + 1, y, "E"); b.add("assembling-machine-1"
 l = Lay("labs1"); l.ins(x - 1, y, "W"); l.add("lab", x - 3, y); l.ins(x, y + 1, "S"); l.add("lab", x, y + 3); done(l)
 l = Lay("labs2"); l.ins(x + 1, y, "E"); l.add("lab", x + 3, y); l.ins(x, y - 1, "N"); l.add("lab", x, y - 3); done(l)
 s = Lay("smelt0"); x, y = SM; s.add("requester-chest", x, y, request_filters=req(coal=20, iron_ore=100, copper_ore=30)); s.pole(x + 1, y + 1)
-for sd, (hx, hy), (fx, fy), (ox, oy, od), (cx, cy), ore in (("E", (1, 0), (3, 0), (4, 0, "E"), (5, 0), "iron-ore"), ("S", (0, 1), (1, 3), (0, 4, "S"), (0, 5), "iron-ore"), ("W", (-1, 0), (-2, 0), (-2, 1, "S"), (-2, 2), "iron-ore"), ("N", (0, -1), (1, -2), (2, -2, "E"), (3, -2), "copper-ore")):
-    s.ins(x + hx, y + hy, sd, **filt(ore, "coal")); s.add("stone-furnace", x + fx, y + fy); s.ins(x + ox, y + oy, od); s.add("passive-provider-chest" if sd == "E" else "storage-chest", x + cx, y + cy)
+for sd, (hx, hy), (fx, fy), (ox, oy, od), c, ore in (("E", (1, 0), (3, 0), (3, 1, "S"), (3, 2), "iron-ore"), ("S", (0, 1), (1, 3), (2, 2, "E"), None, "iron-ore"), ("W", (-1, 0), (-2, 0), (-2, 1, "S"), (-2, 2), "iron-ore"), ("N", (0, -1), (1, -2), (2, -2, "E"), (3, -2), "copper-ore")):
+    s.ins(x + hx, y + hy, sd, **filt(ore, "coal")); s.add("stone-furnace", x + fx, y + fy); s.ins(x + ox, y + oy, od); c and s.add("storage-chest", x + c[0], y + c[1])
 s.link(near=["kit", "op_frame"]); done(s)
 p = Lay("ports1"); p.add("roboport", -40, 56); p.pole(-38, 53); p.add("roboport", 40, 38); p.pole(37, 38)
 p.link(near=["plant", "op_frame", "smelt0"]); done(p)
@@ -22,12 +22,12 @@ for i, (cx, cy, ore) in enumerate(((-13, 68, "iron-ore"), (-21, 68, "iron-ore"),
     q = Lay(f"pit{i}"); pit(q, cx, cy, ore); q.cover(near=["ports1"] + [f"pit{k}" for k in range(i)]); q.link(near=["ports1"] + [f"pit{k}" for k in range(i)]); done(q)
 c = Lay("coal0"); coalpair(c, 44, 46); c.cover(near=["ports1"]); c.link(near=["ports1"]); done(c)
 g = Lay("guns0")
-for x, y in ((-32, 78), (-29, 78), (-26, 78), (-35, 78), (-35, 75), (-38, 75), (-38, 72), (-23, 78)): g.add("gun-turret", x, y, **AMMO(10))
+for x, y in ((-38, 72), (-40, 72), (-38, 70), (-40, 70), (-38, 68), (-40, 68), (-38, 74), (-40, 74)): g.add("gun-turret", x, y, **AMMO(10))
 g.save()
 # --- drills into chests: the belt mine of later, with a chest where its belt will run (y 74); robots carry the ore to the smelting hubs
 s = Lay("smelt1"); x, y = 28, 25; s.add("requester-chest", x, y, request_filters=req(coal=20, iron_ore=100)); s.pole(x + 1, y + 1)
-for sd, (hx, hy), (fx, fy), (ox, oy, od), (cx, cy) in (("E", (1, 0), (3, 0), (4, 0, "E"), (5, 0)), ("S", (0, 1), (1, 3), (0, 4, "S"), (0, 5)), ("W", (-1, 0), (-2, 0), (-2, 1, "S"), (-2, 2)), ("N", (0, -1), (1, -2), (2, -2, "E"), (3, -2))):
-    s.ins(x + hx, y + hy, sd); s.add("stone-furnace", x + fx, y + fy); s.ins(x + ox, y + oy, od); s.add("passive-provider-chest" if sd == "E" else "storage-chest", x + cx, y + cy)
+for sd, (hx, hy), (fx, fy), (ox, oy, od), c in (("E", (1, 0), (3, 0), (3, 1, "S"), (3, 2)), ("S", (0, 1), (1, 3), (2, 2, "E"), None), ("W", (-1, 0), (-2, 0), (-2, 1, "S"), (-2, 2)), ("N", (0, -1), (1, -2), (2, -2, "E"), (3, -2))):
+    s.ins(x + hx, y + hy, sd); s.add("stone-furnace", x + fx, y + fy); s.ins(x + ox, y + oy, od); c and s.add("storage-chest", x + c[0], y + c[1])
 s.link(near=["kit", "smelt0", "op_frame"]); done(s)
 fr = Lay("mine_poles")
 for px in (-9, -16, -23, -30): fr.pole(px, 73)
@@ -44,5 +44,9 @@ def hub(name, at, asks, near, **sides):
     l.link(near=near); return done(l)
 H2, H3 = (31, 4), (40, 4)
 pn = Lay("port_ne"); pn.add("roboport", 38, -12); pn.pole(36, -9); pn.link(near=["op_frame", "kit"]); done(pn)
-hub("h2", H2, dict(iron_plate=80, iron_gear_wheel=60, copper_plate=40, electronic_circuit=20), ["op_frame", "kit"], E=("gun-turret", 20), S=("firearm-magazine", 100), W=("assembling-machine-1", 4), N=("electric-mining-drill", 4))
-hub("h3", H3, dict(iron_plate=80, iron_gear_wheel=40, electronic_circuit=30, inserter=10, transport_belt=20), ["h2"], E=("transport-belt", 200), S=("inserter", 50), W=("long-handed-inserter", 40), N=("underground-belt", 20))
+ASK2 = dict(iron_plate=80, iron_gear_wheel=60, copper_plate=40, electronic_circuit=20)
+hub("h2a", H2, ASK2, ["op_frame", "kit"], W=("assembling-machine-1", 2))
+for n, s, r, k in (("h2b", "N", "electric-mining-drill", 8), ("h2c", "E", "gun-turret", 2), ("h2d", "S", "firearm-magazine", 60)): side(n, H2, s, r, k)
+ASK3 = dict(iron_plate=80, iron_gear_wheel=40, electronic_circuit=30, inserter=10, stone=40)
+hub("h3a", H3, ASK3, ["h2a"], N=("stone-furnace", 24))
+side("h3b", H3, "S", "inserter", 26, chest="active-provider-chest"); side("h3c", H3, "W", "long-handed-inserter", 24); side("h3d", H3, "E", "transport-belt", 100)

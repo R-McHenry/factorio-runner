@@ -1,0 +1,5 @@
+fkp 3 h2d
+e a0 inserter 31,5
+e a1 assembling-machine-1 31,7 recipe=firearm-magazine
+e a2 inserter 29,7 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e a3 passive-provider-chest 28,7

@@ -1,0 +1,5 @@
+fkp 3 h2b
+e a0 inserter 31,3 S
+e a1 assembling-machine-1 31,1 recipe=electric-mining-drill
+e a2 inserter 33,2 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e a3 passive-provider-chest 34,2

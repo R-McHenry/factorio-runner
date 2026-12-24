@@ -53,16 +53,38 @@ paste out/op_frame.fkp @0,0 ghosts
   at +4s
   paste out/handW.fkp @0,0 ghosts
   when made assembling-machine-1 >= 3
-  paste out/h1_circ.fkp @0,0 ghosts
-  paste out/h2.fkp @0,0 ghosts
-  game --file lua/poles.lua
-  when made assembling-machine-1 >= 6
   request @22,4 requester-chest copper-plate=60 iron-plate=60 iron-gear-wheel=30 copper-cable=60
   recipe @19,4 assembling-machine-1 copper-cable
   decon 21,4,21,4
   at +4s
   paste out/handW.fkp @0,0 ghosts
+  decon 22,3,22,3                        # it stood before an empty place and took a gear
+  at +4s
+  paste out/h1_circ.fkp @0,0 ghosts
+  at +15s
+  paste out/h2a.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  when made assembling-machine-1 >= 4
+  paste out/h2b.fkp @0,0 ghosts
+  at +20s
+  paste out/h2d.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 6
+  decon 30,13,32,13                      # the bench's chest and hand
+  paste out/h3a.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  at +20s
+  paste out/h3b.fkp @0,0 ghosts
+  at +20s
+  paste out/h2c.fkp @0,0 ghosts
   save machines
+  when have stone-furnace >= 21 and have electric-mining-drill >= 4 and have inserter >= 24
+  paste out/coal_line.fkp @0,0 ghosts
+  paste out/fe1.fkp @0,0 ghosts
+  paste out/fe1_drills.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save belts
+  at +4m
+  save belts4
 ]
 [ when made electronic-circuit >= 63
   request @26,13 requester-chest automation-science-pack=10      # its chest is full of the labs' parts: no second load
@@ -82,4 +104,4 @@ paste out/op_frame.fkp @0,0 ghosts
   recipe @25,4 assembling-machine-1 iron-gear-wheel
 ]
 on refill repeat 30s when made gun-turret >= 5 do game --file lua/refill.lua min=5 to=10
-end 24m
+end 36m
