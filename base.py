@@ -586,3 +586,11 @@ def pad():
     w.begin('pad'); w.put('cargo-landing-pad',*PADAT)
 S30=[lambda:(pad(),w.poles(SP))]
 PRE.append(S30)
+def batteries2():
+    """four more battery machines on the same acid: lasers eat twelve each"""
+    w.begin('batteries2'); w.strict=True
+    for x in (216,221,226,231):
+        w.put('chemical-plant',x,27,N,recipe='battery'); w.fport(x,26,'acid'); w.fport(x+2,26,'nq'+str(x)); w.ins(x+1,30,S); w.put('passive-provider-chest',x+1,31,bar=11); WETP.setdefault('battery',[]).append((x,27))
+    w.pipe([(215,24),(216,26),(221,26),(226,26),(231,26)],'acid'); w.strict=False
+S31=[lambda:(batteries2(),w.poles(SP))]
+PRE.append(S31)

@@ -4,7 +4,7 @@ def group(g,x,y,k,start=None,skip=()):
     """k groups on free ground nearest x,y, each within wire of the last; returns [(pole, [turret centres])], bare poles have no turrets"""
     R=34; a=g.js(f"local t={{}} for i={int(x)-R},{int(x)+R} do local o='' for j={int(y)-R},{int(y)+R} do local ok=s.can_place_entity{{name='small-electric-pole',position={{i+0.5,j+0.5}},force=f,build_check_type=defines.build_check_type.manual}} o=o..(ok and '1' or '0') end t[#t+1]=o end rcon.print(helpers.table_to_json(t))")
     F={(int(x)-R+i,int(y)-R+j) for i,o in enumerate(a) for j,c in enumerate(o) if c=='1'}-set(skip)
-    P=[tuple(map(float,l.split())) for l in g.lua(f"for _,e in pairs(s.find_entities_filtered{{type='electric-pole',force=f,area={{{{{x-R},{y-R}}},{{{x+R},{y+R}}}}}}}) do rcon.print(e.position.x-0.5 ..' '..e.position.y-0.5) end").split('\n') if l.strip()]
+    P=[tuple(map(float,l.split())) for l in g.lua(f"local hub=s.find_entity('roboport',{{8,8}}) for _,e in pairs(s.find_entities_filtered{{type='electric-pole',force=f,area={{{{{x-R},{y-R}}},{{{x+R},{y+R}}}}}}}) do if e.electric_network_id==hub.electric_network_id and e.get_wire_connector(defines.wire_connector_id.pole_copper,true).connection_count<5 then rcon.print(e.position.x-0.5 ..' '..e.position.y-0.5) end end").split('\n') if l.strip()]
     if start: P=[start]
     def mod(c): return [(c[0]+i,c[1]+j) for i in range(-2,3) for j in range(-2,3) if i and j]
     far=lambda p,q:((p[0]-q[0])**2+(p[1]-q[1])**2)**.5
@@ -26,7 +26,8 @@ def order(g,L):
             g.run(5); n=int(g.lua(f"local n=0 for _,p in pairs{P} do if not s.find_entity('small-electric-pole',p) then n=n+1 end end rcon.print(n)"))
             if not n: break
         if not n: break
-    if n: g.say('  wire broken at',n,'poles')
+    d=g.lua(f"local hub=s.find_entity('roboport',{{8,8}}).electric_network_id local n=0 for _,p in pairs{P} do local e=s.find_entity('small-electric-pole',p) if e and e.electric_network_id~=hub then n=n+1 end end rcon.print(n)")
+    if n or d!='0': g.say('  wire broken: missing',n,'dark',d)
     _order(g,L)
 def _order(g,L):
     for p,t in L:
@@ -43,7 +44,7 @@ def sweep(g,B,foes,store,idle=None,k=3,turns=20,reach=20,skip=(),keep=2,make=Non
     for turn in range(turns):
         F=foes(g,B)
         if not F: g.say('swept',B); return True
-        P=[tuple(map(float,l.split())) for l in g.lua(f"for _,e in pairs(s.find_entities_filtered{{type='electric-pole',force=f,area={{{{{B[0]-60},{B[1]-60}}},{{{B[2]+60},{B[3]+60}}}}}}}) do rcon.print(e.position.x..' '..e.position.y) end").split('\n') if l.strip()]
+        P=[tuple(map(float,l.split())) for l in g.lua(f"local hub=s.find_entity('roboport',{{8,8}}) for _,e in pairs(s.find_entities_filtered{{type='electric-pole',force=f,area={{{{{B[0]-60},{B[1]-60}}},{{{B[2]+60},{B[3]+60}}}}}}}) do if e.electric_network_id==hub.electric_network_id and e.get_wire_connector(defines.wire_connector_id.pole_copper,true).connection_count<5 then rcon.print(e.position.x..' '..e.position.y) end end").split('\n') if l.strip()]
         d,n,fx,fy,px,py=min((((x-a)**2+(y-b)**2)**.5,n,x,y,a,b) for n,x,y in F for a,b in P)
         r=max(12,reach-3*bad); m=min(1,r/max(d,1)); x,y=fx+(px-fx)*m,fy+(py-fy)*m
         while len(past)>keep or (past and store().get('laser-turret',0)<4*k):
