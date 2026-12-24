@@ -33,19 +33,29 @@ def coppermore(w):
     smelter(w, st, "copper-plate", "copper-ore", at, "N", "S", {0: [(st, 13, 22)]}, N, 250)
     with w.stage(st):
         w.belt([(-32, 16), (-32, 15)]); w.belt([(-27, -3), (-27, 15)])
+    mine(w, "copper-ore", N, lambda u, v: (-36 - u, 29 + v), [(st, (0, 1, 2))], 160, "E", skip=((0, 2, -1), (0, 5, -1)))
     with w.stage(st):
-        # ore: the second line joins the first at the smelter's foot
-        w.belt([(-36, 29), (-34, 29)]) if False else None
+        w.belt([(-35, 29), (-35, 35)])                                    # the second line joins the first at the smelter's foot
+
+def coppertrunk(w):
+    """Half the copper goes east along y 21, past the kit, to the circuit works."""
+    with w.stage("cutrunk"):
+        e = w.at.pop((-23, 16)); del w.ents[e.key]                        # the splitter stands where a trunk tile stood
+        w.put("splitter", -23, 16, "E")
+        w.belt([(-22, 15), (-20, 15), (-20, 21), (38, 21)]); w.ug(39, 21, "E", 2)
 
 def circuits(w, n=6):
     N, st = "circ", "circuits"
     X, Y = 46, 4
+    w.r1.gate(35, 30, "W", "electronic-circuit", 120, st)
     with w.stage(st):
         # copper: a branch of the trunk, along y 21, under the iron's way, north to the cable row
-        w.belt([(41, 21), (42, 21), (42, 4), (X + 3 * n - 1, 4)])
-        w.belt([(40, 14), (41, 14)]) if False else None
+        w.belt([(42, 21), (42, 4), (X + 3 * n - 1, 4)])
         w.ug(41, 14, "E", 2); w.belt([(44, 14), (X + 3 * n - 1, 14)])
         o = w.belt([(X + 3 * n - 1, 15), (46, 15)]); read_belt(o[2]); w.hang(o[2], "red", N); w.put("splitter", 45, 15, "W")
+        w.put("transport-belt", 44, 15, "W"); w.ug(43, 15, "W", 4); w.belt([(38, 15), (38, 19)]); w.ug(38, 20, "S", 2); w.belt([(38, 23), (38, 30), (36, 30)])
+        w.pole(X + 3 * n, 9, N); w.pole(X + 3 * n, 13, N)
+        for x, y in ((37, 8), (44, 8)): w.pole(x, y, "main")
         for k in range(n):
             x = X + 1 + 3 * k; c = dict(on=("electronic-circuit", "<", 90), wire="red:" + N)
             w.put("fast-inserter", x, Y + 1, "N"); w.put("assembling-machine-1", x, Y + 3, recipe="copper-cable", **c)
@@ -54,6 +64,15 @@ def circuits(w, n=6):
             if k % 2 == 0:
                 for y in (Y + 1, Y + 5, Y + 9): w.pole(x + (1 if y != Y + 5 else -1), y, N) if y != Y + 9 else w.pole(x, y, N)
 
+def recap(w):
+    """The copper feed is twice as long now: its coal and ore gates with it."""
+    es = w.gates("copper", "coal") + w.gates("copper", "copper-ore")
+    for e in es: e.attrs["circuit_condition"] = dict(e.attrs["circuit_condition"], constant=165)
+    w.retune("copper_caps", es)
+
+def east():
+    w = all_(); eastports(w); coalmine(w); ironeast(w); coppermore(w); coppertrunk(w); circuits(w); return w
+
 if __name__ == "__main__":
-    w = all_(); eastports(w); coalmine(w); ironeast(w); coppermore(w); circuits(w); w.write()
-    for s in ("east0", "coal2", "iron4", "copper3", "circuits"): print(s, w.bill(s))
+    w = east(); w.write(); recap(w)
+    for s in ("east0", "coal2", "iron4", "copper3", "cutrunk", "circuits"): print(s, w.bill(s))

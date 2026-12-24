@@ -1,0 +1,21 @@
+# East: coal on a belt, a second iron smelter, more copper, the circuit works.
+from steel
+decon 9,24,9,24
+on keep repeat 1m when alert no-research do research electric-energy-distribution-1 fluid-handling advanced-material-processing oil-gathering stone-wall military-2 logistics-2 stronger-explosives-1 physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2
+[ at +20s
+  paste out/feed1.fkp @0,0 ghosts
+  paste out/ring_e.fkp @0,0 ghosts
+  paste out/mall_c.fkp @0,0 ghosts
+  z: paste out/east0.fkp @0,0 ghosts
+  c: paste out/coal2.fkp @0,0 ghosts
+  when built c
+  paste out/copper3.fkp @0,0 ghosts
+  i: paste out/iron4.fkp @0,0 ghosts
+  when have fast-inserter >= 18
+  paste out/copper_caps.fkp @0,0 ghosts
+  t: paste out/cutrunk.fkp @0,0 ghosts
+  e: paste out/circuits.fkp @0,0 ghosts
+  when built e
+  save east
+]
+end +90m

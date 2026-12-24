@@ -155,6 +155,13 @@ class World:
                 try: read_layout(f)
                 except Exception as x: print("  BAD", st, str(x)[:300])
         s.audit()
+    def retune(s, name, ents):
+        """The same machines with new settings: a file of their own, no wires (a paste over what stands changes the settings and leaves the wires)."""
+        L = ["fkp 3 " + name]
+        for e in ents: L.append(f"e {e.key} {e.name} {e.x},{e.y}" + (f" {e.d}" if e.d != "N" or "belt" in e.name else "") + " " + " ".join(f"{p}={q(v)}" for p, v in e.attrs.items()))
+        open(os.path.join(OUT, name + ".fkp"), "w").write("\n".join(L) + "\n")
+    def gates(s, net, item):
+        return [e for e in s.ents.values() if any(t[0] is e and t[2] == net for t in s.todo) and e.attrs.get("circuit_condition", {}).get("first_signal", {}).get("name") == item]
     def audit(s):
         bad = [e for e in s.ents.values() if e.name in GATED and not e.attrs.get("circuit_enabled") and not e.attrs.get("connect_to_logistic_network")]
         n = sum(e.name in GATED for e in s.ents.values()); print(f"audit: {n - len(bad)} of {n} machines gated" + (f"; NOT: {[(e.name, e.x, e.y) for e in bad][:8]}" if bad else ""))
