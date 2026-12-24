@@ -65,7 +65,7 @@ def bill_new(step, start):
     a, b = ({l.item: l.count for l in bill_of(read_layout(P(f"out/{n}.fkp"))).lines} for n in (start, step))
     return {k: v - a.get(k, 0) for k, v in b.items() if v > a.get(k, 0)}
 
-def main(step, day, groups=(), research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, surface=("water",), start=None):
+def main(step, day, groups=(), research="none", tier="transport-belt", hands=("inserter", "long-handed-inserter"), pole="medium-electric-pole", fresh=False, src="noodle.fk", state="noodle.fkp", stands="kit.json", extra=(), work=None, relay=(), surface=("water",), start=None):
     t0 = time.time()
     if start: import shutil; shutil.copy(P(state + ".try") if "--keep" in sys.argv else P(f"out/{start}.fkp"), P(state))      # --keep: go on from what the last try laid
     force(research=research); write(day)
@@ -75,6 +75,7 @@ def main(step, day, groups=(), research="none", tier="transport-belt", hands=("i
     stand = read_reading(P(stands))
     prior = None if fresh or not os.path.exists(P(state)) else P(state)
     base = standing_layout(d, prior) if prior else standing_layout(d)
+    if relay: base = base.with_entities(remove=[k for k, e in base.entities.items() if dict(e.attrs).get("net") in relay])      # strands taken up to be laid again
     mine = cells(base)
     # poles are no part of the design, so standing_layout leaves them out: they are carried by hand, or every day would move them all
     old = read_layout(P(f'out/{start}.fkp') if start else prior) if prior else None

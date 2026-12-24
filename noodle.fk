@@ -136,12 +136,12 @@ brick0 = Chest<entity=storage-chest> @(43, -13)
 gear3 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(-31, 0)
 gear4 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(34, -9)
 stick = Assembler<entity=assembling-machine-1, recipe=iron-stick> @(-31, 7)
-kc = Knot<n=pipe, nn=100, e=pipe-to-ground, ne=40, s=medium-electric-pole, ns=60, w=long-handed-inserter, nw=50, chest=storage-chest> @(-24, 3)
+kc = Knot<n=pipe, nn=250, e=pipe-to-ground, ne=100, s=medium-electric-pole, ns=60, w=long-handed-inserter, nw=50, chest=storage-chest> @(-24, 3)
 kc_n = Assembler<entity=assembling-machine-1, recipe=pipe> @(-24, 0)
 kc_e = Assembler<entity=assembling-machine-1, recipe=pipe-to-ground> @(-21, 3)
 kc_s = Assembler<entity=assembling-machine-1, recipe=medium-electric-pole> @(-24, 6)
 kc_w = Assembler<entity=assembling-machine-1, recipe=long-handed-inserter> @(-27, 3)
-kd = Knot<n=gun-turret, nn=20, e=firearm-magazine, ne=200, s=assembling-machine-2, ns=40, w=chemical-plant, nw=6, chest=storage-chest> @(-26, -10)
+kd = Knot<n=gun-turret, nn=40, e=firearm-magazine, ne=600, s=assembling-machine-2, ns=40, w=chemical-plant, nw=10, chest=storage-chest> @(-26, -10)
 kd_n = Assembler<entity=assembling-machine-1, recipe=gun-turret> @(-26, -13)
 kd_e = Assembler<entity=assembling-machine-1, recipe=firearm-magazine> @(-23, -10)
 kd_s = Assembler<entity=assembling-machine-1, recipe=assembling-machine-2> @(-26, -7)
@@ -323,7 +323,7 @@ net gear6: geng1.take -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
 net pipe6: peng1.take -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
 net steel6: stq.take rate=1/s -> eng1.feed, eng2.feed, eng3.feed, eng4.feed, eng5.feed
 net engines: eng1.take, eng2.take, eng3.take, eng4.take, eng5.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, ee1.feed, ee2.feed
-net sulfur: sulf.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, acid.feed
+net sulfur: sulf.take -> blue1.feed, blue2.feed, blue3.feed, blue4.feed, blue5.feed, blue6.feed, acid.feed rate=0.3/s
 net blue: blue1.take, blue2.take, blue3.take, blue4.take, blue5.take, blue6.take -> labs[0].i4
 net red2: labs[-1].o1 -> labs2[0].i1
 net green2: labs[-1].o2 -> labs2[0].i2

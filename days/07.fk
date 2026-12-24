@@ -54,7 +54,7 @@ more light: rf1.out2, rf2.out2, rf3.out2, hc.out1 -> lc.in2, tank_l.fill
 more gas: lc.out1 -> tank_g.fill
 more lube: lub.out1 -> ee1.fin, ee2.fin
 more acid: acid.out1 -> pu1.fin, pu2.fin
-more sulfur: -> acid.feed
+more sulfur: -> acid.feed rate=0.3/s
 more feplate7: -> acid.feed
 more engines: -> ee1.feed, ee2.feed
 more circuit7: -> ee1.feed, ee2.feed, pu1.feed, pu2.feed
