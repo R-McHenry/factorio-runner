@@ -1,0 +1,115 @@
+# The try before (stand to its end, bots, bots2) lost the western mine and at 11h the home grid. So from stand's save `manned` (8h45):
+# laser turrets first, with asking chests the mall can spare, before the west is mined and before logistic-system.
+from manned
+[ decon 99,2,99,2
+  decon 111,2,111,2
+  decon 123,2,123,2
+  decon 162,125,162,125
+  hs: paste ../layouts/homesteel.fkp @0,0 ghosts
+  at +20s
+  ar: paste ../layouts/arms.fkp @0,0 ghosts
+  when have military-science-pack >= 168
+  carry military-science-pack 6 in @115,70 --name lab
+  carry military-science-pack 6 in @115,76 --name lab
+  carry military-science-pack 6 in @118,70 --name lab
+  carry military-science-pack 6 in @118,76 --name lab
+  carry military-science-pack 6 in @121,70 --name lab
+  carry military-science-pack 6 in @121,76 --name lab
+  carry military-science-pack 6 in @124,70 --name lab
+  carry military-science-pack 6 in @124,76 --name lab
+  carry military-science-pack 6 in @127,70 --name lab
+  carry military-science-pack 6 in @127,76 --name lab
+  carry military-science-pack 6 in @130,70 --name lab
+  carry military-science-pack 6 in @130,76 --name lab
+  carry military-science-pack 6 in @133,70 --name lab
+  carry military-science-pack 6 in @133,76 --name lab
+  carry military-science-pack 6 in @136,70 --name lab
+  carry military-science-pack 6 in @136,76 --name lab
+  carry military-science-pack 6 in @139,70 --name lab
+  carry military-science-pack 6 in @139,76 --name lab
+  carry military-science-pack 6 in @142,70 --name lab
+  carry military-science-pack 6 in @142,76 --name lab
+  carry military-science-pack 6 in @145,70 --name lab
+  carry military-science-pack 6 in @145,76 --name lab
+  carry military-science-pack 6 in @148,70 --name lab
+  carry military-science-pack 6 in @148,76 --name lab
+  carry military-science-pack 6 in @151,70 --name lab
+  carry military-science-pack 6 in @151,76 --name lab
+  carry military-science-pack 6 in @154,70 --name lab
+  carry military-science-pack 6 in @154,76 --name lab
+  save armed
+  when research laser-turret and have laser-turret >= 12
+  z1: paste ../layouts/lasers1.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 284,-73:288,-70 238,-67:234,-60 260,-70:264,-62 308,-55:299,-55 211,-65:218,-60 306,-70:297,-70 305,-42:299,-48 184,-39:180,-31
+  when built z1
+  zw: paste ../layouts/lasersw.fkp @0,0 ghosts
+  game --file ../lua/hook.lua -384,214:-393,214 -415,203:-407,200 -415,218:-407,221 -398,192:-400,200 -389,229:-393,221
+  z2: paste ../layouts/lasers2.fkp @0,0 ghosts
+  game --file ../lua/hook.lua 272,113:264,112 -20,-34:-14,-28 79,-20:71,-17 272,64:264,61 112,-19:112,-10 39,-35:33,-29 14,-34:21,-29 149,-16:153,-8 314,-29:310,-37
+  save lasers1
+  game --file ../lua/spent.lua
+  when built zw
+  cw: paste ../layouts/copperw.fkp @0,0 ghosts
+  game --file ../lua/hook.lua -381,188:-376,181
+  when built cw
+  save west
+  stop
+]
+on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
+on keep repeat 2m when time >= 1m do game --file ../lua/research.lua construction-robotics physical-projectile-damage*2 weapon-shooting-speed*2 worker-robots-speed*2 repair-pack laser laser-turret logistic-system worker-robots-storage-1 production-science-pack rocket-silo research-speed*4 mining-productivity*2 stronger-explosives-1 inserter-capacity-bonus*3 worker-robots-speed*4 worker-robots-storage-2 advanced-material-processing-2 automation-3 effect-transmission uranium-processing nuclear-power flammables radar space-science-pack mining-productivity-3
+on g0 repeat 12m when time >= 8h33m do carry firearm-magazine 8 in @-20,-40 --name gun-turret
+on g1 repeat 13m when time >= 8h34m do carry firearm-magazine 8 in @-17,-40 --name gun-turret
+on g2 repeat 14m when time >= 8h35m do carry firearm-magazine 8 in @8,-45 --name gun-turret
+on g3 repeat 15m when time >= 8h36m do carry firearm-magazine 8 in @11,-45 --name gun-turret
+on g4 repeat 16m when time >= 8h37m do carry firearm-magazine 8 in @44,-45 --name gun-turret
+on g5 repeat 12m when time >= 8h38m do carry firearm-magazine 8 in @47,-45 --name gun-turret
+on g6 repeat 13m when time >= 8h39m do carry firearm-magazine 8 in @44,-48 --name gun-turret
+on g7 repeat 14m when time >= 8h40m do carry firearm-magazine 8 in @110,-33 --name gun-turret
+on g8 repeat 15m when time >= 8h41m do carry firearm-magazine 8 in @113,-33 --name gun-turret
+on g9 repeat 16m when time >= 8h42m do carry firearm-magazine 8 in @150,-33 --name gun-turret
+on g10 repeat 12m when time >= 8h43m do carry firearm-magazine 8 in @153,-33 --name gun-turret
+on g11 repeat 13m when time >= 8h44m do carry firearm-magazine 8 in @186,-60 --name gun-turret
+on g12 repeat 14m when time >= 8h45m do carry firearm-magazine 8 in @189,-60 --name gun-turret
+on g13 repeat 15m when time >= 8h46m do carry firearm-magazine 8 in @186,-63 --name gun-turret
+on g14 repeat 16m when time >= 8h33m do carry firearm-magazine 8 in @189,-63 --name gun-turret
+on g15 repeat 12m when time >= 8h34m do carry firearm-magazine 8 in @212,-70 --name gun-turret
+on g16 repeat 13m when time >= 8h35m do carry firearm-magazine 8 in @215,-70 --name gun-turret
+on g17 repeat 14m when time >= 8h36m do carry firearm-magazine 8 in @212,-73 --name gun-turret
+on g18 repeat 15m when time >= 8h37m do carry firearm-magazine 8 in @215,-73 --name gun-turret
+on g19 repeat 16m when time >= 8h38m do carry firearm-magazine 8 in @240,-70 --name gun-turret
+on g20 repeat 12m when time >= 8h39m do carry firearm-magazine 8 in @243,-70 --name gun-turret
+on g21 repeat 13m when time >= 8h40m do carry firearm-magazine 8 in @240,-73 --name gun-turret
+on g22 repeat 14m when time >= 8h41m do carry firearm-magazine 8 in @243,-73 --name gun-turret
+on g23 repeat 15m when time >= 8h42m do carry firearm-magazine 8 in @262,-75 --name gun-turret
+on g24 repeat 16m when time >= 8h43m do carry firearm-magazine 8 in @265,-75 --name gun-turret
+on g25 repeat 12m when time >= 8h44m do carry firearm-magazine 8 in @262,-78 --name gun-turret
+on g26 repeat 13m when time >= 8h45m do carry firearm-magazine 8 in @265,-78 --name gun-turret
+on g27 repeat 14m when time >= 8h46m do carry firearm-magazine 8 in @282,-77 --name gun-turret
+on g28 repeat 15m when time >= 8h33m do carry firearm-magazine 8 in @285,-77 --name gun-turret
+on g29 repeat 16m when time >= 8h34m do carry firearm-magazine 8 in @288,-77 --name gun-turret
+on g30 repeat 12m when time >= 8h35m do carry firearm-magazine 8 in @291,-77 --name gun-turret
+on g31 repeat 13m when time >= 8h36m do carry firearm-magazine 8 in @282,-80 --name gun-turret
+on g32 repeat 14m when time >= 8h37m do carry firearm-magazine 8 in @285,-80 --name gun-turret
+on g33 repeat 15m when time >= 8h38m do carry firearm-magazine 8 in @302,-77 --name gun-turret
+on g34 repeat 16m when time >= 8h39m do carry firearm-magazine 8 in @305,-77 --name gun-turret
+on g35 repeat 12m when time >= 8h40m do carry firearm-magazine 8 in @308,-77 --name gun-turret
+on g36 repeat 13m when time >= 8h41m do carry firearm-magazine 8 in @311,-77 --name gun-turret
+on g37 repeat 14m when time >= 8h42m do carry firearm-magazine 8 in @302,-80 --name gun-turret
+on g38 repeat 15m when time >= 8h43m do carry firearm-magazine 8 in @305,-80 --name gun-turret
+on g39 repeat 16m when time >= 8h44m do carry firearm-magazine 8 in @308,-80 --name gun-turret
+on g40 repeat 12m when time >= 8h45m do carry firearm-magazine 8 in @311,-80 --name gun-turret
+on g41 repeat 13m when time >= 8h46m do carry firearm-magazine 8 in @315,-62 --name gun-turret
+on g42 repeat 14m when time >= 8h33m do carry firearm-magazine 8 in @318,-62 --name gun-turret
+on g43 repeat 15m when time >= 8h34m do carry firearm-magazine 8 in @321,-62 --name gun-turret
+on g44 repeat 16m when time >= 8h35m do carry firearm-magazine 8 in @324,-62 --name gun-turret
+on g45 repeat 12m when time >= 8h36m do carry firearm-magazine 8 in @315,-65 --name gun-turret
+on g46 repeat 13m when time >= 8h37m do carry firearm-magazine 8 in @318,-65 --name gun-turret
+on g47 repeat 14m when time >= 8h38m do carry firearm-magazine 8 in @321,-65 --name gun-turret
+on g48 repeat 15m when time >= 8h39m do carry firearm-magazine 8 in @324,-65 --name gun-turret
+on g49 repeat 16m when time >= 8h40m do carry firearm-magazine 8 in @315,-44 --name gun-turret
+on g50 repeat 12m when time >= 8h41m do carry firearm-magazine 8 in @318,-44 --name gun-turret
+on g51 repeat 13m when time >= 8h42m do carry firearm-magazine 8 in @321,-44 --name gun-turret
+on g52 repeat 14m when time >= 8h43m do carry firearm-magazine 8 in @324,-44 --name gun-turret
+on g53 repeat 15m when time >= 8h44m do carry firearm-magazine 8 in @315,-47 --name gun-turret
+on g54 repeat 16m when time >= 8h45m do carry firearm-magazine 8 in @318,-47 --name gun-turret
+end 5000m

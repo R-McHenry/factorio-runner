@@ -7,8 +7,8 @@ for y, item, n in ((0, "coal", 1500), (3, "stone", 1500)):
 cs.cover(MP); cs.write()
 bk2 = Layer(W, "brick1b"); bk2.put("inserter", 60, -7, "E", force=True, **below("stone-brick", 2500)); bk2.write()
 ar = W.layer("arms")
-A = [("stone-wall", 200, dict(stone_brick=20)), ("grenade", 200, dict(coal=40, iron_plate=20)), ("piercing-rounds-magazine", 100, dict(copper_plate=20, steel_plate=10, firearm_magazine=20)),
-     ("military-science-pack", 400, dict(piercing_rounds_magazine=4, grenade=4, stone_wall=8)), ("laser-turret", 50, dict(steel_plate=40, battery=24, electronic_circuit=40)), ("repair-pack", 100, dict(electronic_circuit=8, iron_gear_wheel=8))]
+A = [("stone-wall", 180, dict(stone_brick=20)), ("grenade", 90, dict(coal=40, iron_plate=20)), ("piercing-rounds-magazine", 100, dict(copper_plate=20, steel_plate=10, firearm_magazine=20)),
+     ("military-science-pack", 400, dict(piercing_rounds_magazine=4, grenade=4, stone_wall=8)), ("laser-turret", 100, dict(steel_plate=40, battery=24, electronic_circuit=40)), ("repair-pack", 100, dict(electronic_circuit=8, iron_gear_wheel=8))]
 a1 = W.layer("arms1")                    # the two that cannot wait for logistic-system: they take asking chests the mall no longer needs
 for k, (r, n, a) in enumerate(A): bench(a1 if r in ("piercing-rounds-magazine", "repair-pack") else ar, 143 + 4 * k, 122, r, n, a, bar=9)
 a1.cover(MP); a1.write(); ar.cover(MP); ar.write()

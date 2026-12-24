@@ -3,12 +3,12 @@ inst b literal origin 0,0 rot 0
 e b/1 assembling-machine-2 143,122 recipe=stone-wall
 e b/2 fast-inserter 142,124 S
 e b/3 requester-chest 142,125 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone-brick","quality":"normal","comparator":"=","count":20}]}]}'
-e b/4 fast-inserter 144,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-wall"},"comparator":"<","constant":200}'
+e b/4 fast-inserter 144,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-wall"},"comparator":"<","constant":180}'
 e b/5 passive-provider-chest 144,125 bar=9
 e b/6 assembling-machine-2 147,122 recipe=grenade
 e b/7 fast-inserter 146,124 S
 e b/8 requester-chest 146,125 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":40},{"index":2,"name":"iron-plate","quality":"normal","comparator":"=","count":20}]}]}'
-e b/9 fast-inserter 148,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"grenade"},"comparator":"<","constant":200}'
+e b/9 fast-inserter 148,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"grenade"},"comparator":"<","constant":90}'
 e b/10 passive-provider-chest 148,125 bar=9
 e b/11 assembling-machine-2 155,122 recipe=military-science-pack
 e b/12 fast-inserter 154,124 S
@@ -18,5 +18,5 @@ e b/15 passive-provider-chest 156,125 bar=9
 e b/16 assembling-machine-2 159,122 recipe=laser-turret
 e b/17 fast-inserter 158,124 S
 e b/18 requester-chest 158,125 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40},{"index":2,"name":"battery","quality":"normal","comparator":"=","count":24},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40}]}]}'
-e b/19 fast-inserter 160,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"laser-turret"},"comparator":"<","constant":50}'
+e b/19 fast-inserter 160,124 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"laser-turret"},"comparator":"<","constant":100}'
 e b/20 passive-provider-chest 160,125 bar=9

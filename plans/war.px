@@ -1,0 +1,30 @@
+# The try before (stand to its end, bots, bots2) lost the western mine and at 11h the home grid. So from stand's save `manned` (8h45):
+# laser turrets first, with asking chests the mall can spare, before the west is mined and before logistic-system.
+from manned
+[ decon 99,2,99,2
+  decon 111,2,111,2
+  decon 123,2,123,2
+  decon 162,125,162,125
+  put hs homesteel
+  at +20s
+  put ar arms
+  when have military-science-pack >= 168
+  include mil.inc
+  save armed
+  when research laser-turret and have laser-turret >= 12
+  put z1 lasers1
+  when built z1
+  put zw lasersw
+  put z2 lasers2
+  save lasers1
+  game --file ../lua/spent.lua
+  when built zw
+  put cw copperw
+  when built cw
+  save west
+  stop
+]
+on fix repeat 15m when time >= 8h40m do paste ../layouts/guard.fkp @0,0 ghosts
+include research.inc
+include refill.inc
+end 5000m

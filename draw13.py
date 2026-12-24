@@ -12,3 +12,6 @@ for k, (r, n, a) in enumerate([("solar-panel", 150, dict(copper_plate=30, steel_
 s2.cover(MP); s2.write()
 zw = W.layer("lasersw"); guns_at(zw, [(-416, 232, 5), (-416, 218, 4), (-416, 204, 5), (-404, 240, 4), (-386, 236, 4), (-382, 214, 4), (-396, 188, 4)]); zw.cover(MP); zw.write()
 open(H + "/plans/mil.inc", "w").write("".join(f"  carry military-science-pack 6 in @{LX + 3 * k},{y} --name lab\n" for k in range(NL) for y in (70, 76)))
+hs = W.layer("homesteel")               # the eastern steel to the head of the bus's steel row: the mall and the chest makers stood without
+del W.occ[(178, -18)]; hs.put("splitter", 178, -19, "W")
+hs.path([(177, -19), (175, -19), (175, -29), (47, -29), (47, 34), (80, 34)]); hs.write()

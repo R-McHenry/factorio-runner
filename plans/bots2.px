@@ -1,6 +1,7 @@
 # bots went on from a hand save at 10h15 (botsx). logistic-system: benches fed by robots, arms, concrete, the silo, sunlight
 from botsx
-[ when research logistic-system
+[ put hs homesteel
+  when research logistic-system
   put ck chests
   put cs coalshelf
   put bn benches
