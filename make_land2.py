@@ -7,7 +7,7 @@ if __name__ == "__main__":
     from make_isle2 import Draw as _D; pd = Draw("gp_"); two = {k: v for k, v in C.items() if k != "gun-turret"}; pd.put("p", "cargo-landing-pad", -60, -88, attrs=asks_attr({**{k: v for k, v in {**A, **B}.items() if k not in ("cargo-landing-pad", "gun-turret", "roboport") and k not in two}, **two, "ice": 80})); save(pd.layout(), "isle3_pad")
     plan = ["# Stage 17 (written by make_land2.py): Fulgora. The spider lands, then the pad's pod; the pad takes the rest from the raft.", "from guns_done",
      "on cast repeat 2m when stands lab >= 0 do game --file lua/caster.lua on=vulcanus x=131.5 y=23.5 a=copper-plate b=copper-cable ra=casting-copper rb=casting-copper-cable low=1500",
-     f"on legs repeat 1m when stands lab >= 0 do {legs}", "game --file lua/first_ground.lua planet=fulgora x=-50 y=-95 r=5",
+     f"on legs repeat 1m when stands lab >= 0 do {legs}", "game --file lua/first_ground.lua planet=fulgora x=-50 y=-95 r=5", "paste out/white_off.fkp @0,0 ghosts force on platform-1", "game --file spider.lua drop platform=raft x=60 y=-60 spiders=0 carbon=150      # room for iron ore: without it no oxidizer, and she hung there",
      "on drops repeat 1m when stands lab >= 0 do game --file lua/spider.lua drop platform=raft over=fulgora x=%d y=%d construction-robot=10" % (SX, SY),
      "on lands repeat 1m when stands lab >= 0 do game --file spider.lua deploy surface=fulgora x=%d y=%d radius=8 label=isle-spider" % (SX, SY),
      "[ when arrived isle-spider", P("trash unrequested=no unit=isle-spider") + "      # the last order at home rode along and it threw its robots out", P("requests clear unit=isle-spider"), "  at +2s", P("empty unit=isle-spider x=%d y=%d radius=8" % (SX, SY)), "  at +20s",
