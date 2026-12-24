@@ -59,6 +59,8 @@ for u in (-108, -109, -110):
     L.w.append(f"w 0 green {near} {h}"); near = h
 # for the landing on Fulgora: what the first recyclers and rods there are made of
 for u, it, n in ((-119, "iron-gear-wheel", 300), (-118, "processing-unit", 60), (-117, "steel-plate", 400), (-113, "stone-brick", 120), (-112, "concrete", 160), (-111, "copper-cable", 300)): W.tap(ws, u, it, n)
+# construction robots go from their chest into the port below by themselves
+L.put("inserter", -80, -15, "N", tag="white.toport", connect_to_logistic_network=True, logistic_condition=cond("construction-robot", ">", 100)); [L.put("transport-belt", -80, y, "S", tag="white.toport") for y in (-14, -13, -12)]; L.put("inserter", -80, -11, "N", tag="white.toport")
 # what the first relief chests had swallowed went to the robots' stock; three requester chests bring it back (above)
 L.put("roboport", -80, -8, tag="white.port4"); L.line((-79, -19), (-77, -9), tag="white.line")
 if __name__ == "__main__":

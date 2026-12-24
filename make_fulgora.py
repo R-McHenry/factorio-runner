@@ -90,7 +90,7 @@ for p in (15, 22):
     for x in (p - 2, p + 2):
         for y in (59, 62): L.put("solar-panel", x, y, tag="yard.sun")
 L.line((-5, 105), (-7, 113), tag="yard.sun"); L.line((22, 60), (30, 62), tag="yard.sun")
-L.line((34, 68), (33, 77), tag="yard.sun"); L.line((33, 77), (26, 77), tag="yard.sun")
+L.pole(38, 72, tag="yard.sun")
 # the first loop: sixteen belts beside the pad that carry steel, cable and brick to one rod maker. Lightning takes down whatever stands without rods,
 # and rods can be made nowhere else; so this loop, the pad, a port and the sun come first (fulgora_a, fulgora_b), the ring after them
 Z = Ring(L, "spark"); Z.run([(33, 79), (37, 79), (37, 83), (33, 83)], reader=(35, 83))
@@ -127,5 +127,22 @@ if __name__ == "__main__":
     L.w += [f"w 0 red {rd} {total}#in", f"w 0 red {rd} {neg}#in", f"w 0 red {total}#out {L.at[38, 89]}"]
     from fk.api import read_terrain
     L.check(read_terrain(HERE + "/fulgora_ground.txt").blocking())
-    first = lambda k, e: e["tag"] in ("yard.sun", "yard.pad", "yard.line") or k.startswith("yard.port") and e["x"] > 0
-    L.write("fulgora_a", first); L.write("fulgora_b", lambda k, e: first(k, e) or k.startswith("spark") or e["tag"] == "yard.rod" or "electric-pole" in k and e["x"] > 20); n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()
+    L.w.append(f"w 0 copper {L.at[38, 72]} {L.at[38, 81]}")
+    # two nets until rods stand: the north panels feed the rod loop alone, the south field the port, whose charging would starve the loop.
+    # the south field reaches the port over poles the ring will use anyway: the way through the wires already drawn
+    near = collections.defaultdict(set)
+    for q in L.w:
+        t = q.split()
+        if t[2] == "copper": near[t[3]].add(t[4]); near[t[4]].add(t[3])
+    north = {k for k in L.poles if k.startswith("spark") or L.e[k]["tag"] == "yard.sun" and L.e[k]["y"] < 100}
+    a, z = L.at[-7, 113], L.at[26, 77]; back = {a: None}; todo = [a]
+    while todo:
+        k = todo.pop(0)
+        for o in near[k]:
+            if o not in back and o not in north and not near[o] & north: back[o] = k; todo.append(o)
+    way = set(); k = z
+    while k: way.add(k); k = back[k]
+    print("way", len(way))
+    first = lambda k, e: e["tag"] in ("yard.sun", "yard.pad") or k in way or k.startswith("yard.port") and e["x"] > 0
+    acc = lambda k, e: e["name"] == "accumulator" and e["y"] > 70 and e["x"] > 16
+    L.write("fulgora_a", first); L.write("fulgora_b", lambda k, e: first(k, e) or k.startswith("spark") or e["tag"] == "yard.rod" and (e["x"] > 20 or e["y"] > 100)); n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()
