@@ -38,9 +38,12 @@ class Shop:
         g=s.g; st=g.stock(); jobs,lack=s.plan(want,st); t=0
         if any(i in lack for _,_,i in s.pull): s.fetch(lack); st=g.stock(); jobs,lack=s.plan(want,st)
         no={i for i in lack if i not in MINED|{p[2] for p in s.pull}}
+        off=set(g.lua("local o='' for _,n in pairs{"+','.join("'"+r+"'" for r,_ in jobs)+"} do if f.recipes[n] and not f.recipes[n].enabled then o=o..n..' ' end end rcon.print(o)").split()) if jobs else set()
+        if off: g.say('  not known yet:',off)
+        no|=off
         def dead(r): return r in no or any(dead(a) for a,_,_ in REC[r]['i'] if a in dict(jobs) or a in no)
         gone=[r for r,_ in jobs if dead(r)]
-        if lack: g.say('  shop lacks',lack,'so not made: '+str(gone) if gone else 'waits for it')
+        if lack or gone: g.say('  shop lacks',lack,'so not made: '+str(gone) if gone else 'waits for it')
         jobs=[j for j in jobs if j[0] not in gone]
         todo=[]
         for r,c in jobs:
@@ -80,31 +83,37 @@ def lacking(g,ents):
     b=Counter(bill(ents)); 
     for k,v in g.ghosts().items(): b[SIZE.get(k,[0,0,0,k])[3]]+=v
     st=g.stock(); return {k:v for k,v in b.items() if st.get(k,0)<v},st
-def raise_stage(g,shop,name,W,idle=None,wait=900,parts=None):
-    """make what is missing in the workshop, then order the stage built and wait for it"""
-    es=parts if parts is not None else W.stages[name]; k,st=lacking(g,es)
-    if k: g.say(name,'to make',{a:(n,st.get(a,0)) for a,n in k.items()}); shop.make(k,idle=idle)
+def raise_stage(g,shop,name,W,idle=None,wait=1500,parts=None):
+    """clear what makes way, make what is missing in the workshop, order the stage built and wait for it"""
+    es=parts if parts is not None else W.stages[name]
     if W.gone.get(name) and parts is None:
+        here={(q['n'],q['t'],q['d']) for q in es}
         for e in W.gone[name]:
-            if e['n'] not in [q['n'] for q in es if q['t']==e['t']]: g.lua(f"local e=s.find_entity('{e['n']}',{{{e['x']},{e['y']}}}) if e then e.order_deconstruction(f) end")
-        for _ in range(30):
+            if (e['n'],e['t'],e['d']) not in here: g.lua(f"local e=s.find_entity('{e['n']}',{{{e['x']},{e['y']}}}) if e then e.order_deconstruction(f) end")
+        for _ in range(40):
             g.run(5)
             if g.lua("local n=0 for _,e in pairs(s.find_entities_filtered{to_be_deconstructed=true,force=f}) do n=n+1 end rcon.print(n)")=='0': break
+    idle and idle(); k,st=lacking(g,es)
     m=g.build(es); t=0
-    if m: g.run(60); g.build([e for e in es if f"{e['n']}@{e['x']},{e['y']}" in m])
-    n0=None; same=0
-    while t<wait and same<90:
-        gh=g.ghosts()
-        if not gh: break
-        same=same+5 if gh==n0 else 0; n0=gh
-        g.run(5); t+=5; idle and idle()
+    for turn in range(15):
+        k={i:n for i,(n,h) in g.short().items()}
+        if k: g.say(name,'to make',k); shop.make(k,idle=idle)
+        n0=None; same=0
+        while t<wait and same<60:
+            gh=g.ghosts()
+            if not gh: break
+            same=same+5 if gh==n0 else 0; n0=gh
+            g.run(5); t+=5; idle and idle()
+        m=g.check(es) if turn<2 else []
+        if m: g.build([e for e in es if f"{e['n']}@{e['x']},{e['y']}" in m]); g.run(20)
+        if not g.ghosts(): break
     gh=g.ghosts(); g.say(name,'stands' if not gh else f'waits on {g.short() or gh}')
     return not gh
 
 class Study:
     """keeps the research queue full from a list; names whose groundwork is missing wait"""
-    def __init__(s,g,names): s.g=g; s.names=list(names)
+    def __init__(s,g,names,packs=('automation','logistic')): s.g=g; s.names=list(names); s.packs=set(packs)
     def __call__(s):
-        t=';'.join(s.names)
+        t=';'.join(n for n in s.names if all(u.split('-science')[0] in s.packs for u in TECH[n]['u']))
         s.g.lua(f"local q=#f.research_queue for n in ('{t};'):gmatch('([^;]+);') do if q>=7 then break end local t=f.technologies[n] if t and not t.researched then local dup=false for _,k in pairs(f.research_queue) do if k.name==n then dup=true end end if not dup and f.add_research(n) then q=#f.research_queue end end end")
-PATH="logistic-science-pack steel-processing logistics military gun-turret stone-wall automation-2 electric-energy-distribution-1 engine advanced-material-processing fluid-handling oil-gathering military-2 oil-processing sulfur-processing plastics advanced-circuit chemical-science-pack research-speed-1 military-science-pack battery physical-projectile-damage-1 weapon-shooting-speed-1 flammables logistics-2 concrete modules research-speed-2 laser processing-unit advanced-oil-processing low-density-structure advanced-material-processing-2 lubricant laser-turret rocket-fuel electric-engine robotics construction-robotics worker-robots-speed-2 logistic-robotics rocket-silo space-platform space-science-pack".split()
+PATH="logistic-science-pack fast-inserter steel-processing logistics military gun-turret stone-wall automation-2 electric-energy-distribution-1 engine advanced-material-processing fluid-handling oil-gathering military-2 oil-processing sulfur-processing plastics advanced-circuit chemical-science-pack research-speed-1 military-science-pack battery physical-projectile-damage-1 weapon-shooting-speed-1 flammables logistics-2 concrete modules research-speed-2 laser processing-unit advanced-oil-processing low-density-structure advanced-material-processing-2 lubricant laser-turret rocket-fuel electric-engine robotics construction-robotics worker-robots-speed-2 logistic-robotics rocket-silo space-platform space-science-pack repair-pack radar solar-energy electric-energy-accumulators physical-projectile-damage-2 weapon-shooting-speed-2 efficiency-module mining-productivity-1".split()

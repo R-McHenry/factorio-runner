@@ -282,16 +282,16 @@ def buslanes(x1,*names):
     for n in names: lane(n,END[n]+1,x1)
 def port_moved():
     """the kit's ports are spent, new ones need blue science: the one at the iron rows goes east"""
-    w.begin('port_moved'); w.take(-16,48); w.reserved|=box(130,-11,200,13); w.put('roboport',142,-16); w.poles(SP); w.reserved-=box(130,-11,200,12)
+    w.begin('port_moved'); w.take(-16,48); w.reserved|=box(130,-11,200,13); w.put('roboport',140,-16); w.poles(SP); w.reserved-=box(130,-11,200,12)
 def redcirc(n=10):
-    w.begin('redcirc'); buslanes(215,'fe1','cu1','gc','steel','fe2')
+    w.begin('redcirc'); buslanes(195,'fe1','cu1','gc','steel','fe2')
     # cable
     w.b(115,10,E,9); w.b(115,4,E,10); w.ug(125,4,E,3); w.b(130,4,E,3*n)
     for i in range(3): x=115+3*i; asm(x,6,'copper-cable'); w.ins(x,9,N,'fast-inserter'); w.ins(x+1,5,N,'fast-inserter'); w.ins(x+2,5,N,'fast-inserter')
     a=tap('cu1',112); w.route(a,E,(114,10),E)
     a=tap('gc',122); w.route(a,E,(124,5),N)
     w.b(128,5,E,3*n+2); arow(130,4,n,'advanced-circuit')
-def blue(B=166,n=11,m=10):
+def blue(B=166,n=10,m=10):
     """engines above, packs below; circuits come in from the west on one lane, engines on the other"""
     w.begin('blue')
     arow(B,4,n,'chemical-science-pack',flow=W); w.b(B-1,4,E,3*n+1); w.b(160,5,E,B-160+3*n)
