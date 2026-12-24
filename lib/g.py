@@ -3,7 +3,20 @@ import sys, os, json
 os.chdir('/home/runner/factorio-toolkit'); sys.path[:0] = ['challenge/lib', '.']
 from fk.planner import game as pg
 def main(folder='.game/main'): return pg.attach(folder)
-def run(g, minutes, wait=600): return g.run_to(g.tick() + int(minutes*3600), wait_s=wait)
+WATCH = """local s=game.surfaces.nauvis local low,n=0,0 for _,e in pairs(s.find_entities_filtered{name='roboport',force='player'}) do n=n+1 if e.energy<5e6 then low=low+1 end end
+local lost,names=0,'' for k,v in pairs(game.forces.player.get_kill_count_statistics(s).output_counts) do if not k:find('robot') and not k:find('turret') then lost=lost+v end end rcon.print(low..' '..n..' '..lost)"""
+_lost = None
+def run(g, minutes, wait=600, stop=True):
+    """time passes, three minutes a step: it ends the program when the power is gone or things of the base are being killed"""
+    global _lost; stop = stop and not os.environ.get("NOSTOP")
+    end = g.tick() + int(minutes*3600)
+    while True:
+        low, n, lost = map(int, g.lua(WATCH).split())
+        if _lost is not None and lost > _lost: print(f'!!! {lost-_lost} things of the base killed', flush=True)
+        if stop and (low > n*.4 or _lost is not None and lost > _lost+40): print(f'!!! STOPPED: {low} of {n} roboports without power, lost {lost} in all', flush=True); sys.exit(3)
+        _lost = lost; t = g.tick()
+        if t >= end: return t
+        g.run_to(min(end, t+10800), wait_s=wait)
 MAP = """local s=game.surfaces['%s'] local st=%d local L={}
 local R={['iron-ore']='i',['copper-ore']='c',coal='k',stone='s',['uranium-ore']='u',['crude-oil']='o'}
 for y=%d,%d,st do local r='' for x=%d,%d,st do local a={{x,y},{x+st,y+st}} local c='.'
@@ -57,3 +70,4 @@ if __name__ == '__main__':
     elif c == 'lua': print(g.lua(a[0]))
     elif c == 'map': print(show(g, *map(int, a)))
     elif c == 'save': print(g.save(a[0]))
+    elif c == 'load': g.load(a[0]); print(stock(g))
