@@ -15,7 +15,7 @@
 {
 "name": "cargo-bay",
 "quality": "legendary",
-"count": 2,
+"count": 5,
 "per": 10
 },
 {
@@ -39,7 +39,7 @@
 {
 "name": "fluoroketone-cold-barrel",
 "quality": "normal",
-"count": 120,
+"count": 330,
 "per": 10
 },
 {
@@ -63,7 +63,7 @@
 {
 "name": "pipe",
 "quality": "normal",
-"count": 59,
+"count": 46,
 "per": 200
 },
 {
@@ -81,7 +81,7 @@
 {
 "name": "space-platform-foundation",
 "quality": "normal",
-"count": 3359,
+"count": 3478,
 "per": 50
 },
 {
@@ -93,7 +93,7 @@
 {
 "name": "substation",
 "quality": "legendary",
-"count": 12,
+"count": 11,
 "per": 50
 }
 ],
@@ -101,145 +101,175 @@
 {
 "name": "assembling-machine-3",
 "quality": "legendary",
-"count": 25,
+"count": 63,
 "per": 25
 },
 {
 "name": "asteroid-collector",
 "quality": "legendary",
-"count": 20,
+"count": 36,
 "per": 10
 },
 {
 "name": "beacon",
 "quality": "legendary",
-"count": 60,
+"count": 83,
 "per": 20
 },
 {
 "name": "bulk-inserter",
 "quality": "legendary",
-"count": 160,
+"count": 210,
 "per": 50
 },
 {
 "name": "chemical-plant",
 "quality": "legendary",
-"count": 10,
+"count": 14,
 "per": 10
 },
 {
 "name": "crusher",
 "quality": "legendary",
-"count": 10,
+"count": 24,
 "per": 10
 },
 {
 "name": "cryogenic-plant",
 "quality": "legendary",
-"count": 4,
+"count": 11,
 "per": 5
+},
+{
+"name": "efficiency-module-3",
+"quality": "legendary",
+"count": 10,
+"per": 50
 },
 {
 "name": "fast-inserter",
 "quality": "legendary",
-"count": 50,
+"count": 70,
 "per": 50
 },
 {
 "name": "foundry",
 "quality": "legendary",
-"count": 10,
-"per": 5
+"count": 65,
+"per": 10
 },
 {
 "name": "fusion-generator",
 "quality": "legendary",
-"count": 2,
+"count": 15,
 "per": 5
+},
+{
+"name": "fusion-power-cell",
+"quality": "normal",
+"count": 50,
+"per": 50
+},
+{
+"name": "fusion-reactor",
+"quality": "legendary",
+"count": 4,
+"per": 1
 },
 {
 "name": "gun-turret",
 "quality": "legendary",
-"count": 50,
+"count": 120,
 "per": 50
 },
 {
 "name": "long-handed-inserter",
 "quality": "legendary",
-"count": 10,
+"count": 12,
 "per": 50
 },
 {
 "name": "pipe",
 "quality": "normal",
-"count": 352,
+"count": 573,
 "per": 200
 },
 {
 "name": "pipe-to-ground",
 "quality": "normal",
-"count": 116,
+"count": 194,
 "per": 50
 },
 {
 "name": "productivity-module-3",
 "quality": "legendary",
-"count": 98,
+"count": 148,
 "per": 50
 },
 {
 "name": "pump",
 "quality": "legendary",
-"count": 10,
+"count": 12,
 "per": 50
 },
 {
 "name": "railgun-turret",
 "quality": "legendary",
-"count": 38,
+"count": 58,
 "per": 1
 },
 {
 "name": "repair-pack",
 "quality": "normal",
-"count": 1000,
+"count": 3000,
 "per": 100
 },
 {
 "name": "rocket-turret",
 "quality": "legendary",
-"count": 40,
+"count": 60,
+"per": 10
+},
+{
+"name": "solar-panel",
+"quality": "legendary",
+"count": 10,
 "per": 10
 },
 {
 "name": "space-platform-foundation",
 "quality": "normal",
-"count": 300,
+"count": 1400,
 "per": 50
 },
 {
 "name": "speed-module-3",
 "quality": "legendary",
-"count": 188,
+"count": 288,
 "per": 50
 },
 {
 "name": "stack-inserter",
 "quality": "legendary",
-"count": 103,
+"count": 144,
 "per": 50
+},
+{
+"name": "stone-wall",
+"quality": "legendary",
+"count": 334,
+"per": 100
 },
 {
 "name": "substation",
 "quality": "legendary",
-"count": 38,
+"count": 50,
 "per": 50
 },
 {
 "name": "thruster",
 "quality": "legendary",
-"count": 15,
+"count": 49,
 "per": 5
 },
 {
@@ -251,7 +281,7 @@
 {
 "name": "turbo-transport-belt",
 "quality": "normal",
-"count": 630,
+"count": 938,
 "per": 50
 },
 {
@@ -261,50 +291,11 @@
 "per": 50
 }
 ],
-"raw": [
-{
-"name": "iron-ore",
-"quality": "normal",
-"count": 800,
-"per": 500
-},
-{
-"name": "copper-ore",
-"quality": "normal",
-"count": 300,
-"per": 500
-},
-{
-"name": "carbon",
-"quality": "normal",
-"count": 1000,
-"per": 500
-},
-{
-"name": "sulfur",
-"quality": "normal",
-"count": 700,
-"per": 500
-},
-{
-"name": "ice",
-"quality": "normal",
-"count": 500,
-"per": 500
-},
-{
-"name": "calcite",
-"quality": "normal",
-"count": 300,
-"per": 500
-}
-],
-"rockets": 262,
 "wake": [
 {
 "name": "fluoroketone-cold-barrel",
 "quality": "normal",
-"count": 120,
+"count": 200,
 "per": 10
 },
 {
@@ -313,5 +304,44 @@
 "count": 800,
 "per": 100
 }
-]
+],
+"raw": [
+{
+"name": "iron-ore",
+"quality": "normal",
+"count": 380,
+"per": 500
+},
+{
+"name": "copper-ore",
+"quality": "normal",
+"count": 140,
+"per": 500
+},
+{
+"name": "carbon",
+"quality": "normal",
+"count": 380,
+"per": 500
+},
+{
+"name": "sulfur",
+"quality": "normal",
+"count": 380,
+"per": 500
+},
+{
+"name": "ice",
+"quality": "normal",
+"count": 280,
+"per": 500
+},
+{
+"name": "calcite",
+"quality": "normal",
+"count": 190,
+"per": 500
+}
+],
+"rockets": 460
 }

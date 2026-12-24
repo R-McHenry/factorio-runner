@@ -51,6 +51,13 @@ while #subs>0 do local bi,bj,bd for i,a in ipairs(subs) do for j,b in ipairs(don
 for _,e in pairs(s.find_entities_filtered{name="pump"}) do local bb,bd for _,b in ipairs(done) do local d=(e.position.x-b.position.x)^2+(e.position.y-b.position.y)^2 if not bd or d<bd then bb,bd=b,d end end if not e.get_wire_connector(1,true).connect_to(bb.get_wire_connector(1,true)) then far=far+1 end
  local c=e.get_or_create_control_behavior() c.circuit_enable_disable=true c.circuit_condition={first_signal={type="virtual",name="signal-V"},comparator="<",constant=%d} end h.get_or_create_control_behavior().read_speed=true rcon.print("speed limit %d, wires that did not reach: "..far)'''
 @step
+def until():
+    """FOLDER until ship|pad MINUTES: runs on, a minute at a time, till nothing is left to build there"""
+    for i in range(int(sys.argv[4])):
+        go("60s"); a = lua(HUB) if sys.argv[3] == "ship" else left()
+        if " left 0 " in a: break
+    print(a); print(left())
+@step
 def limit(): v = int(sys.argv[3]); print(lua(WIRE % (v, v)))
 ROUTE = SHIP + r'''p.schedule={current=1,records={{station="shattered-planet",wait_conditions={{type="time",compare_type="and",ticks=3600}}}}} p.paused=false rcon.print("route set; "..tostring(p.state))'''
 @step
@@ -61,7 +68,7 @@ local st={} for k,v in pairs(defines.space_platform_state) do st[v]=k end rcon.p
 def fly():
     """FOLDER fly STEP COUNT: lets the game run and writes a line a step to log.txt"""
     for i in range(int(sys.argv[4])):
-        go(sys.argv[3]); a = lua(FLY.replace("%%", "%")); print(a, flush=True); open(f"/tmp/fly.{os.path.basename(F)}", "a").write(a + "\n")
+        go(sys.argv[3]); lua(open(HERE + '/tend.lua').read()); a = lua(FLY.replace("%%", "%")); print(a, flush=True); open(f"/tmp/fly.{os.path.basename(F)}", "a").write(a + "\n")
         if "no hub" in a or "at shattered" in a: break
         if len(sys.argv) > 5 and i % int(sys.argv[5]) == int(sys.argv[5]) - 1 and " lost 0+" in a: fk("sim", "save", sys.argv[6] + "abc"[i // int(sys.argv[5]) % 3], "--folder", F)      # a player's own saves, three in turn
 HUB = SHIP + r'''local s=p.surface local c={} local n=0 for _,e in pairs(s.find_entities_filtered{type={"entity-ghost","tile-ghost","item-request-proxy"}}) do local k=e.type=="item-request-proxy" and "requests" or e.ghost_name c[k]=(c[k] or 0)+1 n=n+1 end
