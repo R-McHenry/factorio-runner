@@ -111,9 +111,9 @@ def chest(x,y,item=None,kind=None,bar=None):
     if bar: kw['bar']=bar
     if k=='storage-chest' and item: kw['request_filters']={'sections':[{'index':1,'filters':[{'index':1,'name':item,'quality':'normal','comparator':'=','count':0}]}]}
     return w.put(k,x,y,**kw)
-def tapchest(x,lane,item,bar=6,hand='inserter'):
+def tapchest(x,lane,item,bar=6,hand='inserter',kind=None):
     """a hand off a bus lane into a chest the robots build from"""
-    w.ins(x,BUS[lane]-1,N,hand); chest(x,BUS[lane]-2,item,bar=bar)
+    w.ins(x,BUS[lane]-1,N,hand); chest(x,BUS[lane]-2,item,kind,bar)
 def fe_out():
     w.begin('fe_out'); w.b(BX,BUS['fe1'],E,16); w.route((17,57),E,(23,40),N); w.route((23,39),N,(24,BUS['fe1']),E); w.b(25,BUS['fe1'],E,5)
     for x in (32,34): tapchest(x,'fe1','iron-plate',bar=11)
@@ -126,7 +126,7 @@ def cu1():
     w.take(26,58); w.split(26,57,W); w.route((25,57),W,(-31,28),E,avoid=box(-30,20,24,36)|box(-35,20,-32,35))
     w.route((-33,32),E,(-28,23),S); w.route((-33,33),E,(-28,35),N)
     w.b(BX,BUS['cu1'],E,16); w.route((22,29),E,(BX-1,BUS['cu1']),E)
-    for x in (32,34): tapchest(x,'cu1','copper-plate',bar=11)
+    for x in (32,34): tapchest(x,'cu1','copper-plate',bar=11,kind='passive-provider-chest')
 def stone1():
     w.begin('stone1'); w.put('roboport',42,-10)
     for x in (60,63): w.put('electric-mining-drill',x,-14,S); w.put('electric-mining-drill',x,-10,N); chest(x+1,-11,'stone',bar=30)

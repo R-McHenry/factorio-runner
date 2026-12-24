@@ -71,6 +71,11 @@ def raise_stage(g,shop,name,W,idle=None,wait=900,parts=None):
             if e['n'] not in [q['n'] for q in es if q['t']==e['t']]: g.lua(f"local e=s.find_entity('{e['n']}',{{{e['x']},{e['y']}}}) if e then e.order_deconstruction(f) end")
         g.run(20)
     g.build(es); t=0
-    while t<wait and g.ghosts(): g.run(5); t+=5; idle and idle()
+    n0=None; same=0
+    while t<wait and same<90:
+        gh=g.ghosts()
+        if not gh: break
+        same=same+5 if gh==n0 else 0; n0=gh
+        g.run(5); t+=5; idle and idle()
     gh=g.ghosts(); g.say(name,'stands' if not gh else f'waits on {g.short() or gh}')
     return not gh
