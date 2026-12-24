@@ -1,0 +1,34 @@
+# (goes on from p36 stopped and saved as s36a) Fulgora: the ship lands the spider and the works on the vault island
+from s36a
+on keepc repeat 30s when alert no-research do research physical-projectile-damage-3 weapon-shooting-speed-3 asteroid-reprocessing physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-2 inserter-capacity-bonus-4 research-speed-5 mining-productivity-3
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+on mods repeat 10m when have efficiency-module >= 6 do game --file lua/mods.lua item=efficiency-module of=electric-furnace,electric-mining-drill
+[ game --file lua/shippierce.lua step=3
+  game --file lua/ask.lua hub=ship
+  game --file lua/noenemies.lua planet=fulgora radius=9
+  game --file platform.lua go name=ship to=fulgora
+  at +8m
+  game --file lua/shipwatch.lua x=1
+  game --file spider.lua drop platform=ship x=-52 y=-86 construction-robot=10 medium-electric-pole=39 roboport=2 cargo-landing-pad=1 requester-chest=20 passive-provider-chest=25 active-provider-chest=5
+  at +40s
+  game --file spider.lua drop platform=ship x=-46 y=-86 spiders=0 solar-panel=23 accumulator=60 chemical-plant=3 assembling-machine-2=5 inserter=50 fast-inserter=20 offshore-pump=1 pipe=100 pipe-to-ground=2
+  at +40s
+  game --file spider.lua drop platform=ship x=-52 y=-82 spiders=0 steel-plate=500 iron-gear-wheel=200 processing-unit=260
+  at +40s
+  game --file spider.lua drop platform=ship x=-46 y=-82 spiders=0 concrete=100 refined-concrete=200 stone-brick=83 copper-cable=300 iron-plate=300
+  at +40s
+  game --file spider.lua drop platform=ship x=-52 y=-90 spiders=0 copper-plate=980
+  at +40s
+  game --file spider.lua drop platform=ship x=-40 y=-86 spiders=0 plastic-bar=500 electronic-circuit=1000
+  at +40s
+  game --file spider.lua drop platform=ship x=-40 y=-82 spiders=0 efficiency-module=97 construction-robot=14 logistic-robot=43 storage-chest=10 electric-mining-drill=10 accumulator=40 pipe=60
+  at +40s
+  game --file spider.lua deploy surface=fulgora x=-52 y=-86 radius=10 label=fspider
+  game --file spider.lua requests clear trash=no unit=fspider
+  game --file lua/shipwatch.lua x=1
+  game --file platform.lua go name=ship to=nauvis
+  at +5s
+  game --file spider.lua pods
+  save s37land
+]
+end +700m
