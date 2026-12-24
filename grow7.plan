@@ -22,7 +22,8 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
   when ghosts <= 100 and have transport-belt >= 380
   paste out/line_copper2.fkp @0,0 ghosts
 ]
-[ paste out/bus3.fkp @0,0 ghosts
+[ decon 19,40,19,40
+  paste out/bus3.fkp @0,0 ghosts
   paste out/works.fkp @0,0 ghosts
   paste out/chem2.fkp @0,0 ghosts
   paste out/concrete.fkp @0,0 ghosts
@@ -36,6 +37,7 @@ on keep repeat 20s when alert no-research do research chemical-science-pack adva
   carry electronic-circuit 60 in @14,46 --name iron-chest
   carry advanced-circuit 20 in @14,47 --name iron-chest
   when made passive-provider-chest >= 20
+  paste passive-provider-chest @19,40
   when ghosts <= 0
   save works
   stop

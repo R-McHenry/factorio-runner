@@ -26,7 +26,7 @@ if __name__ == "__main__":
     N.ins(17, YB + 1, "N", **only("electronic-circuit"), **limit("electronic-circuit", 1000)); N.put("storage-chest", 17, YB + 2)
     N.save(pole=[SML], stand=[p for p in poles_of("mall_e") if p[1] > 6], off=cells_of("mall_e", "boot_frame", "plant"))
     # two slots that have made what was wanted turn to arms: turrets where the labs were made, magazines where the tanks were
-    V = Lay("arms_slots"); V.put("assembling-machine-1", -9, YB + 2, recipe="gun-turret"); V.ins(-8, YB + 5, "N", **limit("gun-turret", 40)); V.ask(-5, YB + 3, {"copper-plate": 40, "pipe": 20})
+    V = Lay("arms_slots"); V.put("assembling-machine-1", -9, YB + 2, recipe="gun-turret"); V.ins(-8, YB + 5, "N", **limit("gun-turret", 40)); V.ask(-5, YB + 3, {"copper-plate": 40, "pipe": 20}); V.ins(-6, YB + 3, "E")
     V.put("assembling-machine-1", 15, YA - 4, recipe="firearm-magazine"); V.ins(16, YA - 5, "S", **limit("firearm-magazine", 600)); V.save()
     T = Lay("mall_tap"); T.put("splitter", -43, -12, "S"); T.belt((-43, -11), last="S"); T.save()
     C = RG.circuits(); C.save(pole=[MED], stand=[p for p in poles_of("smelt_i0", "taps") if p[2] >= -47 and p[1] < 0], off=cells_of("line_iron", "smelt_i0", "port2", "line_copper"))

@@ -5,6 +5,8 @@ on look repeat 6m when ghosts >= 0 do game --file lua/state.lua
 on keep repeat 20s when alert no-research do research logistic-science-pack electric-energy-distribution-1 automation-2 engine fluid-handling oil-gathering oil-processing plastics advanced-circuit sulfur-processing advanced-material-processing flammables battery concrete chemical-science-pack logistics-2 stone-wall military
 [ game --file lua/research.lua gun-turret military electric-energy-distribution-1 automation-2 engine fluid-handling oil-gathering
   when research gun-turret
+  decon -6,-5,-6,-5
+  at +25s
   paste out/arms_slots.fkp @0,0 ghosts
 ]
 [ recipe @-14,-12 assembling-machine-1 iron-chest
