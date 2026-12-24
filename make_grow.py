@@ -89,5 +89,5 @@ if __name__ == "__main__":
     M = mall_w()
     M.save(pole=[SML, MED], stand=[(MED, -31, 5)] + [p for p in poles_of("line_copper") if p[1] > -39], off={(x, y) for x in range(-40, -6) for y in (3, 4, 5)} | cells_of("smelt_i0", "port3", "line_copper") | cells_of("pit2") | {(-34, y) for y in range(-8, 0)} | {(-8, y) for y in range(-9, 3)})
     line_north(); taps()
-    T = Lay("tap_cu"); T.ins(-71, -31, "E", kind="fast-inserter"); T.put("passive-provider-chest", -72, -31); T.belt((-70, -30), (-70, -31))
-    T.save(pole=SML, stand=[p for p in poles_of("line_copper") if -80 < p[1] < -60])
+    T = Lay("tap_cu"); T.ins(-71, -31, "E", kind="fast-inserter"); T.put("storage-chest", -72, -31); T.belt((-70, -31), (-70, -30))
+    T.save(pole=MED, stand=[p for p in poles_of("line_copper") if -80 < p[1] < -60])

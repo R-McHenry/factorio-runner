@@ -11,6 +11,7 @@ on keep repeat 20s when alert no-research do research logistics logistic-science
   paste out/a_cable.fkp @0,0 ghosts
   when have copper-plate >= 100
   paste out/a_poles.fkp @0,0 ghosts
+  {dc('belts')}
   paste out/a_maker.fkp @0,0 ghosts
   when have assembling-machine-1 >= 10
   game --file lua/takeup.lua 9,23,19,33
