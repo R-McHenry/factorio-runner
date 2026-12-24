@@ -1,0 +1,9 @@
+fkp 3 steelport
+e steelport1 roboport -45,-31
+e steelport2 medium-electric-pole -42,-32
+e metal2250 medium-electric-pole -39,-37
+e metal2251 medium-electric-pole -45,-37
+e sci:-46,-24 medium-electric-pole -46,-24
+w 0 copper steelport2 metal2250
+w 0 copper steelport2 metal2251
+w 0 copper steelport2 sci:-46,-24

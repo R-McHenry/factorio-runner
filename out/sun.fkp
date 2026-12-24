@@ -1,0 +1,27 @@
+fkp 3 sun
+e sun1 requester-chest -39,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":120,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e sun2 assembling-machine-2 -39,8 recipe=solar-panel
+e sun3 inserter -39,10 S
+e sun4 inserter -41,8 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"solar-panel","type":"item"}}'
+e sun5 assembling-machine-2 -36,11 recipe=solar-panel
+e sun6 inserter -38,11 W
+e sun7 inserter -36,13 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"solar-panel","type":"item"}}'
+e sun8 assembling-machine-2 -39,14 recipe=solar-panel
+e sun9 inserter -39,12
+e sun10 inserter -37,14 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"solar-panel","type":"item"}}'
+e sun11 assembling-machine-2 -42,11 recipe=solar-panel
+e sun12 inserter -40,11 E
+e sun13 inserter -42,9 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"solar-panel","type":"item"}}'
+e sun14 passive-provider-chest -36,14
+e sun15 passive-provider-chest -42,8
+e sun16 medium-electric-pole -41,9
+e sun17 medium-electric-pole -37,13
+e sci:-46,4 medium-electric-pole -46,4
+e labq110 medium-electric-pole -32,12
+e labq410 medium-electric-pole -39,18
+e mod217 medium-electric-pole -39,3
+w 0 copper sun17 labq110
+w 0 copper sun17 labq410
+w 0 copper sun17 sun16
+w 0 copper sun16 mod217
+w 0 copper sun16 sci:-46,4

@@ -686,3 +686,14 @@ for c_ in (112, 119, 126):
         for dy in (-8, -3, 3, 8): t.add("steam-engine", x, -66 + dy)
     t.pole(c_, -71); t.pole(c_, -61)
 t.line("pipe", 108, -66, 128, -66); t.write()
+# -- 35: the sun: steam costs a calcite a thousand, and engines get a third of a turbine's power from it
+bench("sun", {z: ("solar-panel", 100) for z in "NESW"}, {"steel-plate": 40, "copper-plate": 40, "electronic-circuit": 120}, near=(-30, 0))
+SUN = [l.split() for l in open("solar.txt")]
+for n, keep in (("sun1", lambda x, y: y < 0), ("sun2", lambda x, y: y > 0)):
+    c = site.layer(n)
+    for k, x, y in SUN:
+        if keep(int(x), int(y)):
+            try: c.pole(int(x), int(y)) if "pole" in k else c.add(k, int(x), int(y))
+            except Exception: pass
+    c.write()
+h = site.layer("steelport"); h.add("roboport", -45, -31); h.pole(-42, -32); h.write()      # the second steel chest lay half a tile outside the net
