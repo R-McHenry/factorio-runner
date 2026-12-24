@@ -76,6 +76,7 @@ for x, want in zip((25, 28, 30), SEED):
     k = L.put("constant-combinator", x + 1 if x < 30 else 32, 86, tag="gold.seed", sections={"sections": [{"index": 1, "filters": [dict(f, type="item", count=want[f["name"]]) for f in filt([i for i in want if want[i]])]}]})
     L.w += [f"w 0 green {L.at[28, 91]} {h}", f"w 0 red {k} {h}"]
 G.pole(27, 86); G.pole(33, 86); L.line((20, 73), (26, 77), tag="yard.line"); L.line((20, 73), (22, 78), tag="yard.line"); L.line((22, 78), (16, 83), tag="yard.line"); L.line((-10, 101), (-5, 105), tag="yard.line")
+for x in (28, 29): L.put("inserter", x, 77, "S", tag="yard.port", use_filters=True, filters=filt(["construction-robot", "logistic-robot"]))      # robots out of the pad into the first port
 for x, y in ((25, 77), (25, 75)): L.put("storage-chest", x, y, tag="yard.port")
 # the first power, before a rod stands
 for x, y in ((30, 62), (30, 68), (34, 62), (34, 68)): L.pole(x, y, tag="yard.sun")

@@ -37,6 +37,8 @@ e yard.line/medium-electric-pole@15,82 medium-electric-pole 15,82
 e yard.line/medium-electric-pole@22,78 medium-electric-pole 22,78
 e yard.line/medium-electric-pole@26,77 medium-electric-pole 26,77
 e yard.pad/cargo-landing-pad@28,82 cargo-landing-pad 28,82
+e yard.port/inserter@28,77 inserter 28,77 S use_filters=true filters='[{"index":1,"name":"construction-robot","quality":"normal","comparator":"="},{"index":2,"name":"logistic-robot","quality":"normal","comparator":"="}]'
+e yard.port/inserter@29,77 inserter 29,77 S use_filters=true filters='[{"index":1,"name":"construction-robot","quality":"normal","comparator":"="},{"index":2,"name":"logistic-robot","quality":"normal","comparator":"="}]'
 e yard.port/roboport@29,75 roboport 29,75
 e yard.port/storage-chest@25,75 storage-chest 25,75
 e yard.port/storage-chest@25,77 storage-chest 25,77
