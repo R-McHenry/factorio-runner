@@ -11,6 +11,7 @@ on rs repeat 1m when time < 400h do game --file lua/shuttle.lua name=wren a=nauv
 on hopw repeat 1m when time < 400h do game --file lua/hop.lua name=wren from=nauvis to=gleba lab=4 firearm-magazine=1350 carbon=60 ice=60 open=1
 request @98,-8 cargo-landing-pad lab=5 automation-science-pack=80 logistic-science-pack=80 chemical-science-pack=80 space-science-pack=80 gun-turret=12 steel-plate=80 solar-panel=30 inserter=14 medium-electric-pole=30 accumulator=30 iron-plate=200 repair-pack=60 firearm-magazine=400 efficiency-module=8 on gleba
 decon 107,3,107,3 on gleba
+paste out/g8_labs.fkp @0,0 ghosts on gleba
 on walk repeat 1m when time < 400h do game --file lua/gwalk.lua x=112 y=2 yumako=600 jellynut=250 low=60 eggs=6 maker=107.5,3.5
 on foe repeat 3m when time < 400h do game --file lua/foes.lua
 end +3000m
