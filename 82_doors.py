@@ -17,10 +17,11 @@ def doors(am2=AM23, chem=CHEM3):
     m = one(-10, 5); next(e for e in b.ents if e["entity_number"] == m)["control_behavior"].update(read_contents=True, include_in_crafting=False, read_ingredients=True)
     p = E(b, "medium-electric-pole", -12, 3); b.wire(p, 5, one(-15, 5), 5); b.wire(one(-13, 5), 2, v[0], 2); b.wire(m, 1, v[1], 1); b.wire(t, 3, v[3], 1)
     for u, w in zip(v, v[1:]): b.wire(u, 1, w, 1); b.wire(u, 2, w, 2)
+    next(e for e in b.ents if e["entity_number"] == one(12, 15)).update(req({**{f"{k}-science-pack": 10 for k in ("automation", "logistic", "chemical", "space", "metallurgic")}, "stone": 200, "coal": 10}))      # the brick furnace beside the lab eats from its chest
     # water from its tank, round the west of row 0
     pipes(b, [(-30, -9), (-30, -4)]); ptg(b, -29, -4, 12); ptg(b, -19, -4, 4); ptg(b, -18, -4, 12); ptg(b, -12, -4, 4); pipes(b, [(-11, -4), (-11, -2)])
-    # light oil: a second mouth in the outgoing bus, a tank of its own near the door
-    pump(-23.5, -8, 8, fluid_filter="light-oil"); pipes(b, [(-24, -7), (-24, -5)]); ptg(b, -23, -5, 12); ptg(b, -13, -5, 4); ptg(b, -12, -5, 12); ptg(b, -8, -5, 4); E(b, "pipe", -7, -5); E(b, "storage-tank", -6, -7, 4, w=3, h=3); ptg(b, -7, -4, 0); ptg(b, -7, -2, 8)
+    # light oil: a tank of its own near the door, filled through a second mouth in the outgoing bus (a pump at (-23.5,-8), taken up at 269h: 11,000 stand there, enough for 1,100 rocket fuel, and half of all light oil was lost to the cracking)
+    pipes(b, [(-24, -7), (-24, -5)]); ptg(b, -23, -5, 12); ptg(b, -13, -5, 4); ptg(b, -12, -5, 12); ptg(b, -8, -5, 4); E(b, "pipe", -7, -5); E(b, "storage-tank", -6, -7, 4, w=3, h=3); ptg(b, -7, -4, 0); ptg(b, -7, -2, 8)
     # lubricant
     pump(-12, -9.5, 4, fluid_filter="lubricant"); pipes(b, [(-11, -10), (-11, -12)]); tl = E(b, "storage-tank", -10, -14, 4, w=3, h=3); pipes(b, [(-10, -11), (-9, -11)]); ptg(b, -9, -10, 0); ptg(b, -9, -2, 8); b.wire(tl, 1, one(-9, -21), 1)
     return b

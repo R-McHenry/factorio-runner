@@ -4,7 +4,7 @@ The first combinators, pumps and pipes are made by hand orders, the foundry's le
 import sys, importlib; sys.path[:0] = ["challenge/lib", "challenge"]
 import vulcan; from vulcan import *; L = importlib.import_module("58_landing"); S9 = importlib.import_module("59_start"); P7 = importlib.import_module("70_packs"); S7 = importlib.import_module("77_lava"); V, SP, hand, got, F_, A_, FC, AC = S7.V, S7.SP, S7.hand, S7.got, S7.F_, S7.A_, S7.FC, S7.AC
 mi, mc = [cond("molten-iron", ">=", 300, R)], [cond("molten-copper", ">=", 300, R)]
-FOUND2 = [("molten-copper-from-lava", 1, 1), ("iron-ore-melting", 1, 1), ("molten-iron-from-lava", 1, 1), ("casting-pipe", 1, 1, mi), ("casting-iron-gear-wheel", 1, 1, mi), ("casting-copper-cable", 1, 1, mc), ("casting-copper", 1, 1, mc), ("casting-iron", 1, 1, mi), ("casting-steel", 1, 1, mi)]
+FOUND2 = [("molten-copper-from-lava", 1, 1), ("iron-ore-melting", 8, 1), ("molten-iron-from-lava", 1, 1), ("casting-pipe", 1, 1, mi), ("casting-iron-gear-wheel", 1, 1, mi), ("casting-copper-cable", 1, 1, mc), ("casting-copper", 1, 1, mc), ("casting-iron", 1, 1, mi), ("casting-steel", 1, 1, mi)]
 AM22 = [("landfill", 40, 4), "oil-refinery", ("stone-furnace", 1, 1), "chemical-science-pack", "logistic-science-pack", "automation-science-pack", "advanced-circuit", "engine-unit", "inserter", "transport-belt", "electronic-circuit", "medium-electric-pole"]
 def outs(l): return {RECIPES[n[0] if isinstance(n, tuple) else n]["out"]: 0 for n in l}
 def grown(found=FOUND2, am2=AM22):
