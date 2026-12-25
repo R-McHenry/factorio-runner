@@ -368,4 +368,9 @@ on crewl repeat 3m when time >= 1069m and have logistic-robot >= 10 do carry log
   carry iron-plate 800 in @14,53 --name iron-chest
 ]
 on hands repeat 10m when time >= 1080m do game --file lua/labhands.lua
+[ # steel is what the ship waits for: purple, yellow, rails, furnaces, chests and ports rest
+  when time >= 1081m
+  game --file lua/asks.lua off -22,96 -18,96 -15,96 -11,96 -18,105 -15,105 -11,105 -8,105 -32,123 -29,123 -25,123 -22,123 -18,123 -15,123 -11,123 -8,123 -33,132,-23,132 -18,132,-6,132
+]
+on twice repeat 4m when time >= 1086m do game --file lua/dedupe.lua surface=platform-2
 end +900m

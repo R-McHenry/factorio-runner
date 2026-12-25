@@ -1,0 +1,2 @@
+-- two floor ghosts on one cell (a drawing pasted over floor still waiting) are asked for twice by the hub: the second is taken away. ARGS surface=
+local s=game.surfaces[ARGS.kv.surface] local u,n={},0 for _,t in pairs(s.find_entities_filtered{type='tile-ghost'}) do local k=math.floor(t.position.x)..','..math.floor(t.position.y) if u[k] then t.destroy() n=n+1 end u[k]=true end rcon.print(n..' doubles gone, '..#s.find_entities_filtered{type='tile-ghost'}..' left')
