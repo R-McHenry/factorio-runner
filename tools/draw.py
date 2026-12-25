@@ -5,8 +5,8 @@ folder, title = sys.argv[1], sys.argv[2]
 g = G(folder)
 KIND = [("mines", "#257de0", ("mining-drill",)), ("furnaces", "#f47230", ("furnace",)), ("assemblers, plants", "#00b894", ("assembling-machine",)),
         ("labs", "#191919", ("lab",)), ("roboports", "#666666", ("roboport",)), ("belts, chests, poles, brains", "#b4b4b4", None)]
-if folder.startswith("seek"):
-    KIND = [("the belt", "#f47230", ("transport-belt",))] + KIND[4:5] + [("chests, poles, brains", "#b4b4b4", None)]
+if folder.startswith(("seek", "outp")):
+    KIND = KIND[:folder.startswith("outp")] + [("the belt", "#f47230", ("transport-belt",))] + KIND[4:5] + [("chests, poles, brains", "#b4b4b4", None)]
 ask = """local S=game.surfaces.nauvis local o={} for _,e in pairs(S.find_entities_filtered{force='player'}) do local t=e.type if t~='entity-ghost' and t~='construction-robot' and t~='logistic-robot' and t~='character' and t~='spider-vehicle' and t~='spider-leg' then
   local b=e.selection_box o[#o+1]=t..','..math.floor(b.left_top.x+.5)..','..math.floor(b.left_top.y+.5)..','..math.max(1,math.floor(b.right_bottom.x-b.left_top.x+.5))..','..math.max(1,math.floor(b.right_bottom.y-b.left_top.y+.5)) end end _G.O=o rcon.print(#o)"""
 n = int(g.lua(ask))

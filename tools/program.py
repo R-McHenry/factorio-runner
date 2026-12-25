@@ -232,7 +232,7 @@ def benches(c, trade, bill, changed=(), rest=(), better=()):
             c.add(f"out{i}", "inserter", x + 1, y + 2, E, **stock_below(rec, -1000))
         elif i in changed:
             am = "assembling-machine-2" if i in better else "assembling-machine-1"
-            b = bench({}, need, rec, hand=True, bar=8, limit=(rec, n), am=am)   # room beside the leftovers of the old trade
+            b = bench({}, need, rec, hand=True, bar=20, limit=(rec, n), am=am)   # room beside the leftovers of the old trade
             del b.ents["pole"]
             c.merge(b, x, y, f"bench{i}_")
         else:

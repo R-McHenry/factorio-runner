@@ -9,7 +9,7 @@ def text(x, y, t, size=12, fill="#666666", a="start", w="normal"):
 text(20, 28, "One genome of 20 thousand characters on four maps", 17, "#191919", w="600")
 text(20, 48, "By game minute. Each starts from one cell, one mall and a few chests; what a plot becomes, its brains decide from the stock.", 12)
 R = {f: json.load(open(f"{O}/{f}.json")) for f, *_ in S}
-PAN = [("drills, furnaces, assemblers, labs", 700, 100, lambda r: sum(r[k] for k in ("electric-mining-drill", "stone-furnace", "assembling-machine-1", "lab"))), ("cells", 80, 20, lambda r: r["roboport"] - 1)]
+PAN = [("drills, furnaces, assemblers, labs", 800, 200, lambda r: sum(r[k] for k in ("electric-mining-drill", "stone-furnace", "assembling-machine-1", "lab"))), ("cells", 80, 20, lambda r: r["roboport"] - 1)]
 for p, (title, TOP, step, f) in enumerate(PAN):
     X0 = 50 + p * (W + 60)
     X, Y = (lambda t: X0 + t / END * W), (lambda v: Y0 + H - v / TOP * H)

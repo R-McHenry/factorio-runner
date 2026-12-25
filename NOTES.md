@@ -41,8 +41,10 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
   bench of the blue packs once the first lap is round (growth before science), a roboport page that ends when red circuits run dry. 20 ports at 320, 25 at 392.
   Then I looked at what it starved for: copper cable, all of it through one slow hand of 50 a minute. Two fast hands ordered by me at minute 380 (not by the genome) gave
   34 ports at 410. Research stood still from 270, on a technology that wants the blue packs it had given up.
-- `m11`, the tape in this folder: the two fast hands are in the genome; the copper smelter grows (its probe for "I am long enough" had always looked at the kit's solar panels);
-  research skips what needs blue packs when none are made.
+- `m11` (`out/m11.log`): the two fast hands are in the genome; the copper smelter grows (its probe for "I am long enough" had always looked at the kit's solar panels);
+  research skips what needs blue packs when none are made. 20 ports at 335, 30 at 375, 32 at 400: the fastest of all. Then it stood still with every stock full: the
+  chest of the lap's bench has eight open slots, and leftovers of six other goods lay in them. No room for a roboport.
+- `m12`, the tape in this folder: twenty slots.
 
 ### On free benches (things, research or a map given by script)
 
@@ -57,6 +59,8 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
 | `solar.py` | power that follows the need: a territory cell full of panels and accumulators that copies itself only while its own batteries stand under 30 % | load raised by hand from 1.9 to 9.6 to 28.8 MW: it stood still when there was enough, and answered each rise within 2 to 4 minutes, 1 to 4 to 9 cells. For one or two minutes after each rise the load was starved (a fifth of its power). It grows too far, 51 MW for 28.8; with less patient sides 75 (`out/solar.svg`) |
 | `nomad.py` | a mine that moves: the ore tile has a fifth brain that looks at its own ground, and when the ore is gone it orders the tile taken down, all but the pole; the parts pay for the next tile | thin ore, parts for 2 more tiles: 24.4 thousand ore dug against 8.6 thousand when the tiles stay; with parts for 8: 32.7 against 23.7, after which every tile had taken itself away (`out/nomad.svg`) |
 | `seeker.py` | a belt that finds its own way east: each piece has two eyes, turns its last tile and lays the next piece where it is free, hand on the wall round water and buildings; then it sleeps for ever, only the tip thinks. Four pages, 1905 characters | from (-110,-48) south round the lake, 210 tiles, in about 4 min, and plates put on at the start arrived at the tip (`out/map_seek.svg`); from (-110,-80) the same book went north round it (`out/map_seek2.svg`). Script-laid roboports with parts stood along the way |
+| `outpost.py` | the seeker with its belts turned home: when the ground ahead holds rich ore the tip plants six drills and the road ends there. Eight pages, 2989 characters | 28 pieces out, a mine on stone 200 tiles away, and the ore rode home round the lake into the chest at the start until it was full, 2400 pieces by minute 16 (`out/map_outp.svg`). Worked the first time it ran |
+| `tissue.py MIN SEED` | the same tissue genome on other maps, started where one of its own eyes sees iron | seeds 3, 7 and 11 beside the standard map: 44 to 73 cells and 490 to 760 machines after 100 min, with labs and the ten technologies on all four (`out/worlds.svg`). Two seeds stood still at first: see the lessons on ghosts and on the start |
 | `upgrade.py` | the second generation: a page laid *over* a cell with steel furnaces, red belts, fast arms, that then lays itself on the next cell | six smelter cells rebuilt in 45 s from one page on the first |
 | `regrow.py` | a block of nine territory cells destroyed whole, no ghosts left | the neighbours lay them again: 9 of 9 back after 7.5 min, while the edge went on growing |
 | `platform_raft.py` | a space platform whose raft copies itself to every side, out of the hub's stock, no robots | 1 to 45 rafts in 6 min, every one paid for |
@@ -166,7 +170,7 @@ Traps
 - The whole base as a page of its own book: a daughter base where the scanners find four ores. `tissue.py` is the step before it.
 - A tape written by the base: combinators that choose the order of the pages by what is short, as the tissue does with its plots.
 - A platform that eats asteroids to grow: one raft of 64 foundation takes some 6400 ore, 300 chunks and more. Far too slow with a few collectors.
-- The seeker as a road builder: its tip already sees ore under an eye; there it could plant a mining tile instead of the next piece, and the belt behind it is the way home.
+- `outpost.py` in the main run: a road out for every ore that runs short, in place of robots that carry ore over a kilometre.
 - The tissue with its own light: `solar.py` as a seventh plot, laid when the batteries run low; its bench draws from a free source so far.
 - Every mining tile a `nomad`: in the main run a quarter of the drills stood on dug-out ground by minute 440, and nobody took them away.
 - Heredity with change: a page is copied exactly. If the deployer filled in a parametrised blueprint from its wires, a child could be a little different from

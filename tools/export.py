@@ -1,7 +1,7 @@
 """export.py: every genome as a blueprint string -> designs/books/NAME.txt, to put into a deployer by hand or with remote.call('seed','import',x,y,text)"""
 import os
 from cells import *
-import lattice, flood, prospect, tissue, sierpinski, rivals, platform_raft, organs, program, nomad, solar, seeker
+import lattice, flood, prospect, tissue, sierpinski, rivals, platform_raft, organs, program, nomad, solar, seeker, outpost
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "designs", "books")
 os.makedirs(D, exist_ok=True)
 books = {
@@ -10,6 +10,7 @@ books = {
     "nomad": (book([nomad.tile(i).page(flood.SIDES[i][0]) for i in range(4)], "nomad"), "the same tile with a fifth brain that takes it down when its ore is gone"),
     "solar": (book([solar.cell()[0].page("solar", (0, 0))], "solar"), "a field of panels and accumulators that copies itself while its batteries stand low"),
     "seeker": (book([seeker.piece(h).page(h) for h in "enws"], "seeker"), "a belt that feels its way east round water and buildings"),
+    "outpost": (outpost.genome(), "the same with its belts turned home: at rich ore it plants drills and the ore rides back"),
     "prospector": (prospect.genome(), "the lattice that also finds ore and plants the flood"),
     "tissue": (tissue.genome()[0], "a cell whose plots become furnaces, steel, a mall or laboratories by what is short; needs requester chests"),
     "rule90": (book([sierpinski.raft(k).page("child " + k) for k in sierpinski.KIDS], "rule 90"), "Sierpinski's triangle on a platform"),
