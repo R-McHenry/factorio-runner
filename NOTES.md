@@ -13,8 +13,9 @@ recipes and research. No item is made by script. No bench game has given the run
 in store 6,900 iron plates, 6,100 copper, 3,900 steel, 7,400 green circuits, 920 magazines. In orbit: the station Alder (232 tiles) and the ship Magpie (444 tiles),
 which has been to Vulcanus, Gleba and Fulgora and back. Logistic robots flying: 0. Requester and buffer chests: 0.
 
-**This is a stopping point, not a safe base.** All four continuations played from 48:01 to 48:08 lost to a raid from the west, which arrives at (0-30, 30-60)
-at about 48:06: `boot84` (power gone 48:12), `boot85` (forty guns, western ones first: power gone about 48:23), `boot86` (packs only: power gone about 48:12) and `boot87` (reactor lost 48:10).
+**This is a stopping point, not a safe base.** All five continuations played from 47:58 to 48:08 lost to a raid from the west, which arrives at (0-30, 30-60)
+at about 48:06: `boot84` (power gone 48:12), `boot85` (forty guns, western ones first: power gone about 48:23), `boot86` (packs only: power gone about 48:12) `boot87` (reactor lost 48:10) and `boot88` (iron field off again at 47:58: silo gone by 48:04, power by 48:17).
+The one calm line was `boot83`, where the iron field never came back: silo and 177 guns stood at 48:16, but without iron and with 85 technologies.
 Evolution is 0.62 and the guns fire plain magazines. No landing was made on any planet: it needs a player or a landing pad.
 
 ## What comes next
@@ -31,7 +32,7 @@ Evolution is 0.62 and the guns fire plain magazines. No landing was made on any 
 - `bench.py`: the workshop (assemblers fed by item requests), `raise_stage` (make what is missing, order, wait), `Study` (research list).
 - `raid.py` (nests by blocks of guns), `dark.py` (poles for what has no power), `launch.py` (silo and cargo), `ship.py` (station and ship).
 - `boot*.py`: the play itself, in order: `boot boot1 boot2 boot3 boot4 ...`; each loads nothing and saves a state (`b1`..).
-- Rebuild: `python -m fk sim start --kickoff --folder .game/main`, then the boot scripts in order; each reads parts of earlier ones, so keep them all. From hour 32 the kept line is boot36, 41, 45, 44, 46, 47, 56, 57, 52 (vulcanus), 58, 59, 60, 63, 52 (gleba), 65, 69, 70, 72, 52 (fulgora), 76 (to its save at 46:32, b76m), 80, 81, 82, 83 (to its first save), 84 (to its fifth). Scripts with other numbers were tried and dropped. The game is not repeatable to the tick: a replay needs the same looking and reloading. About four minutes of real time to blue science.
+- Rebuild: `python -m fk sim start --kickoff --folder .game/main`, then the boot scripts in order; each reads parts of earlier ones, so keep them all. From hour 32 the kept line is boot36, 41, 45, 44, 46, 47, 56, 57, 52 (vulcanus), 58, 59, 60, 63, 52 (gleba), 65, 69, 70, 72, 52 (fulgora), 76 (to its save at 46:32, set aside as b76m), 80, 81, 82, 83 (to its first save), 84 (to its fifth). Scripts with other numbers were tried and dropped. The game is not repeatable to the tick: a replay needs the same looking and reloading. About four minutes of real time to blue science.
 - `data/`: the ground (from a survey), recipes, technologies, sizes, read from the game.
 
 ## What stands (played, in the real run)
