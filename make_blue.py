@@ -58,7 +58,7 @@ for gx, ys, d in ((BE + 6, range(-3, 22), 1), (BW - 6, range(-13, 24), -1)):
         L.put("fast-inserter", gx + d, y, "W" if d > 0 else "E", tag="blue.goods"); L.put("storage-chest", gx + 2 * d, y, tag="blue.goods")
 B.pole(BW - 7, 20)
 # what robots bring, on the pole rows
-B.ask(beo, 14, "assembling-machine-1", 5, 5); B.ask(beo, 7, "transport-belt", 50, 14)
+B.ask(beo, 14, "copper-ore", 100, 170); B.ask(beo, 7, "transport-belt", 50, 14)
 # the core ring's spare plates come over just above the circuit makers
 for x, y, d in [(-42, y, "N") for y in (74, 73, 72)] + [(x, 71, "W") for x in (-42, -43, -44, -45)] + [(-46, y, "N") for y in range(71, 44, -1)] + [(x, 44, "W") for x in (-46, -47, -48)] + [(-49, 44, "N"), (-49, 43, "N"), (-49, 42, "N")] + [(-47, y, "S") for y in range(24, 44)]:
     L.put("transport-belt", x, y, d, tag="core.link")

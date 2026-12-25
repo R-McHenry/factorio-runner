@@ -22,8 +22,8 @@ def dry(u, rec, lim=None, stock=None, chest=False, **k):
     W.asm(ws, u, rec, limit=lim, stock=stock, machine=AM2, second=True, kind="fast-inserter", **k)
     if stock: L.put("passive-provider-chest", *W.place(ws, u + 1, 6), tag="white.goods")
 for i, u in enumerate((-63, -60, -70, -81, -88)): dry(u, "low-density-structure", 30, tag=f"lds{i}")
-W.ask(ws, -77, "low-density-structure", 100, 30, tag="ask")        # a silo's maker stood here
-for u, it, n in ((-115, "steel-plate", 50), (-116, "copper-plate", 130), (-118, "processing-unit", 20)): W.ask(ws, u, it, 100, n, tag="ask")
+W.ask(ws, -77, "battery", 100, 10, tag="ask")        # a silo's maker stood here
+for u, it, n in ((-115, "steel-plate", 50), (-116, "copper-plate", 130), (-118, "electronic-circuit", 220)): W.ask(ws, u, it, 100, n, tag="ask")
 dry(-74, "space-platform-foundation", 24, stock=100); dry(-84, "space-platform-foundation", stock=100, tag="floor2")
 for u, rec, n in ((-67, "solar-panel", 40), (-91, "crusher", 6), (-98, "construction-robot", 40), (-95, "asteroid-collector", 4), (-105, "accumulator", 40), (-102, "roboport", 4)): dry(u, rec, stock=n)
 # inside: what the purple and yellow packs are made of, and the packs; robots carry those to the core ring
@@ -35,7 +35,7 @@ L.put("rocket-silo", -95, -34, tag="white.silo", recipe="rocket-part", use_trans
 L.put("roboport", -102, -33, tag="white.port7")      # the silo stands half a tile outside the other port's reach
 for u, it in ((-96, "processing-unit"), (-95, "low-density-structure"), (-92, "rocket-fuel")): W.hand(u, -29, "S", "fast-inserter", items=[it], tag="silo.h")
 # from the blue ring: hands told by wire what to take
-take = [("copper-plate", "stone", "pipe"), ("electronic-circuit", "sulfur"), ("steel-plate", "engine-unit", "iron-plate"), ("advanced-circuit",), ("plastic-bar", "iron-ore", "stone-brick"), ("copper-cable", "iron-gear-wheel", "copper-plate", "electronic-circuit")]
+take = [("copper-plate", "stone", "pipe"), ("electronic-circuit", "sulfur"), ("steel-plate", "engine-unit", "iron-plate", "copper-plate"), ("advanced-circuit", "copper-plate"), ("plastic-bar", "iron-ore", "stone-brick", "copper-plate"), ("copper-cable", "iron-gear-wheel", "copper-plate", "electronic-circuit")]
 eye = L.at[WE, -25]; L.e[eye]["wired"] = True; L.e[eye]["a"].update(circuit_read_hand_contents=True, circuit_contents_read_mode=2)
 neg = L.put("arithmetic-combinator", -49, -25, tag="white.need", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": -1, "operation": "*", "output_signal": {"type": "virtual", "name": "signal-each"}})
 L.w.append(f"w 0 green {eye} {neg}#in")
