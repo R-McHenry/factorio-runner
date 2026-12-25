@@ -19,6 +19,23 @@ def unload(g):
     if free < 30: return S9.unload(g)
     n = S9.has(g, "stone", "iron-ore"); spid(g, "requests", "clear", "construction-robot=10:10", "trash=yes", *[f"{k}={v}:{v}" for k, v in n.items() if v])
     g.until(f"{SP}.get_inventory(defines.inventory.spider_trash).is_empty() and {SP}.get_inventory(defines.inventory.spider_trunk).get_item_count('tungsten-ore')==0", 400, 5, "unloaded")
+WAY = [(230, 20), (230, 110), (200, 180), (110, 200), (20, 200), (-60, 190), (260, -60), (250, -120), (300, 0), (300, 100), (260, 200), (180, 260), (80, 280), (-20, 270), (340, 60), (340, -40)]      # open ground east and south, seen or called into being on the way
+def far(g, want, least=5):
+    """rocks near and far, nearest and richest first, never within 14 tiles of a demolisher's ground, nor across it; when none are left, a walk to the next waypoint shows new ones"""
+    ask(g)
+    for _ in range(40):
+        n = S9.has(g, "tungsten-ore")["tungsten-ore"]
+        if n >= want or int(g.lua(f"rcon.print({SP}.get_inventory(defines.inventory.spider_trunk).count_empty_stacks())")) < 6: break
+        r = g.lua(f"""local s={V} local e=({SP}).position local function terr(x,y) return s.get_territory_for_chunk({{math.floor(x/32),math.floor(y/32)}}) end
+local function safe(x,y) for i=-14,14,14 do for j=-14,14,14 do if terr(x+i,y+j) then return false end end end return true end
+local function way(x,y) local n=math.ceil(((x-e.x)^2+(y-e.y)^2)^.5/10) for i=1,n do if not safe(e.x+(x-e.x)*i/n,e.y+(y-e.y)*i/n) then return false end end return true end
+local c={{}} for _,k in pairs(s.find_entities_filtered{{type='simple-entity'}}) do local x,y=k.position.x,k.position.y if k.name:find('volcanic') and not terr(x,y) then local q=math.floor(x/28)..','..math.floor(y/28) c[q]=c[q] or {{0,0,0}} local w=k.name:find('huge') and 9 or 5 c[q][1]=c[q][1]+w c[q][2]=c[q][2]+x*w c[q][3]=c[q][3]+y*w end end
+local b,bv=nil,-1 for _,v in pairs(c) do local x,y=v[2]/v[1],v[3]/v[1] local val=v[1]/(40+((x-e.x)^2+(y-e.y)^2)^.5) if v[1]>={least} and val>bv and safe(x,y) and way(x,y) then b,bv={{x,y,v[1]}},val end end if b then rcon.print(math.floor(b[1])..' '..math.floor(b[2])) else local t='' for i,p in pairs{{{",".join(f"{{{x},{y}}}" for x, y in WAY)}}} do if not s.is_chunk_generated({{math.floor(p[1]/32),math.floor(p[2]/32)}}) and way(p[1],p[2]) then rcon.print('go '..p[1]..' '..p[2]) return end end end""").split()
+        if not r: print("no rocks and no way left", flush=True); return False
+        if r[0] == "go":      # in short steps: the ground two chunks ahead is there before each
+            x, y = map(float, g.lua(f"local e={SP} rcon.print(e.position.x..' '..e.position.y)").split()); tx, ty = float(r[1]), float(r[2]); d = ((tx-x)**2+(ty-y)**2)**.5; f = min(1, 40/max(d, 1)); L.walk(g, int(x+(tx-x)*f), int(y+(ty-y)*f)); g.run(3); continue
+        L.walk(g, int(r[0]), int(r[1])); L.rocks(g, int(r[0]), int(r[1]), 20)
+    print(g.clock(), "gathered", S9.has(g, "tungsten-ore", "copper-ore"), flush=True); return True
 def made(g): return int(g.lua("rcon.print(F.get_item_production_statistics('vulcanus').get_input_count('metallurgic-science-pack'))"))
 K = ("metallurgic-science-pack", "calcite", "tungsten-ore", "tungsten-carbide", "tungsten-plate", "copper-ore", "iron-ore", "coal", "carbon")
 if __name__ == "__main__":
@@ -26,5 +43,5 @@ if __name__ == "__main__":
     if g.lua(f"rcon.print({CH} and 1 or 0)") != "1": move(g)
     vset(g, 0, steam=15000, carbon=200); vset(g, 5, tungsten_carbide=150); vset(g, 15, molten_iron=4000, molten_copper=12000, tungsten_plate=100, metallurgic_science_pack=goal+100)
     for k in range(60):
-        S9.gather(g, 450, stops=12); coal(g, 200); unload(g); print(g.clock(), "packs", made(g), S9.net(g, *K), flush=True)
-        if made(g) >= goal: break
+        ok = far(g, 450); S9.net(g, 'coal')['coal'] < 400 and coal(g, 200); unload(g); print(g.clock(), "packs", made(g), S9.net(g, *K), flush=True)
+        if made(g) >= goal or not ok: break
