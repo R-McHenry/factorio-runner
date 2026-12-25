@@ -58,9 +58,14 @@ w = Lay("west_line"); way = trunk(w, (-139, 83), "E", (-37, 88), "E"); print("tr
 f = Lay("west_feet", over=["fe2_d", "fe2", "fe1"])
 f.add("splitter", -35, 84, "N"); f.add("transport-belt", -35, 83, "N"); f.add("transport-belt", -35, 82, "N"); f.belt((-35, 81), (-20, 81), last="E")
 f.add("splitter", -35, 77, "N"); f.add("transport-belt", -35, 76, "N"); f.add("transport-belt", -35, 75, "N"); f.belt((-35, 74), (-34, 74), last="E"); f.save()
-fac.STANDING[:] = []; p.cover(near=["fe2_d", "ring"]) ; p.link(near=["fe2_d", "fe1", "mine_poles"]); p.save()
+MINE.update({c: 'b' for c in f.at}); fac.STANDING[:] = []; p.cover(near=["fe2_d", "ring"]) ; p.link(near=["fe2_d", "fe1", "mine_poles"]); p.save()
 w.save(); o.cover(near=["west_port"]); o.link(near=["west_port"]); o.save()
 
 for l in (p, w, o): MINE.update({c: "m" for c in l.at if c not in MINE})
 fire = ring.L = Lay("west_fire")
 chain((-67, 59), (-66, 59), [(-98, 92, "S"), (-140, 94, "S"), (-166, 80, "W"), (-150, 64, "N")], {(-66, 59)}); fire.save()
+
+import math
+P0 = [(e[1], e[2]) for l in (p, o) for e in l.e if e[0] == "medium-electric-pole"]; seen = [P0[0]]
+for q in seen: seen += [r for r in P0 if r not in seen and math.dist(q, r) <= 9]
+print("poles joined", len(seen), "of", len(P0))

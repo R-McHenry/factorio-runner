@@ -21,4 +21,4 @@ v = Lay("h3_under", over=["plant", "h3a", "h3b", "h3c", "op_frame"]); v.ins(40, 
 
 b = Lay("brick2", over=["silo_works"]); b.add("stone-furnace", 60, -28); b.save()
 v = Lay("drill26", over=["s_drill"]); v.ins(-6, 18, "N", **upto("electric-mining-drill", 26)); v.save()
-v = Lay("m1n_roboport", over=["mall1", "sc_red"]); v.ins(16, 26, "N", "fast-inserter"); v.ins(14, 24, "W", **upto("roboport", 3)); v.save()
+v = Lay("m1n_roboport", over=["mall1", "sc_red"]); v.ins(16, 26, "N"); v.ins(14, 24, "W", **upto("roboport", 3)); v.save()

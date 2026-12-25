@@ -39,6 +39,7 @@ from h400
 ]
 [ when have roboport >= 2
   paste out/west_port.fkp @0,0 ghosts
+  game --file lua/poles.lua
   save west_port
   at +60s
   game --file lua/stand.lua at=-150,92 n=6 rounds=13
@@ -49,6 +50,7 @@ from h400
   paste out/west_line.fkp @0,0 ghosts
   when have transport-belt >= 46 and have electric-mining-drill >= 20
   paste out/west_ore.fkp @0,0 ghosts
+  game --file lua/poles.lua
   when have transport-belt >= 22 and have splitter >= 2
   decon -35,81,-20,81
   decon -36,77,-36,77
@@ -80,6 +82,7 @@ from h400
   when have rocket-silo >= 1
   save silo_made
   paste out/silo.fkp @0,0 ghosts
+  game --file lua/poles.lua
   at +90s
   save silo_stands
   decon 16,26,16,26
