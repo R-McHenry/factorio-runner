@@ -1,0 +1,22 @@
+fkp 3 fq_normal
+e fq_normal/1 requester-chest -36,-80 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":16,"index":4,"name":"quality-module","quality":"normal"}],"index":1}]}'
+e fq_normal/2 assembling-machine-2 -37,-83 recipe=quality-module
+e fq_normal/3 fast-inserter -36,-81 S
+e fq_normal/4 assembling-machine-2 -33,-81 recipe=quality-module
+e fq_normal/5 fast-inserter -35,-80 W
+e fq_normal/6 assembling-machine-2 -39,-79 recipe=quality-module
+e fq_normal/7 fast-inserter -37,-80 E
+e fq_normal/8 assembling-machine-2 -35,-77 recipe=quality-module-2
+e fq_normal/9 fast-inserter -36,-79 N
+e fq_normal/10 fast-inserter -34,-79 N
+e fq_normal/11 fast-inserter -37,-78 W
+e fq_normal/12 fast-inserter -35,-84 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module","type":"item"}}'
+e fq_normal/13 passive-provider-chest -34,-84
+e fq_normal/14 fast-inserter -32,-79 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module","type":"item"}}'
+e fq_normal/15 passive-provider-chest -32,-78
+e fq_normal/16 fast-inserter -33,-78 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"quality-module-2","type":"item"}}'
+e fq_normal/17 medium-electric-pole -35,-79
+e fq_normal/18 medium-electric-pole -37,-81
+e fq_normal/19 medium-electric-pole -43,-82
+w 0 copper fq_normal/18 fq_normal/19
+w 0 copper fq_normal/17 fq_normal/18
