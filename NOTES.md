@@ -132,3 +132,5 @@ western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home a
 - 28h54 (tick ~6,240,000, 01:17 UTC): **seventh rocket**. The satellite for the eighth is in the silo, the pad stands, 447 lasers, accumulators full. The base runs with much of science and the mall paused.
 
 - 01:18 UTC: science, rail, steel and gears un-paused again (`lua/pause.lua off ...`), coal shared 100 600 200 200, for the eighth rocket and mining-productivity-3 together.
+
+- 01:19 UTC, 29h20: the makers un-paused at 01:18 are paused again for the eighth rocket (31 of 100 parts, satellite aboard): steel-plate, iron-gear-wheel, iron-stick, rail, all science packs but military, electric-furnace, light-oil-cracking. Coal shared 0 1000 50 100 (steam off: accumulators full, give it 100 again before a second night). Undo with `lua/pause.lua off RECIPE...`. Brakes seen: rocket fuel first, then western copper without coal.
