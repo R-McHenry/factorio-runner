@@ -8,7 +8,7 @@ local first={} for n in (ARGS.kv.first or ''):gmatch('[^,]+') do first[#first+1]
 local L={} for k,n in ipairs(first) do local t=f.technologies[n] if t and can(t) then L[#L+1]={n,-100000+k} end end
 for n,t in pairs(f.technologies) do if can(t) then L[#L+1]={n,t.research_unit_count*(t.research_unit_energy/60+10)*(#t.research_unit_ingredients)} end end
 table.sort(L,function(a,b) return a[2]<b[2] end)
-local cur=f.current_research if cur and can(cur) and not ARGS.kv.now then rcon.print('goes on with '..cur.name..' '..math.floor(f.research_progress*100)..'%') return end
-if #L==0 then rcon.print('nothing payable') return end
-f.cancel_current_research() while f.current_research do f.cancel_current_research() end local q,o={},{} for _,x in ipairs(L) do if not q[x[1]] and #o<6 then q[x[1]]=true if f.add_research(x[1]) then o[#o+1]=x[1] end end end
-rcon.print('queue: '..table.concat(o,', '))
+local cur=f.current_research local q,o={},{} if cur and can(cur) and not ARGS.kv.now then o[1]=cur.name q[cur.name]=true end
+for _,x in ipairs(L) do if not q[x[1]] and #o<7 then q[x[1]]=true o[#o+1]=x[1] end end
+if #o==0 then rcon.print('nothing payable') return end
+f.research_queue=o rcon.print('queue: '..table.concat(o,', '))

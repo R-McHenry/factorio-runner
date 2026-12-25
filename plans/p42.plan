@@ -1,0 +1,9 @@
+# (goes on from p41 stopped at about 105h and saved as s42a) the keeper again: research every five minutes whatever is in stock
+from s42a
+on fillq repeat 5m when have wood >= 1 do game --file lua/fillq.lua first=physical-projectile-damage-6,worker-robots-speed-5,scrap-recycling-productivity,processing-unit-productivity,research-speed-6,worker-robots-storage-3,weapon-shooting-speed-6,mining-productivity-3,coal-liquefaction
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+on mods repeat 10m when have efficiency-module >= 6 do game --file lua/mods.lua item=efficiency-module of=electric-furnace,electric-mining-drill
+[ at +1m
+  save s42b
+]
+end +9000m

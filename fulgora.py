@@ -76,7 +76,7 @@ F.add(g, A2, -60, -77, 'N', recipe='rocket-fuel'); F.add(g, 'pipe', -60, -79); a
 F.add(g, A2, -60, -82, 'S', recipe='rocket-fuel'); ask(g, -60, -85, solid_fuel=100); hand(g, -60, -84, 'N'); hand(g, -59, -84, 'S', **limit('rocket-fuel', 300)); give(g, -59, -85)
 # ---- what the scrap gives too much of is recycled to nothing above a kept stock, or the stores fill and the recyclers stop
 def void(i, x, y, item, keep): g = f'f_void{i}'; F.add(g, 'recycler', x, y, 'N'); ask(g, x - 1, y + 3, **{item: 200}); hand(g, x - 1, y + 2, 'S', 'fast-inserter', **limit(item.replace('_', '-'), keep, '>')); F.add(g, 'active-provider-chest', x - 1, y - 3); return g
-VOIDS = [void(i + 1, *a) for i, a in enumerate(((-61, -109, 'solid_fuel', 3000), (-58, -109, 'iron_plate', 3000), (-28, -96, 'concrete', 2500), (-60, -99, 'ice', 1000), (-60, -91, 'stone', 1500)))]
+VOIDS = [void(i + 1, *a) for i, a in enumerate(((-61, -109, 'solid_fuel', 3000), (-58, -109, 'iron_plate', 3000), (-28, -96, 'steel_plate', 3000), (-60, -99, 'copper_cable', 2000), (-60, -91, 'low_density_structure', 2000)))]
 g = 'f_port3'; F.add(g, 'roboport', -55, -111)
 # ---- power: accumulators, rods, a few panels to start with
 g = 'f_acc'; n = 0

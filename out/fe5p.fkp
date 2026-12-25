@@ -1,0 +1,38 @@
+fkp 3 fe5p
+w 0 copper fe5p/6101 fe5p/6116
+w 0 copper fe5p/6101 fe5p/6102
+w 0 copper fe5p/6102 fe5p/6103
+w 0 copper fe5p/6103 fe5p/6104
+w 0 copper fe5p/6103 fe5p/6113
+w 0 copper fe5p/6104 fe5p/6111
+w 0 copper fe5p/6104 fe5p/6105
+w 0 copper fe5p/6105 fe5p/6106
+w 0 copper fe5p/6106 fe5p/6107
+w 0 copper fe5p/6106 fe5p/6110
+w 0 copper fe5p/6107 fe5p/6108
+w 0 copper fe5p/6108 fe5p/6109
+w 0 copper fe5p/6108 fe5p/6112
+w 0 copper fe5p/6113 fe5p/6114
+w 0 copper fe5p/6114 fe5p/6115
+w 0 copper fe5p/6116 grn2/5046
+e grn2/5046 medium-electric-pole 146,-101
+e fe5p/6097 roboport 158,-132
+e fe5p/6098 roboport 170,-180
+e fe5p/6099 roboport 170,-228
+e fe5p/6100 roboport 170,-276
+e fe5p/6101 big-electric-pole 160,-104
+e fe5p/6102 big-electric-pole 180,-118
+e fe5p/6103 big-electric-pole 180,-146
+e fe5p/6104 big-electric-pole 180,-174
+e fe5p/6105 big-electric-pole 180,-202
+e fe5p/6106 big-electric-pole 180,-230
+e fe5p/6107 big-electric-pole 180,-258
+e fe5p/6108 big-electric-pole 180,-286
+e fe5p/6109 big-electric-pole 180,-308
+e fe5p/6110 medium-electric-pole 174,-230
+e fe5p/6111 medium-electric-pole 174,-176
+e fe5p/6112 medium-electric-pole 174,-281
+e fe5p/6113 medium-electric-pole 172,-142
+e fe5p/6114 medium-electric-pole 164,-139
+e fe5p/6115 medium-electric-pole 162,-137
+e fe5p/6116 medium-electric-pole 154,-104

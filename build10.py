@@ -133,18 +133,35 @@ W.autopole(g); W.connect(g); trim(g)
 g = 'coalw'      # the eastern coal goes on by belt to the plastic plants: joins coal_n at 54,-19
 W.path(g, (147, -73), 'W', (55, -19), 'W', pad=20); W.flush(); trim(g)
 print('coalw', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]))
-# ==== a second steam plant at the eastern coal: ten boilers, twenty engines (18 MW), its own ten drills, water from the lake at y=-222
-g = 'steam2'; B = 360
+# ==== a second steam plant at the eastern coal: ten boilers, twenty engines (18 MW), its own eight drills, water from the lake at y=-222
+g = 'steame'; B = 350
 best = (394, -220)      # read off the live map: the lake's south shore
 W.add(g, 'offshore-pump', *best, 'N')
-W.belt(g, [(402, -135), (B, -135), (B, -117)])
+W.belt(g, [(403, -146), (381, -146)]); W.path(g, (380, -146), 'W', (B + 1, -145), 'W', pad=6); W.belt(g, [(B, -145), (B, -129)])
+for k in range(8): W.add(g, 'electric-mining-drill', 381 + 3 * k, -148, 'S')
 for k in range(5):
-    x = 387 + 3 * k; W.add(g, 'electric-mining-drill', x, -137, 'S'); W.add(g, 'electric-mining-drill', x, -133, 'N')
-    y = -131 + 3 * k
+    y = -142 + 3 * k
     for m, a, b in ((1, 'W', 'E'), (-1, 'E', 'W')):
         hand(g, B + m, y, a); W.add(g, 'boiler', B + 2 * m, y, b); W.add(g, 'steam-engine', B + 6 * m, y, b); W.add(g, 'steam-engine', B + 11 * m, y, b)
 ug = lambda x, y, d: W.add(g, 'pipe-to-ground', x, y, d)
-W.add(g, 'pipe', B + 2, -133); ug(B + 1, -133, 'E'); ug(B - 1, -133, 'W'); W.add(g, 'pipe', B - 2, -133)
-W.path(g, (best[0], best[1] + 1), 'S', (B + 3, -133), 'W', kind='pipe', pad=20)
+W.add(g, 'pipe', B + 2, -144); ug(B + 1, -144, 'E'); ug(B - 1, -144, 'W'); W.add(g, 'pipe', B - 2, -144)
+W.add(g, 'pipe', B + 3, -144); ug(B + 4, -144, 'W'); ug(B + 14, -144, 'E'); W.path(g, (best[0], best[1] + 1), 'S', (B + 15, -144), 'W', kind='pipe', pad=20)
 W.autopole(g); W.connect(g); W.flush(); trim(g)
-print('steam2', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]), W.unpowered(g))
+print('steame', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]), W.unpowered(g))
+job('job_opump', R4, 'W', 'offshore-pump', 1); W.flush()
+# ==== the north iron (2.9M at 136..174,-319..-296): four ports, big poles, 24 drills, one belt, 24 electric furnaces that give to the robots
+g5 = __import__('fk.terrain', fromlist=['load']).load(os.path.join(HERE, 'ground5.txt')); W.block |= {tuple(c) for c in g5.blocking()} | {tuple(c) for c in g5.cliffs}
+g = 'fe5p'
+for x, y in ((158, -132), (170, -180), (170, -228), (170, -276)): W.add(g, 'roboport', x, y)
+for x, y in ((160, -104), (180, -118), (180, -146), (180, -174), (180, -202), (180, -230), (180, -258), (180, -286), (180, -308)): W.add(g, 'big-electric-pole', x, y)
+W.autopole(g); W.connect(g); W.flush(); trim(g)
+g = 'fe5'
+W.belt(g, [(138, -311), (176, -311), (176, -112), (118, -112)])
+for k in range(12):
+    x = 139 + 3 * k
+    W.add(g, 'electric-mining-drill', x, -313, 'S'); W.add(g, 'electric-mining-drill', x, -309, 'N')
+    x = 119 + 3 * k
+    for s_, a in ((-1, 'S'), (1, 'N')):
+        hand(g, x, -112 + s_, a); W.add(g, 'electric-furnace', x, -112 + 3 * s_); hand(g, x, -112 + 5 * s_, a, **limit('iron-plate', 12000)); W.add(g, 'passive-provider-chest', x, -112 + 6 * s_)
+W.autopole(g); W.connect(g); W.flush(); trim(g)
+print({k: dict(__import__('collections').Counter(W.ents[e]['name'] for e in W.groups[k])) for k in ('fe5p', 'fe5')}, W.unpowered('fe5'))

@@ -2,57 +2,57 @@ fkp 3 f_void4
 w 0 copper f_mall/1 f_mall/436
 w 0 copper f_mall/436 f_polemaker/448
 w 0 copper f_mall/436 f_rec5/451
-w 0 copper f_boot/437 f_boot/438
 w 0 copper f_boot/437 f_mall/1
 w 0 copper f_boot/437 f_rec5/451
+w 0 copper f_boot/437 f_boot/438
 w 0 copper f_boot/437 f_mall/436
 w 0 copper f_boot/438 f_boot/439
 w 0 copper f_boot/439 f_boot/441
-w 0 copper f_boot/439 f_boot/440
 w 0 copper f_boot/439 f_boot/442
+w 0 copper f_boot/439 f_boot/440
 w 0 copper f_boot/440 f_boot/441
 w 0 copper f_boot/441 f_boot/442
 w 0 copper f_base/443 f_rec4/450
-w 0 copper f_base/443 f_boot/441
-w 0 copper f_base/443 f_rec3/449
-w 0 copper f_base/443 f_boot/440
 w 0 copper f_base/443 f_base/444
-w 0 copper f_base/444 f_sol/454
+w 0 copper f_base/443 f_boot/440
+w 0 copper f_base/443 f_rec3/449
+w 0 copper f_base/443 f_boot/441
 w 0 copper f_base/444 f_base/445
 w 0 copper f_base/444 f_rec3/449
+w 0 copper f_base/444 f_sol/454
 w 0 copper f_base/445 f_el/458
 w 0 copper f_base/445 f_sol/455
 w 0 copper f_base/445 f_base/446
 w 0 copper f_base/446 f_base/447
-w 0 copper f_base/447 f_oil/456
 w 0 copper f_base/447 f_rplas/452
-w 0 copper f_rec3/449 f_sol/454
+w 0 copper f_base/447 f_oil/456
 w 0 copper f_rec3/449 f_rec4/450
+w 0 copper f_rec3/449 f_sol/454
 w 0 copper f_rplas/452 f_void3/470
-w 0 copper f_rgear/453 f_void3/470
 w 0 copper f_rgear/453 f_rplas/452
+w 0 copper f_rgear/453 f_void3/470
 w 0 copper f_sol/454 f_sol/455
-w 0 copper f_oil/456 f_rf/468
 w 0 copper f_oil/456 f_pk/459
-w 0 copper f_oil/456 f_sp/460
+w 0 copper f_oil/456 f_rf/468
 w 0 copper f_oil/456 f_oil/457
+w 0 copper f_oil/456 f_sp/460
 w 0 copper f_oil/457 f_rf/468
 w 0 copper f_oil/457 f_pk/459
 w 0 copper f_el/458 f_void1/469
 w 0 copper f_el/458 f_sol/455
 w 0 copper f_pk/459 f_sp/460
 w 0 copper f_pk/459 f_void4/471
+w 0 copper f_sc/461 f_steam/464
 w 0 copper f_sc/461 f_sp/460
 w 0 copper f_sc/461 f_steam/465
-w 0 copper f_sc/461 f_steam/464
-w 0 copper f_mall2/462 f_rec3/449
 w 0 copper f_mall2/462 f_rec4/450
+w 0 copper f_mall2/462 f_rec3/449
 w 0 copper f_mall2/463 f_polemaker/448
-w 0 copper f_steam/464 f_steam/466
 w 0 copper f_steam/464 f_steam/465
+w 0 copper f_steam/464 f_steam/466
 w 0 copper f_steam/465 f_steam/466
-w 0 copper f_rf/467 f_sc/461
 w 0 copper f_rf/467 f_steam/464
+w 0 copper f_rf/467 f_sc/461
 w 0 copper f_void1/469 f_void4/471
 e f_mall/1 medium-electric-pole -26,-120
 e f_mall/436 medium-electric-pole -30,-116
@@ -91,7 +91,7 @@ e f_rf/468 medium-electric-pole -59,-87
 e f_void1/469 medium-electric-pole -59,-105
 e f_void3/470 medium-electric-pole -32,-93
 e f_void4/283 recycler -60,-99
-e f_void4/284 requester-chest -61,-96 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"ice","quality":"normal"}],"index":1}]}'
-e f_void4/285 fast-inserter -61,-97 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":1000,"first_signal":{"name":"ice","type":"item"}}'
+e f_void4/284 requester-chest -61,-96 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-cable","quality":"normal"}],"index":1}]}'
+e f_void4/285 fast-inserter -61,-97 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":2000,"first_signal":{"name":"copper-cable","type":"item"}}'
 e f_void4/286 active-provider-chest -61,-102
 e f_void4/471 medium-electric-pole -59,-100

@@ -1,0 +1,252 @@
+fkp 3 steame
+w 0 copper cu4p/4044 steame/6087
+w 0 copper cu4p/4044 steame/6092
+w 0 copper cu4p/4045 steame/6090
+w 0 copper cu4p/4052 steame/6094
+w 0 copper cu4p/4055 steame/6090
+w 0 copper steame/6087 steame/6088
+w 0 copper steame/6087 steame/6092
+w 0 copper steame/6087 steame/6089
+w 0 copper steame/6088 steame/6089
+w 0 copper steame/6088 steame/6091
+w 0 copper steame/6089 steame/6091
+w 0 copper steame/6092 steame/6093
+w 0 copper steame/6093 steame/6096
+w 0 copper steame/6094 steame/6095
+e cu4p/4044 big-electric-pole 348,-146
+e cu4p/4045 big-electric-pole 377,-146
+e cu4p/4052 medium-electric-pole 325,-131
+e cu4p/4055 medium-electric-pole 376,-152
+e steame/5864 offshore-pump 394,-220
+e steame/5865 transport-belt 403,-146 W
+e steame/5866 transport-belt 402,-146 W
+e steame/5867 transport-belt 401,-146 W
+e steame/5868 transport-belt 400,-146 W
+e steame/5869 transport-belt 399,-146 W
+e steame/5870 transport-belt 398,-146 W
+e steame/5871 transport-belt 397,-146 W
+e steame/5872 transport-belt 396,-146 W
+e steame/5873 transport-belt 395,-146 W
+e steame/5874 transport-belt 394,-146 W
+e steame/5875 transport-belt 393,-146 W
+e steame/5876 transport-belt 392,-146 W
+e steame/5877 transport-belt 391,-146 W
+e steame/5878 transport-belt 390,-146 W
+e steame/5879 transport-belt 389,-146 W
+e steame/5880 transport-belt 388,-146 W
+e steame/5881 transport-belt 387,-146 W
+e steame/5882 transport-belt 386,-146 W
+e steame/5883 transport-belt 385,-146 W
+e steame/5884 transport-belt 384,-146 W
+e steame/5885 transport-belt 383,-146 W
+e steame/5886 transport-belt 382,-146 W
+e steame/5887 transport-belt 381,-146 W
+e steame/5888 transport-belt 380,-146 W
+e steame/5889 transport-belt 379,-146 W
+e steame/5890 transport-belt 378,-146 S
+e steame/5891 transport-belt 378,-145 W
+e steame/5892 transport-belt 377,-145 W
+e steame/5893 transport-belt 376,-145 W
+e steame/5894 transport-belt 375,-145 W
+e steame/5895 transport-belt 374,-145 W
+e steame/5896 transport-belt 373,-145 W
+e steame/5897 transport-belt 372,-145 W
+e steame/5898 transport-belt 371,-145 W
+e steame/5899 transport-belt 370,-145 W
+e steame/5900 transport-belt 369,-145 W
+e steame/5901 transport-belt 368,-145 W
+e steame/5902 transport-belt 367,-145 W
+e steame/5903 transport-belt 366,-145 W
+e steame/5904 transport-belt 365,-145 W
+e steame/5905 transport-belt 364,-145 W
+e steame/5906 transport-belt 363,-145 W
+e steame/5907 transport-belt 362,-145 W
+e steame/5908 transport-belt 361,-145 W
+e steame/5909 transport-belt 360,-145 W
+e steame/5910 transport-belt 359,-145 W
+e steame/5911 transport-belt 358,-145 W
+e steame/5912 transport-belt 357,-145 W
+e steame/5913 transport-belt 356,-145 W
+e steame/5914 transport-belt 355,-145 W
+e steame/5915 transport-belt 354,-145 W
+e steame/5916 transport-belt 353,-145 W
+e steame/5917 transport-belt 352,-145 W
+e steame/5918 transport-belt 351,-145 W
+e steame/5919 transport-belt 350,-145 S
+e steame/5920 transport-belt 350,-144 S
+e steame/5921 transport-belt 350,-143 S
+e steame/5922 transport-belt 350,-142 S
+e steame/5923 transport-belt 350,-141 S
+e steame/5924 transport-belt 350,-140 S
+e steame/5925 transport-belt 350,-139 S
+e steame/5926 transport-belt 350,-138 S
+e steame/5927 transport-belt 350,-137 S
+e steame/5928 transport-belt 350,-136 S
+e steame/5929 transport-belt 350,-135 S
+e steame/5930 transport-belt 350,-134 S
+e steame/5931 transport-belt 350,-133 S
+e steame/5932 transport-belt 350,-132 S
+e steame/5933 transport-belt 350,-131 S
+e steame/5934 transport-belt 350,-130 S
+e steame/5935 transport-belt 350,-129 S
+e steame/5936 electric-mining-drill 381,-148 S
+e steame/5937 electric-mining-drill 384,-148 S
+e steame/5938 electric-mining-drill 387,-148 S
+e steame/5939 electric-mining-drill 390,-148 S
+e steame/5940 electric-mining-drill 393,-148 S
+e steame/5941 electric-mining-drill 396,-148 S
+e steame/5942 electric-mining-drill 399,-148 S
+e steame/5943 electric-mining-drill 402,-148 S
+e steame/5944 inserter 351,-142 W
+e steame/5945 boiler 352,-142 E
+e steame/5946 steam-engine 356,-142 E
+e steame/5947 steam-engine 361,-142 E
+e steame/5948 inserter 349,-142 E
+e steame/5949 boiler 348,-142 W
+e steame/5950 steam-engine 344,-142 W
+e steame/5951 steam-engine 339,-142 W
+e steame/5952 inserter 351,-139 W
+e steame/5953 boiler 352,-139 E
+e steame/5954 steam-engine 356,-139 E
+e steame/5955 steam-engine 361,-139 E
+e steame/5956 inserter 349,-139 E
+e steame/5957 boiler 348,-139 W
+e steame/5958 steam-engine 344,-139 W
+e steame/5959 steam-engine 339,-139 W
+e steame/5960 inserter 351,-136 W
+e steame/5961 boiler 352,-136 E
+e steame/5962 steam-engine 356,-136 E
+e steame/5963 steam-engine 361,-136 E
+e steame/5964 inserter 349,-136 E
+e steame/5965 boiler 348,-136 W
+e steame/5966 steam-engine 344,-136 W
+e steame/5967 steam-engine 339,-136 W
+e steame/5968 inserter 351,-133 W
+e steame/5969 boiler 352,-133 E
+e steame/5970 steam-engine 356,-133 E
+e steame/5971 steam-engine 361,-133 E
+e steame/5972 inserter 349,-133 E
+e steame/5973 boiler 348,-133 W
+e steame/5974 steam-engine 344,-133 W
+e steame/5975 steam-engine 339,-133 W
+e steame/5976 inserter 351,-130 W
+e steame/5977 boiler 352,-130 E
+e steame/5978 steam-engine 356,-130 E
+e steame/5979 steam-engine 361,-130 E
+e steame/5980 inserter 349,-130 E
+e steame/5981 boiler 348,-130 W
+e steame/5982 steam-engine 344,-130 W
+e steame/5983 steam-engine 339,-130 W
+e steame/5984 pipe 352,-144
+e steame/5985 pipe-to-ground 351,-144 E
+e steame/5986 pipe-to-ground 349,-144 W
+e steame/5987 pipe 348,-144
+e steame/5988 pipe 353,-144
+e steame/5989 pipe-to-ground 354,-144 W
+e steame/5990 pipe-to-ground 364,-144 E
+e steame/5991 pipe 394,-219
+e steame/5992 pipe 394,-218
+e steame/5993 pipe 394,-217
+e steame/5994 pipe 394,-216
+e steame/5995 pipe 394,-215
+e steame/5996 pipe 394,-214
+e steame/5997 pipe 394,-213
+e steame/5998 pipe 394,-212
+e steame/5999 pipe 394,-211
+e steame/6000 pipe 394,-210
+e steame/6001 pipe 394,-209
+e steame/6002 pipe 394,-208
+e steame/6003 pipe 394,-207
+e steame/6004 pipe 394,-206
+e steame/6005 pipe 394,-205
+e steame/6006 pipe 394,-204
+e steame/6007 pipe 394,-203
+e steame/6008 pipe 394,-202
+e steame/6009 pipe 394,-201
+e steame/6010 pipe 394,-200
+e steame/6011 pipe 394,-199
+e steame/6012 pipe 394,-198
+e steame/6013 pipe 394,-197
+e steame/6014 pipe 394,-196
+e steame/6015 pipe 394,-195
+e steame/6016 pipe 394,-194
+e steame/6017 pipe 394,-193
+e steame/6018 pipe 394,-192
+e steame/6019 pipe 394,-191
+e steame/6020 pipe 394,-190
+e steame/6021 pipe 394,-189
+e steame/6022 pipe 394,-188
+e steame/6023 pipe 394,-187
+e steame/6024 pipe 394,-186
+e steame/6025 pipe 394,-185
+e steame/6026 pipe 394,-184
+e steame/6027 pipe 394,-183
+e steame/6028 pipe 394,-182
+e steame/6029 pipe 394,-181
+e steame/6030 pipe 394,-180
+e steame/6031 pipe 394,-179
+e steame/6032 pipe 394,-178
+e steame/6033 pipe 394,-177
+e steame/6034 pipe 394,-176
+e steame/6035 pipe 394,-175
+e steame/6036 pipe 394,-174
+e steame/6037 pipe 394,-173
+e steame/6038 pipe 394,-172
+e steame/6039 pipe 394,-171
+e steame/6040 pipe 394,-170
+e steame/6041 pipe 394,-169
+e steame/6042 pipe 394,-168
+e steame/6043 pipe 394,-167
+e steame/6044 pipe 394,-166
+e steame/6045 pipe 394,-165
+e steame/6046 pipe 394,-164
+e steame/6047 pipe 394,-163
+e steame/6048 pipe 394,-162
+e steame/6049 pipe 393,-162
+e steame/6050 pipe 392,-162
+e steame/6051 pipe 391,-162
+e steame/6052 pipe 390,-162
+e steame/6053 pipe 389,-162
+e steame/6054 pipe 388,-162
+e steame/6055 pipe 387,-162
+e steame/6056 pipe 386,-162
+e steame/6057 pipe 385,-162
+e steame/6058 pipe 384,-162
+e steame/6059 pipe 383,-162
+e steame/6060 pipe 382,-162
+e steame/6061 pipe 381,-162
+e steame/6062 pipe 381,-161
+e steame/6063 pipe 381,-160
+e steame/6064 pipe 381,-159
+e steame/6065 pipe 381,-158
+e steame/6066 pipe 381,-157
+e steame/6067 pipe 381,-156
+e steame/6068 pipe-to-ground 381,-155
+e steame/6069 pipe-to-ground 381,-145 S
+e steame/6070 pipe 381,-144
+e steame/6071 pipe 380,-144
+e steame/6072 pipe 379,-144
+e steame/6073 pipe 378,-144
+e steame/6074 pipe 377,-144
+e steame/6075 pipe 376,-144
+e steame/6076 pipe 375,-144
+e steame/6077 pipe 374,-144
+e steame/6078 pipe 373,-144
+e steame/6079 pipe 372,-144
+e steame/6080 pipe 371,-144
+e steame/6081 pipe 370,-144
+e steame/6082 pipe 369,-144
+e steame/6083 pipe 368,-144
+e steame/6084 pipe 367,-144
+e steame/6085 pipe 366,-144
+e steame/6086 pipe 365,-144
+e steame/6087 medium-electric-pole 349,-140
+e steame/6088 medium-electric-pole 351,-135
+e steame/6089 medium-electric-pole 349,-132
+e steame/6090 medium-electric-pole 380,-145
+e steame/6091 medium-electric-pole 356,-128
+e steame/6092 medium-electric-pole 356,-144
+e steame/6093 medium-electric-pole 364,-140
+e steame/6094 medium-electric-pole 334,-131
+e steame/6095 medium-electric-pole 334,-138
+e steame/6096 medium-electric-pole 364,-137
