@@ -127,7 +127,8 @@ an hour and a half earlier. The voyage waits for that highway.
 Three tellings of the last hour were played; the plan as committed (`grow11.plan`) is the last one.
 - Telling with a departure at 850 rounds: the freighter reached Fulgora with 144 and lost ground there, 13 a minute (no metal asteroids in that sky). **34 electromagnetic packs were made by 24h11,
   90 by 24h20.** It was stepped back to 23h36 because she would have been lost with the packs.
-- Last telling: she leaves at 1,350. RESULT_LINE
+- Last telling: she leaves at 1,350. She sailed at 24h43, took 200 packs aboard at 25h01, was back at 25h13 with her last rounds, and **the landing pad at home held 198 electromagnetic science packs at 25h22 (played, not rehearsed).**
+  None is researched with: there are no labs standing. The run stopped at about 25h30; that state is `saves/packs.zip`.
 - Home is a shell of what it was: 24 iron drills, no labs (all 31 were taken down to save power), processing units at 0 a minute, so the silo stands at 31 of 50 parts.
 
 **What comes next**

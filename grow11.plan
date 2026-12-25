@@ -571,4 +571,8 @@ on walk2 repeat 30s when time >= 1264m do game --file lua/walk2.lua
   game --file out/cargo_f5.lua hub=swallow trip=3 as=rounds
   game --file lua/mincut.lua hub=swallow firearm-magazine=100
 ]
+[ # the pad at home asks for the packs she has aboard
+  when time >= 1520m
+  game --file out/cargo_nauvis.lua pad=-118,45 trip=em as=packs
+]
 end +900m
