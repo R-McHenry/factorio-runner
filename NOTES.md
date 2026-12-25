@@ -13,9 +13,10 @@ python map/start.py ../.game/main
 for m in opening base north iron3 rocket raft vulcan iron4 iron5 voyage town town growth packs hunt metal; do python make_$m.py; done     # town twice: the first writes the bill the second's pad asks for
 for p in opening base north blue_run rocket raft sails voyage camp town packs hunt metal; do ./play.sh $p; done
 ```
-From `growth` on the order was: hunt2 hunt3 hunt4 hunt5 hunt6 metal grow vita vita2 vita3 work ride guns isle isle_b port ferry gleba gleba2 gleba3. Between them saves were copied by hand from the running game under these names, and the next plan starts `from` them: grow_half, vita_early, vita_late, vita_ends, discovered, loading, overhead, guns_done, landed_fulgora, plants_stand, silo_fulgora.
+From `growth` on the order was: hunt2 hunt3 hunt4 hunt5 hunt6 metal grow vita vita2 vita3 work ride guns isle isle_b port ferry gleba gleba2 gleba4 gleba5 gleba6 gleba9 gleba10 (gleba3, 7 and 8 are dead ends, kept for the record). Between them saves were copied by hand from the running game under these names, and the next plan starts `from` them: grow_half, vita_early, vita_late, vita_ends, discovered, loading, overhead, guns_done, landed_fulgora, plants_stand, silo_fulgora.
 Mended live between plants and port, to be pasted after `isle3b`: isle3_fix, isle3_stone, store, store2, isle_rf, ring_c, ring_deep, sheds, ring_belts (Fulgora), jacks, wellport, panels, prod, coal3 (Vulcanus); bio_hub, bio_egg, bio_rest (Gleba, `make_bio.py`).
-Saves kept by hand with `keep.sh` in this stretch: silo_fulgora, ferry_18, ferry_19, ferry_19b, ferry_21, ferry_22, ferry_23 (gleba starts here), gleba_29 (gleba2), gleba_32 (gleba3).
+Saves kept by hand with `keep.sh` in this stretch: silo_fulgora, ferry_18, ferry_19, ferry_19b, ferry_21, ferry_22, ferry_23 (gleba starts here), gleba_29 (gleba2), gleba_32 (gleba3, gleba4). Later plans start from saves made with `python -m fk sim save NAME` or copied from a checkpoint: gleba_ready, agri_first, gleba_silo3, farm_runs.
+`lua/gleba_run.lua`, `lua/legs.lua` and `lua/topup.lua` were edited while plays ran (the files are read at every call), so the early Gleba plans will not replay exactly with their last state.
 Each play ends in the save the next starts from (`opening`, `base_runs`, `blue_runs`, `silo_known`, `pack_made`, `thrust_known`, `sails_up`, `landed`, `metal`, `town_stands`, `packs_stand`, `hunted`).
 What was really played from `metal` on, because plans were mended as they ran: `town` to the save `aboard`, `land` (town.plan's second half) to `town_stands`, `packs`, `hunt` to `armed`, `hunt2` to `block_stands`, `hunt3` to `hunted`, `hunt4`. The real game's folder from `metal` on was `.game/replay`; `.game/main` holds the scout game in which the raft was lost.
 `FRESH=" " ./play.sh PLAN` goes on from the last checkpoint whose lines did not change. `run_rg.plan` was a rehearsal and is not needed.
@@ -49,7 +50,12 @@ Looking in: `python -m fk game --sim --folder .game/main --file challenge/lua/X.
 | ferry | ~117 h | the raft as a ferry: white packs pressed over Nauvis, electromagnetic packs from Fulgora's own silo, both to the labs on Vulcanus; `lightning-collector` (the first technology with electromagnetic packs, ~113 h), **Gleba discovered** (~117 h); production packs on Vulcanus (`out/prod.fkp`, ~104 h), a third coal row (`out/coal3.fkp`) |
 | gleba | ~119 h | **landed on Gleba, the fourth planet** (00:38 UTC): port, pad, one hub, 33 panels, the spider; jellynut, yumako, agriculture, heating tower and biochamber known by gathering |
 | gleba2 | given up at 124:50 | the raft brought robots, chests and guns; the spider was lost at the nest (see Failed). Played again from its checkpoint at 121.1 h (save `gleba_32`) as **gleba3** |
-| gleba3 | running | the same, with the spider's round (turrets, fruit, nest, home) stepped every five game seconds by `lua/gleba_run.lua` |
+| gleba3 | given up at 124:37 | the spider's round (turrets, fruit, nest, home) stepped every five game seconds by `lua/gleba_run.lua`: the nest fell in under a minute, but the one egg lay in the wrong chest, hatched, and the wriggler killed the spider |
+| gleba4 | to 123:43 (save `gleba_ready`) | camp guards, iron smelted from the spider's own ore, chests' lists. On Vulcanus **scrap-recycling-productivity, productivity-module-2, speed-module-2** researched |
+| gleba5 | to 125:12 (`agri_first`) | both small nests killed, **the first two biochambers**; 292 bioflux, which unlocked bioflux processing and **agricultural science**; a third nest, eggs bred, four biochambers standing, **the first 10 agricultural packs** |
+| gleba6 | to 129:32 (`gleba_silo3`) | a silo's materials flown in (steel, bricks, engines, processing units; 1,000 concrete mixed on the spot), a panel field on its own poles, **a rocket silo made on Gleba** (the fourth) |
+| gleba9 | to 130:08 (`farm_runs`) | **an agricultural tower on natural soil at (-12,222)** with its own panels: up to 2,400 yumako a trip, the spider empties its chest |
+| gleba10 | running | eggs again, agricultural packs in the slow night light; the raft with a spare thruster, panels and robots on her way to fetch the packs for the labs on Vulcanus |
 
 The final files were edited after some of these plays; no fresh run of the whole chain has been made with them.
 Moved by script, not by hand: a platform's hold into its first pod, a rocket's launch with cargo (`lua/spider.lua`, `lua/unload.lua`). Nothing is created.
@@ -60,7 +66,8 @@ Moved by script, not by hand: a platform's hold into its first pod, a rocket's l
 - Drawn: `metal.plan` (an outpost of three big drills on the tungsten, the spider as a cart, tungsten plate, metallurgic packs); `silo.plan` (a silo on Vulcanus), not adapted to the way rockets are loaded now.
 
 ## Next
-Gleba: eggs from the one small nest at (85,-127), biochambers, bioflux, agricultural science. Then Vulcanus: scrap-recycling-productivity (needs production packs, which need iron sticks), module technologies.
+The agricultural packs to Vulcanus by the raft (legs 45 to 52 in `lua/legs.lua`), then `tree-seeding` (50 packs) and `carbon-fiber` (500). More power and robots on Gleba; a second tower for jellynut on the natural soil at (20,-212).
+Agricultural packs live one hour.
 Fulgora's bound is holmium ore, one in a hundred pieces of scrap; the ring's bound is what its four eaters can clear.
 
 ## Failed, and mended
@@ -88,6 +95,12 @@ Fulgora's bound is holmium ore, one in a hundred pieces of scrap; the ring's bou
 - The electrolyte plant's stone chest lay a tile and a half past the robots' reach and stayed empty without a word (`out/isle3_stone.fkp`).
 - The pad on Vulcanus asked for twenty electric engines itself and pulled them out of the raft's hold as fast as the silo sent them up: ten hours lost over Vulcanus, and the thruster with them. Never let the pad below ask for what the ship is waiting for.
 - The spider was lost on Gleba (~123.6 h): it was walked by hand to a small nest, the guns' ghosts did not fit on the wet ground, and in the 40 seconds spent looking, 40 game minutes, one small wriggler ate it. The game was taken back to the checkpoint at 121.1 h and played again. What fights must be stepped by a rule in the plan, not by hand.
+- **Going back.** On Gleba the game was taken back to an earlier save eight times: twice the spider had died at the camp or the nest, once in a grove 57 tiles from a large nest, twice the eggs had been shared out wrongly, three times the raft had lost her thruster. The hours in the table are those of the line that was kept. How many eggs a nest drops (1 to 3) came out differently each time; that was not chosen for, but it did differ.
+- The raft can no longer wait over a planet: after ten to twenty minutes over Fulgora or Vulcanus an asteroid takes the thruster. She now turns round at once, or takes the one rocket that stands ready, and carries a spare thruster.
+- Two launches need 100 low-density structure for their own rockets. Both Fulgora and Vulcanus ran out of it while loading, and she waited.
+- A borrowed arm (iron sticks instead of pipes) stopped blue science forty minutes later: no pipes, no engines.
+- Gleba: a hand can be left holding what spoiled in it, and then its machine stands for ever; request chests keep what spoiled in them. `gleba_run.lua` rebuilds such hands and lets the chests throw out what they do not ask for.
+- Gleba: twenty robots on 60 panels are the real bound. Spoilage hauled to the emergency nutrient maker (25,000 pieces) and one trip of 2,400 fruit each took all of them for a night, and the eggs died of it.
 - One machine without a cap (processing units: 2,100 in stock) ate every circuit of the town.
 
 ## Learned
