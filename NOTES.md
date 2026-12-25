@@ -36,6 +36,12 @@ Every row was played by a headless game, each step from the save of the one befo
 | s17a | 14h28 | the station works: white science, 740 packs in the hold; the workshop without belts (`shop.py`) |
 | s18 | 16h31 | space-platform-thruster known (white packs from the pad), the military packs come by robot |
 | s19 | 18h17 | planet-discovery-vulcanus known at 16h45; the ship's hub ("meatball") stands, its machines on it, a third of its floor missing |
+| s22r | 22h16 | the ship whole (651 tiles, 186 pieces, one engine), 26 rockets up, 89 construction robots |
+| s26a | 23h36 | six boilers and six turbines on the copper furnaces' coal belt: the kit's hundred fuel cells were all but burnt |
+| s26go | 24h20 | the ship loaded: the kit's spidertron, 42 robots, a camp in pieces; two and a half minutes of flight |
+| s27a | 24h40 | **Vulcanus**: three pods down, the ship home again; the camp stands (acid, solar panels, roboport, landing pad) |
+| s27b | 25h to 27h | tungsten ore and stone out of volcanic rocks, calcite by drill, carbide, the first foundry, a big mining drill, tungsten plate, **metallurgic packs** |
+| s27y | 30h | planet-discovery-fulgora and research-speed-4 known; the ship loaded for its second trip (1,050 steel, 260 blue circuits, a rocket's parts) |
 
 The makers of `s09`/`s10` hung for 40 minutes of game time on four faults of mine (see Learned: reach, shore, crude, strays).
 Day 12 was played twice: the first paste was refused whole (the ground out there was not generated) after 425 pieces had been taken up.
@@ -46,9 +52,12 @@ A play that went wrong was left and the game taken up again from an earlier save
 - 14h44 back to 14h28: blackout. The reactor's slot for spent cells was full (see Learned), no power, no robots to empty it.
 - 20h04 back to 18h17: raids from the north-west, where not one gun stood: 1,488 pieces lost, the pad and a port among them. A ring first.
 
+- 23h36 back to 22h16: every construction robot dead. They carry all rounds and all `carry` orders, and guns under fire far in the west ordered more each ten minutes.
+- 25h17 back to 23h16: blackout. The kit's hundred fuel cells were burnt, nothing makes new ones. The coal plant first, then the same flight again.
+- 27h24 back to 24h20: the ship shot itself empty waiting over Vulcanus. Now it drops its pods in the minute it arrives and flies home.
+
 ## Drawn only
-- `ship.fk` (`make_ship.py`): the meatball, one engine, 186 pieces on 651 tiles. Compiles clean; going up by rocket, not flown yet.
-- `days/16.fk`: a plant for explosives, a plate store by the workshop.
+- `days/16.fk`: a plant for explosives, a plate store by the workshop (pasted, never used for anything).
 
 ## Borrowed
 - The ground beyond my own chunks (`ground12.txt`) comes from keystone's survey of the same map. The station's cells (crusher, maker, collector round a hub) are the toolkit's
@@ -76,3 +85,10 @@ A play that went wrong was left and the game taken up again from an earlier save
   and red circuits with them. `lua/fluids.lua` and `lua/need.lua` show such a chain in a minute.
 - Robots are a belt with a limit: fifty carriers with orders for fifty thousand plates bring nobody anything. Rules of the workshop ask only when the store has plates to spare.
 - `paste NAME @x,y` is refused where a tree stands; a paste of a file with `force` orders the tree out (`mini.fk` is such a file).
+- Count what the kit gives and nothing makes: a hundred fuel cells are twenty-four hours of a small base, and the last one gives no warning.
+- Coal needs no new road: a belt that stands full beside free ground feeds a power plant through four long hands (`plant.txt`, laid by `lua/ghost.lua`).
+- A silo loads by itself only what the hub's list asks for; foreign goods in its rocket stop that until the rocket is sent off (`spider.lua launch`).
+- A pod carries ten stacks. What is eleventh on the line stays aboard and nothing says so.
+- On a new planet a spidertron with forty robots in its trunk is a base: it builds, mines rocks, carries to machines, all within 21 cells of where it stands. `carry` works out of its trunk.
+  Every order has to be given with it in reach.
+- Big volcanic rocks are the first tungsten: fifty rocks gave 280 ore. Calcite must be mined by a drill to count for its technology.
