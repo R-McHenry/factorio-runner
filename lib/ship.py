@@ -5,7 +5,8 @@ import itertools
 from space import *
 KINDS = {"iron-ore": ("metallic-asteroid-chunk", "metallic-asteroid-crushing"), "carbon": CHUNK["carbon"], "ice": CHUNK["ice"]}
 R_ = lambda n: dict(name=n, type="recipe")
-def ship(panels=6, keep=100, chunks=20, speed=20):
+def ship(panels=6, keep=100, chunks=20, speed=20, beat=0):
+    """beat: the oxidizer pump lets one tick through (20 units) every `beat` ticks: an even speed. 0: the old throttle by speed, which swung between 0 and 50"""
     b = BP(); B = Brain(b)
     # bow: gun, crusher, collector
     E(b, "gun-turret", -1, -7, w=2, h=2); E(b, "inserter", -1, -5, 8)
@@ -42,6 +43,9 @@ def ship(panels=6, keep=100, chunks=20, speed=20):
     b.wire(w1, 4, w2, 4); b.wire(w2, 4, w3, 4); b.wire(w3, 4, pl, 2); v = B.dec(0, 8, [cond(R_("ice-melting"), ">", 0, G)], [out("water", 1)])
     v2 = B.dec(2, 8, [cond(R_("ice-melting"), "=", 0, G)], [out("thruster-oxidizer", 1)]); b.wire(pl, 2, v, 2); b.wire(v, 2, v2, 2); b.wire(v, 3, v2, 3); b.wire(v2, 3, p2, 1); b.wire(w1, 3, w1, 1)
     for x, y in [(5, -4), (5, -1), (-8, -4), (-8, -1), (8, -4), (8, -1), (-11, -4), (-11, -1)][:panels]: E(b, "solar-panel", x, y, w=3, h=3)
+    if beat:
+        next(e for e in b.ents if e["entity_number"] == p3)["control_behavior"]["circuit_condition"] = dict(first_signal=sig("signal-V"), comparator="=", constant=1)
+        bt = B.dec(7, 7, [cond("signal-V", "<", beat, G)], [out("signal-V")]); k1 = E(b, "constant-combinator", 6, 8, control_behavior=constant([("signal-V", 1)])); b.wire(k1, 2, bt, 2); b.wire(bt, 4, bt, 2); b.wire(bt, 3, p3, 1)
     b.tap = (-2.5, 8)      # the combinator the hub's contents are wired to, on red
     return b
 def tap(g, sf, b, wants, imports="nauvis"):

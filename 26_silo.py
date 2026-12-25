@@ -4,7 +4,7 @@ import importlib; s19 = importlib.import_module("19_third"); from brain import *
 def silo():
     b = BP(); E(b, "rocket-silo", 21, -17, w=9, h=9, recipe="rocket-part", use_transitional_requests=True); E(b, "fast-inserter", 28, -8, 8)
     E(b, "requester-chest", 28, -7, **req({"processing-unit": 10, "low-density-structure": 10, "rocket-fuel": 10})); return b
-def pad(): b = BP(); E(b, "cargo-landing-pad", 20, 21, w=8, h=8); return b
+def pad(): b = BP(); E(b, "cargo-landing-pad", 20, 20, w=8, h=8); return b
 if __name__ == "__main__":
     g = Game(sys.argv[1]); learn(g); h = Hand(g)
     targets(g, 10, processing_unit=200, electric_engine_unit=200, concrete=1000, rocket_silo=0); targets(g, 25, steel_plate=600); targets(g, 0, electric_engine_unit=200)      # the plant makes lubricant only while its own row asks for engines
