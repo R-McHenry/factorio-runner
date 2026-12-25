@@ -59,10 +59,10 @@ def miner(page, ore, tip=-1, flow=None, least=4000, linked=True, belt_full=7):
 
 
 COPPER = 6     # the probe of the first cell must not fall on the kit's solar panels (it did, and copper never grew); the second cell's does, on its accumulators
-STEEL = 3      # the same: at 4 the first cell saw a belt of the home and never grew; so two cells
+STEEL = (-7, -7)       # the same: the first cell saw a belt of the home and never grew. This tile is free until a second cell stands
 
 
-def smelter(page, ore, plate, fuel="coal", tip=-1, linked=True, furnace="stone-furnace", pile=4, most=4):
+def smelter(page, ore, plate, fuel="coal", tip=-1, linked=True, furnace="stone-furnace", pile=4, most=4, probe=None):
     """Feed belt y=0 running to the tip (ore one lane, fuel the other), plate belt y=1 running home.
     Furnaces at y -3..-2 and 3..4, arms between; the brain's column is the tip end of the cell."""
     c = Cell()
@@ -85,7 +85,7 @@ def smelter(page, ore, plate, fuel="coal", tip=-1, linked=True, furnace="stone-f
     brain(c, dict(dep=(0, -2), say=(0, -3), eye=(0, 4), **{"if": (0, 2)}), page, (s * L, 0),
           [("G", "=", 0), (ore, ">=", pile), (fuel, ">=", pile), (plate, "<", 4), ("A", "=", 0)], reads=("f0", "p6"),
           # a lane carries 7.5 a second, 24 stone furnaces: with `most` - 1 cells behind it a tip is the last
-          scan=(0 if s < 0 else -6, -7, 7, 8, 1, (-s * L * (most - 1), -4)), patience=1800)
+          scan=(0 if s < 0 else -6, -7, 7, 8, 1, probe or (-s * L * (most - 1), -4)), patience=1800)
     if linked:
         # the parent's plates: where they stand still, a new cell's own empty belt must not say "more"
         c.add("theirs", "transport-belt", X(1) - s * L, 1, home, **READ)
@@ -233,7 +233,7 @@ def genome(program=()):
     """the book: every cell carries all of it, its constant says which page it lays. Pages 1 to 8 are cells;
     `program` adds the pages of the meristem (program.py), each laid once."""
     pages = [miner(1, "iron-ore"), smelter(2, "iron-ore", "iron-plate"), miner(3, "copper-ore"),
-             smelter(4, "copper-ore", "copper-plate", most=COPPER), miner(5, "coal", tip=1), flower(6), labs(7), smelter(8, "iron-plate", "steel-plate", tip=1, most=STEEL)]
+             smelter(4, "copper-ore", "copper-plate", most=COPPER), miner(5, "coal", tip=1), flower(6), labs(7), smelter(8, "iron-plate", "steel-plate", tip=1, probe=STEEL)]
     names = ["iron row", "iron smelter", "copper row", "copper smelter", "coal row", "packs", "labs", "steel"]
     import territory
     return book([c.page(n, o) for n, (c, o, _) in zip(names, pages)] + [territory.cell().page("territory")] + list(program))
