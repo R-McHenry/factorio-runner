@@ -55,3 +55,32 @@ def acid(b, x, y):
 def door(g, d=SITE):
     """the flush button on assembler 2's door and the acid pump, before the one foundry is made: acid stands there"""
     g.lua(f"local s=game.surfaces.vulcanus for _,p in pairs{{{{'pipe',-9.5,3.5}},{{'pump',-11,3.5}}}} do local e=s.find_entity(p[1],{{p[2]+{d[0]},p[3]+{d[1]}}}) if e then e.clear_fluid_inside() end end")
+WELL = (73.5, -36.5)      # 247 %, the nearest geyser of standing
+def acidline(d=SITE):
+    """world cells: pumpjack on the geyser, its pipe under everything to the base's north, poles beside it"""
+    b = BP(); wx, wy = WELL; E(b, "pumpjack", int(wx-1.5), int(wy-1.5), w=3, h=3); X, Y = d[0]+16, d[1]-8
+    def dive(x0, y0, x1, y1):
+        """pipe-to-ground pairs of ten along a straight line, ends included"""
+        dx, dy = (x1 > x0)-(x1 < x0), (y1 > y0)-(y1 < y0); n = abs(x1-x0)+abs(y1-y0); D = {(0, -1): 0, (1, 0): 4, (0, 1): 8, (-1, 0): 12}; k = 0
+        while k <= n:
+            m = min(10, n-k)
+            if m < 1: E(b, "pipe", x0+dx*k, y0+dy*k); break
+            E(b, "pipe-to-ground", x0+dx*k, y0+dy*k, D[(-dx, -dy)]); E(b, "pipe-to-ground", x0+dx*(k+m), y0+dy*(k+m), D[(dx, dy)]); k += m+1
+    ox, oy = int(wx+.5), int(wy-2.5)      # the well's mouth: one right of its centre, above it
+    E(b, "pipe", ox, oy); dive(ox-1, oy, X+1, oy); E(b, "pipe", X, oy); dive(X, oy-1, X, Y+1); E(b, "pipe", X, Y); dive(X-1, Y, d[0]-5, Y)
+    pts = [(d[0]+15, d[1]+17), (X+1, d[1]+25), (X+7, oy-2), (X+15, oy-2), (ox-2, oy-1)]; ids = [E(b, "medium-electric-pole", *p) for p in pts[1:]]
+    for u, w in zip(ids, ids[1:]): b.wire(u, 5, w, 5)
+    return b, pts
+def join2(a, c, link=None):
+    """two drawings as one; link: wires (cell in a, cell in c) on copper"""
+    k = max(e["entity_number"] for e in a.ents)
+    for e in c.ents: e["entity_number"] += k
+    a.ents += c.ents; a.wires += [[u+k, i, w+k, j] for u, i, w, j in c.wires]; cell = lambda p: next(e["entity_number"] for e in a.ents if e["position"] == dict(x=p[0]+.5, y=p[1]+.5))
+    for p, q in link or []: a.wire(cell(p), 5, cell(q), 5)
+    return a
+def works(foundry=False, lab=True):
+    c, pts = acidline(); return join2(at(base(foundry, lab)), c, [(pts[0], pts[1])])
+def bill(b):
+    n = {}
+    for e in b.ents: n[e["name"]] = n.get(e["name"], 0)+1
+    return n
