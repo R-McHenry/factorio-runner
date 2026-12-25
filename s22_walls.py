@@ -3,6 +3,24 @@ the southern fire had a hole at (85,75) and sixty biters came through the southw
 Runs from s17h2: python s22_walls.py s17h2 all"""
 from s21_fire import *
 import s16_space
+def ghosts_at(r, box, *k): return {i: n for i, n in bill_of_ghosts(r, *box).items() if any(q in i for q in k)}
+HOUSE = (-75, -90, 345, 95)
+def anew(r, sp, w, g):
+    """Fire before the nest in the southeast first (it struck at 56:05), then the southern gaps, then everything else that was broken at 55:43."""
+    r.say(lab_lua(r, "_x")); r.say(lab_lua(r, "_n")); south_pipe(r); let_go(r); r.lay(side_door(r), "side door")
+    E = ring_e(r); near = {k for k in E.e if k[1] <= 300 and k[2] > 70}; r.lay(patch(E, near), "fire before the southeastern nest")
+    look = post(r, sp, w, g); w.only = True; w.later = (); w.want = {}; w.farx = 345
+    def hook(): look(); let_go(r)
+    def ok():
+        b = ghosts_at(r, (185, 70, 345, 95), "pipe", "flame"); w.first = b or {}; return not b
+    w.until(ok, "fire before the southeastern nest", limit=40 * MIN, hook=hook); r.save("s22a0")
+    r.lay(patch(E, [k for k in E.e if k not in near]), "fire up the eastern side"); S, _, _ = mine_h(r); r.lay(S, "the second home row"); r.lay(walls(r), "walls"); laser_post(r, 332, 52, port=True)
+    S2 = Sheet2(); p = S2.put(MP, 333.5, 27.5); q = S2.tile(MP, 329, 35); t = S2.put(MP, 331.5, 43.5); S2.wire(p, q); S2.wire(q, t); r.lay(S2, "the pole between")
+    w.want = {"repair-pack": 100}
+    def ok():
+        w.first = {**ghosts_at(r, HOUSE, "pipe", "flame", "pole", "belt"), "electric-mining-drill": 14, "medium-electric-pole": 30, "stone-wall": 640, "roboport": 1}
+        return not ghosts_at(r, HOUSE, "pipe", "flame", "pole")
+    w.until(ok, "the ring closed and the poles up", limit=60 * MIN, hook=hook); r.save("s22a")
 def lab_lua(r, name): return r.lua(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lab", name + ".lua")).read())
 def walls(r):
     """Two rows of stone from the northwest round the southwest corner and along the south, twelve tiles before the turrets: who chews stone stands in the fire."""
@@ -14,29 +32,66 @@ def walls(r):
 def let_go(r):
     """The iron mine is not worth another builder: drills and guns that fall there are not drawn again. Belts and poles are."""
     return r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost',area={{243,-130},{420,-10}}}) do local g=e.ghost_name if g=='electric-mining-drill' or g:find('turret') or e.position.x>312 then e.destroy() n=n+1 end end rcon.print(n)")
+def tie_home(r, S, no, a):
+    """Medium poles from pole a (its key) to the nearest pole of the house's network."""
+    cx, cy = int(a[1] - .5), int(a[2] - .5); H = "game.surfaces.nauvis.find_entities_filtered{type='roboport',position={8,8},radius=2}[1].electric_network_id"
+    P = r.js(f"local o={{}} for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{{name='medium-electric-pole',force='player',position={{{cx},{cy}}},radius=60}}) do if p.electric_network_id=={H} then o[#o+1]={{p.position.x,p.position.y}} end end return o")
+    px, py = min(P, key=lambda p: (p[0] - cx) ** 2 + (p[1] - cy) ** 2); last, tx, ty = a, cx, cy
+    while (tx + .5 - px) ** 2 + (ty + .5 - py) ** 2 > 81:
+        c = [(u, v) for u in range(tx - 8, tx + 9) for v in range(ty - 8, ty + 9) if (u - tx) ** 2 + (v - ty) ** 2 <= 72 and (u, v) not in no]; q = min(c, key=lambda p: (p[0] + .5 - px) ** 2 + (p[1] + .5 - py) ** 2)
+        if q == (tx, ty): return False
+        k = S.tile(MP, *q); S.wire(last, k); last = k; tx, ty = q; no.add(q)
+    S.wire(last, S.put(MP, px, py)); return True
+YARD = [(80, 9), (91, 10), (70, 0)]
+def yard22(r, w, n=4, at=(95, 12)):
+    """Requester chests can be made since logistic-system (56:30): more quads on whatever ground is free near the works."""
+    from parts import quad
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "yard22.json")
+    no = power.taken(r, at[0] - 70, at[1] - 60, at[0] + 70, at[1] + 60); S = Sheet2(); got = []
+    for d, x, y in sorted((abs(x - at[0]) + abs(y - at[1]), x, y) for x in range(at[0] - 55, at[0] + 56) for y in range(at[1] - 50, at[1] + 50)):
+        if len(got) == n: break
+        area = {(x + i, y + j) for i in range(-5, 6) for j in range(-5, 6)}
+        if area & no: continue
+        quad(S, x, y, machine="assembling-machine-2"); no |= area; got.append((x, y))
+    for x, y in got: r.say("quad", x, y, tie_home(r, S, no, ("medium-electric-pole", x + 2.5, y - 1.5, 0)))
+    r.lay(S, "four more quads"); return got
 FORT = [(-54, 74), (-40, 84), (8, 84), (60, 82), (-56, 34), (-56, 10), (100, 82)]
-def anew(r, sp, w, g):
-    r.say(lab_lua(r, "_x")); r.say(lab_lua(r, "_n")); south_pipe(r); r.lay(side_door(r), "side door"); S, _, _ = mine_h(r); r.lay(S, "the second home row"); r.lay(walls(r), "walls"); let_go(r)
-    look = post(r, sp, w, g); w.only = True; w.later = (); w.want = {"repair-pack": 100}; w.farx = 245
-    def hook(): look(); let_go(r)
-    home = lambda *k: {i: n for i, n in bill_of_ghosts(r, -75, -90, 345, 95).items() if any(q in i for q in k)}
-    laser_post(r, 332, 52, port=True)
+def ring_e(r):
+    """The southern line goes on round the copper smelter: under it (y 75) and up its east side (x 322)."""
+    no = power.taken(r, 185, -20, 345, 95); own = {(x, 75) for x in range(186, 194)}; S = Sheet2()
+    beads(S, no - own, (191, 75), [(322, 75), (322, 2)], {0: [250, 276, 291, 308], 1: [60, 40, 12]}, n=3, east=True); return S
+def east22(r, sp, w, g):
+    """57:00 of the first try: the nest at (290,100) took the copper smelter and fifty builders while the west got its lasers."""
+    S = ring_e(r); r.say("fire east", S.bill()); r.lay(S, "fire round the copper smelter"); look = post(r, sp, w, g); w.only = True; w.later = (); w.farx = 345; w.want = {"repair-pack": 60}
+    a = S2 = Sheet2(); p = S2.put(MP, 333.5, 27.5); q = S2.tile(MP, 329, 35); t = S2.put(MP, 331.5, 43.5); S2.wire(p, q); S2.wire(q, t); r.lay(S2, "the pole between")
     def ok():
-        w.first = {**home("pipe", "flame", "pole", "wall"), "electric-mining-drill": 14, "transport-belt": 40, "medium-electric-pole": 30}
-        return not home("pipe", "flame", "pole")
-    w.until(ok, "the ring closed and the poles up", limit=60 * MIN, hook=hook); r.save("s22a")
+        b = {k: v for k, v in bill_of_ghosts(r, 185, -20, 345, 95).items() if k in ("pipe", "pipe-to-ground", "flamethrower-turret", "transport-belt", "medium-electric-pole", "big-electric-pole", "electric-mining-drill")}; w.first = {**b, "medium-electric-pole": 20}
+        return not b.get("flamethrower-turret") and not b.get("pipe") and not b.get("pipe-to-ground")
+    w.until(ok, "the copper smelter has its fire", limit=60 * MIN, hook=lambda: (look(), let_go(r))); w.first = {}; r.save("s22e")
+def grow(r, sp, w, g):
+    look = post(r, sp, w, g); q = yard22(r, w); x0, x1, y0, y1 = min(x for x, y in q) - 6, max(x for x, y in q) + 6, min(y for x, y in q) - 6, max(y for x, y in q) + 6
+    w.only = True; w.want = {}; w.farx = 245
+    def ok(): b = {k: v for k, v in bill_of_ghosts(r, x0, y0, x1, y1).items() if k != "_"}; w.first = {**b, "medium-electric-pole": 12}; return not b
+    w.until(ok, "four more quads", limit=60 * MIN, hook=lambda: (look(), let_go(r))); w.first = {}
+    w.B.Q.plots = YARD + q; w.benches = [0] + [100 + i for i in range(len(w.B.Q.plots))]; json.dump(q, open(QF, "w")); r.save("s22b0")
+QF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "yard22.json")
+def more_benches(w):
+    if os.path.exists(QF): w.B.Q.plots = YARD + [tuple(q) for q in json.load(open(QF))]; w.benches = [0] + [100 + i for i in range(len(w.B.Q.plots))]
 def forts(r, sp, w, g):
     look = post(r, sp, w, g); w.want = {"repair-pack": 100, "piercing-rounds-magazine": 300, "construction-robot": 15}; w.later = (); w.farx = 245
     def hook(): look(); let_go(r)
     home = lambda *k: {i: n for i, n in bill_of_ghosts(r, -75, -90, 345, 95).items() if any(q in i for q in k)}
-    for x, y in FORT: laser_post(r, x, y)
+    if len(bill_of_ghosts(r, -75, -90, 120, 95)) and not r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name={'laser-turret'},area={{52,75},{66,90}}}+game.surfaces.nauvis.count_entities_filtered{ghost_name='laser-turret',area={{52,75},{66,90}}})") != '0': [laser_post(r, x, y) for x, y in FORT]
     w.only = True
     def ok(): w.first = {**home("pipe", "flame", "pole", "wall", "laser", "roboport"), "medium-electric-pole": 30}; return not {k: v for k, v in home("laser", "wall", "flame").items() if v > 4}
     w.until(ok, "walls and lasers", limit=90 * MIN, hook=hook); w.first = {}; w.only = False; r.save("s22b")
 if __name__ == "__main__":
     r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]
-    if a == "all": anew(r, sp, w, g); a = "forts"
-    if a == "forts": forts(r, sp, w, g); a = "se"
+    if a == "all": anew(r, sp, w, g); a = "grow"
+    if a == "east": east22(r, sp, w, g); a = "grow"
+    if a == "grow": grow(r, sp, w, g); a = "forts"
+    if a not in ("all", "grow", "forts"): more_benches(w)
+    if a == "forts": forts(r, sp, w, g); a = "iron"
     if a == "se": southeast(r, sp, w, g); a = "iron"
     if a == "iron": s16_space.send(r, {"iron-plate": 500}); r.save("s22c"); a = "keep2"
     if a[:4] == "keep": keep21(r, sp, w, g, float(a[4:] or 1), "s22d")

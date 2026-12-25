@@ -1,0 +1,6 @@
+local s=game.surfaces.nauvis local o={} local c={} for _,e in pairs(s.find_entities_filtered{type='entity-ghost'}) do local k=e.ghost_name:sub(1,14)..' '..math.floor(e.position.x/40)*40 ..','..math.floor(e.position.y/40)*40 c[k]=(c[k] or 0)+1 end for k,v in pairs(c) do o[#o+1]=k..':'..v end
+o[#o+1]='\nNETS' for _,n in pairs(game.forces.player.logistic_networks.nauvis) do o[#o+1]=n.network_id..': cells '..#n.cells..' con '..n.available_construction_robots..'/'..n.all_construction_robots..' log '..n.all_logistic_robots end
+o[#o+1]='\nBOTS' local c={} for _,e in pairs(s.find_entities_filtered{type='construction-robot'}) do local k=math.floor(e.position.x/40)*40 ..','..math.floor(e.position.y/40)*40 c[k]=(c[k] or 0)+1 end for k,v in pairs(c) do o[#o+1]=k..':'..v end
+o[#o+1]='\nDECON' local c={} for _,e in pairs(s.find_entities_filtered{to_be_deconstructed=true}) do local k=e.name..math.floor(e.position.x/40)*40 ..','..math.floor(e.position.y/40)*40 c[k]=(c[k] or 0)+1 end for k,v in pairs(c) do o[#o+1]=k..':'..v end
+o[#o+1]='\nPORT' for _,p in pairs(s.find_entities_filtered{type='roboport',force='player'}) do o[#o+1]=p.position.x..','..p.position.y..' hp'..math.floor(p.health)..' e'..math.floor(p.energy/1e6)..' c'..p.get_inventory(defines.inventory.roboport_robot).get_item_count('construction-robot') end
+rcon.print(table.concat(o,' '))
