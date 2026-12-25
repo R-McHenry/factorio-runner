@@ -1,0 +1,6 @@
+local s=game.surfaces.nauvis local o={} local c={}
+for _,t in pairs{"boiler","generator","offshore-pump","solar-panel","accumulator"} do for _,e in pairs(s.find_entities_filtered{type=t}) do local st="?" for k,v in pairs(defines.entity_status) do if v==e.status then st=k end end local k=e.name.." "..st c[k]=(c[k] or 0)+1 if c[k]==1 then local f=e.get_fuel_inventory() o[#o+1]=k.." at "..e.position.x..","..e.position.y..(f and (" fuel "..serpent.line(f.get_contents())) or "") end end end
+rcon.print(serpent.line(c)) rcon.print(table.concat(o," | "))
+for _,r in pairs(s.find_entities_filtered{type="resource",name={"coal"}}) do local k=math.floor(r.position.x/32)..","..math.floor(r.position.y/32) c["r"..k]=(c["r"..k] or 0)+r.amount end
+local d={} for _,e in pairs(s.find_entities_filtered{type="mining-drill"}) do local st="?" for k,v in pairs(defines.entity_status) do if v==e.status then st=k end end local t=e.mining_target and e.mining_target.name or "none" d[t.." "..st]=(d[t.." "..st] or 0)+1 end rcon.print("DR "..serpent.line(d))
+local cc={} for k,v in pairs(c) do if k:sub(1,1)=="r" then cc[k]=v end end rcon.print("COAL "..serpent.line(cc)) local g={} for _,x in pairs(s.find_entities_filtered{type="entity-ghost"}) do g[x.ghost_name]=(g[x.ghost_name] or 0)+1 end rcon.print("GH "..serpent.line(g))

@@ -2,6 +2,7 @@
 from h1200
 [ at +2s
   game --file lua/dump.lua surface=platform-1
+  game --file lua/spent.lua a=1
   decon 63,13,63,13                      # no more military packs: they shut the blue ones' lane
   decon 16,26,16,26
   decon 14,24,14,24
@@ -24,6 +25,7 @@ from h1200
   when made thruster >= 1
   save thruster_made
 ]
+on react repeat 5m when made gun-turret >= 1 do game --file lua/react.lua a=1
 on fl repeat 30s when have space-platform-foundation >= 78 do game --file lua/flight.lua surface=platform-1 step=auto
 on fl2 repeat 30s when made thruster >= 1 do game --file lua/flight.lua surface=platform-1 step=auto
 on ask2 repeat 60s when have iron-ore >= 250 do game --file lua/ask_hub.lua name=Firstlight slot=2 item=iron-ore n=200 load=200

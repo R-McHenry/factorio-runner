@@ -43,12 +43,17 @@ See the bottom of this file for the latest state.
 | 5:30 | `p7_rocket` | half an hour without one loss; 161 processing units, silo science 26% |
 | 6:00 | `p8_silo` (h530) | second copper rows, stone again: 1033 concrete, 227 processing units, silo science 42% |
 | 7:00 | `p8_silo` | silo science 96%; 74 spawners and 59 worms killed in all, the whole west, north and home side free of nests |
-@@LATER@@
+| 7:03 / 7:48 | `p9_rocket` (h700) | rocket silo known / the silo stands |
+| 8:19 | `p10_orbit` (h800) | **the first rocket flies; the platform Firstlight stands** |
+| 9:15 | `p10_orbit` | the space station works after three launches: one collector, two crushers, one pack maker, three panels |
+| 9:39 / 9:58 | `p11_space` (h930) | landing pad stands / the first space packs, made in orbit, are in the labs |
+| 12:00 | `p12_beyond` (h1000) | 310 space packs, five launches; physical damage 4 and refined flammables 2 known; 258 turrets, nothing in ruins |
+@@REST@@
 
-@@DRAWN@@
+@@DRAWN2@@
 
 ### How the plans chain
-`p1_open` > `p2_science` > `p3_steel` > `p4_blue` > `p5_fire` > `p6_silo` > `p7_rocket` > `p8_silo` > `p9_rocket`. Each begins with `from SAVE`. Two drawings read what stands from the
+`p1_open` > `p2_science` > `p3_steel` > `p4_blue` > `p5_fire` > `p6_silo` > `p7_rocket` > `p8_silo` > `p9_rocket` > `p10_orbit` > `p11_space` > `p12_beyond` > `p13_ship`. Each begins with `from SAVE`. Two drawings read what stands from the
 save before them: `lua/occ.lua` writes `occ-SAVE.txt`, then `python ring.py h245` draws the fire ring and `python silo.py h315 45,-21,52,-16` the silo works.
 All other drawings: `python make_*.py`.
 
@@ -70,6 +75,17 @@ West field: `lua/occ.lua` at h400, then `python west.py h400` (roboports, trunk 
 - **Robots were the real brake at 4:30**: none free of 30 builders and 50 carriers, though every shop had goods. Forty more of each and the works moved.
 - A new port far out draws robots from home; if the port between dies, they are cut off there. Guard the middle port first.
 - Ghosts of turrets, belts and drills far out were all built in four minutes once the nests were gone.
+
+### Learned after 9:00
+- **A reactor stops for good when 50 spent cells lie in it.** It came 12 and a half hours in: every machine, lab and laser of the base dark at once, seen only as "no power". A hand
+  that takes the spent cells out belongs beside the hand that brings fresh ones (`lua/spent.lua`). The two exchangers use half its heat, so the feeding hand now waits
+  until it is below 560 degrees.
+- **A platform's hold fills with what nobody uses.** 1,900 carbon took 38 of the 59 slots, and the silo sends a mixed load only when every good fits: the rocket waited for hours. Now hands
+  throw carbon above 400 and ice above 700 overboard, and the crushers' hands stop there too (`lua/dump.lua`).
+- The silo flies a load as soon as it has one: ask for iron in loads of 300 (`load=300`), or a rocket goes up with ten plates.
+- The labs share belt lanes between packs. Military packs with no study that uses them shut the blue ones' lane: 18 labs of 24 stood without blue. Stop their hand and study a military thing first.
+- After ten hours big biters come home with the spider and kill it (twice). It stays at home now.
+- A splitter fed from its side stands still without a word: the north row of the west field lay blocked for two hours.
 
 ### Learned after 5:30
 - A shop's goods stop for one missing thing: the concrete for a chest under the stone drill, the oil for one rule left out of the next plan (`conv.lua`).

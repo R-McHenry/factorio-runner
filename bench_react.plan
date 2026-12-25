@@ -1,0 +1,36 @@
+# TEST BENCH: does the feeding hand wake when the reactor cools
+from h1200
+[ at +2s
+  game --file lua/spent.lua t=780
+  at +30s
+  game --file lua/spent.lua t=780
+  game --file lua/hand1.lua at=-14.5,-13.5
+  at +30s
+  game --file lua/spent.lua t=780
+  game --file lua/hand1.lua at=-14.5,-13.5
+  at +30s
+  game --file lua/spent.lua t=780
+  game --file lua/hand1.lua at=-14.5,-13.5
+  at +30s
+  game --file lua/spent.lua t=780
+  game --file lua/hand1.lua at=-14.5,-13.5
+  at +30s
+  game --file lua/spent.lua t=780
+  game --file lua/hand1.lua at=-14.5,-13.5
+  at +30s
+  game --file lua/spent.lua t=780
+  game --file lua/hand1.lua at=-14.5,-13.5
+  at +30s
+  game --file lua/spent.lua t=780
+  game --file lua/hand1.lua at=-14.5,-13.5
+  at +30s
+  game --file lua/spent.lua t=780
+  game --file lua/hand1.lua at=-14.5,-13.5
+  at +30s
+  game --file lua/spent.lua t=780
+  game --file lua/hand1.lua at=-14.5,-13.5
+  at +30s
+  game --file lua/spent.lua t=780
+  game --file lua/hand1.lua at=-14.5,-13.5
+]
+end 12h6m

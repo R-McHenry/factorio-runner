@@ -6,3 +6,6 @@
 - A recipe changed by `recipe` leaves the feeding hand with the old item in it: silent stall.
 - **Killing a play spoils the save it started from.** A `sim play` killed from outside leaves the planner's game to save itself over the save it had loaded: `h145` (tick 378000) was at tick 386204 afterwards, and the next `--fresh` play began from that without a word. Stop with `fk sim stop`, or remake the save by its own plan.
 - `game --file X.lua` with no words after it leaves `ARGS` nil, so a script that reads `ARGS.kv` fails until it is given some word (`low=1500`). An empty `ARGS` would be kinder.
+- Poles pasted or built from ghosts next to older ones can come up without a wire between them: `lua/poles.lua` joins them after each paste.
+- `when have X` does not count what lies in the rocket silo, and `used` does not count packs a silo or a hub sent. Both make a wait that never ends; `made X` works.
+- Nothing speaks up when the whole base loses power: a play ran three hours of game time in the dark with every line of its record looking calm. A `power` finding would have stopped it.
