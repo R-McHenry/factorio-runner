@@ -3,6 +3,10 @@
 **The point.** Factories that build themselves: a blueprint that carries what lays it. One main run from the standard kit,
 and free benches that each take one idea further.
 
+**In short.** One book of 41 thousand characters, put into one chest at minute 28, built the base from red packs to robots and 46 to 50 roboports by minute 455 to 500, and
+44 to 64 techs (longest: `m11`, one chest opened by hand). No run has yet held out much longer: `m8` and the last, `m15`, fell to biters, the others to a jam that the next tape mends.
+On benches: 15 designs that copy, heal, upgrade, move or stop themselves; the best to look at first are `outpost.py`, `tissue.py` on four maps, `nomad.py` and `sierpinski.py`.
+
 ## What stands
 
 ### In the main run (real: standard map and kit, nothing created by script)
@@ -55,8 +59,8 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
   magazines are a page of the lap, and the guard page after it brings every standing turret ten more (tried on a bench: laying a turret with ammunition over one that stands
   orders the ammunition). 35 roboports at 390, 46 at 455, 205 carriers and 105 builders, 44 techs, 3822 red and 3559 green packs. The bench no longer stops, the home turrets had
   50 magazines each at 415, and five posts stood by the nearest ports towards the nests, laid by the cells themselves. **Then it was overrun from the west.** From about 450
-  hundreds of small biters (513 killed by 457) came at one post of four turrets; its magazines ran out, and they ate the western copper row, half the iron
-  rows, a roboport and most of the labs. STATE_AT_END
+  small biters came in numbers (159 killed by 435, 513 by 457, 621 by 478) at one post of four turrets; its magazines ran out, and they ate the western copper row, half the iron
+  rows, a roboport and the labs. At 478, where the run ended with the job: 46 roboports, 47 of 99 drills, 31 furnaces, 1 lab, 996 ghosts, no plates in stock. It would not have come back by itself.
 
 ### On free benches (things, research or a map given by script)
 
