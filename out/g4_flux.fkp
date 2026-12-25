@@ -135,28 +135,31 @@ e P_108_4 medium-electric-pole 108,4
 e k102 biochamber 120,14 S recipe=pentapod-egg
 e k103 inserter 119,12
 e k104 requester-chest 119,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e k105 inserter 121,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pentapod-egg"},"constant":20,"comparator":"<"}'
+e k105 inserter 121,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pentapod-egg"},"constant":8,"comparator":"<"}'
 e k106 passive-provider-chest 121,11 bar=8
 e P_120_12 medium-electric-pole 120,12
+e k108 inserter 120,11 E filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"}]' use_filters=true
+e k109 gun-turret 124,10
+e k110 gun-turret 117,9
 e P_112_11 medium-electric-pole 112,11
 e P_116_12 medium-electric-pole 116,12
 e P_108_12 medium-electric-pole 108,12
-e k111 offshore-pump 127,16 E
-e k112 pipe 126,16
-e k113 pipe 125,16
-e k114 pipe 124,16
-e k115 pipe 123,16
-e k116 pipe 122,16
-e k117 pipe 121,16
-e k118 biochamber 100,14 recipe=nutrients-from-yumako-mash
-e k119 inserter 99,12
-e k120 requester-chest 99,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e k121 inserter 101,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"nutrients"},"constant":200,"comparator":"<"}'
-e k122 passive-provider-chest 101,11 bar=8
+e k114 offshore-pump 127,16 E
+e k115 pipe 126,16
+e k116 pipe 125,16
+e k117 pipe 124,16
+e k118 pipe 123,16
+e k119 pipe 122,16
+e k120 pipe 121,16
+e k121 biochamber 100,14 recipe=nutrients-from-yumako-mash
+e k122 inserter 99,12
+e k123 requester-chest 99,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k124 inserter 101,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"nutrients"},"constant":200,"comparator":"<"}'
+e k125 passive-provider-chest 101,11 bar=8
 e P_100_12 medium-electric-pole 100,12
-e k124 biochamber 104,14 recipe=bioflux
-e k125 inserter 103,12
-e k126 requester-chest 103,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":48,"index":2,"name":"jelly","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e k127 inserter 105,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"bioflux"},"constant":200,"comparator":"<"}'
-e k128 passive-provider-chest 105,11 bar=8
+e k127 biochamber 104,14 recipe=bioflux
+e k128 inserter 103,12
+e k129 requester-chest 103,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":48,"index":2,"name":"jelly","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k130 inserter 105,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"bioflux"},"constant":200,"comparator":"<"}'
+e k131 passive-provider-chest 105,11 bar=8
 e P_104_12 medium-electric-pole 104,12

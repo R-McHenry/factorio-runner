@@ -28,7 +28,7 @@ if __name__ == "__main__":
     N.pole((106, 9))
     unit(N, 108, 6, A2, "biochamber", {"iron-plate": 40, "electronic-circuit": 10, "nutrients": 10, "pentapod-egg": 1, "landfill": 2}, "biochamber", 1)
     N.write(); N.wires = []; N.name = "g3_chambers"
-    unit(N, 120, 14, BC, "pentapod-egg", {"pentapod-egg": 1, "nutrients": 100}, "pentapod-egg", 20, d="S")  # one egg asked for: the maker of chambers must get the others
+    unit(N, 120, 14, BC, "pentapod-egg", {"pentapod-egg": 1, "nutrients": 100}, "pentapod-egg", 8, d="S"); N.ins(120, 11, "E", filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"}]', use_filters="true"); N.tl("gun-turret", 123, 9); N.tl("gun-turret", 116, 8)  # one egg asked for: the maker of chambers must get the others
     N.pole((112, 11), (116, 12), (108, 12))
     N.add("offshore-pump", 127, 16, "E"); N.pipe((126, 16), (121, 16))
     N.write(); N.wires = []; N.name = "g3b_mash"
@@ -36,7 +36,7 @@ if __name__ == "__main__":
     N.write(); N.wires = []; N.name = "g4_flux"
     unit(N, 104, 14, BC, "bioflux", {"yumako-mash": 60, "jelly": 48, "nutrients": 20}, "bioflux", 200)
     N.write(); N.wires = []; N.name = "g5_science"
-    unit(N, 108, 14, BC, "agricultural-science-pack", {"bioflux": 20, "pentapod-egg": 10, "nutrients": 20}, "agricultural-science-pack", 2000)
+    unit(N, 108, 14, BC, "agricultural-science-pack", {"bioflux": 20, "pentapod-egg": 3, "nutrients": 20}, "agricultural-science-pack", 2000)
     N.write()
     R = Lay("g_raid")
     for x in range(3):

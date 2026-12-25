@@ -9,6 +9,10 @@ if e.autopilot_destination then if math.abs(e.speed)<0.01 then G.still=(G.still 
 local known=function(n) return f.technologies[n].researched end
 local net=s.find_logistic_network_by_position({hx,hy},'player') local function have(n) return net and net.get_item_count(n) or 0 end
 if home then for _,n in pairs{'yumako','jellynut','pentapod-egg','spoilage','yumako-seed','jellynut-seed','iron-ore','copper-ore','stone','iron-bacteria','copper-bacteria','pentapod-egg','wood'} do local st local I=T for i=1,#I do local c=I[i] if c.valid_for_read and c.name==n then local got=net and net.insert(c) or 0 if got>0 then c.count=c.count-got end end end end end
+-- the maker of chambers (its chest at kv.maker) gets an egg only while no breeder stands yet or two eggs lie to spare; turrets by the plant get their rounds from the robots
+if kv.maker then local mx,my=kv.maker:match('([^,]+),([^,]+)') local c=s.find_entities_filtered{name='requester-chest',position={mx+0,my+0},radius=.6}[1] local br=false for _,b in pairs(s.find_entities_filtered{name='biochamber',force=f}) do local r=b.get_recipe() if r and r.name=='pentapod-egg' then br=true end end
+ if c then local want=(not br or have('pentapod-egg')>=2) and 1 or 0 for _,sec in pairs(c.get_logistic_sections().sections) do for i,q in pairs(sec.filters) do if q.value and q.value.name=='pentapod-egg' and q.min~=want then q.min=want sec.set_slot(i,q) end end end end
+ for _,t in pairs(s.find_entities_filtered{name='gun-turret',position={hx,hy},radius=40}) do if t.get_inventory(defines.inventory.turret_ammo).is_empty() and #s.find_entities_filtered{name='item-request-proxy',position=t.position,radius=.7}==0 then s.create_entity{name='item-request-proxy',position=t.position,force=f,target=t,modules={{id={name='firearm-magazine'},items={in_inventory={{inventory=defines.inventory.turret_ammo,stack=0,count=10}}}}}} end end end
 -- the raid
 if G.raid then local R=G.raid
  if home then G.raid=nil return say('home from the raid') end

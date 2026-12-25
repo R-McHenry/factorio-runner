@@ -29,7 +29,7 @@ game --file lua/vground.lua planet=gleba x=112 y=2 r=6
   s0: paste out/g0_seed.fkp @0,0 ghosts force on gleba
   game --file spider.lua empty x=106 y=2 radius=5
   when built s0
-  request @98,-8 cargo-landing-pad solar-panel=50 medium-electric-pole=30 accumulator=8 assembling-machine-2=4 inserter=20 requester-chest=11 passive-provider-chest=9 offshore-pump=1 pipe=10 iron-plate=120 electronic-circuit=60 landfill=8 logistic-robot=29 repair-pack=40 gun-turret=2 on gleba
+  request @98,-8 cargo-landing-pad solar-panel=50 medium-electric-pole=30 accumulator=8 assembling-machine-2=4 inserter=20 requester-chest=11 passive-provider-chest=9 offshore-pump=1 pipe=10 iron-plate=120 electronic-circuit=60 landfill=8 logistic-robot=29 repair-pack=40 gun-turret=2 firearm-magazine=100 on gleba
   at +2m
   game --file lua/portfill.lua surface=gleba x=112 y=-3 item=logistic-robot count=29
   g1: paste out/g1_power.fkp @0,0 ghosts force on gleba
