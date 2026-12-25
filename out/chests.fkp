@@ -1,0 +1,9 @@
+fkp 3 flat
+cover w
+e +w/ch_0 storage-chest -48,-90
+e +w/ch_1 storage-chest -48,-89
+e +w/ch_2 passive-provider-chest -38,-102
+e +w/ch_3 requester-chest -36,-111 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"supercapacitor","quality":"normal","comparator":"=","count":5},{"index":2,"name":"accumulator","quality":"normal","comparator":"=","count":5}]}]}'
+e +w/ch_4 passive-provider-chest -36,-104
+e +w/ch_5 requester-chest -34,-88 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":40},{"index":2,"name":"rocket-fuel","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/ch_6 requester-chest -33,-123 request_filters={"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":20}]}]}

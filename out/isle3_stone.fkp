@@ -1,0 +1,4 @@
+fkp 3 flat
+cover w
+e +w/st_1 inserter -34,-123 E
+e +w/st_2 requester-chest -33,-123 request_filters={"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":20}]}]}

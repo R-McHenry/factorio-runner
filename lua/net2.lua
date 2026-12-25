@@ -1,0 +1,2 @@
+-- what the network at a place holds: on= at=x,y [items]
+local x,y=ARGS.kv.at:match("([^,]+),([^,]+)") local n=game.surfaces[ARGS.kv.on].find_logistic_network_by_position({tonumber(x),tonumber(y)},"player") if not n then rcon.print("none") return end local t={} for _,i in pairs(n.get_contents()) do t[#t+1]=i.name.."="..i.count end table.sort(t) rcon.print("robots "..n.available_logistic_robots.."/"..n.all_logistic_robots.." "..table.concat(t," "))

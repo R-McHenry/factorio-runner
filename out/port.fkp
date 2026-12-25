@@ -1,0 +1,10 @@
+fkp 3 flat
+cover w
+e +w/po_s_0 rocket-silo -48,-76 recipe=rocket-part use_transitional_requests=false
+e +w/po_s_1 requester-chest -42,-76 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"=","count":60}]}]}'
+e +w/po_s_2 inserter -43,-76 E
+e +w/po_s_3 requester-chest -42,-75 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":60}]}]}'
+e +w/po_s_4 inserter -43,-75 E
+e +w/po_s_5 requester-chest -42,-74 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"=","count":40}]}]}'
+e +w/po_s_6 inserter -43,-74 E
+e +w/po_s_7 substation -41,-72
