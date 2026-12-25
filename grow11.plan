@@ -39,6 +39,8 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   when made steel-chest >= 111
   recipe @17,46 assembling-machine-2 small-electric-pole          # a raid at 15h53 took seventeen poles: the copper furnaces stood full with no hand moving
   at +50s
+  recipe @17,46 assembling-machine-2 steel-chest
+  when made steel-chest >= 137
   recipe @17,46 assembling-machine-2 passive-provider-chest
   carry steel-chest 24 in @20,45 --name iron-chest
   carry electronic-circuit 72 in @20,46 --name iron-chest
@@ -284,4 +286,8 @@ on boardf repeat 5m when done foldf and stands spidertron >= 1 do game --file lu
 on upf repeat 10m when done foldf and stands burner-mining-drill < 1 do game --file lua/spider.lua launch x=6 y=34 platform=swallow with=spidertron
 on downf repeat 10m when done latef and stands burner-mining-drill < 1 do game --file lua/spider.lua drop platform=swallow over=fulgora x=-170 y=-73 construction-robot=50
 on landf repeat 1m when done latef and stands burner-mining-drill < 1 do game --file lua/spider.lua deploy surface=fulgora x=-170 y=-73 radius=8 label=spider-f
+[ # the substation waits for sixty cables in store: the yard's own cable maker gives them
+  when time >= 974m
+  game --file lua/asks.lua on -22,114
+]
 end +900m
