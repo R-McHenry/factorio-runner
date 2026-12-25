@@ -247,16 +247,30 @@ def _flood(x, y):
     return seen
 NETS['HOMEh'] = _flood(34, -30); NETS['HOMEg'] = _flood(61, -30); NETS['HOMEw'] = _flood(40, -37)
 print({k: len(v) for k, v in NETS.items() if 'HOME' in k})
-LK = [('h1', 'h1i'), ('h2', 'h2i'), ('steam', 'st2'), ('l2', 'lc0'), ('g2', 'gc0'), ('wb', 'w0'), ('wh', 'w0'), ('hh', 'ht'), ('h1i', 'h2'), ('l1', 'lc0'), ('hh', 'h1'), ('g1', 'g2'), ('g1', 'HOMEg'), ('w0', 'HOMEw'), ('h1', 'HOMEh')]
-_r = __import__('random').Random(5); _snap = (dict(W.occ), dict(W.ents), list(W.groups[g]), {k: set(v) for k, v in NETS.items()}); _ok = False; _w = {}
-for t_ in range(150):       # the order the pipes are laid in decides whether they all fit: what failed goes earlier
-    try:
-        for a, b in sorted(LK, key=lambda q: -_w.get(q, 0) + (0.5 * _r.random() if t_ else 0)): cur_ = (a, b); link(a, b, pad=30 if 'HOME' in b else 10, k=3)
-        _ok = True; print('liq pipes laid at try', t_); break
-    except Clash:
-        _w[cur_] = _w.get(cur_, 0) + 1
-        W.occ.clear(); W.occ.update(_snap[0]); W.ents.clear(); W.ents.update(_snap[1]); W.groups[g][:] = _snap[2]; NETS.clear(); NETS.update({k: set(v) for k, v in _snap[3].items()})
-if not _ok: print('LIQ FAILED', _w)
+# the routes were found once by link() over shuffled orders (`git log` has the search); the found pipes are kept in liq_routed.fkp
+NETS['h1'] |= NETS['HOMEh']
+for l_ in open(os.path.join(HERE, 'liq_routed.fkp')):
+    q_ = l_.split()
+    if l_.startswith('e liq/') and q_[2] in ('pipe', 'pipe-to-ground'):
+        x, y = map(int, q_[3].split(','))
+        if (x, y) not in W.occ: W.add(g, q_[2], x, y, q_[4] if len(q_) > 4 and q_[4] in D else 'N')
+def _all(x, y):      # every plain pipe of the net at x,y, through dives
+    seen = {(x, y)}; st = [(x, y)]
+    while st:
+        c = st.pop(); e = W.at(*c)
+        for d, (dx, dy) in D.items():
+            if e['name'] == 'pipe-to-ground' and d != e['d']:
+                if d == OPP[e['d']]:
+                    for i in range(1, 11):
+                        n = (c[0] + dx * i, c[1] + dy * i); f = W.at(*n)
+                        if f and f['name'] == 'pipe-to-ground' and f['d'] in (d, OPP[d]):
+                            if f['d'] == d and n not in seen: seen.add(n); st.append(n)
+                            break
+                continue
+            n = (c[0] + dx, c[1] + dy); f = W.at(*n)
+            if f and n not in seen and (f['name'] == 'pipe' or f['name'] == 'pipe-to-ground' and f['d'] == OPP[d]): seen.add(n); st.append(n)
+    return {c for c in seen if W.at(*c)['name'] == 'pipe'}
+NETS['l1'] = _all(86, -39); print('light', len(NETS['l1']))
 W.autopole(g); W.connect(g); W.flush(); trim(g)
 print('liq', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]), W.unpowered(g))
 g = 'steel4'      # the north iron stands full while steel holds rails, furnaces, light frames and packs: electric steel beside it, by robots
@@ -281,3 +295,33 @@ for x in (87, 91, 95, 99):
         W.add(g, 'requester-chest', x - 1, y - 3 * s_, **reqs(solid_fuel=40)); hand(g, x - 1, y - 2 * s_, 'N' if s_ == 1 else 'S'); hand(g, x + 1, y - 2 * s_, 'S' if s_ == 1 else 'N', **limit('rocket-fuel', 1000)); W.add(g, 'passive-provider-chest', x + 1, y - 3 * s_)
 NETS['rf'] = set(); port('rf', *[(x, -7) for x in range(87, 100)]); link('l1', 'rf', k=6, pad=20)
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('rf8', W.unpowered(g))
+# ==== the western stone (118,000 at -108..-98,-190..-177): three ports, big poles, drills that drop into electric furnaces (bricks) or chests (stone); robots carry
+g = 'stw'
+_O = {}
+for l_ in open(os.path.join(HERE, 'stone_west.txt')): q_ = l_.split(); _O[tuple(map(int, q_[0].split(',')))] = int(q_[1])
+for x, y in ((-40, -128), (-86, -162)): W.add(g, 'roboport', x, y)
+for x, y in ((-14, -100), (-32, -118), (-52, -134), (-72, -150), (-82, -166), (-94, -172)): W.add(g, 'big-electric-pole', x, y)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('stw', [(W.ents[k]['x'], W.ents[k]['y']) for k in W.groups[g]], W.unpowered(g))
+g = 'stw2'; _left = dict(_O); _k = 0
+while _k < 12:
+    best = None
+    for x in range(-116, -90):
+        for y in range(-196, -170):
+            body = [(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+            if any(c in W.occ or c in W.block for c in body): continue
+            a = sum(_left.get((x + i, y + j), 0) for i in range(-2, 3) for j in range(-2, 3))
+            if best and a <= best[0]: continue
+            for d, (dx, dy) in D.items():
+                fc = (x + 3 * dx, y + 3 * dy)
+                more = [(fc[0] + i, fc[1] + j) for i in (-1, 0, 1) for j in (-1, 0, 1)] + [(x + 5 * dx, y + 5 * dy), (x + 6 * dx, y + 6 * dy)] if _k % 3 else [(x + 2 * dx, y + 2 * dy)]
+                if any(c in W.occ or c in W.block for c in more): continue
+                w = sum(_left.get(c, 0) for c in more)
+                if best is None or a - .1 * w > best[0]: best = (a - .1 * w, x, y, d)
+    if not best or best[0] < 2000: break
+    a, x, y, d = best; dx, dy = D[d]; W.add(g, 'electric-mining-drill', x, y, d); _k += 1
+    if (_k - 1) % 3: W.add(g, 'electric-furnace', x + 3 * dx, y + 3 * dy); hand(g, x + 5 * dx, y + 5 * dy, OPP[d]); W.add(g, 'passive-provider-chest', x + 6 * dx, y + 6 * dy)
+    else: W.add(g, 'passive-provider-chest', x + 2 * dx, y + 2 * dy)
+    for i in range(-2, 3):
+        for j in range(-2, 3):
+            if (x + i, y + j) in _left: _left[x + i, y + j] *= .4
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('stw2', _k, dict(__import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g])), W.unpowered(g))

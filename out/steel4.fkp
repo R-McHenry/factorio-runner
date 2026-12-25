@@ -1,138 +1,138 @@
 fkp 3 steel4
-w 0 copper fe5p/6103 steel4/8909
-w 0 copper fe5p/6113 steel4/8909
-w 0 copper fe5p/6113 steel4/8914
-w 0 copper fe5p/6113 steel4/8915
-w 0 copper fe5p/6114 steel4/8911
-w 0 copper fe5p/6115 steel4/8904
-w 0 copper fe5p/6115 steel4/8911
-w 0 copper fe5/6541 steel4/8910
-w 0 copper fe5/6542 steel4/8913
-w 0 copper fe5/6542 steel4/8907
-w 0 copper steel4/8904 steel4/8905
-w 0 copper steel4/8905 steel4/8912
-w 0 copper steel4/8905 steel4/8906
-w 0 copper steel4/8906 steel4/8910
-w 0 copper steel4/8906 steel4/8908
-w 0 copper steel4/8907 steel4/8913
-w 0 copper steel4/8908 steel4/8912
-w 0 copper steel4/8909 steel4/8915
-w 0 copper steel4/8909 steel4/8914
+w 0 copper fe5p/6103 steel4/7239
+w 0 copper fe5p/6113 steel4/7239
+w 0 copper fe5p/6113 steel4/7245
+w 0 copper fe5p/6113 steel4/7244
+w 0 copper fe5p/6114 steel4/7241
+w 0 copper fe5p/6115 steel4/7234
+w 0 copper fe5p/6115 steel4/7241
+w 0 copper fe5/6541 steel4/7240
+w 0 copper fe5/6542 steel4/7237
+w 0 copper fe5/6542 steel4/7243
+w 0 copper steel4/7234 steel4/7235
+w 0 copper steel4/7235 steel4/7236
+w 0 copper steel4/7235 steel4/7242
+w 0 copper steel4/7236 steel4/7238
+w 0 copper steel4/7236 steel4/7240
+w 0 copper steel4/7237 steel4/7243
+w 0 copper steel4/7238 steel4/7242
+w 0 copper steel4/7239 steel4/7245
+w 0 copper steel4/7239 steel4/7244
 e fe5p/6103 big-electric-pole 180,-146
 e fe5p/6113 medium-electric-pole 172,-142
 e fe5p/6114 medium-electric-pole 164,-139
 e fe5p/6115 medium-electric-pole 162,-137
 e fe5/6541 medium-electric-pole 140,-119
 e fe5/6542 medium-electric-pole 149,-119
-e steel4/8804 requester-chest 136,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8805 fast-inserter 136,-141
-e steel4/8806 electric-furnace 136,-139
-e steel4/8807 inserter 136,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8808 passive-provider-chest 136,-136
-e steel4/8809 requester-chest 139,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8810 fast-inserter 139,-141
-e steel4/8811 electric-furnace 139,-139
-e steel4/8812 inserter 139,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8813 passive-provider-chest 139,-136
-e steel4/8814 requester-chest 142,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8815 fast-inserter 142,-141
-e steel4/8816 electric-furnace 142,-139
-e steel4/8817 inserter 142,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8818 passive-provider-chest 142,-136
-e steel4/8819 requester-chest 145,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8820 fast-inserter 145,-141
-e steel4/8821 electric-furnace 145,-139
-e steel4/8822 inserter 145,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8823 passive-provider-chest 145,-136
-e steel4/8824 requester-chest 148,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8825 fast-inserter 148,-141
-e steel4/8826 electric-furnace 148,-139
-e steel4/8827 inserter 148,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8828 passive-provider-chest 148,-136
-e steel4/8829 requester-chest 151,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8830 fast-inserter 151,-141
-e steel4/8831 electric-furnace 151,-139
-e steel4/8832 inserter 151,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8833 passive-provider-chest 151,-136
-e steel4/8834 requester-chest 154,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8835 fast-inserter 154,-141
-e steel4/8836 electric-furnace 154,-139
-e steel4/8837 inserter 154,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8838 passive-provider-chest 154,-136
-e steel4/8839 requester-chest 157,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8840 fast-inserter 157,-141
-e steel4/8841 electric-furnace 157,-139
-e steel4/8842 inserter 157,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8843 passive-provider-chest 157,-136
-e steel4/8844 requester-chest 160,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8845 fast-inserter 160,-141
-e steel4/8846 electric-furnace 160,-139
-e steel4/8847 inserter 160,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8848 passive-provider-chest 160,-136
-e steel4/8849 requester-chest 166,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8850 fast-inserter 166,-141
-e steel4/8851 electric-furnace 166,-139
-e steel4/8852 inserter 166,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8853 passive-provider-chest 166,-136
-e steel4/8854 requester-chest 169,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8855 fast-inserter 169,-141
-e steel4/8856 electric-furnace 169,-139
-e steel4/8857 inserter 169,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8858 passive-provider-chest 169,-136
-e steel4/8859 requester-chest 178,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8860 fast-inserter 178,-141
-e steel4/8861 electric-furnace 178,-139
-e steel4/8862 inserter 178,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8863 passive-provider-chest 178,-136
-e steel4/8864 requester-chest 181,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8865 fast-inserter 181,-141
-e steel4/8866 electric-furnace 181,-139
-e steel4/8867 inserter 181,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8868 passive-provider-chest 181,-136
-e steel4/8869 requester-chest 136,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8870 fast-inserter 136,-132
-e steel4/8871 electric-furnace 136,-130
-e steel4/8872 inserter 136,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8873 passive-provider-chest 136,-127
-e steel4/8874 requester-chest 139,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8875 fast-inserter 139,-132
-e steel4/8876 electric-furnace 139,-130
-e steel4/8877 inserter 139,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8878 passive-provider-chest 139,-127
-e steel4/8879 requester-chest 142,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8880 fast-inserter 142,-132
-e steel4/8881 electric-furnace 142,-130
-e steel4/8882 inserter 142,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8883 passive-provider-chest 142,-127
-e steel4/8884 requester-chest 145,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8885 fast-inserter 145,-132
-e steel4/8886 electric-furnace 145,-130
-e steel4/8887 inserter 145,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8888 passive-provider-chest 145,-127
-e steel4/8889 requester-chest 148,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8890 fast-inserter 148,-132
-e steel4/8891 electric-furnace 148,-130
-e steel4/8892 inserter 148,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8893 passive-provider-chest 148,-127
-e steel4/8894 requester-chest 151,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8895 fast-inserter 151,-132
-e steel4/8896 electric-furnace 151,-130
-e steel4/8897 inserter 151,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8898 passive-provider-chest 151,-127
-e steel4/8899 requester-chest 154,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e steel4/8900 fast-inserter 154,-132
-e steel4/8901 electric-furnace 154,-130
-e steel4/8902 inserter 154,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
-e steel4/8903 passive-provider-chest 154,-127
-e steel4/8904 medium-electric-pole 154,-135
-e steel4/8905 medium-electric-pole 145,-135
-e steel4/8906 medium-electric-pole 139,-134
-e steel4/8907 medium-electric-pole 148,-126
-e steel4/8908 medium-electric-pole 139,-143
-e steel4/8909 medium-electric-pole 179,-143
-e steel4/8910 medium-electric-pole 139,-125
-e steel4/8911 medium-electric-pole 157,-143
-e steel4/8912 medium-electric-pole 148,-143
-e steel4/8913 medium-electric-pole 151,-126
-e steel4/8914 medium-electric-pole 179,-137
-e steel4/8915 medium-electric-pole 172,-140
+e steel4/7134 requester-chest 136,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7135 fast-inserter 136,-141
+e steel4/7136 electric-furnace 136,-139
+e steel4/7137 inserter 136,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7138 passive-provider-chest 136,-136
+e steel4/7139 requester-chest 139,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7140 fast-inserter 139,-141
+e steel4/7141 electric-furnace 139,-139
+e steel4/7142 inserter 139,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7143 passive-provider-chest 139,-136
+e steel4/7144 requester-chest 142,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7145 fast-inserter 142,-141
+e steel4/7146 electric-furnace 142,-139
+e steel4/7147 inserter 142,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7148 passive-provider-chest 142,-136
+e steel4/7149 requester-chest 145,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7150 fast-inserter 145,-141
+e steel4/7151 electric-furnace 145,-139
+e steel4/7152 inserter 145,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7153 passive-provider-chest 145,-136
+e steel4/7154 requester-chest 148,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7155 fast-inserter 148,-141
+e steel4/7156 electric-furnace 148,-139
+e steel4/7157 inserter 148,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7158 passive-provider-chest 148,-136
+e steel4/7159 requester-chest 151,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7160 fast-inserter 151,-141
+e steel4/7161 electric-furnace 151,-139
+e steel4/7162 inserter 151,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7163 passive-provider-chest 151,-136
+e steel4/7164 requester-chest 154,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7165 fast-inserter 154,-141
+e steel4/7166 electric-furnace 154,-139
+e steel4/7167 inserter 154,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7168 passive-provider-chest 154,-136
+e steel4/7169 requester-chest 157,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7170 fast-inserter 157,-141
+e steel4/7171 electric-furnace 157,-139
+e steel4/7172 inserter 157,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7173 passive-provider-chest 157,-136
+e steel4/7174 requester-chest 160,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7175 fast-inserter 160,-141
+e steel4/7176 electric-furnace 160,-139
+e steel4/7177 inserter 160,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7178 passive-provider-chest 160,-136
+e steel4/7179 requester-chest 166,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7180 fast-inserter 166,-141
+e steel4/7181 electric-furnace 166,-139
+e steel4/7182 inserter 166,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7183 passive-provider-chest 166,-136
+e steel4/7184 requester-chest 169,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7185 fast-inserter 169,-141
+e steel4/7186 electric-furnace 169,-139
+e steel4/7187 inserter 169,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7188 passive-provider-chest 169,-136
+e steel4/7189 requester-chest 178,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7190 fast-inserter 178,-141
+e steel4/7191 electric-furnace 178,-139
+e steel4/7192 inserter 178,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7193 passive-provider-chest 178,-136
+e steel4/7194 requester-chest 181,-142 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7195 fast-inserter 181,-141
+e steel4/7196 electric-furnace 181,-139
+e steel4/7197 inserter 181,-137 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7198 passive-provider-chest 181,-136
+e steel4/7199 requester-chest 136,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7200 fast-inserter 136,-132
+e steel4/7201 electric-furnace 136,-130
+e steel4/7202 inserter 136,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7203 passive-provider-chest 136,-127
+e steel4/7204 requester-chest 139,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7205 fast-inserter 139,-132
+e steel4/7206 electric-furnace 139,-130
+e steel4/7207 inserter 139,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7208 passive-provider-chest 139,-127
+e steel4/7209 requester-chest 142,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7210 fast-inserter 142,-132
+e steel4/7211 electric-furnace 142,-130
+e steel4/7212 inserter 142,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7213 passive-provider-chest 142,-127
+e steel4/7214 requester-chest 145,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7215 fast-inserter 145,-132
+e steel4/7216 electric-furnace 145,-130
+e steel4/7217 inserter 145,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7218 passive-provider-chest 145,-127
+e steel4/7219 requester-chest 148,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7220 fast-inserter 148,-132
+e steel4/7221 electric-furnace 148,-130
+e steel4/7222 inserter 148,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7223 passive-provider-chest 148,-127
+e steel4/7224 requester-chest 151,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7225 fast-inserter 151,-132
+e steel4/7226 electric-furnace 151,-130
+e steel4/7227 inserter 151,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7228 passive-provider-chest 151,-127
+e steel4/7229 requester-chest 154,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e steel4/7230 fast-inserter 154,-132
+e steel4/7231 electric-furnace 154,-130
+e steel4/7232 inserter 154,-128 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e steel4/7233 passive-provider-chest 154,-127
+e steel4/7234 medium-electric-pole 154,-135
+e steel4/7235 medium-electric-pole 145,-135
+e steel4/7236 medium-electric-pole 139,-134
+e steel4/7237 medium-electric-pole 148,-126
+e steel4/7238 medium-electric-pole 139,-143
+e steel4/7239 medium-electric-pole 179,-143
+e steel4/7240 medium-electric-pole 139,-125
+e steel4/7241 medium-electric-pole 157,-143
+e steel4/7242 medium-electric-pole 148,-143
+e steel4/7243 medium-electric-pole 151,-126
+e steel4/7244 medium-electric-pole 179,-137
+e steel4/7245 medium-electric-pole 172,-140
