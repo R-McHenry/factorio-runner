@@ -89,17 +89,18 @@ def second_water():
     for x in range(396, 400): p.add("pipe", x, -203)
     return p
 KINDS = {"space-science-pack": ["speed-module-2", "productivity-module-2", "planet-discovery-gleba", "landing-pad-unloading-bay"],
-         "military-science-pack": ["laser-weapons-damage-3", "laser-shooting-speed-3"],
+         "military-science-pack": ["laser-weapons-damage-3", "laser-shooting-speed-3", "laser-weapons-damage-4", "laser-shooting-speed-4"],
          "production-science-pack": ["inserter-capacity-bonus-5", "logistics-3", "steel-plate-productivity", "automation-3", "braking-force-4"],
          "utility-science-pack": ["military-4", "physical-projectile-damage-6", "weapon-shooting-speed-6", "stronger-explosives-4"]}
 def juggle():
     """red, green and blue are plentiful, the other packs are not: research goes to whichever of those has piled up most"""
     q = "{"+",".join(f"'{k}'" for k in KINDS)+"}"
-    have = jl(f"R={{}} for _,k in pairs({q}) do local n=0 for _,w in pairs(F.logistic_networks.nauvis) do n=n+math.max(0,w.get_item_count(k)) end for _,e in pairs(S.find_entities_filtered{{name='lab'}}) do n=n+e.get_inventory(2).get_item_count(k) end R[k]=n end R.now=F.current_research and F.current_research.name or ''")
+    have = jl(f"R={{}} for _,k in pairs({q}) do local n=0 for _,w in pairs(F.logistic_networks.nauvis) do n=n+math.max(0,w.get_item_count(k)) end R[k]=n end R.now=F.current_research and F.current_research.name or ''")
     now = have.pop("now"); cur = [k for k, v in KINDS.items() if now in v]
     long = int(lua('P(#F.research_queue)'))
-    if cur and have[cur[0]] > 150 and long > 2: return
-    names = ([now] if cur and have[cur[0]] > 150 else []) + [t for k in sorted(have, key=lambda k: -have[k]) for t in KINDS[k]] + ["mining-productivity-3", "quality-module", "advanced-combinators", "personal-roboport-equipment"]
+    have.pop("space-science-pack", None)      # nothing left to research with it here
+    if cur and have.get(cur[0], 0) > 30 and long > 2: return
+    names = ([now] if cur and have.get(cur[0], 0) > 30 else []) + [t for k in sorted(have, key=lambda k: -have[k]) for t in KINDS[k]] + ["mining-productivity-3", "quality-module", "advanced-combinators", "personal-roboport-equipment"]
     r = lua("local q,z={},{} for _,n in pairs{"+",".join(f"'{t}'" for t in names)+"} do local t=F.technologies[n] if not z[n] and not t.researched and t.enabled and #q<7 then local ok=true for _,p in pairs(t.prerequisites) do if not p.researched then ok=false end end if ok then q[#q+1]=n z[n]=true end end end F.research_queue=q P(table.concat(q,' '))")
     print("  research", r, have)      # a queue of seven: at minute 2480 the only entry was done and the labs stood idle
 def round34(): round33(); juggle()
