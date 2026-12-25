@@ -1,0 +1,5 @@
+fkp 3 pumpport
+e w/pumpport0 roboport 0,-48
+e w/pumpport1 medium-electric-pole -1,-43
+e w/pumpport2 medium-electric-pole -1,-46
+w 4 copper w/pumpport1 w/pumpport2
