@@ -103,6 +103,12 @@ from h315
   at +8s
   paste out/h1n_construction-robot.fkp @0,0 ghosts
 ]
+[ when made passive-provider-chest >= 12        # a second steel works, fed by the new iron works' west row
+  when have steel-furnace >= 5 and have transport-belt >= 80 and have long-handed-inserter >= 5
+  paste out/steel2.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save steel2
+]
 on conv repeat 20s when made chemical-plant >= 5 do game --file lua/conv.lua
 on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=worker-robots-storage-1,physical-projectile-damage-3,logistic-robotics,worker-robots-speed-2,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4,low-density-structure,processing-unit,rocket-fuel,advanced-material-processing-2,rocket-silo,construction-robotics,worker-robots-speed-2
