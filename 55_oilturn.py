@@ -11,5 +11,5 @@ if __name__ == "__main__":
     for k in range(n):
         targets(g, 0, solid_fuel=5000, plastic_bar=600); targets(g, 10, rocket_fuel=500); h.refine(g, "advanced"); wait(lambda: h.held(g, "heavy-oil") >= 1500, 2)
         print(g.clock(), "heavy", h.held(g, "heavy-oil"), "light", h.held(g, "light-oil"), "fuel", fuel(g), flush=True)
-        h.refine(g, "basic"); targets(g, 0, plastic_bar=0, sulfur=0, electric_engine_unit=1000); purge(g); wait(lambda: h.held(g, "heavy-oil") <= 60, .7); targets(g, 0, plastic_bar=600, sulfur=50, electric_engine_unit=0); purge(g); time.sleep(1); purge(g)
+        h.refine(g, "basic"); targets(g, 0, plastic_bar=0, sulfur=0, electric_engine_unit=1000); purge(g); wait(lambda: h.held(g, "heavy-oil") <= 60 or h.held(g, "lubricant") > 2900, .7); targets(g, 0, plastic_bar=600, sulfur=50, electric_engine_unit=0); purge(g); time.sleep(1); purge(g)
         print(g.clock(), "heavy", h.held(g, "heavy-oil"), "light", h.held(g, "light-oil"), "lubricant", h.held(g, "lubricant"), "fuel", fuel(g), flush=True)

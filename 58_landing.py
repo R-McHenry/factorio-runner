@@ -24,7 +24,7 @@ def down(g, plat, goods):
             m = min(v, room*stack[k]); cur.append(f"{k}={m}"); room -= -(-m//stack[k]); v -= m
     if cur: lots.append(cur)
     for i, c in enumerate(lots): print(spid(g, "drop", f"platform={plat}", f"x={SPOT[0]+4*(i%4)-6}", f"y={SPOT[1]+5}", "spiders=0", *c)); g.run(8)
-    g.run(20); spid(g, "empty", f"x={SPOT[0]}", f"y={SPOT[1]+5}", "radius=18"); print("emptied", g.until(f"{V}.count_entities_filtered{{name='cargo-pod-container'}}==0", 300, 5, "pods"), g.clock(), flush=True)
+    g.run(20); print(spid(g, "empty", "radius=14")); print("emptied", g.until(f"{V}.count_entities_filtered{{name='cargo-pod-container'}}==0", 300, 5, "pods"), g.clock(), flush=True)
 def clear(g, b):
     """rocks, chimneys and cliffs under the drawing go; what they hold comes along"""
     t = ",".join(f"{{{e['position']['x']},{e['position']['y']}}}" for e in b.ents)
@@ -37,7 +37,7 @@ def rocks(g, x, y, r=20):
 def trunk(g): return g.lua(f"local e={SP} local o='' for _,c in pairs(e.get_inventory(defines.inventory.spider_trunk).get_contents()) do o=o..c.name..'='..c.count..' ' end rcon.print(math.floor(e.position.x)..','..math.floor(e.position.y)..' '..o)")
 def build(g):
     b = works(); print("clear", clear(g, b)); print("paste", paste_on(g, "vulcanus", b))
-    for p in ((58, -50), (62, -42), (72, -44), (54, -62), (40, -60), (30, -64), (30, -50), (12, -60), (2, -60), (2, -52), (14, -50), (36, -56)): walk(g, *p); g.run(8); calm(g, 200); print(p, g.clock(), g.lua(f"rcon.print({V}.count_entities_filtered{{type='entity-ghost'}})"), flush=True)
+    for p in ((58, -50), (62, -42), (72, -44), (54, -62), (40, -60), (44, -70), (30, -66), (30, -50), (12, -60), (2, -60), (2, -52), (14, -50), (36, -56)): walk(g, *p); g.run(8); calm(g, 200); print(p, g.clock(), g.lua(f"rcon.print({V}.count_entities_filtered{{type='entity-ghost'}})"), flush=True)
 if __name__ == "__main__":
     g = Game(sys.argv[1]); know(g); g.studies = g.name == "main"; plat = sys.argv[2] if len(sys.argv) > 2 else "Ship"
     down(g, plat, cargo(g)); print(trunk(g)); build(g); print(trunk(g), g.clock())

@@ -90,3 +90,4 @@ The spidertron stays one: the base's own flies to Vulcanus.
 - A pump with nothing but "off" still holds up to 400 units and lets them go; at a door shared by two fluids flush the pump too.
 - A valve's `below` counts one run plus what the box holds: a run of 50 with `below` 30 never opens it (lubricant barrels held assembler 2 for five hours).
 - `pipes(b, [(x, y)])` with one point draws nothing; write the point twice.
+- Lubricant until its pipes are full locks the plant: the last 10 units find no way out and a machine that holds a leftover takes no new recipe (154h). Flush a few of its pipes; stop the batch at 2,900.
