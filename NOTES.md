@@ -9,8 +9,8 @@ Standard map and kit (seed of the toolkit's kickoff, 2.1.28, Space Age, biters o
 recipes and research. No item is made by script. No bench game has given the run anything: `.game/bench` was used to read the ground and, with free items, to try out the space station (`ship.py`) before it is built for real.
 
 ## Where the run ends
-**49:55:32 of game time (save c01n2, scripts to `boot98`, then `on.py`).** Head of the queue: nothing at 0%. Standing there: rocket silo, reactor (its cells are used up; coal carries the load), 21 labs, 203 gun turrets,
-thirty of them the new block in the west, 90 technologies, the eastern iron field delivering; in store 9529 iron plates and 618 magazines. In orbit: the station Alder (232 tiles)
+**50:00:40 of game time (save c02n2, scripts to `boot98`, then `on.py`).** Head of the queue: inserter-capacity-bonus-2 at 4%. Standing there: rocket silo, reactor (its cells are used up; coal carries the load), 21 labs, 203 gun turrets,
+thirty of them the new block in the west, 90 technologies, the eastern iron field delivering; in store 9834 iron plates and 613 magazines. In orbit: the station Alder (232 tiles)
 and the ship Magpie (444 tiles), which has been to Vulcanus, Gleba and Fulgora and back. Logistic robots flying: 0. Requester and buffer chests: 0.
 Some 160 things of the drawing are still missing, most of them guns and parts of the iron field; raids go on and are being held, not ended.
 No later script than the last one named here has been judged.
