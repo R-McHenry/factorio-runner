@@ -18,8 +18,14 @@ if __name__=="__main__":
     # the home stone drill ran dry; walls for military packs need bricks. And repair packs: builders then mend turrets by themselves
     l=L("stone4"); l.add("passive-provider-chest",70,-15)
     for x,y,d in ((68,-15,"E"),(72,-15,"W"),(70,-17,"S"),(70,-13,"N")): l.add("electric-mining-drill",x,y,d)
-    l.pole(68,-17); l.save()
+    l.pole(68,-17); l.pole(62,-15); l.save()
     l=L("repair"); l.hand(24,27,"S",limit=("repair-pack",150)); l.raw()
+    l=L("fewfloor"); l.hand(91,28,"W",limit=("space-platform-foundation",20)); l.raw()
+    l=L("homeguard6")
+    for x,y,n in ((262,-77,3),(290,-79,3),(314,-70,2),(296,-42,3),(262,-42,2)):
+        for i in range(n):
+            for j in range(2): l.add("gun-turret",x+3*i,y+3*j,"N")
+    l.raw()
     l=L("spent"); l.hand(-15,-12,"E",only=["depleted-uranium-fuel-cell"]); l.add("steel-chest",-16,-12); l.raw()
     l=L("depoteast2"); l.hand(203,-63,"W",only=["firearm-magazine","gun-turret","transport-belt","big-electric-pole","medium-electric-pole"]); l.raw()
     l=L("eastfix"); l.add("roboport",154,-66); l.raw()
@@ -106,6 +112,8 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   {{mk('offshore-pump',1)}}
   when research planet-discovery-fulgora
   when have refined-concrete >= 200 and have electric-engine-unit >= 200 and have transport-belt >= 80
+  paste out/homeguard6.fkp @0,0 ghosts force
+  paste out/fewfloor.fkp @0,0 ghosts force
   goods: game --file lua/cargo.lua on=swift list=2 from=nauvis {{add(CAMP,LATER)}}
   when research physical-projectile-damage-4 and research weapon-shooting-speed-4
   sail: game --file lua/route.lua name=swift nauvis:spidertron>0,loaded,firearm-magazine>1000 fulgora:spidertron<1,quiet>1800

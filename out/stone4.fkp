@@ -5,3 +5,7 @@ e stone4/3 electric-mining-drill 72,-15 W
 e stone4/4 electric-mining-drill 70,-17 S
 e stone4/5 electric-mining-drill 70,-13 N
 e stone4/6 medium-electric-pole 68,-17
+e stone4/7 medium-electric-pole 62,-15
+e stone4/8 medium-electric-pole 57,-10
+w 0 copper stone4/7 stone4/8
+w 0 copper stone4/6 stone4/7

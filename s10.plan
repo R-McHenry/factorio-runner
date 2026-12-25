@@ -334,6 +334,8 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   when have offshore-pump >= 1
   when research planet-discovery-fulgora
   when have refined-concrete >= 200 and have electric-engine-unit >= 200 and have transport-belt >= 80
+  paste out/homeguard6.fkp @0,0 ghosts force
+  paste out/fewfloor.fkp @0,0 ghosts force
   goods: game --file lua/cargo.lua on=swift list=2 from=nauvis construction-robot=70 cargo-landing-pad=1 roboport=2 accumulator=39 lightning-rod=11 medium-electric-pole=65 logistic-robot=30 storage-chest=8 electric-mining-drill=14 transport-belt=75 fast-inserter=55 passive-provider-chest=26 requester-chest=15 assembling-machine-2=7 chemical-plant=3 pipe=200 offshore-pump=1 refined-concrete=200 electric-engine-unit=200
   when research physical-projectile-damage-4 and research weapon-shooting-speed-4
   sail: game --file lua/route.lua name=swift nauvis:spidertron>0,loaded,firearm-magazine>1000 fulgora:spidertron<1,quiet>1800
