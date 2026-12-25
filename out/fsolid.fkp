@@ -1,0 +1,3 @@
+fkp 3 fsolid
+e w/fsolid0 inserter -56,-93 N use_filters=true filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":1500}'
+e w/fsolid1 passive-provider-chest -56,-92

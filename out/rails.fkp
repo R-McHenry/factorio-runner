@@ -1,0 +1,21 @@
+fkp 3 rails
+e w/rails0 requester-chest 108,-35 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","count":100,"comparator":"=","quality":"normal"}]}]}'
+e w/rails1 fast-inserter 109,-35 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rail"},"comparator":"<","constant":400}'
+e w/rails2 assembling-machine-2 111,-35 N recipe=iron-stick connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rail"},"comparator":"<","constant":400}'
+e w/rails3 fast-inserter 113,-35 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rail"},"comparator":"<","constant":400}'
+e w/rails4 assembling-machine-2 115,-35 N recipe=rail connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rail"},"comparator":"<","constant":400}'
+e w/rails5 fast-inserter 117,-35 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rail"},"comparator":"<","constant":400}'
+e w/rails6 requester-chest 118,-35 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","count":100,"comparator":"=","quality":"normal"}]}]}'
+e w/rails7 fast-inserter 117,-34 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rail"},"comparator":"<","constant":400}'
+e w/rails8 requester-chest 118,-34 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","count":100,"comparator":"=","quality":"normal"}]}]}'
+e w/rails9 fast-inserter 115,-33 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rail"},"comparator":"<","constant":400}'
+e w/rails10 storage-chest 115,-32
+e w/rails11 medium-electric-pole 106,-33
+e w/rails12 medium-electric-pole 109,-37
+e w/rails13 medium-electric-pole 113,-37
+e w/rails14 medium-electric-pole 117,-37
+e w/rails15 medium-electric-pole 113,-32
+w 17 copper w/rails11 w/rails12
+w 18 copper w/rails12 w/rails13
+w 19 copper w/rails13 w/rails14
+w 20 copper w/rails13 w/rails15

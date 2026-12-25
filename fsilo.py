@@ -41,3 +41,5 @@ h = S("fsilo_feed")     # two chests and hands east of the silo; the hands work 
 for y in (-87, -82):
     h.e("fast-inserter", -40, y, "E " + G("processing-unit", 200, ">")); h.e("requester-chest", -39, y, Q({"processing-unit": 50, "low-density-structure": 50, "rocket-fuel": 50} if y == -87 else {"rocket-fuel": 40, "low-density-structure": 20, "processing-unit": 20}))
 h.write()
+q = S("fsolid")         # a second sorting hand, so that batteries (packs) and solid fuel (rockets) no longer share one
+q.e("inserter", -56, -93, "N use_filters=true filters=" + J([{"index": 1, "name": "solid-fuel", "quality": "normal", "comparator": "="}]) + " " + G("solid-fuel", 1500)); q.e("passive-provider-chest", -56, -92); q.write()

@@ -1,0 +1,2 @@
+-- tapset X Y ITEM N: the hand at X,Y (ring to store, by filter) keeps ITEM under N in the store from now on
+local w=ARGS.words local s=game.surfaces.nauvis local h=s.find_entities_filtered{type="inserter",position={tonumber(w[1]),tonumber(w[2])},radius=.6}[1] h.set_filter(1,w[3]) local b=h.get_control_behavior() local c=b.logistic_condition c.first_signal={type="item",name=w[3]} c.comparator="<" c.constant=tonumber(w[4]) b.logistic_condition=c rcon.print("hand "..h.position.x..","..h.position.y.." "..w[3].."<"..w[4])
