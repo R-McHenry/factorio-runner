@@ -2,17 +2,26 @@
 import sys; sys.path.insert(0, 'challenge/lib')
 from brain import *
 def iron_line(b): belt(b, [(-14, 87), (-14, 80)]); poles(b, [(-12, 76), (-10, 84), (-18, 84)], links=[((-12, 76), (-10, 84)), ((-10, 84), (-18, 84))])
+def iron_east(b): belt(b, [(-8, 83), (-8, 65), (-13, 65)]); poles(b, [(-12, 71), (-4, 70), (-4, 77)], links=[((-12, 71), (-4, 70)), ((-4, 70), (-4, 77))])      # 98h: a branch through the untouched east
 def copper_line(b): belt(b, [(-54, 30), (-46, 30)]); poles(b, [(-44, 31), (-46, 31), (-53, 31)], links=[((-44, 31), (-46, 31)), ((-46, 31), (-53, 31))])
-FIELDS = {"iron": ("{{-50,60},{0,95}}", "-9,76", iron_line, [(-17, 82, 4), (-13, 82, 12), (-17, 85, 4), (-13, 85, 12), (-17, 72, 4), (-17, 75, 4), (-13, 72, 12)]),
+FIELDS = {"iron": ("{{-50,60},{0,95}}", "-9,76", iron_east, [(x, y, d) for y in (66, 69, 72, 75, 78, 81) for x, d in ((-11, 4), (-7, 12))]+[(-13, 82, 12), (-13, 85, 12), (-17, 72, 4), (-17, 75, 4)]),
           "copper": ("{{-64,16},{-30,45}}", "-45,37", copper_line, [(-49, 27, 8), (-52, 27, 8), (-52, 31, 0), (-49, 31, 0), (-55, 27, 8), (-55, 31, 0)])}
-def move(g, field):
+MIN = 2500
+def ore(g, x, y): return int(g.lua(f"local o=0 if S.can_place_entity{{name='electric-mining-drill',position={{{x+1.5},{y+1.5}}},force=F,build_check_type=defines.build_check_type.blueprint_ghost}} and not S.find_entity('electric-mining-drill',{{{x+1.5},{y+1.5}}}) then for _,e in pairs(S.find_entities_filtered{{type='resource',area={{{{{x-.9},{y-.9}}},{{{x+3.9},{y+3.9}}}}}}}) do o=o+e.amount end end rcon.print(o)"))
+def move(g, field, extra=0):
+    """extra: drills out of stock on top of the dry ones"""
     area, place, line, spots = FIELDS[field]; dry = f"for _,e in pairs(S.find_entities_filtered{{name='electric-mining-drill',area={area}}}) do if e.status==defines.entity_status.no_minable_resources"
-    n = int(g.lua(f"local n=0 {dry} then n=n+1 e.order_deconstruction(F) end end rcon.print(n)"))
+    n = int(g.lua(f"local n=0 {dry} then n=n+1 end end rcon.print(n)"))+extra
     if not n: return
-    have = Hand(g).stock("electric-mining-drill")[0]; fetch(g, {"transport-belt": 12, "medium-electric-pole": 3, **({"electric-mining-drill": min(n, have)} if have else {})}); spid(g, "go", place); g.until(f"S.count_entities_filtered{{name='electric-mining-drill',to_be_deconstructed=true,area={area}}}==0", 300, 5, "up"); g.run(5); b = BP(); line(b); g.paste(b); left = n
-    for x, y, d in spots:
-        if left and g.lua(f"rcon.print(S.find_entity('electric-mining-drill',{{{x+1.5},{y+1.5}}}) and 1 or 0)") == "0": b = BP(); E(b, "electric-mining-drill", x, y, d, w=3, h=3); g.paste(b); left -= 1
-    print(field, "dry", n, "no spot for", left, "set", g.until(f"S.count_entities_filtered{{name='entity-ghost',area={area}}}==0", 600, 5, "drills"), g.clock(), flush=True); spid(g, "go", "14,4")
+    # the richest free spots, each at least a drill's length from the last chosen: two neighbours eat the same ground
+    best = [s for s in sorted(((ore(g, x, y), x, y, d) for x, y, d in spots), reverse=True) if s[0] >= MIN][:n]
+    if not best: print("  !!", field, n, "drills dry and no spot left", flush=True); return
+    g.lua(f"{dry} then e.order_deconstruction(F) end end"); have = Hand(g).stock("electric-mining-drill")[0]
+    fetch(g, {"transport-belt": 26, "medium-electric-pole": 3, **({"electric-mining-drill": min(n, have)} if have else {})}); spid(g, "go", place); g.until(f"S.count_entities_filtered{{name='electric-mining-drill',to_be_deconstructed=true,area={area}}}==0", 300, 5, "up"); g.run(5); b = BP(); line(b); g.paste(b)
+    for o, x, y, d in best: b = BP(); E(b, "electric-mining-drill", x, y, d, w=3, h=3); print(field, "drill at", x, y, "ore", o, g.paste(b), flush=True)
+    print("set", g.until(f"S.count_entities_filtered{{name='entity-ghost',area={area}}}==0", 600, 5, "drills"), g.clock(), flush=True); spid(g, "go", "14,4")
 if __name__ == "__main__":
     g = Game(sys.argv[1]); g.lua("for _,e in pairs(S.find_entities_filtered{name='burner-mining-drill'}) do if e.status==defines.entity_status.no_minable_resources then e.order_deconstruction(F) end end")
-    for f in FIELDS: move(g, f)
+    if len(sys.argv) > 3: move(g, sys.argv[2], int(sys.argv[3]))
+    else:
+        for f in FIELDS: move(g, f)
