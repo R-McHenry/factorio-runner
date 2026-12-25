@@ -170,3 +170,7 @@ Each script holds its functions; the calls were given one at a time from the she
 - Minute 3384: base on full power again (demand 17-25 MW, supply about 40). 19 gun turrets at the
   plant loaded with piercing rounds; the raiding group of 18 at (593,-135) and most of its nest
   at (612,-143) killed. Saves "relit3" to "relit5".
+- Minute 3386: the ring stood still because a raid had taken the "Steel works" stop and no spare
+  was in store: steel trains filled the depots, and trains without a depot parked on the main
+  line. The stop of the given-up iron smelter was moved there, "Old coal mine" became a ninth
+  working depot, five trains were sent to their stops by hand (`send`). All trains move again.
