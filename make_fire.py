@@ -11,7 +11,7 @@ def turn(side, item, limit):
     if side == "e": v.ins(17, 27, "E"); v.ins(19, 29, "S", **upto(item, limit))
     if side == "s": v.ins(16, 28, "S"); v.ins(18, 30, "E", **upto(item, limit))
     v.save()
-for a in (("n", "passive-provider-chest", 14), ("n", "chemical-plant", 5), ("n", "gun-turret", 40), ("n", "rocket-silo", 1), ("n", "space-platform-foundation", 80), ("n", "space-platform-starter-pack", 1),
+for a in (("n", "passive-provider-chest", 14), ("n", "chemical-plant", 9), ("n", "gun-turret", 40), ("n", "rocket-silo", 1), ("n", "space-platform-foundation", 80), ("n", "space-platform-starter-pack", 1),
           ("w", "flying-robot-frame", 20), ("w", "construction-robot", 40), ("e", "flamethrower-turret", 6), ("s", "piercing-rounds-magazine", 800)): turn(*a)
 v = Lay("h1n_steel-chest", over=["plant"]); v.ins(22, 3, "N"); v.ins(24, 2, "E", **upto("steel-chest", 14)); v.save()
 P = "passive-provider-chest"

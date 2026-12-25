@@ -64,17 +64,19 @@ from h315
   recipe @-6,28 assembling-machine-1 firearm-magazine
   recipe @-6,28 assembling-machine-2 firearm-magazine
   paste out/mags3.fkp @0,0 ghosts
-  when have chemical-plant >= 7 and have pipe-to-ground >= 60 and have pipe >= 53
-  paste out/silo_works.fkp @0,0 ghosts
-  game --file lua/poles.lua
-  save silo_laid
-  when made chemical-plant >= 11
+  when have chemical-plant >= 7
   decon 16,26,16,26
   decon 14,24,14,24
   recipe @16,24 assembling-machine-1 gun-turret
   recipe @16,24 assembling-machine-2 gun-turret
   at +8s
   paste out/m1n_gun-turret.fkp @0,0 ghosts
+  request @16,27 requester-chest iron-plate=120 steel-plate=60 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10 advanced-circuit=6
+  when have pipe-to-ground >= 60 and have pipe >= 53 and made gun-turret >= 530
+  decon 3,20,3,20                        # its requester goes to the silo works: turrets come from the first shop from now on
+  paste out/silo_works.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save silo_laid
 ]
 on conv repeat 20s when made chemical-plant >= 5 do game --file lua/conv.lua
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=physical-projectile-damage-3,logistic-robotics,worker-robots-speed-2,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4,low-density-structure,processing-unit,rocket-fuel,advanced-material-processing-2,rocket-silo,construction-robotics,worker-robots-speed-2
