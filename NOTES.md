@@ -53,6 +53,7 @@ At the labs lie 13,000 yellow and 29,000 blue packs for want of purple.
 State last seen (real game, 85.8 h): 830 gun, about 240 laser and 116 flamethrower turrets, 12 guns empty; 128 boilers, 192 to 221 MW; 958 building and 2,124 cargo robots, the cargo robots all busy, 200 to 300 of them waiting to charge.
 Ten-minute rates then: blue 123, purple 91, yellow 13 (light structures), red and green standing full with stock; labs used 101 of each of four colours; coal 4,514 dug, 4,093 burned; stone 29,000 in stock.
 Building robots fall slowly (1,058 to 958 in an hour and a half): raids at evolution 0.92 take 50 to 200 parts now and then, and robots die mending.
+One window later (85.9 h) a raid had taken the building robots to 838, purple stood at 66 with rails at zero, 213 MW; the seed frame shop had just been set to building robots.
 **Not reached**: a megabase in the usual sense (1,000 packs of each colour a minute). What stands is a full city-block base at about a tenth of that.
 
 ## Times the game was loaded back (each lost work, each is a mark against this run)
@@ -107,7 +108,7 @@ The whole was never rebuilt from these files in one go; each script ran once in 
 
 ## Next
 1. Robots are the limit: none is free, and when they are late the second steam plant starves and power sags (seen at 85.2 h: 17 boilers out). Put its coal on a train, and the west stone too (450 tiles by robot); more roboports for charging.
-2. Building robots back to 1,250: the seed frame shop to `construction-robot` for a while (`recipe(g,17,-43,'construction-robot',400)`), frames lie in stock.
+2. Building robots back to 1,250: the seed frame shop is on `construction-robot` since 85.8 h (`recipe(g,17,-43,'construction-robot',400)`); back to `logistic-robot` when there are enough.
 3. Copper: 3,200 plates a minute is the ceiling for light structures (yellow) and red circuits.
 4. Purple past 100: rails and furnaces were both near zero at the end; more cells and steel at the works (`lib/purplebal.py` holds the counts).
 Not started: other planets, thrusters, nuclear power after the first reactor.
