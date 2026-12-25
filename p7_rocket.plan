@@ -9,18 +9,33 @@ from h400
   decon 60,-28,60,-28                    # a stone furnace for the bricks: no steel ones are left
   at +5s
   paste out/brick2.fkp @0,0 ghosts
-  when research construction-robotics and made rocket >= 700
-  recipe @22,1 assembling-machine-2 construction-robot
-  request @22,4 requester-chest iron-plate=80 iron-gear-wheel=40 copper-plate=30 copper-cable=20 steel-plate=30 iron-stick=20 electronic-circuit=30 flying-robot-frame=6 explosives=30
+]
+[ at +2s                                 # robots: frames at the mall's west side, robots at the small shop, then rockets there
   decon 22,3,22,3
   decon 24,2,24,2
-  at +10s
-  paste out/h1n_construction-robot.fkp @0,0 ghosts
-  when made construction-robot >= 24
-  decon 22,3,22,3                        # robots enough: the engines are for the silo
   decon 15,27,15,27
+  decon 13,25,13,25
+  recipe @13,27 assembling-machine-2 flying-robot-frame
+  recipe @22,1 assembling-machine-2 logistic-robot
+  request @16,27 requester-chest iron-plate=120 steel-plate=60 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10 advanced-circuit=6 electric-engine-unit=6 battery=10
+  request @22,4 requester-chest iron-plate=80 iron-gear-wheel=40 copper-plate=30 copper-cable=20 steel-plate=30 iron-stick=20 electronic-circuit=30 flying-robot-frame=6 advanced-circuit=12 explosives=30
+  at +8s
+  paste out/m1w_flying-robot-frame.fkp @0,0 ghosts
+  paste out/h1n_logistic-robot.fkp @0,0 ghosts
+  when made logistic-robot >= 30 and research construction-robotics
+  decon 22,3,22,3
+  decon 24,2,24,2
+  recipe @22,1 assembling-machine-2 construction-robot
+  at +8s
+  paste out/h1n_construction-robot.fkp @0,0 ghosts
+  when made construction-robot >= 40
+  decon 22,3,22,3
+  decon 24,2,24,2
+  recipe @22,1 assembling-machine-2 rocket
+  at +8s
+  paste out/h1n_rocket.fkp @0,0 ghosts
 ]
-[ at +4s                                 # the west iron field, when the spider has cleared the ground. First its shops: drills, and roboports in the place of robots' frames
+[ when made construction-robot >= 40       # the west iron field, when the spider has cleared the ground. First its shops: drills, and roboports in the place of robots' frames
   decon -6,18,-6,18
   decon 15,27,15,27
   decon 13,25,13,25
@@ -45,10 +60,12 @@ from h400
   request @16,27 requester-chest iron-plate=120 steel-plate=90 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10 advanced-circuit=6 electric-engine-unit=6 battery=10
   game --file lua/poles.lua
   save west_port
-  at 4h22m
   at +10s
   paste out/m1w_flying-robot-frame.fkp @0,0 ghosts
-  at +65s
+  at +25s
+  game --file lua/stand.lua at=-78,68 n=5 rounds=13
+  game --file lua/stand.lua at=-124,76 n=6 rounds=13
+  at +90s
   paste out/west_fire.fkp @0,0 ghosts
   game --file lua/stand.lua at=-164,72 n=8 rounds=13
   game --file lua/stand.lua at=-150,92 n=8 rounds=13
@@ -102,7 +119,7 @@ from h400
   when have space-platform-starter-pack >= 1
   save pack_made
 ]
-on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1500
+on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1300 full=150 fit=2200
 on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
 on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=construction-robotics,rocket-fuel,concrete,processing-unit,rocket-silo,physical-projectile-damage-3,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4
