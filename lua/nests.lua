@@ -1,0 +1,3 @@
+-- enemy nests and worms per chunk over the charted land, 512 tiles each way (? uncharted, ~ water). ARGS x
+local s=game.surfaces.nauvis local g={} for _,e in pairs(s.find_entities_filtered{type={"unit-spawner","turret"},force="enemy"}) do local k=math.floor(e.position.x/32)..","..math.floor(e.position.y/32) g[k]=(g[k] or 0)+1 end
+for y=-12,12 do local l={} for x=-16,16 do local c=s.is_chunk_generated{x,y} and game.forces.player.is_chunk_charted(s,{x,y}) local w=c and s.get_tile(x*32+16,y*32+16).name:find("water") l[#l+1]=(g[x..","..y] and string.format("%3d",g[x..","..y])) or (not c and "  ?" or w and "  ~" or "  .") end rcon.print(string.format("%5d",y*32)..table.concat(l)) end
