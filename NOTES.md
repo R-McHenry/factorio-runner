@@ -10,16 +10,16 @@ A rail city-block megabase, played by robots and build commands alone (no charac
 - Space Age on, Nauvis. The toolkit's starter kit, unchanged.
 - Benches (`lib/bench.py`, surface `flat` of `.game/raillab`) are **free**: ghosts are revived there from nothing. None of that is in the real game.
 
-## What stands (about 72 game hours; all of this was seen in the real game)
+## What stands (about 80 game hours; all of this was seen in the real game)
 1. **Seed base** (`seed/s01 .. s25`), near spawn: robots, robot frames, electric engines, solid and rocket fuel, concrete.
 2. **City** of 5 x 5 blocks (`city.py` PLAN), one-way streets every 96 tiles from x=137, y=-95, and a **north column** of two blocks. One locomotive, two wagons; about 69 trains, 40 depots.
    Rows from the north, columns from the west:
    | | 0 | 1 | 2 | 3 | 4 |
    |-|-|-|-|-|-|
    | -2 | light structures, yellow packs | | | | |
-   | -1 | acid, processing units | | | | |
-   | 0 | steam (84 boilers, 151 MW built), plastic store | oil, plastic, sulfur | iron mine | copper mine 2 | red circuits |
-   | 1 | old copper mine, stores, workshops | iron smelter | copper smelter | copper smelter 2 | iron mine 2 |
+   | -1 | acid, processing units, batteries, frames, second steam plant | | | | |
+   | 0 | steam (88 boilers, 158 MW), plastic store | oil, plastic, sulfur | iron mine | copper mine 2 | red circuits |
+   | 1 | old copper mine, stores, workshops | iron smelter | copper smelter, robot-fed works (purple, engines, lasers, bricks, modules) | copper smelter 2 | iron mine 2 |
    | 2 | steel | circuits | coal mine (two loading platforms) | red and green packs | blue packs |
    | 3 | steel 2 | 72 labs | circuits 2 | iron smelter 2 | iron smelter 3 |
    | 4 | purple packs | red circuits 2 | red circuits 3 | iron mine 3 | iron smelter 4 |
@@ -31,9 +31,15 @@ A rail city-block megabase, played by robots and build commands alone (no charac
 6. **Requester chests** (after the logistic system): `lib/balance.py`, `requests.json`. Robots level the two halves of a station, carry red circuits to purple and blue, copper to red circuits, packs to labs.
 7. **North copper field** (`seed/s53.py`): 139 drills on provider chests outside the streets, robots carry the ore 40 tiles to the loading chests of block (3,0).
 
-Measured in the real game (ten-minute windows, best seen): red 117 a minute, green 105, blue 104, purple 46, yellow 21, space about 24 on the platform;
-iron plates 5,220, copper plates 3,250 (1,750 before the north field and red belts), coal 2,580, red circuits 588, power 123 MW, 884 building and 840 cargo robots.
-Seven kinds of packs have been made and used, space among them.
+8. **Robot-fed works** (cells of requester chest, hand, machine, hand, provider chest): `seed/s54.py` second purple works, `s58` engines, flamethrower and laser turrets, magazines, `s60` stone brick,
+   `s61` military packs, `s62` speed modules, all in the south half of block (2,1). `s55`: five battery plants on the acid of block (0,-1), a lubricant plant and electric engines on the heavy oil of block (1,0), eight frame machines.
+9. **Second steam plant** (`seed/s59.py`): 30 boilers, 60 engines in the south half of block (0,-1), coal by robots, water off the first plant's main.
+10. **Coal and stone on robots**: `s56` 18 drills on the east half of the coal field; `s63` the seed's stone field, two belts replaced by provider chests under the drills.
+11. **Laser turrets** (`lib/laser.py`): since 76 h lost guns come back as lasers, as far as the stock goes, and more stand beside empty guns.
+
+Measured in the real game (ten-minute windows of the game's own statistics, best seen, not all at once): red 117 a minute, green 105, blue 105, purple 136, yellow 51, space about 24 on the platform;
+labs used 222 a minute of each of four colours for one window, from stock; the lasting pace is set by purple, 40 to 67 a minute.
+Iron plates 5,300, copper plates 3,250, coal 4,370, stone 1,580, plastic 903, red circuits 588, engines 154, power 179 MW of 212 built, 1,250 building and 2,160 cargo robots.
 
 ## Times the game was loaded back (each lost work, each is a mark against this run)
 1. 20.33 h -> 19.15 h: biters killed the 1,000 degree reactor and its explosion took the seed base.
@@ -45,10 +51,17 @@ Seven kinds of packs have been made and used, space among them.
 7. 50 h -> 48.2 h: robots spread over a long ghost list while raids came; flamethrower research had not been put first.
 8. 52.05 h -> 51.13 h: forts out of magazines and overrun, power falling.
 9. 55.2 h -> 54.93 h: blackout again from trains waiting on each other. The guard had printed its coal warning; my own output filter hid it.
-10. 65.43 h -> 65.27 h: blackout. New coal trains were set down on other items' platforms, were loaded with circuits there and unloaded them on the steam plant's belts.
-11. 71.1 h -> 70.9 h: blackout. The steam plant's stop let one coal train come at a time, 1,600 coal a minute, and 107 MW burns more. Now two may come.
+10. 61.1 h -> 60.78 h: a half-built train on the main street held up the coal. `lib/park.py` removes such trains now.
+11. 65.43 h -> 65.27 h: blackout. New coal trains were set down on other items' platforms, were loaded with circuits there and unloaded them on the steam plant's belts.
+12. 71.1 h -> 70.9 h: blackout. The steam plant's stop let one coal train come at a time, 1,600 coal a minute, and 107 MW burns more. Now two may come.
 
 ## What went wrong and what answered it
+- 75 to 77 h: raids at evolution 0.91 broke the east side while the magazine works had been turned to red belts. 480 of 780 building robots died mending under fire. Not loaded back:
+  the magazine works went on again, engines went to flamethrower turrets, laser turrets were made, frames went to building robots. An hour later no gun was empty.
+- 74 h: near blackout. Low power slowed the coal drills, which lowered the power. Robots carried the 150,000 coal lying in the smelters' chests to the steam plant.
+- Provider chests outside every roboport's orange square look the same as the others, and nothing says so: 3,300 purple packs and 6,000 bricks lay in such chests while the labs and furnaces starved,
+  and two stacks of boilers got no coal. `find_logistic_network_by_position` over all chests finds them.
+- Two refineries stood full of light oil while plastic, sulfur and acid starved: speed modules in the cracking plants cured all three.
 - The kit's spidertron was lost in a raid at (507,103): `raid.py` has no rule for turning back.
 - Reactor stopped with 50 spent cells (no hand took them out): black start from six solar panels (`seed/s29.py`, `island.py`). It is out of fuel for good.
 - The water main was cut by my own removal order (s35, one tile too wide); no steam, no robots. A joint taken out by a robot with charge left let the pipe link up.
