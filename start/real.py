@@ -70,7 +70,7 @@ rcon.print((n==0 and lo>0.8 and i.get_item_count("explosive-rocket")>=%d and "RE
 @step
 def ready():
     """FOLDER ready ROCKETS MINUTES: waits until the spares are aboard, the engines' tanks full and so many rockets made"""
-    want = [dict(name=n, quality=q, want=w) for n, q, w in (("space-platform-foundation", "normal", 3400), ("stone-wall", "legendary", 1450), ("asteroid-collector", "legendary", 95), ("ice", "normal", 1), ("railgun-turret", "legendary", 190), ("repair-pack", "normal", 3200), ("carbon", "normal", 250), ("iron-ore", "normal", 550), ("railgun-ammo", "normal", 200), ("thruster", "legendary", 40))]
+    want = [dict(name=n, quality=q, want=w) for n, q, w in (("space-platform-foundation", "normal", 3400), ("stone-wall", "legendary", 1450), ("asteroid-collector", "legendary", 95), ("ice", "normal", 1), ("railgun-turret", "legendary", 120), ("repair-pack", "normal", 2900), ("carbon", "normal", 250), ("iron-ore", "normal", 550), ("railgun-ammo", "normal", 200), ("thruster", "legendary", 40))]
     for i in range(int(sys.argv[4])):
         go("60s"); a = lua(READY % (json.dumps(want), int(sys.argv[3]))); print(a, flush=True)
         if a.startswith("READY"): break
@@ -90,7 +90,7 @@ def fly():
     edge = False; now = 0
     for i in range(int(sys.argv[4])):
         go(sys.argv[3]); lua(open(HERE + '/tend.lua').read()); a = lua(FLY.replace("%%", "%")); print(a, flush=True); open(f"/tmp/fly.{os.path.basename(F)}", "a").write(a + "\n")
-        if not edge and "on solar-system-edge-shattered-planet" in a: edge = True; print(lua(open(HERE + '/rockets.lua').read() % 2000), lua(open(HERE + '/sulfur.lua').read() % (1000, 400)), flush=True)      # rocks enough from here on: make rockets again; carbon back to its limit, or it fills the hub and the ammunition can not come in
+        if not edge and "on solar-system-edge-shattered-planet" in a: edge = True; print(lua(open(HERE + '/rockets.lua').read() % 2000), lua(open(HERE + '/sulfur.lua').read() % (800, 400)), flush=True)      # rocks enough from here on: make rockets again; carbon back to its limit, or it fills the hub and the ammunition can not come in
         if "on solar-system-edge-shattered-planet" in a:        # slower where the rocks lie thicker: what the works make a second must be enough for what is met a second (NOTES, fifth round)
             d = float(a.split(" d ")[1].split()[0]); v = [s for at, s in SPEED if d >= at][-1]
             if v == 0: S = int(a.split(" S ")[1].split()[0]); v = 5 * round((LOW + (HIGH - LOW) * max(0, min(1, (850 - S) / 700))) / 5)      # steer by the sulfur in store: rocks are food as well as harm

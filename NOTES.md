@@ -29,10 +29,12 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
   (2) an oxidizer pipe touched a fuel pipe at the first thruster and mixed the lines (drawing corrected, real ship repaired by taking four pipes out and flushing);
   (3) more sulfur sent up than the works' limit jams the carbon crusher, so the ship reached the edge with empty rocket stores.
 - **REAL attempt 12** (`.game/real12`, `log/real12.txt`): empty map, sixth round assembler and its own cable foundry, research as before (explosives and physical 16). Last leg from tick ~223,000 (62 min). **Lost at 46.2 %** (tick ~680,000): **the spare asteroid collectors were used up** (24 of them), the five at the west edge died one after another, the works starved.
-- **REAL attempt 13** (`.game/real13`, `log/real13.txt`, `log/real13b.txt`): the same ship, but **the start was changed once more: explosives and physical damage 25 instead of 16** (`start/know25.json`). Flying.
+- **REAL attempt 13** (`.game/real13`, `log/real13.txt`, `log/real13b.txt`): the same ship, but **the start was changed once more: explosives and physical damage 25 instead of 16** (`start/know25.json`). 331 km/s to 30 %, 290 to 55 %, 250, 225 from 80 %. **Lost at 85.3 % of the last leg** (tick ~1,131,000, 5 h 14 min of game time): the 24 spare collectors were gone, while 1746 floor, 559 walls and 167 railguns were still in store.
 - **REAL attempt 14** (`.game/real14`): as 13, faster profile; stopped by me at 7 % to go again with more collectors.
 - **REAL attempts 15 and 16**: the same with 120 and 100 spare collectors; the hub was full to the last slot (191 barrels left over, 800 sulfur), no iron aboard, drifted. Stopped.
-- **REAL attempt 17** (`.game/real17`, `log/real17.txt`): the same with the load put right. Left at tick ~147,000 (41 min), inner legs without a stall. Full throttle to 50 %, then 300, 270 from 70 %, 250 from 80 %. Flying.
+- **REAL attempt 17** (`.game/real17`, `log/real17.txt`): the load put right. Left at tick ~147,000 (41 min), last leg from ~182,000 (51 min), full throttle.
+  **Lost at 21.9 %, my mistake**: I lowered the sulfur limit to 600 with 1000 in store. The crusher that gives both then stands still until sulfur is used, sulfur is only used with coal, coal needs carbon: a deadlock. It had lost next to nothing until then.
+- **REAL attempt 18** (`.game/real18`, `log/real18.txt`): empty map, 100 spare collectors, lighter load, nothing touched in flight but the speed. Flying.
 - Speed of both is steered by hand (by script, every 30 s of game time) through the pumps' circuit limit, `real.py fly`.
 
 ## The plan
