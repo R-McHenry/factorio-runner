@@ -1,6 +1,7 @@
 # Beyond the first space packs: a second pack maker in orbit, the studies that want them, defence against the big biters
 from h1000
 [ at +2s                                 # steel again: the plates back up
+  game --file spider.lua go -46,44           # big biters come now: the spider hunts no more (it died twice at 10:15 and 10:50 when it did)
   paste out/steel_hands.fkp @0,0 ghosts
   decon 8,15,8,15                        # the last three of the kit's panels go up too
   decon 8,19,8,19
@@ -12,7 +13,6 @@ from h1000
   game --file lua/station2.lua surface=platform-1
 ]
 on askhub repeat 60s when made crusher >= 2 do game --file lua/ask_hub.lua name=Firstlight item=iron-plate n=500 load=300
-on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=2200 foes=12 full=110 fit=2700
 on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
 on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
 on keep repeat 20s when research space-science-pack do game --file lua/queue.lua to=space-platform-thruster,refined-flammables-2,physical-projectile-damage-4,planet-discovery-vulcanus,physical-projectile-damage-5,refined-flammables-3,mining-productivity-1
