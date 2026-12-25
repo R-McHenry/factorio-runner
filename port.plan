@@ -6,13 +6,13 @@ on loadd repeat 1m when stands lab >= 0 do game --file lua/topup.lua on=vulcanus
 on packs0 repeat 1m when stands lab >= 0 do game --file lua/topup.lua on=fulgora x=-48 y=-76 platform=raft leg=16 electromagnetic-science-pack=500
 on packs1 repeat 1m when stands lab >= 0 do game --file lua/topup.lua on=fulgora x=-48 y=-76 platform=raft leg=20 electromagnetic-science-pack=1000
 on packs2 repeat 1m when stands lab >= 0 do game --file lua/topup.lua on=fulgora x=-48 y=-76 platform=raft leg=24 electromagnetic-science-pack=1000
-paste out/port.fkp @0,0 ghosts force on fulgora
+port: paste out/port.fkp @0,0 ghosts force on fulgora
 game --file lua/turn.lua on=fulgora x=-42 y=-84 recipe=rocket-silo limit=1
 request @-42,-81 requester-chest iron-plate=60 battery=40 steel-plate=1000 concrete=1000 pipe=100 processing-unit=250 electric-engine-unit=200 refined-concrete=50 holmium-plate=150 on fulgora
 request @-60,-88 cargo-landing-pad electric-engine-unit=200 low-density-structure=300 rocket-fuel=200 refined-concrete=40 on fulgora
-[ at +10m
+[ when built port
   game --file lua/silo_quiet.lua on=fulgora x=-48 y=-76
-  when built port
+  save port_stands
 ]
 [ at +200h
   stop

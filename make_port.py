@@ -19,8 +19,8 @@ if __name__ == "__main__":
       f"on legs repeat 1m when stands lab >= 0 do {legs}",
       run("loadd", 1, f"lua/topup.lua on=vulcanus x=108 y=26 platform=raft leg=12 {kv(D)}"),
       *[run(f"packs{k}", 1, f"lua/topup.lua on=fulgora x={SI[0]} y={SI[1]} platform=raft leg={leg} electromagnetic-science-pack={n}") for k, (leg, n) in enumerate(((16, 500), (20, 1000), (24, 1000)))],
-      "paste out/port.fkp @0,0 ghosts force on fulgora", f"{T} x=-42 y=-84 recipe=rocket-silo limit=1",
+      "port: paste out/port.fkp @0,0 ghosts force on fulgora", f"{T} x=-42 y=-84 recipe=rocket-silo limit=1",
       "request @-42,-81 requester-chest iron-plate=60 battery=40 steel-plate=1000 concrete=1000 pipe=100 processing-unit=250 electric-engine-unit=200 refined-concrete=50 holmium-plate=150 on fulgora",
       "request @-60,-88 cargo-landing-pad electric-engine-unit=200 low-density-structure=300 rocket-fuel=200 refined-concrete=40 on fulgora",
-      "[ at +10m", "  game --file lua/silo_quiet.lua on=fulgora x=%d y=%d" % SI, "  when built port", "]" , "[ at +200h", "  stop", "]", "end 20000m", ""]
+      "[ when built port", "  game --file lua/silo_quiet.lua on=fulgora x=%d y=%d" % SI, "  save port_stands", "]", "[ at +200h", "  stop", "]", "end 20000m", ""]
     open(os.path.join(HERE, "port.plan"), "w").write("\n".join(plan))
