@@ -1,6 +1,6 @@
 -- Only inside the core (x -170..200, y -120..140) the northern and the western copper roads, the far iron, unless far=1: builders carry these orders, and died by hundreds on the way to outposts under siege.
 -- asks the robots to fill turrets: ARGS lo=N hi=N (a turret under lo magazines is ordered up to hi). The game's own item request, as a player leaves it by hand; the magazines come out of the store.
-local crew=0 for _,x in pairs(game.forces.player.logistic_networks.nauvis or {}) do crew=crew+x.all_construction_robots end local out=crew>=tonumber(ARGS.kv.crew or 25)   -- outposts are served only while 25 builders live
+local crew=0 for _,x in pairs(game.forces.player.logistic_networks.nauvis or {}) do crew=crew+x.all_construction_robots end local out=crew>=tonumber(ARGS.kv.crew or 40)   -- outposts are served only while 40 builders live
 local lo,hi=tonumber(ARGS.kv.lo or 6),tonumber(ARGS.kv.hi or 10) local n,dry=0,0
 local net={} for _,x in pairs(game.forces.player.logistic_networks.nauvis or {}) do for _,i in pairs{"firearm-magazine","piercing-rounds-magazine"} do net[i]=math.max(net[i] or 0,x.get_item_count(i)) end end
 local far=ARGS.kv.far for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{name="item-request-proxy"}) do local q=p.position if not far and not (q.x>-170 and q.x<200 and q.y>-120 and q.y<140 or out and (q.x>0 and q.x<60 and q.y>-240 and q.y<0 or q.x<=-150 and q.y>50 and q.y<260 or q.x>=200 and q.x<340 and q.y>-110 and q.y<0 or not ARGS.kv.nooil and q.x>=140 and q.x<230 and q.y>=140 and q.y<290)) then p.destroy() end end
