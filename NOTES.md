@@ -3,6 +3,22 @@
 **The point of the run: every process is measured and every process is gated.** No machine that makes, digs, melts or pumps runs without a condition
 read from a wire or from the robots' network. Every builder script ends with an audit line (`audit: N of N machines gated`).
 
+## Where it stands (65 h 40 min of game time, 01:02 UTC, all of it in the real game)
+- **143 technologies**, of which in the last five hours of game: lightning-collector (1,000 EM packs made on Fulgora), landing-pad-unloading-bay, quality-module-2, explosive-rocketry, stronger-explosives-2, braking-force-3, military-4, refined-flammables-2, elevated-rail, two levels of mining-productivity. Under way: inserter-capacity-bonus-4 (66 %), laser-weapons-damage-2 (about half).
+- **Packs made**: red 31.7k, green 30.7k, blue 22.5k, white 9.0k, black 5.8k, purple 4.6k, yellow 2.7k, EM 1.8k (Fulgora). Rockets: 91.
+- **Every one of 639 machines is gated** (`lua/audit.lua show=9`), on Nauvis, Fulgora and both platforms. What the labs study is gated too, by the packs on their own loop (`lua/turn.lua`, called every six seconds from a shell loop: it is not in the play).
+- Nauvis: four loops, 52 labs, 443 solar panels, some 700 batteries and a 16-boiler coal station as reserve; iron from the east (one fast belt, full: the base's real ceiling), copper from the west (1.47M under 16 drills), oil at home and in the south (7 jacks when whole). Ledger (white packs) and Kite in orbit, both hubs at 5000.
+- Fulgora: scrap, EM packs, a rocket silo of its own, six lightning collectors; in store 540 EM packs, 5,000 steel, 3,200 blue chips, 1,400 structures.
+- **What was put in by script in the real run**: one floor cell of the Kite (paid for from its hub); machines' recipes, gates and setpoints; ghosts, orders to take up and orders for rounds, all of which robots carried out. No items were made by script. Benches with free items were in another folder.
+- **Only drawn, not standing**: `fcirc` (Fulgora circuits), the first western copper try, a pad on Fulgora (no ground).
+
+### What comes next
+1. A second ore belt, or express, from the eastern iron: steel and plates share 1,800 ore a minute; opening the steel tap (`lua/steeltap.lua`, 800) starved ring 1 within three minutes. It is at 200 now.
+2. The outposts bleed: the far iron lost a pole and fifteen drills, the southern oil all its jacks, once more in the last hour. Cure so far: paste `far_1..4 far_guard far_mine far_mine2 farfast` and `of_1..6 of_pipe of_guard of_jacks` again; it takes a minute. Better: 20 guns more at each, and laser turrets, for which there is now power by day.
+3. The colony at (-215..-178, 180..207) (8 nests, 12 worms, 56 units) under the builders' way west, and the one at (217..237, 150..178), as the southern one was done.
+4. Coal at home: about 20k under two drills, 44k in all; then sun only.
+5. `turn.lua` into the play, a second bench for productivity modules (purple waits on them), then quality-module-3 with the EM packs that lie on Fulgora.
+
 ## How it works
 - **The ring** (`ring.py`): one belt loop, read whole by one belt piece (`circuit_contents_read_mode=2`). Every item on it has a setpoint. Whoever puts an item on
   stops at that number: makers' machines and hands, and the last tile of each trunk (a belt piece that is switched off). Anybody may stand anywhere on the loop.
@@ -69,6 +85,8 @@ What was changed from the standard start: nothing. No item was made by script in
 | 63:55 | **the southern colony (96..121, 158..185) destroyed**: 8 nests, 12 worms, about 90 guns in three rows |
 | 64:05 | **mining-productivity-3 researched** (2,000 packs, purple among them) |
 | 64:30 | the Kite brings 1,000 red circuits and 800 steel from Fulgora; all 7 southern jacks stand; no ghost left on the map |
+| 65:00 | braking-force-3, military-4, refined-flammables-2, elevated-rail within twenty minutes, once the store fed the loops directly |
+| 65:20 | the far iron cut and the southern jacks lost, both pasted again; ring 1 without iron for ten minutes; magazines brought down from the Kite |
 
 47 rockets launched by 50 h, 57 by 56 h, 70 by 59 h, and 9 from Fulgora. Science made: red 22.9k, green 22.4k, blue 14.9k, plus black, white, purple, yellow in smaller lots.
 
@@ -131,4 +149,6 @@ Do not paste `far_belt` again: it is the old, slower belt, and marks the standin
 - Two makers' gates may both be right and the packs still not flow: green makers were shut at a full ring 1 while the labs had none. Loops in series carry little; `lua/tapmake.lua` (loop to store) and `lua/port2.lua` (store to loop) let the robots carry between them.
 - Nests, once more: a first row that only holds, a depot 25 cells behind it (`snest.py`, requests off once full), 20 guns kept back; when the enemy's units are down to a handful, the next row at once. The first try without a depot lost 27 guns for nothing: magazines came 110 cells.
 - The iron line to ring 1 was one full lane of yellow belt with half its furnaces standing: `lua/upline.lua ... go=1` marks a whole line for the fast belt: 460 -> 839 plates a minute.
+- What a loop lacks can come from the store beside it: `lua/portany.lua ITEM N x0 y0 x1 y1 px py` finds two free cells by a loop and puts chest, hand and gate there. Coal, processors, structure, yellow packs, steel each took one call and a few seconds, and each freed a line that had stood for hours. The best tool of the run, found in its last hour.
+- When a master line breaks no gate shows it: with no ore at all every hand is merely "waiting". `lua/upstream.lua` walked the belt to the hole.
 - A gate can starve its own source: the hand that keeps `iron < 800` in the store took every plate off ring 4 while the store stood at 0. A tap to the store needs a floor on the ring as well as a ceiling in the store.
