@@ -7,7 +7,7 @@ The job began 19:57 UTC on 24 December 2026. Rail is the base's main transport.
 **Played** means it happened in the real game (`.game/main`). **Drawn** means it exists only as a plan or script.
 Bench tests ran in a separate free game (`.game/survey`: everything researched, items free). Nothing from it entered the real run.
 
-## Where it stands (played, game minute ~3090)
+## Where it stands (played, game minute ~3240)
 - **The Line**: one-way ring drawn as double track, eastbound y=55, westbound y=51, x -390 to x 430 (turning loops at both ends), stub stations
   every 32 tiles, 37 stops (8 are depots), 21 trains (engine, wagon, wagon, engine; one train to a stop). By rail: iron and copper ore, plates, steel, coal,
   crude, plastic, sulfur, and the west works' goods. Robots do the last stretch.
@@ -21,7 +21,7 @@ Bench tests ran in a separate free game (`.game/survey`: everything researched, 
   west works (-130..-50,124..145), rocket silo (-112,172), parts pods at home (27..70,0..25).
 - **Robots**: 223 logistic, about 210 construction. New construction robots go into the roboport at (40,30) through a requester chest and a hand.
 - **Space**: *Keel* flew to Vulcanus and back (minutes ~1936 to ~1943) and makes space science over Nauvis; its iron and the pack store are used up (needs about 1000 plates a rocket).
-- **Science at 3090**: 4 to 18 a minute, held back by raids, crude and modules.
+- **Science at 3240**: about 18 a minute between raids, 0 whenever the ring stands still. Steel plate productivity is at 76 %.
 - **Science at 2790**: about 45 packs a minute of red, green and blue, with purple going straight into the labs; yellow (300) and space (1000) wait in store. Between raids it falls to 0..24.
 - **Science earlier**: 70 packs a minute of red, green, blue with purple or space from stock (seen at minutes 2134, 2206, 2208); purple and yellow are made at about 7 a minute each.
   Vulcanus and Fulgora discovered; mining productivity 3, physical damage 5, inserter capacity 4 done.
@@ -51,6 +51,8 @@ Each script holds its functions; the calls were given one at a time from the she
   Repair packs are made now, lasers stand round its place at home, and it goes out only at good health.
 - **A fourth time**: at minute 2155 the spidertron died at the nest (-288,222): it stood still until it was at 1290 health, then waited for its robots before it left.
   Back to minute 2124. `s32_robots_fuel.siege` looks every second, steps back from crowds and leaves at 2000 health without waiting.
+- **A fifth and a sixth time**: at minutes 3231 and 3230 the spidertron died walking home straight through the nest (28,195), 33 buildings. Back to minute 3219, then to 3221.
+  `tf/spider.py` `go()` now lays its way round nests (`detour`), and `siege` and `retreat` use it.
 - **Raids and blackouts that were played through, not reloaded**: minutes ~1994, ~2018, ~2162 and ~2214. Each time the steam plant lost its water pipe or its coal belt.
   The cause twice: the gun posts there were empty. `s33_cracking.rounds()` refills them now, `round33()` watches the plant and mends it.
 - After the raids only 2 construction robots were left at home, and nothing said so: item requests just stood still. Count robots, not only requests.
@@ -127,6 +129,17 @@ Each script holds its functions; the calls were given one at a time from the she
   the acid plant and the roboport at (50,-16). Science 0 for about 90 minutes of play. All rebuilt by ~3035 except smelter 2, given up at ~3060 (iron is plentiful without it).
 - 3035..3080 science 4 to 18 a minute; 18 lasers more at home north and round the plant; nests (78,-113), (-245,184), (97,-106), (113,-133) cleared.
 
+- 3085 pipe at the oil field mended (a gap of four had stopped all crude for ~40 minutes; the only sign was `s30` at the refineries). 3105..3155 four drills more on stone (38 to 195 a minute:
+  rails for purple science wait for stone), nests (-177,176), (-253,146), (630,-123), (422,192) cleared, 12 lasers round the blue works.
+- 3175 the plastic train, lost unnoticed at ~2990, built again: 16,000 plastic lay at its stop. 3195 a train without fuel on the ring stopped everything once more; robots now refuel low engines
+  each cycle from coal that `free_coal()` takes out of a full smelter chest.
+- 3219..3232 played twice and dropped twice, see "What failed". 3219..3236 the stop `Home goods` set again (razed without a ghost), nests (-231,165) and (28,195) cleared.
+
 ## What comes next
-Circuits for the robots' shops (drills, repair packs, beacons and modules all wait for them); more beacons at the wells; productivity modules in refineries and plastic
-makers; more advanced circuits for blue science; a watch that names dark smelters (`tf/look.py` prints it); iron up to Keel; nests at (650,-83), (572,107), (-388,-49), (-586,248).
+1. **Defence first.** Evolution is over 0.83 and every raid now razes something. Laser damage 5 needs military packs (they wait for grenades, that is for coal in the robots' store: `free_coal`).
+   A laser pair at every train stop, and a watch on stops and trains (`heal_trains`, `rails_first`, `home_goods_stop` in `s41_coal_swap.py`).
+2. A second iron train for the steel works (`steel_iron_two`), whose furnaces stand idle half the time; the old one was lost at ~3120.
+3. Rocket fuel: the west refineries have had no crude since ~2990, so the store is empty and trains run on what they carry.
+4. More circuits for blue science; the copper mine at (540,-150) is only half rebuilt.
+
+`cycle_run.py` is the script that was run again and again at the end: one round of repairs, guns, nests and research, then the state of the base.
