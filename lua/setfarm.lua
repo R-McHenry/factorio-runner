@@ -1,0 +1,1 @@
+storage.farm={x=tonumber(ARGS.kv.x),y=tonumber(ARGS.kv.y)} storage.gr.k=6 storage.gr.n=0 storage.gr.z=0 storage.gr.only=true storage.gr.hold=nil local sp=game.surfaces.gleba.find_entities_filtered{name="spidertron"}[1] sp.autopilot_destination=nil sp.add_autopilot_destination{12,9} rcon.print("farm set, home")

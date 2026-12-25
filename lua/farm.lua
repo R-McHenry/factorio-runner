@@ -1,0 +1,11 @@
+-- an agricultural tower with its own panels, as ghosts: x= y= the tower's middle tile; plants in the way of panels and hands are ordered out first; seeds=N asks the robots for seeds into the west chest; look=1 only tells
+local kv=ARGS.kv local s=game.surfaces.gleba local X,Y=tonumber(kv.x),tonumber(kv.y) local seed=kv.seed or "yumako-seed"
+if not kv.look then
+ for _,e in pairs(s.find_entities_filtered{area={{X-10,Y-11},{X+11,Y-1}},type={"plant","tree","simple-entity"}}) do if e.position.y<Y-4.5 or math.abs(e.position.x-X-.5)<4 then e.order_deconstruction("player") end end
+ local function g(n,x,y,d) local ok,e=pcall(function() return s.create_entity{name="entity-ghost",inner_name=n,position={x+.5,y+.5},direction=d,force="player"} end) if not (ok and e) then rcon.print("no "..n.." "..x..","..y) end end
+ g("agricultural-tower",X,Y) g("inserter",X,Y-2,8) g("passive-provider-chest",X,Y-3) g("inserter",X-1,Y-2,0) g("passive-provider-chest",X-1,Y-3)
+ g("medium-electric-pole",X+1,Y-2) for _,dx in ipairs{-6,0,6} do g("medium-electric-pole",X+dx+1,Y-7) end for k=-3,3 do g("solar-panel",X+3*k,Y-9) end g("solar-panel",X-3,Y-5) g("solar-panel",X+4,Y-5) end
+local o={} for _,e in pairs(s.find_entities_filtered{area={{X-11,Y-12},{X+12,Y+12}},force="player"}) do local n=e.name=="entity-ghost" and "ghost "..e.ghost_name or e.name o[n]=(o[n] or 0)+1 end
+local t=s.find_entities_filtered{name="agricultural-tower",position={X+.5,Y+.5},radius=1}[1] if t then o.status=t.status o.held=serpent.line(t.get_output_inventory() and t.get_output_inventory().get_contents()) end
+for i,n in pairs{X-1,X} do local c=s.find_entities_filtered{type="logistic-container",position={n+.5,Y-2.5},radius=.4}[1] if c then o["chest"..i]=serpent.line(c.get_inventory(1).get_contents()) if i==1 and kv.seeds and c.get_item_count(seed)==0 then s.create_entity{name="item-request-proxy",position=c.position,force="player",target=c,modules={{id={name=seed,quality="normal"},items={in_inventory={{inventory=1,stack=0,count=math.min(50,tonumber(kv.seeds))},{inventory=1,stack=1,count=math.max(1,tonumber(kv.seeds)-50)}}}}}} end end end
+o.plants=s.count_entities_filtered{type="plant",area={{X-10,Y-10},{X+11,Y+11}}} rcon.print(serpent.line(o))
