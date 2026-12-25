@@ -1,0 +1,2 @@
+-- ring belts in a box marked for the robots, with all that lies on them, when a ring has jammed. ARGS SURFACE x0,y0,x1,y1
+local s=game.surfaces[ARGS.words[1]] local a,b,c,d=ARGS.words[2]:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") local n=0 for _,e in pairs(s.find_entities_filtered{type="transport-belt",area={{tonumber(a),tonumber(b)},{c+1,d+1}}}) do if e.order_deconstruction("player") then n=n+1 end end rcon.print("lifted "..n)

@@ -9,8 +9,8 @@ L = Lay(); G = Ring(L, "gold"); AM2 = "assembling-machine-2"
 X0, X1, YT, YL = -16, 44, 88, 94
 G.run([(X0, YT), (X1, YT), (X1, YL), (X0, YL)], reader=(X1, 91))
 no = ((0, YT), (1, 0), (0, -1)); so = ((0, YL), (1, 0), (0, 1)); ni = ((0, YT), (1, 0), (0, 1)); si = ((0, YL), (1, 0), (0, -1))
-G.limits.update({"iron-gear-wheel": 24, "solid-fuel": 40, "concrete": 60, "ice": 40, "steel-plate": 60, "battery": 40, "stone": 24, "advanced-circuit": 12, "copper-cable": 30, "processing-unit": 40, "low-density-structure": 40, "holmium-ore": 60,
-    "electronic-circuit": 40, "plastic-bar": 16, "copper-plate": 16, "iron-plate": 56, "stone-brick": 8, "iron-ore": 6, "copper-ore": 4, "coal": 4, "recycler": 3, "pipe": 24, "electric-engine-unit": 10})
+G.limits.update({"iron-gear-wheel": 24, "solid-fuel": 40, "concrete": 24, "ice": 40, "steel-plate": 30, "battery": 40, "stone": 24, "advanced-circuit": 12, "copper-cable": 30, "processing-unit": 40, "low-density-structure": 40, "holmium-ore": 60,
+    "electronic-circuit": 40, "plastic-bar": 16, "copper-plate": 16, "iron-plate": 40, "stone-brick": 8, "iron-ore": 6, "copper-ore": 4, "coal": 4, "recycler": 3, "pipe": 4, "electric-engine-unit": 1})
 FULL = 430
 SPENT = {(-2, 85), (-2, 97), (1, 82), (3, 85), (3, 97), (6, 97), (9, 100), (11, 97), (14, 85), (17, 82), (19, 85), (6, 85), (9, 82), (11, 85)}      # dug out by hour 52, their drills taken to the far field
 def dig(side, r):
@@ -63,6 +63,7 @@ def crumbs():
     for x in (11, 10): L.put("transport-belt", x, 100, "W", tag="far.crumb")
     L.put("transport-belt", 9, 100, "N", tag="far.crumb"); L.put("fast-inserter", 9, 99, "S", tag="far.crumb"); L.pole(13, 100, tag="far.line")
 crumbs()
+for x, y in ((48, 66), (48, 67), (22, 76), (23, 76)): L.put("storage-chest", x, y, tag="yard.more")      # both chests full: eighteen of twenty robots hung in the air with their hands full
 def void(side, u):
     """Hands on u..u+2, told by the guard's wire what is over; a recycler lying above them; three belts bring what is left back."""
     for k in range(3):
@@ -77,7 +78,7 @@ def wet(side, u, rec, lim=0, item=None, n=1, dx=1, kind="fast-inserter", tag=Non
     if n > 1: G.hand(*G.place(side, u, 1), inn, kind, items=eats(rec), tag=tag or rec)
     if lim: G.hand(*G.place(side, u + dx, 1), out, limit=(item or rec, lim), tag=tag or rec)
 wet(no, -14, "ice-melting"); wet(no, -10, "ice-melting"); wet(no, -6, "rocket-fuel", 16)
-wet(so, -14, "holmium-plate", 24); wet(so, -10, "refined-concrete", 24); wet(so, -6, "holmium-solution", n=2)
+wet(so, -14, "holmium-plate", 24); wet(so, -10, "refined-concrete", 4); wet(so, -6, "holmium-solution", n=2)
 G.hand(18, YL + 1, "N", "inserter", items=["stone"], tag="lyte")
 for u, rec, lim in ((26, "superconductor", 14), (34, "supercapacitor", 6), (42, "electromagnetic-science-pack", 20)):
     G.hand(u - 2, YL + 1, "N", "fast-inserter", items=eats(rec), tag=rec); G.hand(u - 1, YL + 1, "N", "fast-inserter", items=eats(rec), tag=rec); G.hand(u + 1, YL + 1, "S", limit=(rec, lim), tag=rec)
@@ -98,9 +99,11 @@ G.pole(45, 94)
 G.guard(37, 91)
 total = L.put("arithmetic-combinator", 40, 91, tag="gold.guard", arithmetic_conditions={"first_signal": {"type": "virtual", "name": "signal-each"}, "second_constant": 0, "operation": "+", "output_signal": {"type": "virtual", "name": "signal-T"}})
 G.pole(38, 89)
+VOID = L.put("decider-combinator", 36, 91, tag="gold.guard", decider_conditions={"conditions": [{"first_signal": {"type": "virtual", "name": "signal-each"}, "comparator": ">", "constant": 4}],
+    "outputs": [{"signal": {"type": "virtual", "name": "signal-each"}, "copy_count_from_input": True}]})
 # out of the ring, into the robots' stock
 k0 = 0
-for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "processing-unit", 400), (35, "firearm-magazine", 1500), (37, "lightning-rod", 30), (38, "rocket-silo", 1), (39, "low-density-structure", 400)): G.tap(no, u, it, n)
+for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "processing-unit", 1600), (35, "firearm-magazine", 1500), (37, "lightning-rod", 30), (38, "rocket-silo", 1), (39, "low-density-structure", 400)): G.tap(no, u, it, n)
 G.pole(36, YT - 1); G.pole(42, YT - 1)
 # the yard north of the ring: accumulators, twelve to a pole; ports, the landing pad
 for i, x in enumerate((2, 11, 20)):
@@ -179,10 +182,13 @@ if __name__ == "__main__":
     L.put("pipe-to-ground", -5, 110, "S", tag="gfluid"); L.put("pipe-to-ground", -5, 102, "N", tag="gfluid")
     print(rods(), "rods"); L.wire_up(); L.even(G); L.even(Z); L.powered()
     rd = next(L.at[c] for c, _ in G.path if L.e[L.at[c]]["wired"])
-    # a maker puts a piece down wherever its own stretch has none, so of what the ring makes there lies more than its limit, and the voiders ate it:
-    # 889 supercapacitors and their holmium. What the ring makes, and holmium ore, counts as over only far above that
-    for f in L.e[G.con]["a"]["sections"]["sections"][0]["filters"]:
-        if f["name"] in ("accumulator", "superconductor", "supercapacitor", "holmium-plate", "refined-concrete", "rocket-fuel", "electromagnetic-science-pack", "firearm-magazine", "holmium-ore"): f["count"] -= 40
+    # two thresholds: a maker stops at the limit, a voider takes only what lies five above it. With one for both, each maker kept laying one more and the
+    # voiders kept eating it: 889 supercapacitors and their holmium. And no new scrap once 720 pieces lie on the ring (signal-T is what lies there less all limits)
+    V = [k for k in L.e if k.startswith("gold.void/fast")]; V.sort(key=lambda k: -L.e[k]["x"]); L.w = [w for w in L.w if not any(v in w for v in V)]
+    L.w += [f"w 0 red {G.dec}#in {VOID}#in"] + [f"w 0 green {a} {b}" for a, b in zip([VOID + "#out"] + V, V)]
+    for e in L.e.values():
+        c = e["a"].get("circuit_condition")
+        if c and c["first_signal"].get("name") == "signal-T": c["constant"] = 720 - sum(G.limits.values())
     L.w += [f"w 0 red {rd} {total}#in", f"w 0 green {rd} {neg}#in", f"w 0 red {total}#out {L.at[38, 89]}"]
     from fk.api import read_terrain
     L.check(read_terrain(HERE + "/fulgora_ground.txt").blocking())

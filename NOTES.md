@@ -94,7 +94,21 @@ See the log at the end; "stands" means built by robots in the played save, "draw
 | o25now | 53h | Fulgora's ring on scrap: holmium, EM plants, supercapacitors; **the first electromagnetic packs at ~52h15**, about 50 by 53h40; ring makes its own silo (lacks 30 electric engines) |
 | o25now | 53h30 | the first freighter stands over Fulgora out of rounds, its guns lost one by one; a **second freighter** complete over Nauvis; 81 rockets; 24,500 white packs; 80 studies |
 
+| o26, o27 | 57h20 | second freighter to Fulgora: **its silo stands, first rocket up with 207 packs**; the ship died on the way home without rounds (that try thrown away, o26start loaded again). Second try turned round at once: **first round trip without a loss** |
+| o27now | 60h | Fulgora makes 3.5-5 electromagnetic packs a minute after the voiding leak was closed; Vulcanus, laser studied; home's copper nearly gone (45k) |
+
 ## Fulgora: what the ground taught after landing (real game)
+
+- **The great leak.** A limited hand looks at its own stretch, so a maker lays one more piece wherever its stretch has none; the voiding recyclers took everything
+  over the ring's limit, with the same threshold. Between them they made and ate 889 supercapacitors, 1,440 superconductors, 1,360 accumulators, 364 recyclers:
+  205 packs in five hours, then 3.5 a minute once voiders start only five above the limit (a second decider) and makers that were done (rods, plants,
+  recyclers, the silo) were taken down.
+- The full-ring gate had never worked: signal-T is the count *less all limits*, so "< 430" was always true. It jammed at 1,050 of 1,056 the day the voiders
+  let go. Now "< 720 less the limits". `lua/lift.lua` takes a row of ring belts up with what lies on them; pasting again starts it.
+- Robots with full hands and no room in the storage chests hang in the air and the whole site stands still. The spidertron's own robots also take
+  deconstructed drills into its trunk; then only it can place them.
+- A platform's wish can carry its own payload (`minimum_delivery_count`, `lua/askmin.lua`): without it the silo waits for a full ton.
+- In orbit over Fulgora thirteen guns burn 20 rounds and more a minute beyond what the ship makes; a flight takes about 200 piercing or 350 plain rounds.
 
 - The routed oil pump was refused without a word that mattered ("1 piece the game refuses"): cliffs. No heavy oil, so no fuel, no electrolyte, for five hours.
   `lua/pumpat.lua` lists where a pump may stand; it now stands at (-211,2) and crosses under the light-oil run.
