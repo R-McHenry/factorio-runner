@@ -1,0 +1,2 @@
+for _,n in pairs(game.forces.player.logistic_networks.nauvis) do rcon.print("net "..#n.cells.." cells at "..n.cells[1].owner.position.x..","..n.cells[1].owner.position.y.." con "..n.available_construction_robots.."/"..n.all_construction_robots.." log "..n.all_logistic_robots.." mags "..n.get_item_count("firearm-magazine").." turrets "..n.get_item_count("gun-turret")) end
+rcon.print("time "..game.tick/216000)
