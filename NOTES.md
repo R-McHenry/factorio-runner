@@ -30,7 +30,7 @@ read from a wire or from the robots' network. Every builder script ends with an 
 - The station's eastern eight boilers run on solid fuel, of which 600 lie in store and 20,000 gas behind it, so both coal taps now send the coal to the store (106,-15 and 54,56, each under 400). By day the sun carries all. A dark night with no coal has not been watched to its end: look at `lua/grid.lua` first.
 - First thing to do next: clear the belts at (51..55, 45..49) or reach a new field; and let the western boilers take solid fuel.
 
-- The last audit (67.9 h) says 623 of 623, not 641: 18 drills are gone from the old iron field at (-60..0, 60..120). It held 40 drills with no ore under them, so nothing that worked was lost, but the cause was not established; the far iron, western copper and southern oil were counted and are whole.
+- The last audit (67.9 h) says 623 of 623, not 641: 18 drills are gone from the old iron field at (-60..0, 60..120). It held 40 drills with no ore under them, so nothing that worked was lost. It was a raid from the south-west (18 drill wrecks, 40 biter corpses, 11 foes still about); 12 guns were ordered beside the 11 there; the far iron, western copper and southern oil were counted and are whole.
 
 ### What comes next
 1. See how far the iron goes now that the splitters are fast; then express belts (logistics-3 is known) from the eastern iron. Before that, opening the steel tap (`lua/steeltap.lua`, 800) starved ring 1 within three minutes. It is at 200 now.
