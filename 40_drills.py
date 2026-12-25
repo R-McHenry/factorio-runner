@@ -7,6 +7,7 @@ def copper_line(b): belt(b, [(-54, 30), (-46, 30)]); poles(b, [(-44, 31), (-46, 
 FIELDS = {"iron": ("{{-50,60},{0,95}}", "-9,76", iron_east, [(x, y, d) for y in (66, 69, 72, 75, 78, 81) for x, d in ((-11, 4), (-7, 12))]+[(-13, 82, 12), (-13, 85, 12), (-17, 72, 4), (-17, 75, 4)]),
           "copper": ("{{-64,16},{-30,45}}", "-45,37", copper_line, [(-49, 27, 8), (-52, 27, 8), (-52, 31, 0), (-49, 31, 0), (-55, 27, 8), (-55, 31, 0)])}
 MIN = 2500
+WEST = ("{{-170,60},{-120,100}}", "-146,84", [(-148, 77, 8), (-148, 81, 0), (-145, 77, 8), (-145, 81, 0), (-151, 77, 8), (-151, 81, 0)])      # step 48: where the home field's dry drills go
 def ore(g, x, y): return int(g.lua(f"local o=0 if S.can_place_entity{{name='electric-mining-drill',position={{{x+1.5},{y+1.5}}},force=F,build_check_type=defines.build_check_type.blueprint_ghost}} and not S.find_entity('electric-mining-drill',{{{x+1.5},{y+1.5}}}) then for _,e in pairs(S.find_entities_filtered{{type='resource',area={{{{{x-.9},{y-.9}}},{{{x+3.9},{y+3.9}}}}}}}) do o=o+e.amount end end rcon.print(o)"))
 def move(g, field, extra=0):
     """extra: drills out of stock on top of the dry ones"""
@@ -14,10 +15,14 @@ def move(g, field, extra=0):
     n = int(g.lua(f"local n=0 {dry} then n=n+1 end end rcon.print(n)"))+extra
     if not n: return
     # the richest free spots, each at least a drill's length from the last chosen: two neighbours eat the same ground
+    west = field == "iron" and g.lua("rcon.print(tostring(S.find_entity('transport-belt',{-147.5,80.5})~=nil))") == "true"
+    if west: spots = WEST[2]
     best = [s for s in sorted(((ore(g, x, y), x, y, d) for x, y, d in spots), reverse=True) if s[0] >= MIN][:n]
     if not best: print("  !!", field, n, "drills dry and no spot left", flush=True); return
     g.lua(f"{dry} then e.order_deconstruction(F) end end"); have = Hand(g).stock("electric-mining-drill")[0]
-    fetch(g, {"transport-belt": 26, "medium-electric-pole": 3, **({"electric-mining-drill": min(n, have)} if have else {})}); spid(g, "go", place); g.until(f"S.count_entities_filtered{{name='electric-mining-drill',to_be_deconstructed=true,area={area}}}==0", 300, 5, "up"); g.run(5); b = BP(); line(b); g.paste(b)
+    fetch(g, {"transport-belt": 26, "medium-electric-pole": 3, **({"electric-mining-drill": min(n, have)} if have else {})}); spid(g, "go", place); g.until(f"S.count_entities_filtered{{name='electric-mining-drill',to_be_deconstructed=true,area={area}}}==0", 300, 5, "up"); g.run(5); b = BP()
+    if west: area = WEST[0]; spid(g, "go", WEST[1])
+    else: line(b); g.paste(b)
     for o, x, y, d in best: b = BP(); E(b, "electric-mining-drill", x, y, d, w=3, h=3); print(field, "drill at", x, y, "ore", o, g.paste(b), flush=True)
     print("set", g.until(f"S.count_entities_filtered{{name='entity-ghost',area={area}}}==0", 600, 5, "drills"), g.clock(), flush=True); spid(g, "go", "14,4")
 if __name__ == "__main__":

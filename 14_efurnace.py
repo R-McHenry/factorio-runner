@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s13 = importlib.import_module("13_production"); s11 = s13.s11; s9 = s13.s9; from brain import *
 lack = lambda n, k: (n, 2, None, [cond(n, "<", k, R)])
-EL = [lack("copper-plate", 90), lack("iron-plate", 60), ("steel-plate", 20, 7), "iron-plate", "copper-plate", "stone-brick"]; TE = {"iron-plate": 400, "copper-plate": 300, "steel-plate": 150, "stone-brick": 40}
+EL = [lack("copper-plate", 90), lack("iron-plate", 60), ("steel-plate", 12, 14), "iron-plate", "copper-plate", "stone-brick"]; TE = {"iron-plate": 400, "copper-plate": 300, "steel-plate": 150, "stone-brick": 40}
 s9.s7.STEEL[0:0] = [lack("copper-plate", 40)]
 old = s9.whole
 def whole():
