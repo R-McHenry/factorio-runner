@@ -95,3 +95,7 @@ for (x, y), v in list(W.occ.items()):
     if y == 43 and 63 <= x <= 80 and "inserter" in v[0]: sl_.put("fast-inserter", x, y, v[3], force=True)
 sl_.write()
 region("westroad", -329, 60, -62, 110); region("mallnorth", 60, -42, 172, 3); region("sunall", 24, 190, 175, 350); region("steamall", -40, 62, 70, 140)
+region("oilfield", 110, 145, 220, 256); region("neast", 172, -90, 330, -10); region("midsouth", 60, 60, 172, 190)
+es = W.layer("steelshelf")              # the eastern steel lay on its belt while the laser makers' robots found none in the west
+for y in (-2, 0, 2): es.put("fast-inserter", 165, y, "E", **below("steel-plate", 1500)); es.put("passive-provider-chest", 164, y)
+es.cover(MP); es.write()

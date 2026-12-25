@@ -1,0 +1,619 @@
+fkp 3 oilfield
+inst b literal origin 0,0 rot 0
+e b/1 pipe 168,145
+e b/2 pipe 169,145
+e b/3 pipe 170,145
+e b/4 pipe 171,145
+e b/5 roboport 166,156
+e b/6 roboport 166,204
+e b/7 oil-refinery 182,152 recipe=advanced-oil-processing
+e b/8 oil-refinery 192,152 recipe=advanced-oil-processing
+e b/9 oil-refinery 202,152 recipe=advanced-oil-processing
+e b/10 oil-refinery 212,152 recipe=advanced-oil-processing
+e b/11 pipe-to-ground 184,156 W
+e b/12 pipe-to-ground 192,156 E
+e b/13 pipe-to-ground 202,156 E
+e b/14 pipe-to-ground 194,156 W
+e b/15 pipe-to-ground 212,156 E
+e b/16 pipe-to-ground 204,156 W
+e b/17 pipe 193,155 E
+e b/18 pipe 193,156 E
+e b/19 pipe 193,157 E
+e b/20 pipe 193,158 E
+e b/21 pipe 193,159 E
+e b/22 pipe 194,159 E
+e b/23 pipe 195,159 E
+e b/24 pipe 195,160 E
+e b/25 pipe 183,155 E
+e b/26 pipe 183,156 E
+e b/27 pipe 203,155 E
+e b/28 pipe 203,156 E
+e b/29 pipe 213,155 E
+e b/30 pipe 213,156 E
+e b/31 pipe-to-ground 184,148 S
+e b/32 pipe-to-ground 193,148 E
+e b/33 pipe-to-ground 186,148 W
+e b/34 pipe-to-ground 203,148 E
+e b/35 pipe-to-ground 195,148 W
+e b/36 pipe-to-ground 213,148 E
+e b/37 pipe-to-ground 205,148 W
+e b/38 pipe 184,149 E
+e b/39 pipe 194,149 E
+e b/40 pipe 194,148 E
+e b/41 pipe 185,148 E
+e b/42 pipe 185,149 E
+e b/43 pipe 204,149 E
+e b/44 pipe 204,148 E
+e b/45 pipe 214,149 E
+e b/46 pipe 214,148 E
+e b/47 pipe-to-ground 189,147 E
+e b/48 pipe-to-ground 181,147 W
+e b/49 pipe-to-ground 199,147 E
+e b/50 pipe-to-ground 191,147 W
+e b/51 pipe-to-ground 209,147 E
+e b/52 pipe-to-ground 201,147 W
+e b/53 pipe 190,149 E
+e b/54 pipe 190,148 E
+e b/55 pipe 190,147 E
+e b/56 pipe 180,147 E
+e b/57 pipe 180,148 E
+e b/58 pipe 180,149 E
+e b/59 pipe 200,149 E
+e b/60 pipe 200,148 E
+e b/61 pipe 200,147 E
+e b/62 pipe 210,149 E
+e b/63 pipe 210,148 E
+e b/64 pipe 210,147 E
+e b/65 pipe 180,145 E
+e b/66 pipe 180,146 E
+e b/67 pipe 210,145 E
+e b/68 pipe 210,146 E
+e b/69 pipe-to-ground 182,148 S
+e b/70 pipe-to-ground 191,149 E
+e b/71 pipe-to-ground 183,149 W
+e b/72 pipe-to-ground 201,149 E
+e b/73 pipe-to-ground 193,149 W
+e b/74 pipe-to-ground 211,149 E
+e b/75 pipe-to-ground 203,149 W
+e b/76 pipe 182,149 E
+e b/77 pipe 192,149 E
+e b/78 pipe 202,149 E
+e b/79 pipe 212,149 E
+e b/80 pipe-to-ground 180,155 E
+e b/81 pipe-to-ground 173,155 W
+e b/82 pipe-to-ground 172,154 S
+e b/83 pipe-to-ground 172,146
+e b/84 pipe-to-ground 189,157 E
+e b/85 pipe-to-ground 182,157 W
+e b/86 pipe-to-ground 199,157 E
+e b/87 pipe-to-ground 191,157 W
+e b/88 pipe-to-ground 209,157 E
+e b/89 pipe-to-ground 201,157 W
+e b/90 pipe 172,145 E
+e b/91 pipe 181,155 E
+e b/92 pipe 172,155 E
+e b/93 pipe 191,155 E
+e b/94 pipe 190,155 E
+e b/95 pipe 190,156 E
+e b/96 pipe 190,157 E
+e b/97 pipe 181,157 E
+e b/98 pipe 181,156 E
+e b/99 pipe 201,155 E
+e b/100 pipe 200,155 E
+e b/101 pipe 200,156 E
+e b/102 pipe 200,157 E
+e b/103 pipe 211,155 E
+e b/104 pipe 210,155 E
+e b/105 pipe 210,156 E
+e b/106 pipe 210,157 E
+e b/107 pumpjack 186,234
+e b/108 pumpjack 176,236
+e b/109 pumpjack 168,239
+e b/110 pumpjack 192,238
+e b/111 pumpjack 176,241 E
+e b/112 pumpjack 186,240 E
+e b/113 pumpjack 173,244 W
+e b/114 pipe-to-ground 188,240 S
+e b/115 pipe-to-ground 188,233
+e b/116 pipe-to-ground 179,242 W
+e b/117 pipe-to-ground 187,242 E
+e b/118 pipe-to-ground 171,244 W
+e b/119 pipe-to-ground 177,244 E
+e b/120 pipe-to-ground 178,235
+e b/121 pipe-to-ground 178,241 S
+e b/122 pipe-to-ground 195,163
+e b/123 pipe-to-ground 195,173 S
+e b/124 pipe-to-ground 195,174
+e b/125 pipe-to-ground 195,184 S
+e b/126 pipe-to-ground 195,185
+e b/127 pipe-to-ground 195,195 S
+e b/128 pipe-to-ground 195,196
+e b/129 pipe-to-ground 195,206 S
+e b/130 pipe-to-ground 195,207
+e b/131 pipe-to-ground 195,217 S
+e b/132 pipe-to-ground 195,218
+e b/133 pipe-to-ground 195,228 S
+e b/134 pipe 193,236
+e b/135 pipe 193,235
+e b/136 pipe 193,234
+e b/137 pipe 193,233
+e b/138 pipe 193,232
+e b/139 pipe 192,232
+e b/140 pipe 191,232
+e b/141 pipe 190,232
+e b/142 pipe 189,232
+e b/143 pipe 188,232
+e b/144 pipe 187,232
+e b/145 pipe 188,241
+e b/146 pipe 178,242
+e b/147 pipe 188,242
+e b/148 pipe 171,243
+e b/149 pipe 170,243
+e b/150 pipe 170,244
+e b/151 pipe 178,244
+e b/152 pipe 178,243
+e b/153 pipe 169,237
+e b/154 pipe 170,237
+e b/155 pipe 170,238
+e b/156 pipe 170,239
+e b/157 pipe 170,240
+e b/158 pipe 170,241
+e b/159 pipe 170,242
+e b/160 pipe 177,234
+e b/161 pipe 178,234
+e b/162 pipe 195,162
+e b/163 pipe 195,229
+e b/164 pipe 195,230
+e b/165 pipe 195,231
+e b/166 pipe 194,231
+e b/167 pipe 193,231
+e b/168 pipe 195,161
+e b/169 accumulator 145,203
+e b/170 accumulator 145,205
+e b/171 accumulator 145,207
+e b/172 accumulator 147,203
+e b/173 accumulator 147,207
+e b/174 accumulator 149,203
+e b/175 accumulator 149,205
+e b/176 accumulator 149,207
+e b/177 accumulator 139,197
+e b/178 accumulator 139,199
+e b/179 accumulator 139,201
+e b/180 accumulator 141,197
+e b/181 accumulator 141,199
+e b/182 accumulator 141,201
+e b/183 accumulator 143,197
+e b/184 accumulator 143,199
+e b/185 accumulator 143,201
+e b/186 accumulator 151,209
+e b/187 accumulator 151,211
+e b/188 accumulator 151,213
+e b/189 accumulator 153,209
+e b/190 accumulator 153,211
+e b/191 accumulator 153,213
+e b/192 accumulator 155,209
+e b/193 accumulator 155,211
+e b/194 accumulator 155,213
+e b/195 solar-panel 139,203
+e b/196 solar-panel 139,206
+e b/197 solar-panel 139,209
+e b/198 solar-panel 139,212
+e b/199 solar-panel 142,203
+e b/200 solar-panel 142,206
+e b/201 solar-panel 142,209
+e b/202 solar-panel 142,212
+e b/203 solar-panel 145,197
+e b/204 solar-panel 145,200
+e b/205 solar-panel 145,209
+e b/206 solar-panel 145,212
+e b/207 solar-panel 148,197
+e b/208 solar-panel 148,200
+e b/209 solar-panel 148,209
+e b/210 solar-panel 148,212
+e b/211 solar-panel 151,197
+e b/212 solar-panel 151,200
+e b/213 solar-panel 151,203
+e b/214 solar-panel 151,206
+e b/215 solar-panel 154,197
+e b/216 solar-panel 154,200
+e b/217 solar-panel 154,203
+e b/218 solar-panel 154,206
+e b/219 accumulator 127,203
+e b/220 accumulator 127,205
+e b/221 accumulator 127,207
+e b/222 accumulator 129,203
+e b/223 accumulator 129,207
+e b/224 accumulator 131,203
+e b/225 accumulator 131,205
+e b/226 accumulator 131,207
+e b/227 accumulator 121,197
+e b/228 accumulator 121,199
+e b/229 accumulator 121,201
+e b/230 accumulator 123,197
+e b/231 accumulator 123,199
+e b/232 accumulator 123,201
+e b/233 accumulator 125,197
+e b/234 accumulator 125,199
+e b/235 accumulator 125,201
+e b/236 accumulator 133,209
+e b/237 accumulator 133,211
+e b/238 accumulator 133,213
+e b/239 accumulator 135,209
+e b/240 accumulator 135,211
+e b/241 accumulator 135,213
+e b/242 accumulator 137,209
+e b/243 accumulator 137,211
+e b/244 accumulator 137,213
+e b/245 solar-panel 121,203
+e b/246 solar-panel 121,206
+e b/247 solar-panel 121,209
+e b/248 solar-panel 121,212
+e b/249 solar-panel 124,203
+e b/250 solar-panel 124,206
+e b/251 solar-panel 124,209
+e b/252 solar-panel 124,212
+e b/253 solar-panel 127,197
+e b/254 solar-panel 127,200
+e b/255 solar-panel 127,209
+e b/256 solar-panel 127,212
+e b/257 solar-panel 130,197
+e b/258 solar-panel 130,200
+e b/259 solar-panel 130,209
+e b/260 solar-panel 130,212
+e b/261 solar-panel 133,197
+e b/262 solar-panel 133,200
+e b/263 solar-panel 133,203
+e b/264 solar-panel 133,206
+e b/265 solar-panel 136,197
+e b/266 solar-panel 136,200
+e b/267 solar-panel 136,203
+e b/268 solar-panel 136,206
+e b/269 accumulator 111,203
+e b/270 accumulator 111,207
+e b/271 accumulator 113,203
+e b/272 accumulator 113,205
+e b/273 accumulator 113,207
+e b/274 accumulator 115,209
+e b/275 accumulator 115,211
+e b/276 accumulator 115,213
+e b/277 accumulator 117,209
+e b/278 accumulator 117,211
+e b/279 accumulator 117,213
+e b/280 accumulator 119,209
+e b/281 accumulator 119,211
+e b/282 accumulator 119,213
+e b/283 solar-panel 112,197
+e b/284 solar-panel 112,200
+e b/285 solar-panel 112,209
+e b/286 solar-panel 112,212
+e b/287 solar-panel 115,197
+e b/288 solar-panel 115,200
+e b/289 solar-panel 115,203
+e b/290 solar-panel 115,206
+e b/291 solar-panel 118,197
+e b/292 solar-panel 118,200
+e b/293 solar-panel 118,203
+e b/294 solar-panel 118,206
+e b/295 accumulator 145,221
+e b/296 accumulator 145,223
+e b/297 accumulator 145,225
+e b/298 accumulator 147,221
+e b/299 accumulator 147,225
+e b/300 accumulator 149,221
+e b/301 accumulator 149,223
+e b/302 accumulator 149,225
+e b/303 accumulator 139,215
+e b/304 accumulator 139,217
+e b/305 accumulator 139,219
+e b/306 accumulator 141,215
+e b/307 accumulator 141,217
+e b/308 accumulator 141,219
+e b/309 accumulator 143,215
+e b/310 accumulator 143,217
+e b/311 accumulator 143,219
+e b/312 accumulator 151,227
+e b/313 accumulator 151,229
+e b/314 accumulator 151,231
+e b/315 accumulator 153,227
+e b/316 accumulator 153,229
+e b/317 accumulator 153,231
+e b/318 accumulator 155,227
+e b/319 accumulator 155,229
+e b/320 accumulator 155,231
+e b/321 solar-panel 139,221
+e b/322 solar-panel 139,224
+e b/323 solar-panel 139,227
+e b/324 solar-panel 139,230
+e b/325 solar-panel 142,221
+e b/326 solar-panel 142,224
+e b/327 solar-panel 142,227
+e b/328 solar-panel 142,230
+e b/329 solar-panel 145,215
+e b/330 solar-panel 145,218
+e b/331 solar-panel 145,227
+e b/332 solar-panel 145,230
+e b/333 solar-panel 148,215
+e b/334 solar-panel 148,218
+e b/335 solar-panel 148,227
+e b/336 solar-panel 148,230
+e b/337 solar-panel 151,215
+e b/338 solar-panel 151,218
+e b/339 solar-panel 151,221
+e b/340 solar-panel 151,224
+e b/341 solar-panel 154,215
+e b/342 solar-panel 154,218
+e b/343 solar-panel 154,221
+e b/344 solar-panel 154,224
+e b/345 accumulator 127,221
+e b/346 accumulator 127,223
+e b/347 accumulator 127,225
+e b/348 accumulator 129,221
+e b/349 accumulator 129,225
+e b/350 accumulator 131,221
+e b/351 accumulator 131,223
+e b/352 accumulator 131,225
+e b/353 accumulator 121,215
+e b/354 accumulator 121,217
+e b/355 accumulator 121,219
+e b/356 accumulator 123,215
+e b/357 accumulator 123,217
+e b/358 accumulator 123,219
+e b/359 accumulator 125,215
+e b/360 accumulator 125,217
+e b/361 accumulator 125,219
+e b/362 roboport 135,229
+e b/363 solar-panel 121,221
+e b/364 solar-panel 121,224
+e b/365 solar-panel 121,227
+e b/366 solar-panel 121,230
+e b/367 solar-panel 124,221
+e b/368 solar-panel 124,224
+e b/369 solar-panel 124,227
+e b/370 solar-panel 124,230
+e b/371 solar-panel 127,215
+e b/372 solar-panel 127,218
+e b/373 solar-panel 127,227
+e b/374 solar-panel 127,230
+e b/375 solar-panel 130,215
+e b/376 solar-panel 130,218
+e b/377 solar-panel 130,227
+e b/378 solar-panel 130,230
+e b/379 solar-panel 133,215
+e b/380 solar-panel 133,218
+e b/381 solar-panel 133,221
+e b/382 solar-panel 133,224
+e b/383 solar-panel 136,215
+e b/384 solar-panel 136,218
+e b/385 solar-panel 136,221
+e b/386 solar-panel 136,224
+e b/387 accumulator 111,221
+e b/388 accumulator 111,225
+e b/389 accumulator 113,221
+e b/390 accumulator 113,223
+e b/391 accumulator 113,225
+e b/392 accumulator 115,227
+e b/393 accumulator 115,229
+e b/394 accumulator 115,231
+e b/395 accumulator 117,227
+e b/396 accumulator 117,229
+e b/397 accumulator 117,231
+e b/398 accumulator 119,227
+e b/399 accumulator 119,229
+e b/400 accumulator 119,231
+e b/401 solar-panel 112,215
+e b/402 solar-panel 112,218
+e b/403 solar-panel 112,227
+e b/404 solar-panel 112,230
+e b/405 solar-panel 115,215
+e b/406 solar-panel 115,218
+e b/407 solar-panel 115,221
+e b/408 solar-panel 115,224
+e b/409 solar-panel 118,215
+e b/410 solar-panel 118,218
+e b/411 solar-panel 118,221
+e b/412 solar-panel 118,224
+e b/413 accumulator 145,239
+e b/414 accumulator 145,241
+e b/415 accumulator 145,243
+e b/416 accumulator 147,239
+e b/417 accumulator 147,243
+e b/418 accumulator 149,239
+e b/419 accumulator 149,241
+e b/420 accumulator 149,243
+e b/421 accumulator 139,233
+e b/422 accumulator 139,235
+e b/423 accumulator 139,237
+e b/424 accumulator 141,233
+e b/425 accumulator 141,235
+e b/426 accumulator 141,237
+e b/427 accumulator 143,233
+e b/428 accumulator 143,235
+e b/429 accumulator 143,237
+e b/430 accumulator 151,245
+e b/431 accumulator 151,247
+e b/432 accumulator 151,249
+e b/433 accumulator 153,245
+e b/434 accumulator 153,247
+e b/435 accumulator 153,249
+e b/436 accumulator 155,245
+e b/437 accumulator 155,247
+e b/438 accumulator 155,249
+e b/439 solar-panel 139,239
+e b/440 solar-panel 139,242
+e b/441 solar-panel 139,245
+e b/442 solar-panel 139,248
+e b/443 solar-panel 142,239
+e b/444 solar-panel 142,242
+e b/445 solar-panel 142,245
+e b/446 solar-panel 142,248
+e b/447 solar-panel 145,233
+e b/448 solar-panel 145,236
+e b/449 solar-panel 145,245
+e b/450 solar-panel 145,248
+e b/451 solar-panel 148,233
+e b/452 solar-panel 148,236
+e b/453 solar-panel 148,245
+e b/454 solar-panel 148,248
+e b/455 solar-panel 151,233
+e b/456 solar-panel 151,236
+e b/457 solar-panel 151,239
+e b/458 solar-panel 151,242
+e b/459 solar-panel 154,233
+e b/460 solar-panel 154,236
+e b/461 solar-panel 154,239
+e b/462 solar-panel 154,242
+e b/463 accumulator 127,239
+e b/464 accumulator 127,241
+e b/465 accumulator 127,243
+e b/466 accumulator 129,239
+e b/467 accumulator 129,243
+e b/468 accumulator 131,239
+e b/469 accumulator 131,241
+e b/470 accumulator 131,243
+e b/471 accumulator 121,233
+e b/472 accumulator 121,235
+e b/473 accumulator 121,237
+e b/474 accumulator 123,233
+e b/475 accumulator 123,235
+e b/476 accumulator 123,237
+e b/477 accumulator 125,233
+e b/478 accumulator 125,235
+e b/479 accumulator 125,237
+e b/480 accumulator 133,245
+e b/481 accumulator 133,247
+e b/482 accumulator 133,249
+e b/483 accumulator 135,245
+e b/484 accumulator 135,247
+e b/485 accumulator 135,249
+e b/486 accumulator 137,245
+e b/487 accumulator 137,247
+e b/488 accumulator 137,249
+e b/489 solar-panel 121,239
+e b/490 solar-panel 121,242
+e b/491 solar-panel 121,245
+e b/492 solar-panel 121,248
+e b/493 solar-panel 124,239
+e b/494 solar-panel 124,242
+e b/495 solar-panel 124,245
+e b/496 solar-panel 124,248
+e b/497 solar-panel 127,233
+e b/498 solar-panel 127,236
+e b/499 solar-panel 127,245
+e b/500 solar-panel 127,248
+e b/501 solar-panel 130,233
+e b/502 solar-panel 130,236
+e b/503 solar-panel 130,245
+e b/504 solar-panel 130,248
+e b/505 solar-panel 133,233
+e b/506 solar-panel 133,236
+e b/507 solar-panel 133,239
+e b/508 solar-panel 133,242
+e b/509 solar-panel 136,233
+e b/510 solar-panel 136,236
+e b/511 solar-panel 136,239
+e b/512 solar-panel 136,242
+e b/513 accumulator 111,239
+e b/514 accumulator 111,243
+e b/515 accumulator 113,239
+e b/516 accumulator 113,241
+e b/517 accumulator 113,243
+e b/518 accumulator 115,245
+e b/519 accumulator 115,247
+e b/520 accumulator 115,249
+e b/521 accumulator 117,245
+e b/522 accumulator 117,247
+e b/523 accumulator 117,249
+e b/524 accumulator 119,245
+e b/525 accumulator 119,247
+e b/526 accumulator 119,249
+e b/527 solar-panel 112,233
+e b/528 solar-panel 112,236
+e b/529 solar-panel 112,245
+e b/530 solar-panel 112,248
+e b/531 solar-panel 115,233
+e b/532 solar-panel 115,236
+e b/533 solar-panel 115,239
+e b/534 solar-panel 115,242
+e b/535 solar-panel 118,233
+e b/536 solar-panel 118,236
+e b/537 solar-panel 118,239
+e b/538 solar-panel 118,242
+e b/539 accumulator 139,251
+e b/540 accumulator 139,253
+e b/541 accumulator 139,255
+e b/542 accumulator 141,251
+e b/543 accumulator 141,253
+e b/544 accumulator 141,255
+e b/545 accumulator 143,251
+e b/546 accumulator 143,253
+e b/547 accumulator 143,255
+e b/548 solar-panel 145,251
+e b/549 solar-panel 145,254
+e b/550 solar-panel 148,251
+e b/551 solar-panel 148,254
+e b/552 solar-panel 151,251
+e b/553 solar-panel 151,254
+e b/554 solar-panel 154,251
+e b/555 solar-panel 154,254
+e b/556 accumulator 121,251
+e b/557 accumulator 121,253
+e b/558 accumulator 121,255
+e b/559 accumulator 123,251
+e b/560 accumulator 123,253
+e b/561 accumulator 123,255
+e b/562 accumulator 125,251
+e b/563 accumulator 125,253
+e b/564 accumulator 125,255
+e b/565 solar-panel 127,251
+e b/566 solar-panel 127,254
+e b/567 solar-panel 130,251
+e b/568 solar-panel 130,254
+e b/569 solar-panel 133,251
+e b/570 solar-panel 133,254
+e b/571 solar-panel 136,251
+e b/572 solar-panel 136,254
+e b/573 solar-panel 112,251
+e b/574 solar-panel 112,254
+e b/575 solar-panel 115,251
+e b/576 solar-panel 115,254
+e b/577 solar-panel 118,251
+e b/578 solar-panel 118,254
+e b/579 laser-turret 180,250
+e b/580 laser-turret 177,247
+e b/581 laser-turret 177,250
+e b/582 laser-turret 177,253
+e b/583 laser-turret 180,247
+e b/584 laser-turret 180,253
+e b/585 laser-turret 200,238
+e b/586 laser-turret 197,235
+e b/587 laser-turret 197,238
+e b/588 laser-turret 197,241
+e b/589 laser-turret 160,236
+e b/590 laser-turret 157,233
+e b/591 laser-turret 157,236
+e b/592 laser-turret 157,239
+e b/593 laser-turret 200,165
+e b/594 laser-turret 197,162
+e b/595 laser-turret 197,165
+e b/596 laser-turret 197,168
+e b/597 laser-turret 150,150
+e b/598 laser-turret 147,147
+e b/599 laser-turret 147,150
+e b/600 laser-turret 147,153
+e b/601 pipe 168,146
+e b/602 pipe 168,162
+e b/603 pipe-to-ground 168,147
+e b/604 pipe-to-ground 168,157 S
+e b/605 pipe-to-ground 168,158
+e b/606 pipe-to-ground 168,161 S
+e b/607 pipe-to-ground 167,162 E
+e b/608 pipe-to-ground 157,162 W
+e b/609 pipe-to-ground 156,162 E
+e b/610 pipe-to-ground 146,162 W
+e b/611 pipe-to-ground 145,162 E
+e b/612 pipe-to-ground 135,162 W
+e b/613 pipe-to-ground 134,162 E
+e b/614 pipe-to-ground 124,162 W
+e b/615 pipe-to-ground 123,162 E
+e b/616 pipe-to-ground 113,162 W
+e b/617 pipe-to-ground 112,162 E
