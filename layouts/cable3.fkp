@@ -1,0 +1,10 @@
+fkp 3 cable3
+inst b literal origin 0,0 rot 0
+e b/1 transport-belt 196,8 E
+e b/2 transport-belt 197,8 E
+e b/3 transport-belt 198,8 E
+e b/4 transport-belt 199,8
+e b/5 transport-belt 199,7
+e b/6 fast-inserter 200,7 W
+e b/7 assembling-machine-2 202,7 recipe=copper-cable
+e b/8 fast-inserter 202,5 S

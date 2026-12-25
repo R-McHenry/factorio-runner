@@ -72,3 +72,8 @@ for x, y in BR:
     br.put("steel-furnace", x + 1, y + 1); br.put("fast-inserter", x, y + 2, "S"); br.put("requester-chest", x, y + 3, **want(stone=100, coal=10))
     br.put("fast-inserter", x + 1, y + 2, "N", **below("stone-brick", 1000)); br.put("passive-provider-chest", x + 1, y + 3)
 br.cover(MP); br.write()
+c3 = W.layer("cable3")                  # a third cable maker for the eastern red circuits: the last five of twelve stood for want of it
+for x in (196, 197, 198): c3.put("transport-belt", x, 8, "E")
+c3.put("transport-belt", 199, 8, "N"); c3.put("transport-belt", 199, 7, "N")
+c3.put("fast-inserter", 200, 7, "W"); c3.put("assembling-machine-2", 202, 7, recipe="copper-cable"); c3.put("fast-inserter", 202, 5, "S")
+c3.cover(MP); c3.write()
