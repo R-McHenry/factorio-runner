@@ -20,40 +20,39 @@ w 0 copper P_118_-27 P_118_-33
 w 0 copper P_126_-27 P_126_-33
 w 0 copper P_94_-27 P_94_-33
 w 0 copper P_105_-17 P_109_-12
-w 0 copper P_-14_207 P_-21_207
-w 0 copper P_-21_207 P_-21_214
-w 0 copper P_-21_207 P_-28_207
+w 0 copper P_-12_214 P_-19_214
+w 0 copper P_-19_214 P_-26_214
 w 0 copper P_112_-17 P_119_-17
 w 0 copper P_108_4 P_109_-3
-w 0 copper P_-21_214 P_-21_222
 w 0 copper P_102_-27 P_110_-27
 w 0 copper P_102_-27 P_94_-27
 w 0 copper P_110_-27 P_118_-27
 w 0 copper P_118_-27 P_126_-27
+w 0 copper P_-19_214 P_-21_222
 e k1 agricultural-tower -19,221
 e k2 storage-chest -22,220
 e k3 inserter -21,220 W
 e k4 storage-chest -22,221
 e k5 inserter -21,221 E
 e P_-21_222 medium-electric-pole -21,222
-e P_-21_214 medium-electric-pole -21,214
-e P_-21_207 medium-electric-pole -21,207
-e P_-28_207 medium-electric-pole -28,207
-e P_-14_207 medium-electric-pole -14,207
-e k11 solar-panel -30,205
-e k12 solar-panel -26,205
-e k13 solar-panel -30,209
-e k14 solar-panel -26,209
-e k15 solar-panel -23,205
-e k16 solar-panel -19,205
-e k17 solar-panel -23,209
-e k18 solar-panel -19,209
-e k19 solar-panel -16,205
-e k20 solar-panel -12,205
-e k21 solar-panel -16,209
-e k22 accumulator -12,209
-e k23 accumulator -10,209
-e k24 accumulator -12,211
+e P_-19_214 medium-electric-pole -19,214
+e P_-26_214 medium-electric-pole -26,214
+e P_-12_214 medium-electric-pole -12,214
+e k10 solar-panel -28,212
+e k11 solar-panel -28,216
+e k12 solar-panel -25,212
+e k13 solar-panel -25,216
+e k14 solar-panel -22,212
+e k15 solar-panel -22,216
+e k16 solar-panel -19,212
+e k17 solar-panel -19,216
+e k18 solar-panel -16,212
+e k19 solar-panel -16,216
+e k20 solar-panel -13,212
+e k21 solar-panel -13,216
+e k22 accumulator -10,212
+e k23 accumulator -10,216
+e k24 accumulator -10,218
 e P_109_-3 big-electric-pole 109,-3
 e P_109_-8 medium-electric-pole 109,-8
 e P_109_-12 medium-electric-pole 109,-12

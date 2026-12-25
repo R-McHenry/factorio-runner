@@ -57,12 +57,9 @@ if __name__ == "__main__":
     G.write()
     F = Lay("g9_farm")  # a tower on natural yumako soil, its own light, a chest of seeds and one of fruit; the spidertron comes and goes
     F.tl("agricultural-tower", -20, 220); F.add(STORE, -22, 220); F.ins(-21, 220, "W"); F.add(STORE, -22, 221); F.ins(-21, 221, "E")
-    F.pole((-21, 222), (-21, 214), (-21, 207), (-28, 207), (-14, 207))
-    for px in (-28, -21, -14):
-        for y in (204, 208):
-            F.tl(SP, px - 3, y)
-            if (px, y) != (-14, 208): F.tl(SP, px + 1, y)
-    F.tl("accumulator", -13, 208); F.tl("accumulator", -11, 208); F.tl("accumulator", -13, 210)
+    F.pole((-21, 222), (-19, 214), (-26, 214), (-12, 214))
+    for x in (-29, -26, -23, -20, -17, -14): F.tl(SP, x, 211); F.tl(SP, x, 215)
+    for y in (211, 215, 217): F.tl("accumulator", -11, y)
     F.write()
     T = Lay("g10_tower"); unit(T, 108, 6, A2, "agricultural-tower", {"steel-plate": 10, "electronic-circuit": 3, "spoilage": 20, "landfill": 1}, "agricultural-tower", 2); T.write()
     R = Lay("g_raid")
