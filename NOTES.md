@@ -3,9 +3,9 @@
 **The point of the run: every process is measured and every process is gated.** No machine that makes, digs, melts or pumps runs without a condition
 read from a wire or from the robots' network. Every builder script ends with an audit line (`audit: N of N machines gated`).
 
-## Where it stands (65 h 40 min of game time, 01:02 UTC, all of it in the real game)
-- **143 technologies**, of which in the last five hours of game: lightning-collector (1,000 EM packs made on Fulgora), landing-pad-unloading-bay, quality-module-2, explosive-rocketry, stronger-explosives-2, braking-force-3, military-4, refined-flammables-2, elevated-rail, two levels of mining-productivity. Under way: inserter-capacity-bonus-4 (66 %), laser-weapons-damage-2 (about half).
-- **Packs made**: red 31.7k, green 30.7k, blue 22.5k, white 9.0k, black 5.8k, purple 4.6k, yellow 2.7k, EM 1.8k (Fulgora). Rockets: 91.
+## Where it stands (last reading 01:06 UTC: 145 techs, 66.3 h, logistics-3 false 0.85 logistics-3; all of it in the real game)
+- **145 technologies** at 66.2 h, of which in the last five hours of game: lightning-collector (1,000 EM packs made on Fulgora), landing-pad-unloading-bay, quality-module-2, explosive-rocketry, stronger-explosives-2, braking-force-3, military-4, refined-flammables-2, elevated-rail, laser-weapons-damage-2, inserter-capacity-bonus-4, two levels of mining-productivity. Logistics-3 was at 65 % at 66.2 h; the last reading above says how it ended.
+- **Packs made**: red 32.1k, green 31.2k, blue 22.9k, white 9.0k, black 6.0k, purple 4.8k, yellow 2.8k, EM 1.8k (Fulgora). Rockets: 91.
 - **Every one of 639 machines is gated** (`lua/audit.lua show=9`), on Nauvis, Fulgora and both platforms. What the labs study is gated too, by the packs on their own loop (`lua/turn.lua`, called every six seconds from a shell loop: it is not in the play).
 - Nauvis: four loops, 52 labs, 443 solar panels, some 700 batteries and a 16-boiler coal station as reserve; iron from the east (one fast belt, full: the base's real ceiling), copper from the west (1.47M under 16 drills), oil at home and in the south (7 jacks when whole). Ledger (white packs) and Kite in orbit, both hubs at 5000.
 - Fulgora: scrap, EM packs, a rocket silo of its own, six lightning collectors; in store 540 EM packs, 5,000 steel, 3,200 blue chips, 1,400 structures.
@@ -16,8 +16,9 @@ read from a wire or from the robots' network. Every builder script ends with an 
 1. A second ore belt, or express, from the eastern iron: steel and plates share 1,800 ore a minute; opening the steel tap (`lua/steeltap.lua`, 800) starved ring 1 within three minutes. It is at 200 now.
 2. The outposts bleed: the far iron lost a pole and fifteen drills, the southern oil all its jacks, once more in the last hour. Cure so far: paste `far_1..4 far_guard far_mine far_mine2 farfast` and `of_1..6 of_pipe of_guard of_jacks` again; it takes a minute. Better: 20 guns more at each, and laser turrets, for which there is now power by day.
 3. The colony at (-215..-178, 180..207) (8 nests, 12 worms, 56 units) under the builders' way west, and the one at (217..237, 150..178), as the southern one was done.
-4. Coal at home: about 20k under two drills, 44k in all; then sun only.
-5. `turn.lua` into the play, a second bench for productivity modules (purple waits on them), then quality-module-3 with the EM packs that lie on Fulgora.
+4. Half the home iron furnaces stood without fuel for hours: their coal hand opened only over 450 coal on the station's line (`lua/wireset.lua 33.5 52.5 N`; 60 now, 20 when they run dry). They want solid fuel by robot instead.
+5. Coal at home: about 20k under two drills, 44k in all; then sun only.
+6. `turn.lua` into the play, a second bench for productivity modules (purple waits on them), then quality-module-3 with the EM packs that lie on Fulgora.
 
 ## How it works
 - **The ring** (`ring.py`): one belt loop, read whole by one belt piece (`circuit_contents_read_mode=2`). Every item on it has a setpoint. Whoever puts an item on
