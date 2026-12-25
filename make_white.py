@@ -25,7 +25,7 @@ for i, u in enumerate((-63, -60, -70, -81, -88)): dry(u, "low-density-structure"
 W.ask(ws, -77, "low-density-structure", 100, 30, tag="ask")        # a silo's maker stood here
 for u, it, n in ((-115, "steel-plate", 50), (-116, "copper-plate", 130), (-118, "processing-unit", 20)): W.ask(ws, u, it, 100, n, tag="ask")
 dry(-74, "space-platform-foundation", 24, stock=100); dry(-84, "space-platform-foundation", stock=100, tag="floor2")
-for u, rec, n in ((-67, "solar-panel", 40), (-91, "crusher", 6), (-98, "construction-robot", 40), (-95, "thruster", 3), (-105, "accumulator", 40), (-102, "roboport", 4)): dry(u, rec, stock=n)
+for u, rec, n in ((-67, "solar-panel", 40), (-91, "crusher", 6), (-98, "construction-robot", 40), (-95, "asteroid-collector", 4), (-105, "accumulator", 40), (-102, "roboport", 4)): dry(u, rec, stock=n)
 # inside: what the purple and yellow packs are made of, and the packs; robots carry those to the core ring
 for u, rec, lim in ((-98, "iron-stick", 7), (-95, "rail", 8), (-91, "productivity-module", 4), (-88, "electric-furnace", 4), (-84, "production-science-pack", 8), (-77, "flying-robot-frame", 6), (-102, "utility-science-pack", 8), (-105, "copper-cable", 35)):
     W.asm(wsi, u, rec, limit=lim, machine=AM2, second=True, kind="fast-inserter", tag="in." + rec)
