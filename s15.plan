@@ -6522,6 +6522,7 @@ on bu1 repeat 1m when have yumako-seed >= 150 do carry yumako-seed 10 in @39,64
 on bu2 repeat 1m when have yumako-seed >= 150 do carry yumako-seed 10 in @-1,74
 on spe repeat 1h when time >= 20s do game --file lua/spent.lua
 on fee repeat 45s when time >= 20s do game --file lua/feedfix.lua
+request @38,46 cargo-landing-pad space-science-pack=100
 on sup repeat 30s when time >= 10s do game --file lua/supply.lua
 on wir repeat 1m when time >= 10m do game --file lua/wireup.lua surface=platform-1
 on col repeat 30s when time >= 10m do game --file lua/collect.lua -3=carbonic+oxide 2=metallic
