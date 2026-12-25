@@ -3,7 +3,7 @@ s59.py [go] [STACKS]"""
 from cluster import *; from g import *; import sys
 g=main(); P,C=stands(g); L=Layout(); N_=int(sys.argv[-1]) if sys.argv[-1].isdigit() else 3
 g.lua("for _,t in pairs(game.surfaces.nauvis.find_entities_filtered{type='tree',area={{166,-146},{219,-105}}}) do t.order_deconstruction('player') end")
-Q=dict(request_filters=dict(sections=[dict(index=1,filters=[dict(index=1,name='coal',quality='normal',comparator='=',count=600)])]))
+Q=dict(request_filters=dict(sections=[dict(index=1,filters=[dict(index=1,name='coal',quality='normal',comparator='=',count=1500)])]))
 X=[168,185,202][:N_]
 def free(c): return c not in C and c not in L.occ
 # water: from the head of the main at (159,-65) north by undergrounds, then the header on y=-106
