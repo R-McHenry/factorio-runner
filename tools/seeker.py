@@ -1,4 +1,4 @@
-"""A belt that finds its own way. Free bench: python seeker.py
+"""A belt that finds its own way. Free bench: python seeker.py [Y]
 
 A piece is seven tiles of belt with two eyes and one deployer. It wants to go east. The piece that heads east looks east, then
 north, and goes south if both are shut; the others look back to the east (or, heading west, to the north) first: the hand on the
@@ -32,7 +32,8 @@ def piece(h, first=False):
     openA = [("N", "=", 0, "green"), ("B", "=", 0, "green")]
     openB = [("N", "=", 0, "red"), ("B", "=", 0, "red")]
     shutA, shutB = [("N", ">", 0, "green"), ("B", ">", 0, "green")], [("N", ">", 0, "red"), ("B", ">", 0, "red")]
-    ways = [(a, [[awake] + openA]), (b, [[awake, q] + openB for q in shutA]), (last, [[awake, q, r] for q in shutA for r in shutB])]
+    read = ("blueprint-book", ">=", 1, "green")         # the deployer shows what it holds: without the book there is nothing to count for
+    ways = [(a, [[awake, read] + openA]), (b, [[awake, read, q] + openB for q in shutA]), (last, [[awake, read, q, r] for q in shutA for r in shutB])]
     for i, (k, groups) in enumerate(ways):
         conds = [("or",) * (j > 0 and n == 0) + q for j, g in enumerate(groups) for n, q in enumerate(g)]
         kw = decider(conds, count=True)
@@ -53,8 +54,9 @@ def piece(h, first=False):
 if __name__ == "__main__":
     from g import G
     print(piece("e").bill())
-    g = G("seek", fresh=True)
-    x0, y0, far = -110, -48, 40
+    y0 = int(sys.argv[1]) if len(sys.argv) > 1 else -48
+    g = G("seek" if y0 == -48 else "seek2", fresh=True)
+    x0, far = -110, 40
     g.lua(f"""local S,F=game.surfaces.nauvis,game.forces.player F.research_all_technologies() S.request_to_generate_chunks({{-40,-60}},8) S.force_generate_chunk_requests()
       for _,e in pairs(S.find_entities_filtered{{force='enemy'}}) do e.destroy() end game.map_settings.enemy_expansion.enabled=false
       S.create_entity{{name='electric-energy-interface',position={{{x0}+1,{y0}+5}},force='player'}} rcon.print(1)""")
