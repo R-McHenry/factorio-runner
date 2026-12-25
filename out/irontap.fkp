@@ -1,0 +1,5 @@
+fkp 3 irontap
+e irontap1 long-handed-inserter -38,-37 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e irontap2 passive-provider-chest -38,-35
+e irontap3 long-handed-inserter -35,-37 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e irontap4 passive-provider-chest -35,-35

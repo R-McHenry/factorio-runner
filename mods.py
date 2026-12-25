@@ -25,9 +25,12 @@ SETS["fast11"] = [("wet", "assembling-machine-2 11,33"), ("mall3x", "x")][:1] + 
 SETS["fast12"] = every("blu2", "assembling-machine-2") + every("blu3", "assembling-machine-2")
 SETS["fast13"] = every("red2", "assembling-machine-2") + every("eng2", "assembling-machine-2")
 SETS["fast14"] = [("oil", "chemical-plant 9,60"), ("qchip", "assembling-machine-2 8,80")]      # the west plastic plant and the carbide
+SETS["fast15"] = [("metal2", "foundry -36,-40")]
+SETS["fast16"] = [("metal2", "foundry -58,-46"), ("metal2", "foundry -58,-40")]
 for n, L in SETS.items():
     R = []
     for l, k in L:
         r = next(r.rstrip("\n") for r in open(os.path.join(OUT, l + ".fkp")) if r.startswith("e ") and k in r and len(r.split()) > 3 and " ".join(r.split()[2:4]) == k)
         e = k.split()[0]; R.append(r + " items=" + J(CAT.module_requests(e, ["speed-module" if n.startswith("fast") else "productivity-module"] * CAT.module_slots(e))))
+    if n == "fast16": R = [r.replace("recipe=casting-copper ", "recipe=casting-copper-cable ") for r in R]
     open(os.path.join(OUT, n + ".fkp"), "w").write(f"fkp 3 {n}\n" + "\n".join(R) + "\n"); print(n, len(R))

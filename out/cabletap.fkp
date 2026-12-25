@@ -1,0 +1,7 @@
+fkp 3 cabletap
+e cabletap1 long-handed-inserter -60,-37 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap2 passive-provider-chest -60,-35
+e cabletap3 long-handed-inserter -59,-37 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap4 passive-provider-chest -59,-35
+e cabletap5 long-handed-inserter -58,-37 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap6 passive-provider-chest -58,-35
