@@ -1,0 +1,1 @@
+local s=game.surfaces[ARGS.kv.on] local z=s.find_entities_filtered{name='rocket-silo'}[1] rcon.print('parts '..z.rocket_parts..' in it '..serpent.line(z.get_inventory(2) and z.get_inventory(2).get_contents())) for _,c in pairs(s.find_entities_filtered{name='requester-chest',position=z.position,radius=9}) do rcon.print('chest '..serpent.line(c.get_inventory(1).get_contents())) end

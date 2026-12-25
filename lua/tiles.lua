@@ -1,0 +1,2 @@
+-- one letter a tile: . free for a chest, # taken by us, ~ lava/water, x blocked. ARGS on= words x0 y0 x1 y1
+local s=game.surfaces[ARGS.kv.on] local w=ARGS.words for y=w[2]+0,w[4]+0 do local r='' for x=w[1]+0,w[3]+0 do local ch='.' if not s.can_place_entity{name='steel-chest',position={x+.5,y+.5},force='player',build_check_type=defines.build_check_type.manual} then ch='x' if s.count_entities_filtered{area={{x+.1,y+.1},{x+.9,y+.9}},force='player'}>0 then ch='#' elseif s.get_tile(x,y).name:find('lava') then ch='~' end end r=r..ch end rcon.print(string.format('%4d ',y)..r) end

@@ -25,14 +25,14 @@ if __name__ == "__main__":
     unit(N, 100, 6, A2, "jellynut-processing", {"jellynut": 40}, "jelly", 200)
     unit(N, 104, 6, A2, "nutrients-from-spoilage", {"spoilage": 200}, "nutrients", 60)
     unit(N, 108, 6, A2, "biochamber", {"iron-plate": 40, "electronic-circuit": 10, "nutrients": 10, "pentapod-egg": 2, "landfill": 2}, "biochamber", 1)
+    N.add(REQ, 92, 3, **reqs(spoilage=8000))  # the compost heap: spoilage out of the shelves, else they choke
     N.write(); N.wires = []; N.name = "g3_chambers"
     unit(N, 100, 14, BC, "nutrients-from-yumako-mash", {"yumako-mash": 60, "nutrients": 10}, "nutrients", 200)
     unit(N, 120, 14, BC, "pentapod-egg", {"pentapod-egg": 4, "nutrients": 100}, "pentapod-egg", 20, d="S")
-    N.pole((112, 12), (116, 12))
+    N.pole((112, 11), (116, 12))
     N.add("offshore-pump", 127, 16, "E"); N.pipe((126, 16), (121, 16))
     N.write(); N.wires = []; N.name = "g4_flux"
     unit(N, 104, 14, BC, "bioflux", {"yumako-mash": 60, "jelly": 48, "nutrients": 20}, "bioflux", 200)
-    unit(N, 108, 14, BC, "nutrients-from-bioflux", {"bioflux": 20, "nutrients": 10}, "nutrients", 200)
     N.write(); N.wires = []; N.name = "g5_science"
     unit(N, 112, 14, BC, "agricultural-science-pack", {"bioflux": 20, "pentapod-egg": 10, "nutrients": 20}, "agricultural-science-pack", 2000)
     N.write()

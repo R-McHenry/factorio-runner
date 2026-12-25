@@ -1,2 +1,2 @@
-local w=ARGS.words local a={{tonumber(w[1]),tonumber(w[2])},{tonumber(w[3])+1,tonumber(w[4])+1}}
-for _,e in pairs(game.surfaces[ARGS.kv.on or 'fulgora'].find_entities_filtered{area=a}) do if e.type~='resource' then rcon.print((e.name=='entity-ghost' and 'GHOST '..e.ghost_name or e.name)..' '..e.position.x..','..e.position.y..' '..tostring(e.unit_number and e.type~='entity-ghost' and e.status)) end end
+-- what stands near X,Y: ARGS on= x= y= r=
+local k=ARGS.kv for _,e in pairs(game.surfaces[k.on].find_entities_filtered{position={k.x+0,k.y+0},radius=k.r+0}) do if e.force.name~='neutral' then local st for a,v in pairs(defines.entity_status) do if e.status==v then st=a end end rcon.print(e.name..(e.name=='entity-ghost' and ' '..e.ghost_name or '')..' '..e.position.x..','..e.position.y..' '..tostring(st)..(e.type=='electric-pole' and ' net '..tostring(e.electric_network_id) or '')) end end

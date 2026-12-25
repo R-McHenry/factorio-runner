@@ -4,7 +4,6 @@ w 0 copper P_148_43 P_151_41
 w 0 copper P_148_43 P_151_45
 w 0 copper P_151_41 P_155_41
 w 0 copper P_102_-36 P_107_-36
-w 0 copper P_147_53 P_151_50
 w 0 copper P_151_45 P_151_50
 w 0 copper P_131_28 P_132_33
 w 0 copper P_154_36 P_155_41
@@ -19,6 +18,7 @@ w 0 copper P_167_57 P_167_64
 w 0 copper P_155_41 P_162_40
 w 0 copper P_162_40 P_169_41
 w 0 copper P_166_50 P_167_57
+w 0 copper P_147_56 P_151_50
 w 0 copper P_159_48 P_166_50
 w 0 copper P_155_41 P_159_48
 w 0 copper P_100_-4 P_101_-27
@@ -26,9 +26,9 @@ w 0 copper P_100_-4 P_113_16
 w 0 copper P_113_16 P_132_33
 w 0 copper P_132_33 P_151_50
 e k1 rocket-silo 142,58 recipe=rocket-part use_transitional_requests=true
-e k2 inserter 147,55 E
-e k3 requester-chest 148,55 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e P_147_53 medium-electric-pole 147,53
+e k2 inserter 147,58 E
+e k3 requester-chest 148,58 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e P_147_56 medium-electric-pole 147,56
 e P_151_50 big-electric-pole 151,50
 e P_151_45 medium-electric-pole 151,45
 e P_151_41 medium-electric-pole 151,41

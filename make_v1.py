@@ -43,7 +43,7 @@ if __name__ == "__main__":
     D = Lay("v2_plate"); D.add(FO, 158, 38, recipe="tungsten-plate"); D.add(REQ, 162, 38, **reqs(tungsten_ore=40)); D.write()
     D = Lay("v2_steel"); D.add(FO, 158, 38, recipe="casting-steel"); D.add(PASS, 162, 37); D.write()  # the last steel for the silo, cast on the spot; then v2_plate again
     D = Lay("v3_maker"); D.add(A2, 146, 45, recipe="rocket-silo"); D.add(REQ, 149, 45, **reqs(steel_plate=1000, processing_unit=200, electric_engine_unit=200, pipe=100, concrete=1000)); D.write()  # the foundry maker makes one rocket silo
-    D = Lay("v3_silo"); D.add("rocket-silo", 142, 58, recipe="rocket-part", use_transitional_requests="true"); D.ins(147, 55, "E"); D.add(REQ, 148, 55, **reqs(low_density_structure=50, processing_unit=50, rocket_fuel=50)); D.pole((147, 53)); D.write()
+    D = Lay("v3_silo"); D.add("rocket-silo", 142, 58, recipe="rocket-part", use_transitional_requests="true"); D.ins(147, 58, "E"); D.add(REQ, 148, 58, **reqs(low_density_structure=50, processing_unit=50, rocket_fuel=50)); D.pole((147, 56)); D.write()
     rows(N, [(x, 38, "lab", None, {p + "-science-pack": 12 for p in ("automation", "logistic", "chemical", "space", "metallurgic", "utility", "production", "electromagnetic")}, 0) for x in (127, 131, 135, 139, 143)])
     N.write()
     n0 = collections.Counter(e[1] for e in L.ents); seen = {(e[1], e[2], e[3]): e for e in N.ents}; pol0 = {(e[2], e[3]) for e in L.ents if e[1] in (POLE, BIG)}

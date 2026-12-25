@@ -118,3 +118,4 @@ e k91 requester-chest 107,3 request_filters='{"sections":[{"filters":[{"comparat
 e k92 inserter 109,4 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"biochamber"},"constant":1,"comparator":"<"}'
 e k93 passive-provider-chest 109,3 bar=8
 e P_108_4 medium-electric-pole 108,4
+e k95 requester-chest 92,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8000,"index":1,"name":"spoilage","quality":"normal"}],"index":1}]}'

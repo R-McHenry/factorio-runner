@@ -1,0 +1,2 @@
+-- where ITEM lies on SURFACE
+for _,e in pairs(game.surfaces[ARGS.kv.on].find_entities_filtered{force={'player','neutral'}}) do if e.type=='item-entity' then if e.stack.name==ARGS.kv.item then rcon.print('ground '..e.position.x..','..e.position.y) end else local ok,n=pcall(function() return e.get_item_count(ARGS.kv.item) end) if ok and n>0 then rcon.print(e.name..' '..e.position.x..','..e.position.y..' '..n) end end end
