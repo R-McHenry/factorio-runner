@@ -34,16 +34,30 @@ The log above is the first game's. The second replays its steps with what they t
 - Still one of each: assemblers 1, 2, 3, stone, steel and electric furnace, plant, refinery, pumpjack, tank, lab, beacon, roboport, reactor, heat exchanger.
 - **Next:** rocket silo (study at 27 % at 82:33), platform, space packs, logistic-system, then planets. Science reached: red, green, blue, purple.
 
+- 90:02 silo study; 101:43 silo stands; 109:55 first platform ("Orbit"); 117:08 first space packs at the pad; about 120h lab busy all the time.
+- **Raised:** electric drills 10 -> 14, boilers and steam turbines 2 -> 6 at 84:01 (low power, the last cells burnt: a coal station, 7 MW, step 44). Drills 15 at 98h (iron at 0, three of four iron drills dry).
+- 115:44 blackout: three coal drills dry; step 50 (robots of the spider, a black start) had power back within minutes. Coal is now in the hourly check.
+- About 123h-137h the platform stood still: its hub was full of asteroid chunks (they do not stack) and the crusher could not empty itself. Pods of chunks were dropped to Nauvis, limits 60 -> 15 (step 52).
+- 129h bullet damage 3; 132h shooting speed 3.
+- **Raised:** pumpjacks 1 -> 3 at 147:00 (step 56). A real stall: from 142h on no rocket fuel at all, the well was down to 2 crude a second and six rockets waited.
+- 141:22 second platform ("Ship") up, its floor on the way (step 54).
+- Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
+
 ### Only drawn or run on a bench so far (free items)
+- `lib/ship.py`, `bench/v3.py`: the ship (one each of thruster, plant, crusher, collector, gun, tank). Oxidizer let through 20 units every 120 ticks, 400 piercing rounds: bullet level 2 reached Vulcanus 2 of 2, battered;
+  level 3 2 of 2 and level 4 1 of 1 with nothing lost, in 400 to 460 s, 228 to 260 rounds used. Speed throttles mostly lost the ship.
+- `lib/vulcan.py`, `bench/vb1.py`: the Vulcanus base, one of each, from cold: 55 metallurgic packs in 14 minutes. Ores come out of volcanic rocks (big 5, huge 9 tungsten ore on average; 13,000 within 320 tiles), no lava, no worm.
+  Power is acid and calcite made to steam. It also made its own foundry (a flush of assembler 2's door first: `door`).
 - `lib/space.py`, `bench/s1.py`: science platform with one collector, one crusher (recipe by circuit from the hub's stock), one assembler 1, four solar panels: 600 space packs an hour.
 - `bench/s2.py`, `bench/s3.py`: silo, starter pack, platform filled by rockets, packs down to the landing pad: 4 rockets in all.
 
 ### How the limit is counted
-One of each over the whole world until space science runs: assembler 1 is taken up from Nauvis and flown to the platform, and so are four of the kit's six solar panels.
+One of each over the whole world until space science ran; from the first platform on (109:55) one of each per surface. So Orbit has its own assembler 1, crusher, collector; the ship its own gun, thruster, plant, tank, crusher, collector; Vulcanus its own set.
+The spidertron stays one: the base's own flies to Vulcanus.
 
 ## Rebuild
 `fk sim start --kickoff --folder .game/main`, then `python challenge/NN_*.py main` in this order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 11 ...
-(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 26 27. To step 9 it takes about fifteen minutes.
+(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54. To step 9 it takes about fifteen minutes.
 
 ## Learned
 - **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.
@@ -65,3 +79,7 @@ One of each over the whole world until space science runs: assembler 1 is taken 
 - Smelting is the ceiling (about 6,300 plates an hour with one of each furnace): high plate targets fill the lulls.
 - A plant with one oil port loses the turn after a burn-off turn: the rest in the pipe bars the gas. No by-products, no such turns: basic oil whenever solid fuel is plenty.
 - Pipes are a free tank: a field of fifty on the gas line.
+- **A hub that is full is locked for good**: chunks take a slot each and nothing the machines make can come in. Keep chunk limits low.
+- A pump with nothing but "off" still holds up to 400 units and lets them go; at a door shared by two fluids flush the pump too.
+- A valve's `below` counts one run plus what the box holds: a run of 50 with `below` 30 never opens it (lubricant barrels held assembler 2 for five hours).
+- `pipes(b, [(x, y)])` with one point draws nothing; write the point twice.

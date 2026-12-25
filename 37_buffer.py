@@ -3,11 +3,11 @@ but pipes hold 100 units each and are free: a field of pipes on each of the thre
 import sys; sys.path.insert(0, 'challenge/lib')
 from brain import *
 box = lambda x0, y0, x1, y1: [(x, y) for x in range(x0, x1+1) for y in range(y0, y1+1)]
-GAS = [(6, -13), (6, -12), (6, -11)]+box(-4, -18, 1, -11); LIGHT = box(13, -6, 18, -4); HEAVY = box(12, -18, 15, -14)
+GAS = [(6, -13), (6, -12)]+box(-4, -18, 1, -11); LIGHT = box(13, -6, 18, -4); HEAVY = box(12, -18, 15, -14)
 def fields():
     b = BP()
     for p in GAS+LIGHT+HEAVY: E(b, "pipe", *p)
-    E(b, "pipe-to-ground", 5, -11, 4); E(b, "pipe-to-ground", 2, -11, 12); return b
+    E(b, "pipe-to-ground", 5, -12, 4); E(b, "pipe-to-ground", 2, -12, 12); return b
 def touching(g):
     """what the new pipes would join: each field must meet one fluid only"""
     for n, f in (("gas", GAS), ("light", LIGHT), ("heavy", HEAVY)):
