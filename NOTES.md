@@ -21,7 +21,19 @@ green (quality-module), epic needs Gleba's packs too.
 | s08 | silo; first rocket launched at about 22h40; the station stands in orbit | being played |
 
 | s09 | requester chests, the east street (21 machines), second depot | about 31.4 h |
-| s10 / s10b | the Swift stands complete (43.9 h) and is being loaded for Fulgora; quality modules in 25 machines | being played, 48 h |
+| s10 / s10b | the Swift complete (43.9 h), its first flight, the landing on Fulgora | 52.3 h |
+| s10c | camp and scrap works stand, recycling learnt | 52.7 h |
+| s11b / s11c | Fulgora's recyclers with quality modules, holmium learnt, the quality workshop | 60 h, being played |
+
+## Fulgora and the quality goods (real run)
+- The first landing (52.3 h) was played three times, each from the play tool's own checkpoint at the landing: twice the Swift was lost on the way home. Not one straight run, then.
+  Causes: over Fulgora it fires some 1,300 rounds an hour and makes 475; and one plain hand cannot feed a turret as fast as it fires (lost with 347 rounds in the hub).
+  Cure: turret hands made fast ones, all goods dropped at once, away within two minutes. A crossing takes 2.5 minutes and 400 to 500 rounds.
+- Later it hung over Fulgora without ice (no ice, no fuel) and came home with 52 rounds. A collector that catches two kinds fills with the one nobody takes: left now metal only, right ice only.
+- Scrap works: 14 drills, 19 recyclers, 56 quality modules, since 59.5 h 56 second quality modules (made on Fulgora) in their place.
+- Quality workshop (`fquality.py`, `lua/fq_more.lua`): uncommon and rare wheels, one wheel that makes second quality modules out of plenty, one recycler (uncommon) that turns surplus
+  processing units back into circuits. By 60.3 h it had made 13 uncommon recyclers, **one rare recycler**, 7 uncommon quality modules, one **rare quality module**, one uncommon second quality module.
+- Epic and legendary stay shut: epic-quality needs Gleba's packs, and Gleba has not been reached.
 
 First quality goods of the real run (counted at 45.3 h): uncommon copper-cable 2, engine-unit 8, flying-robot-frame 4; **rare** engine-unit 1,
 flying-robot-frame 2. They come from two quality modules in each machine of the east street; nothing has a use for them yet.

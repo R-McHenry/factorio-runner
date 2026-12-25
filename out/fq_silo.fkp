@@ -1,0 +1,5 @@
+fkp 3 fq_silo
+e fq_silo/1 assembling-machine-2 -47,-82 recipe=rocket-silo
+e fq_silo/2 fast-inserter -45,-83 E
+e fq_silo/3 fast-inserter -46,-80 N
+e fq_silo/4 passive-provider-chest -46,-79
