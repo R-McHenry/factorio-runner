@@ -3,7 +3,7 @@
 **The point of the run: every process is measured and every process is gated.** No machine that makes, digs, melts or pumps runs without a condition
 read from a wire or from the robots' network. Every builder script ends with an audit line (`audit: N of N machines gated`).
 
-## Where it stands (last reading 01:18 UTC: 154 techs, 67.7 h, studying laser-weapons-damage-3 at 0 percent; all of it in the real game)
+## Where it stands (last reading 01:20 UTC: 154 techs, 68.0 h, studying research-speed-5 at 19 percent; all of it in the real game)
 - **154 technologies**, of which in the last five hours of game: lightning-collector (1,000 EM packs made on Fulgora), landing-pad-unloading-bay, quality-module-2, explosive-rocketry, stronger-explosives-2, braking-force-3, military-4, refined-flammables-2, elevated-rail, laser-weapons-damage-2, inserter-capacity-bonus-4, two levels of mining-productivity. Logistics-3 closed the first six hours; then in ten more minutes of real time: tank, distractor, follower-robot-count-2, discharge-defense-equipment, personal-laser-defense-equipment, worker-robots-storage-3, laser-shooting-speed-3, stronger-explosives-3.
 - **Packs made**: red 34.4k, green 33.1k, blue 23.8k, white 9k, black 7.0k, purple 5.5k, yellow 3.3k, EM 1.8k (Fulgora). Rockets: 91.
 - **Every one of 641 machines is gated** (`lua/audit.lua show=9`), on Nauvis, Fulgora and both platforms. What the labs study is gated too, by the packs on their own loop (`lua/turn.lua`, called every six seconds from a shell loop: it is not in the play).
