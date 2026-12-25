@@ -85,6 +85,10 @@ w 0 copper gold.frame/medium-electric-pole@-16,95 gold.line/medium-electric-pole
 w 0 copper yard.acc/medium-electric-pole@20,67 yard.sun/medium-electric-pole@15,60
 w 0 copper yard.acc/medium-electric-pole@2,67 yard.acc/medium-electric-pole@11,67
 w 0 copper yard.acc/medium-electric-pole@2,73 yard.acc/medium-electric-pole@11,73
+w 0 red spark.frame/medium-electric-pole@38,81 spark.frame/medium-electric-pole@32,83
+w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,80
+w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,81
+w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,82
 w 0 red gold.frame/medium-electric-pole@38,89 gold.frame/medium-electric-pole@36,87
 w 0 red gold.frame/medium-electric-pole@36,87 gold.frame/medium-electric-pole@33,86
 w 0 red gold.frame/medium-electric-pole@42,95 gold.frame/medium-electric-pole@45,94
@@ -123,10 +127,6 @@ w 0 red gold.frame/medium-electric-pole@26,95 gold.superconductor/inserter@27,95
 w 0 red gold.frame/medium-electric-pole@34,95 gold.supercapacitor/inserter@35,95
 w 0 red gold.frame/medium-electric-pole@42,95 gold.electromagnetic-science-pack/inserter@43,95
 w 0 red gold.frame/medium-electric-pole@14,91 gold.in.firearm-magazine.h/inserter@13,89
-w 0 red spark.frame/medium-electric-pole@38,81 spark.frame/medium-electric-pole@32,83
-w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,80
-w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,81
-w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,82
 w 0 green gold.rocket-fuel/inserter@-5,87 gold.belt/transport-belt@-5,88
 w 0 green gold.holmium-plate/inserter@-13,95 gold.belt/transport-belt@-13,94
 w 0 green gold.refined-concrete/inserter@-9,95 gold.belt/transport-belt@-9,94
@@ -692,6 +692,7 @@ e yard.rod/lightning-rod@-2,63 lightning-rod -2,63
 e yard.rod/lightning-rod@-3,102 lightning-rod -3,102
 e yard.rod/lightning-rod@-3,84 lightning-rod -3,84
 e yard.rod/lightning-rod@-3,93 lightning-rod -3,93
+e yard.rod/lightning-rod@10,103 lightning-rod 10,103
 e yard.rod/lightning-rod@10,84 lightning-rod 10,84
 e yard.rod/lightning-rod@11,64 lightning-rod 11,64
 e yard.rod/lightning-rod@19,84 lightning-rod 19,84
@@ -709,7 +710,6 @@ e yard.rod/lightning-rod@45,84 lightning-rod 45,84
 e yard.rod/lightning-rod@45,95 lightning-rod 45,95
 e yard.rod/lightning-rod@45,98 lightning-rod 45,98
 e yard.rod/lightning-rod@51,63 lightning-rod 51,63
-e yard.rod/lightning-rod@9,102 lightning-rod 9,102
 e yard.rod/lightning-rod@9,76 lightning-rod 9,76
 e yard.rod/lightning-rod@9,93 lightning-rod 9,93
 e yard.silo/rocket-silo@50,91 rocket-silo 50,91 recipe=rocket-part use_transitional_requests=true

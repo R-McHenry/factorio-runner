@@ -97,6 +97,15 @@ See the log at the end; "stands" means built by robots in the played save, "draw
 | o26, o27 | 57h20 | second freighter to Fulgora: **its silo stands, first rocket up with 207 packs**; the ship died on the way home without rounds (that try thrown away, o26start loaded again). Second try turned round at once: **first round trip without a loss** |
 | o27now | 60h | Fulgora makes 3.5-5 electromagnetic packs a minute after the voiding leak was closed; Vulcanus, laser studied; home's copper nearly gone (45k) |
 
+| o28home | 62h50 | **691 electromagnetic packs landed on Nauvis**, ship whole; 477 magazines were just enough for the way back (the try before, o27, waited too long in orbit and was thrown away); lightning-collector being studied with them |
+
+## The trip that works (o28, by hand; the words are in the commit history and here)
+
+1. Over Nauvis: `lua/ask.lua name=ship2 firearm-magazine:900`, leave with 700 or more. Save.
+2. `lua/unask.lua name=ship2`; `lua/askmin.lua name=ship2 from=fulgora electromagnetic-science-pack:2000:300`; `platform.lua go name=ship2 to=fulgora` (9 minutes, about 360 rounds).
+3. Fulgora's silo has a rocket waiting and fifty parts more: packs come up in four minutes. Then at once `askmin ... firearm-magazine:1200:100`: two rockets of Fulgora's own rounds.
+4. The moment the second is in the hold: `unask`, `go ... to=nauvis` (about 400 rounds). The pad's wish takes the packs down.
+
 ## Fulgora: what the ground taught after landing (real game)
 
 - **The great leak.** A limited hand looks at its own stretch, so a maker lays one more piece wherever its stretch has none; the voiding recyclers took everything

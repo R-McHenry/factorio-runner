@@ -44,7 +44,7 @@ far()
 def north():
     """Hour 58: 50k scrap thirty tiles north. Seven drills on one belt of scrap, round the west of the accumulators, to two of the ring's recyclers whose own
     ground is empty; the long hands that lay it in stop while the ring is full. This belt carries scrap alone, to recyclers only: ore on its way, no production."""
-    for x, y, d in ((6, 48, "W"), (6, 42, "W"), (2, 39, "E"), (2, 48, "E"), (2, 54, "E"), (6, 36, "W"), (2, 45, "E")): L.put("electric-mining-drill", x, y, d, tag="far.north")
+    for x, y, d in ((6, 48, "W"), (6, 42, "W")) + (((2, 39, "E"), (2, 48, "E"), (2, 54, "E"), (6, 36, "W"), (2, 45, "E")) if "--far" in sys.argv else ()): L.put("electric-mining-drill", x, y, d, tag="far.north")
     for y in range(35, 57): L.put("transport-belt", 4, y, "S", tag="far.north")
     for x in range(4, -3, -1): L.put("transport-belt", x, 57, "W", tag="far.north")
     for y in range(57, 81): L.put("transport-belt", -3, y, "S", tag="far.north")
@@ -56,13 +56,24 @@ north()
 def crumbs():
     """What is left round the ring, four more drills: two on the scrap belt's end, one inside the ring on a recycler of its own, one south of it by a short belt."""
     on = dict(ring="gold", wired=True, circuit_enabled=True, circuit_read_resources=False, circuit_condition=cond("signal-T", "<", FULL, "virtual"))
-    L.put("electric-mining-drill", 6, 79, "S", tag="far.crumb"); L.put("electric-mining-drill", 14, 81, "W", tag="far.crumb")
+    L.put("electric-mining-drill", 14, 81, "W", tag="far.crumb")
     for x in range(12, 9, -1): L.put("transport-belt", x, 81, "W", tag="far.crumb")
     L.put("electric-mining-drill", 16, 90, "E", tag="far.crumb", **on); L.put("recycler", 19, 91, "N", tag="far.crumb")
-    L.put("electric-mining-drill", 11, 102, "N", tag="far.crumb", **on)
     for x in (11, 10): L.put("transport-belt", x, 100, "W", tag="far.crumb")
     L.put("transport-belt", 9, 100, "N", tag="far.crumb"); L.put("fast-inserter", 9, 99, "S", tag="far.crumb"); L.pole(13, 100, tag="far.line")
 crumbs()
+def more():
+    """Hour 64: the next four: three to the scrap belt, two inside the ring where the silo's maker stood."""
+    for x, y, d in ((12, 48, "S"), (9, 42, "S"), (-1, 46, "E")): L.put("electric-mining-drill", x, y, d, tag="far.more")
+    for x in range(12, 4, -1): L.put("transport-belt", x, 50, "W", tag="far.more")
+    for x in range(9, 4, -1): L.put("transport-belt", x, 44, "W", tag="far.more")
+    for x in (1, 2, 3): L.put("transport-belt", x, 46, "E", tag="far.more")
+    L.pole(10, 51, tag="far.line"); L.pole(2, 48, tag="far.line")
+    on = dict(ring="gold", wired=True, circuit_enabled=True, circuit_read_resources=False, circuit_condition=cond("signal-T", "<", FULL, "virtual"))
+    L.put("electric-mining-drill", 9, 90, "S", tag="far.more", **on); L.put("electric-mining-drill", 3, 90, "E", tag="far.more", **on); L.put("recycler", 6, 91, "N", tag="far.more")
+    for x in (9, 8): L.put("transport-belt", x, 92, "W", tag="far.more")
+    L.put("fast-inserter", 7, 92, "E", tag="far.more")
+more()
 for x, y in ((48, 66), (48, 67), (22, 76), (23, 76)): L.put("storage-chest", x, y, tag="yard.more")      # both chests full: eighteen of twenty robots hung in the air with their hands full
 def void(side, u):
     """Hands on u..u+2, told by the guard's wire what is over; a recycler lying above them; three belts bring what is left back."""

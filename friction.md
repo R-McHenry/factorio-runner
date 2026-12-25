@@ -17,3 +17,11 @@
 - Pasting a ship's design again over the standing ship orders foundation under the asteroid collectors' own front cells (`foundation under 9 cells`).
   The ghosts can never be laid, and as long as they lie there the collectors say `no_path` and catch nothing: the ship flew with empty tanks and fell
   back to Nauvis (test bench f2). `lua/nofloor.lua` takes them back. The paste should leave cells free that a placed collector needs as open space.
+
+- `paste` over standing pieces adds circuit wires but leaves old ones: a hand moved from one decider to another went on obeying both, and nothing said so
+  (it does cut copper wires the layout lacks, and says it). `lua/unred.lua` cut them.
+- "N pieces the game refuses a player, not pasted" names neither the piece nor the place. One of them was the offshore pump, blocked by a cliff: five game
+  hours without oil. One line per refused piece would have shown it at once.
+- `paste` of a ship lays foundation under every cell of a collector's footprint, its mouth too, and then the collector cannot stand; the report counts it as
+  "0 ghosts built over 164 entities", as if it stood.
+- `sim` has no word that lists the wishes, cargo and loading of a silo or a platform; `lua/silof.lua`, `askmin.lua`, `orbit.lua` do it here.
