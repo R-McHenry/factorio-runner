@@ -56,6 +56,9 @@ def oil(am2=M.AM22, chem=CHEM2, found=M.FOUND2):
     for y in (14, 16): E(b, "fast-inserter", -6, y, 12); E(b, "storage-chest", -5, y)
     b.ents = [e for e in b.ents if not (e["name"] == "storage-chest" and e["position"]["y"] == 11.5 and e["position"]["x"] in (2.5, 3.5))]
     return b
+def wash(g):
+    """the flush button on the plant's doors, valves and both its buses"""
+    g.lua(f"for _,p in pairs{{{{'pipe',-19.5,-9.5}},{{'pump',-24.5,-14}},{{'pipe',-24.5,-15.5}},{{'pump',-7,-15.5}},{{'pipe',-20.5,-9.5}},{{'pump',-20.5,-17}},{{'pump',-16.5,-17}},{{'pump',-12.5,-17}},{{'pump',-8.5,-17}}}} do local e={V}.find_entity(p[1],{{p[2]+{SITE[0]},p[3]+{SITE[1]}}}) if e then e.clear_fluid_inside() end end")
 SIZE = {"storage-tank": (3, 3), "chemical-plant": (3, 3), "oil-refinery": (5, 5), "foundry": (5, 5), "lab": (3, 3), "roboport": (4, 4), "solar-panel": (3, 3), "assembling-machine-2": (3, 3), "steam-turbine": (5, 3)}
 def cells(e):
     x, y = e["position"]["x"], e["position"]["y"]; d = e.get("direction", 0)
@@ -101,4 +104,4 @@ if __name__ == "__main__":
     if "row0" in sys.argv: sys.argv.append("valves"); h = b.part(lambda x, y, n: x < -11.9 and -36.1 < y < -31.4 and "combinator" in n); print(len(h.ents)); old = {"steam": 30500, "water": 2500, "light-oil": 8000, "petroleum-gas": 8000, "plastic-bar": 300, "sulfur": 100}; paste_on(g, "vulcanus", h); vset(g, 0, **{k.replace("-", "_"): v for k, v in old.items()})
     if "valves" in sys.argv or "flush" in sys.argv:      # the valves' combinators anew, then the flush button on the plant's two doors and its bus
         h = b.part(lambda x, y, n: n == "decider-combinator" and x < -3 and -50 < y < -46); print(len(h.ents), paste_on(g, "vulcanus", h)) if "flush" not in sys.argv else 0; g.run(1)
-        g.lua(f"for _,p in pairs{{{{'pipe',-19.5,-9.5}},{{'pump',-24.5,-14}},{{'pipe',-24.5,-15.5}},{{'pump',-7,-15.5}},{{'pipe',-20.5,-9.5}},{{'pump',-20.5,-17}},{{'pump',-16.5,-17}},{{'pump',-12.5,-17}},{{'pump',-8.5,-17}}}} do local e={V}.find_entity(p[1],{{p[2]+{SITE[0]},p[3]+{SITE[1]}}}) if e then e.clear_fluid_inside() end end")
+        wash(g)

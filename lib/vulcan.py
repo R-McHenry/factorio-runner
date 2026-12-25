@@ -5,7 +5,7 @@ SITE = (2, -34)      # no cliff, no resource under any piece (searched on the be
 CHEM = [("acid-neutralisation", 1, 10), ("carbon", 1, 10)]
 AM2 = ["foundry", ("empty-lubricant-barrel", 1, 1), ("tungsten-carbide", 1, 10)]
 FOUNDRY = ["big-mining-drill", ("metallurgic-science-pack", 1, 4, [cond("molten-copper", ">=", 400, R)]), ("copper-ore-melting", 1, 1), ("iron-ore-melting", 1, 1), ("tungsten-plate", 1, 6, [cond("molten-iron", ">=", 100, R)])]
-def know(g): learn(g); RECIPES["empty-lubricant-barrel"]["out"] = "lubricant"      # the game counts the barrel as its product
+def know(g): learn(g); RECIPES["empty-lubricant-barrel"]["out"] = "lubricant"; [RECIPES[f"molten-{m}-from-lava"].update(out=f"molten-{m}") for m in ("iron", "copper")]      # lava's first product is stone: with that as its target no circuit ever chose it (till 259h). The game counts the barrel as its product
 def at(b, d=SITE):
     for e in b.ents: e["position"]["x"] += d[0]; e["position"]["y"] += d[1]
     return b
