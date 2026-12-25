@@ -193,3 +193,13 @@ def iron_queue():
     print(calls("West plates", [("Copper", {"copper-plate": 3000}, 60), ("West metals", "empty", 45)]))
     print(calls("Copper to blue", [("Copper", {"copper-plate": 1000}, 30), ("Blue works metals", "empty", 90)]))
     return calls("Coal 3", [("Coal mine", "full", 120), ("Oil works", "empty", 35), ("Fe smelter", "empty", 45)])
+def scavenge(at, spots, need, maxsec=60, r=.4):
+    """in a blackout home's robots are grounded: the spidertron's own robots take chests and pipes apart, and what was in them lands in its trunk"""
+    from spider import trunk
+    go(at); T = "{"+",".join(f"{{{x},{y}}}" for x, y in spots)+"}"
+    lua(f"for _,p in pairs({T}) do for _,e in pairs(S.find_entities_filtered{{position=p,radius={r},force=F}}) do if not e.type:find('robot') and not e.type:find('spider') then e.order_deconstruction(F) end end end P(1)")
+    for i in range(maxsec//4):
+        run(240); t = trunk()
+        if all(t.get(k, 0) >= n for k, n in need.items()): break
+    lua(f"for _,p in pairs({T}) do for _,e in pairs(S.find_entities_filtered{{position=p,radius={r},force=F}}) do if e.to_be_deconstructed() then e.cancel_deconstruction(F) end end end P(1)")
+    return trunk()

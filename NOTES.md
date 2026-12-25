@@ -143,3 +143,19 @@ Each script holds its functions; the calls were given one at a time from the she
 4. More circuits for blue science; the copper mine at (540,-150) is only half rebuilt.
 
 `cycle_run.py` is the script that was run again and again at the end: one round of repairs, guns, nests and research, then the state of the base.
+
+## Minutes 3240 to 3343 (played)
+
+- Until about minute 3324: 53.6 MW, circuits about 450/min, purple packs 10-29/min, science
+  11-29/min. Finished: laser damage 5, laser speed 5, steel plate productivity, quality and
+  efficiency modules 2, small techs. Laser damage 6 stood at about 80 %.
+- Iron queue at the smelter; brick pod at (150,35), after 17,900 bricks had been used up and a
+  first pod at (25,62) turned out to lie outside robot reach and was taken down.
+- The spidertron died twice walking through the nest at (28,195). Both times play went back to
+  an earlier save (minutes 3219 and 3221). `spider.go` now walks round nests.
+- **Minute about 3330: total blackout, 0 MW.** Raids hit the far plant and the home steam plant
+  within the same 15 minutes. Without power there are no lasers, no charging and no robots.
+  Lesson: the two plants needed gun turrets or a separate small grid, not only lasers.
+- Black start: `scavenge()` lets the spidertron's own robots take chests and spare parts apart,
+  since they run without the grid. With those parts the far plant is being mended.
+- Save "auto" is minute 3339, inside the blackout.
