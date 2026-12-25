@@ -5,6 +5,7 @@ on helm2 repeat 5m when time < 400h do game --file lua/helm.lua name=robin -2,-9
 on bow repeat 1m when time < 400h do game --file lua/bow.lua
 on way repeat 1m when time < 400h do game --file lua/where.lua
 on backr repeat 1m when time < 400h do game --file lua/away.lua name=robin from=gleba to=nauvis low=1000
+on hopr repeat 1m when time < 400h do game --file lua/hop.lua name=robin from=nauvis to=gleba iron-plate=100 firearm-magazine=1900 carbon=60 ice=60 open=1
 on walk repeat 1m when time < 400h do game --file lua/gwalk.lua x=112 y=2 yumako=600 jellynut=250 low=60 eggs=6 maker=107.5,3.5
 [
   paste out/g2b_pipe.fkp @0,0 ghosts force on gleba

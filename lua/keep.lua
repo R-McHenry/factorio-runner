@@ -1,0 +1,3 @@
+-- ship NAME's magazine press takes plates only while the hold has more than KEEP (keep=0: the old rule, rounds under 3200)
+local k=ARGS.kv for _,p in pairs(game.forces.player.platforms) do if p.name==k.name then local i=p.surface.find_entities_filtered{type='inserter',position={-3.5,-4.5},radius=.4}[1] local b=i.get_or_create_control_behavior() b.circuit_enable_disable=true
+ b.circuit_condition=tonumber(k.keep)>0 and {first_signal={type='item',name='iron-plate'},comparator='>',constant=tonumber(k.keep)} or {first_signal={type='item',name='firearm-magazine'},comparator='<',constant=3200} rcon.print(p.name..' press '..serpent.line(b.circuit_condition)) end end
