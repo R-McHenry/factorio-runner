@@ -823,3 +823,4 @@ bench("pipe2", {"N": ("pipe", 1500), "S": ("pipe", 1500), "E": ("iron-gear-wheel
 q = site.layer("oil4calc")      # the steam plant's chest stands four cells out of every port's reach: a chest inside it and a long hand
 q.add("requester-chest", 35, 116, **requests({"calcite": 100})); q.add("long-handed-inserter", 35, 118, "N"); q.add("steel-chest", 35, 120); q.add("inserter", 34, 120, "E"); q.pole(34, 118); q.write()
 q = site.layer("oil4heavy"); q.add("pipe", 32, 87); q.write()      # the line began beside a pipe's buried end: joined to the open pipe next to it
+q = site.layer("acid5"); q.add("pumpjack", 114, -45, "N"); q.pole(116, -45); q.write()      # one more fresh geyser, 351 percent
