@@ -32,7 +32,7 @@ The log above is the first game's. The second replays its steps with what they t
 - 51:00-52:30 stood still, no coal (the moved burner drill had no first fuel). 63:00-64:30 stood still, copper ore ended. 66:30 blackout: fifty spent cells filled the reactor (step 36 should run right after step 16).
 - 68:44 pipe fields as oil buffers; 80:00 basic oil; 81:44 the one pumpjack on a fresh well.
 - Still one of each: assemblers 1, 2, 3, stone, steel and electric furnace, plant, refinery, pumpjack, tank, lab, beacon, roboport, reactor, heat exchanger.
-- **Next:** rocket silo (study at 27 % at 82:33), platform, space packs, logistic-system, then planets. Science reached: red, green, blue, purple.
+- **Next:** rocket silo (study at 27 % at 82:33), platform, space packs, logistic-system, then planets. Science reached: red, green, blue, purple (at 82h; later space, military, metallurgic).
 
 - 90:02 silo study; 101:43 silo stands; 109:55 first platform ("Orbit"); 117:08 first space packs at the pad; about 120h lab busy all the time.
 - **Raised:** electric drills 10 -> 14, boilers and steam turbines 2 -> 6 at 84:01 (low power, the last cells burnt: a coal station, 7 MW, step 44). Drills 15 at 98h (iron at 0, three of four iron drills dry).
@@ -60,6 +60,11 @@ The log above is the first game's. The second replays its steps with what they t
 - 202h a cargo bay on the ship (step 71): twenty slots for 1,000 of each pack, so the ship need not come back. (A rocket lifts 50 piercing rounds: ammunition for a way home costs ten rockets.)
 - 203:53 blackout: the pack orders ate 25,000 coal in ten hours, three of four coal drills dry. The spidertron came down again from the ship; step 72 had power back in three minutes.
 - **Raised:** solar panels 2 -> 50 from 204h on (step 73), after that stall. 23,000 coal is the last within reach.
+- 213h the northern drill had eaten its 50,000; one step further at x 0.6 the spider woke a nest again (set back 2 hours, s73); a last 9,000 taken from x -2 (step 74). 380,000 stay out of reach of a spidertron west of x 0. 2,400 solid fuel filled the chest at the belt's end: it has a filter now.
+- 224:14 the spidertron on board again (step 75), 500 red, green, blue and 1,000 space packs in the hub, 480 rounds. 226:02 Vulcanus, unhurt; 226:09 the base stands; **226:40 metallurgic packs unlocked** (steps 58, 59; same steps as the first time).
+- 226:50 packs down to the lab there (step 76). 422 metallurgic packs out of rocks by 232h (step 70), then no copper ore within reach; 232:47-233:30 a lava line (step 77): 91 pipes and the pump cast and made there. Stone filled all chests and stopped the foundry for five hours.
+- **239:16 asteroid reprocessing studied: 500 red, green, blue, space and metallurgic packs.** The last science reached.
+- About 230h the ship, parked over Vulcanus with 288 rounds, was destroyed. The spidertron now stays on Vulcanus till a silo stands there, and home (0 copper ore, no spidertron) can make nothing that needs copper.
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
@@ -78,7 +83,7 @@ The spidertron stays one: the base's own flies to Vulcanus.
 
 ## Rebuild
 `fk sim start --kickoff --folder .game/main`, then `python challenge/NN_*.py main` in this order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 11 ...
-(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 68 58 59 70. To step 9 it takes about fifteen minutes.
+(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77. To step 9 it takes about fifteen minutes.
 
 ## Learned
 - **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.
@@ -111,3 +116,6 @@ The spidertron stays one: the base's own flies to Vulcanus.
 - A hand that feeds a gun, with no filter, empties the whole hub overboard once the gun is gone.
 - `spider deploy` lands with "trash unrequested" on: all it carries that is not asked for goes to its trash slots at once. Ask first, `trash=no`.
 - A furnace that runs out of fuel with a half-fed load, its hand holding plates, is locked: a coal request straight into its fuel slot frees it.
+- **Ore fields before science.** 1,000 packs of each colour burn 25,000 coal and 17,000 copper ore. Count what lies under the drills before an order of that size.
+- A chest full of a by-product stops a machine for good: lava gives 15 stone a run, rocks as much stone as ore. Plan the sink (or enough chests) before the flow.
+- A ship that waits in orbit goes on shooting: over Vulcanus 288 rounds lasted four hours. Send it away or feed it.
