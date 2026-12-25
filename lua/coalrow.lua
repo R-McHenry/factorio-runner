@@ -1,0 +1,4 @@
+-- coalrow.lua Y...: one more row of the north-eastern coal field each: eight pairs of drills into chests, poles between
+local s=game.surfaces.nauvis local f=game.forces.player local mg=defines.build_check_type.manual_ghost local n=0
+local function ghost(name,x,y,d) if s.can_place_entity{name=name,position={x,y},direction=d,force=f,build_check_type=mg} then s.create_entity{name="entity-ghost",inner_name=name,position={x,y},direction=d,force=f,expires=false} n=n+1 return true end end
+for _,w in ipairs(ARGS.words) do local Y=tonumber(w) for i=0,8 do local x=377+3*i if s.count_entities_filtered{name="coal",area={{x-1,Y-3},{x+2,Y+4}}}>8 and ghost("passive-provider-chest",x+.5,Y+.5) then ghost("electric-mining-drill",x+.5,Y-1.5,defines.direction.south) ghost("electric-mining-drill",x+.5,Y+2.5,defines.direction.north) end if i%2==0 then ghost("medium-electric-pole",x+1.5,Y+.5) end end end rcon.print("ghosts "..n)

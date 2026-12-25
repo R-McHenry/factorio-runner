@@ -106,3 +106,12 @@ western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home a
 - A paste with a pole or substation in it cuts wires that stand: `sunall` once put the whole grid out. Region layers leave them out; `lua/rewire.lua` repairs.
 - `lua/safe.lua` holds ghosts near enemies on the neutral force until calm, so robots do not fly into a raid. With it robots went from 14 to over 300.
 - Laser creep works against nests with few worms; medium and big worms kill the robots that bring the lasers.
+
+## `end` and `end2` (01:20 UTC is about the last minute of this job), real game
+
+- `last` lost the 44 steel furnaces of the home copper to a north-western raid at 20h18. `end` went back to its 20h00 save, thickened the north-west (`lua/thicken.lua X,Y R N`) and passed that hour whole.
+- **Third rocket 23h36 (01:00 UTC). Fourth rocket made at ~24h55 (01:06 UTC) on `end2`.**
+- Each rocket showed another brake. In order: rocket fuel (four makers give 8 a minute; `fuel2` adds six by robot), steel for structures (`ldssteel`), copper for the eastern cables (`copperfly`), coal for plastic.
+- **Home coal is finished** (7000 left at 24h50 under two drills). Its southern row ran dry at 21h40, and the whole east stood without fuel before I saw why. The north-eastern field (375..408,-165..-130, 4.4 million) is open: `lua/necoal.lua`, `lua/coalrow.lua -147 -156`, drills into chests, robots carry. A belt from there to the eastern trunk (240,-43) and to the steam plant is the next thing to build.
+- `end` went dark in the night of 24h45: boilers without fuel, lasers 24 MW, robots 20 MW. `end2` starts at 24h30 with most makers paused by hand (see `sets.sh` for the normal state) and coal flown to the boilers.
+- A requester chest or a logistic condition outside robot cover does nothing and says nothing: `lua/port.lua X,Y BOX` finds a place for a roboport.

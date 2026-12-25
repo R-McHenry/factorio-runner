@@ -1,0 +1,2 @@
+-- first.lua TECH...: these technologies go to the head of the research queue
+local f=game.forces.player local q={} local seen={} for _,w in ipairs(ARGS.words) do if not f.technologies[w].researched then q[#q+1]=w seen[w]=true end end for _,t in pairs(f.research_queue) do if not seen[t.name] and #q<7 then q[#q+1]=t.name end end f.research_queue=q local o={} for _,t in pairs(f.research_queue) do o[#o+1]=t.name end rcon.print(table.concat(o," "))
