@@ -12,3 +12,4 @@ print('# --- day 18: the near ore is gone; plates of the far east\'s rows go int
 print('import Chest from "machines.fk"')
 x, y = S.fit((0, 0, 0, 0), (86, 30), 1, net=True); print(f"tie1 = Chest<entity=steel-chest> @({x}, {y})\nmore feplate13: -> tie1.fill rate=2.4/s\nmore feplate4: tie1.take rate=2.4/s ->")
 x, y = S.fit((0, 0, 0, 0), (70, -30), 1, net=True); print(f"tie2 = Chest<entity=steel-chest> @({x}, {y})\nmore feplate11: -> tie2.fill rate=2.4/s\nmore feplate7: tie2.take rate=2.4/s ->")
+print("less feplate4: ironbox.fill\ngone ironbox")

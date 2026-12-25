@@ -391,7 +391,6 @@ rfu6 = FluidMaker<recipe=rocket-fuel, entity=assembling-machine-2> @(22, -93)
 
 # --- day 15: the sixth iron row and the second steel row are dead, their coal goes east; robots bring the west's plates to the opening's strand
 coalway = Coalway @(0, 0)
-ironbox = Provider @(-78, 85)
 # --- day 16: more steel, without coal: ten electric furnaces on the plates the ninth iron row cannot sell
 steel4 = Stack<cell=ESteel, n=10> @(107, -48, rot 2)
 # the north furnaces were raided at 12h50: nineteen guns, loaded by robots
@@ -453,7 +452,7 @@ net coal4: co_g0.out, co_g1.out -> fs4[0].fuel_in
 net coal5: co_h0.out, co_h1.out -> brick[0].fuel_in, cs5[0].fuel_in, cs6[0].fuel_in
 net stone5: stone_g0.out, stone_g1.out, stone_g2.out, stone_g3.out -> brick[0].ore_in
 net brick: brick[-1].p_out -> brick0.fill, ke_n.feed rate=0.1/s, ke_w.feed rate=0.2/s
-net feplate4: fs4[-1].p_out, fs7[-1].p_out, tie1.take rate=2.4/s -> gear3.feed, stick.feed rate=0.2/s, kc_n.feed rate=0.5/s, kc_e.feed rate=0.1/s, kc_w.feed rate=0.1/s, kd_n.feed rate=0.2/s, kd_e.feed rate=0.4/s, ke_s.feed rate=0.1/s, gear4.feed rate=0.4/s, geng1.feed, peng1.feed, ec2_1.feed, ironbox.fill rate=1.5/s
+net feplate4: fs4[-1].p_out, fs7[-1].p_out, tie1.take rate=2.4/s -> gear3.feed, stick.feed rate=0.2/s, kc_n.feed rate=0.5/s, kc_e.feed rate=0.1/s, kc_w.feed rate=0.1/s, kd_n.feed rate=0.2/s, kd_e.feed rate=0.4/s, ke_s.feed rate=0.1/s, gear4.feed rate=0.4/s, geng1.feed, peng1.feed, ec2_1.feed
 net sticks: stick.take -> kc_s.feed rate=0.3/s
 net gear3: gear3.take -> kc_w.feed rate=0.1/s, kd_n.feed rate=0.1/s, kd_s.feed rate=0.1/s, kd_w.feed rate=0.1/s
 net gear4: gear4.take -> ke_n.feed rate=0.1/s, ke_e.feed rate=0.1/s

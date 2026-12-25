@@ -6,3 +6,5 @@ more feplate4: tie1.take rate=2.4/s ->
 tie2 = Chest<entity=steel-chest> @(69, -30)
 more feplate11: -> tie2.fill rate=2.4/s
 more feplate7: tie2.take rate=2.4/s ->
+less feplate4: ironbox.fill
+gone ironbox
