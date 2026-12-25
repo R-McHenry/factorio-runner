@@ -99,3 +99,7 @@ region("oilfield", 110, 145, 220, 256); region("neast", 172, -90, 330, -10); reg
 es = W.layer("steelshelf")              # the eastern steel lay on its belt while the laser makers' robots found none in the west
 for y in (-2, 0, 2): es.put("fast-inserter", 165, y, "E", **below("steel-plate", 1500)); es.put("passive-provider-chest", 164, y)
 es.cover(MP); es.write()
+sa = Layer(W, "satask")                 # the satellite bench's asking chest: laid when a satellite is wanted, ordered out when it is made
+for k, (n, x, y, d, a) in W.layers["silobench"].e.items():
+    if n == "requester-chest" and (x, y) == (287, 41): sa.put(n, x, y, d, force=True, **a)
+sa.write()
