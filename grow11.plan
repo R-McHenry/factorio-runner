@@ -496,5 +496,5 @@ on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -
 ]
 on board2 repeat 2m when done ready and stands spidertron >= 1 do game --file lua/spider.lua board x=6 y=34 ship=swallow aboard=cargo-landing-pad:1,roboport:3,lightning-rod:14,accumulator:48,storage-chest:40,medium-electric-pole:58,construction-robot:50,logistic-robot:40
 on up2 repeat 3m when done ready and stands burner-mining-drill < 1 do game --file lua/spider.lua launch x=6 y=34 platform=swallow with=spidertron
-on walk repeat 10s when time >= 1212m do game --file lua/walk.lua
+on walk repeat 30s when time >= 1212m do game --file lua/walk.lua
 end +900m
