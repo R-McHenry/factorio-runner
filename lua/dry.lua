@@ -1,0 +1,2 @@
+-- Drills that stand on empty ground are ordered down, as a player's decon would: robots bring them to store. 
+local n=0 for _,d in pairs(game.surfaces.nauvis.find_entities_filtered{name="electric-mining-drill",force="player"}) do if d.status==defines.entity_status.no_minable_resources and not d.to_be_deconstructed() and math.abs(d.position.x)<200 then d.order_deconstruction("player") n=n+1 end end rcon.print(n.." dry drills ordered down")

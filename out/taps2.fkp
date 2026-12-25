@@ -1,7 +1,7 @@
 fkp 3 taps2
-e taps2/1 fast-inserter -12,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"iron-plate","type":"item"}}'
-e taps2/2 fast-inserter -11,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"iron-plate","type":"item"}}'
-e taps2/3 fast-inserter -10,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"iron-plate","type":"item"}}'
-e taps2/4 fast-inserter -8,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"iron-plate","type":"item"}}'
-e taps2/5 fast-inserter -7,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"iron-plate","type":"item"}}'
-e taps2/6 fast-inserter -6,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e taps2/1 fast-inserter -12,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e taps2/2 fast-inserter -11,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e taps2/3 fast-inserter -10,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e taps2/4 fast-inserter -8,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e taps2/5 fast-inserter -7,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e taps2/6 fast-inserter -6,41 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"iron-plate","type":"item"}}'

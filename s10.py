@@ -12,7 +12,7 @@ if __name__=="__main__":
         for w in (a+" "+b).split(): k,v=w.split("="); d[k]=d.get(k,0)+int(v)
         return " ".join(f"{k}={v}" for k,v in d.items())
     l=L("taps2")      # the iron taps leave the belt to the circuits behind them once 4,000 plates lie in store
-    for x in (-12,-11,-10,-8,-7,-6): l.hand(x,41,"N",kind="fast-inserter",limit=("iron-plate",4000))
+    for x in (-12,-11,-10,-8,-7,-6): l.hand(x,41,"N",kind="fast-inserter",limit=("iron-plate",2500))
     l.raw()
     # the reactor had stood still since about 17 h: fifty spent cells filled its slot for them
     l=L("spent"); l.hand(-15,-12,"E",only=["depleted-uranium-fuel-cell"]); l.add("steel-chest",-16,-12); l.raw()

@@ -17,9 +17,9 @@ W={
     give=["NE","NW"],out={"Ea":("advanced-circuit",600),"Sa":("advanced-circuit",600),"Wb":("advanced-circuit",600)}),
  "lds2":dict(req={"copper-plate":160,"steel-plate":20,"plastic-bar":40},arms={a:(A2,"low-density-structure") for a in "NESW"},
     out={k:("low-density-structure",400) for k in ("Ea","Sa","Wb","Nb")}),
- "parts":dict(req={"iron-plate":60,"copper-plate":40,"iron-gear-wheel":40,"electronic-circuit":40,"steel-plate":40,"copper-cable":40,"inserter":10},
-    arms={"N":(A2,"iron-gear-wheel"),"E":(A2,"gun-turret"),"S":(A2,"space-platform-foundation"),"W":(A2,"fast-inserter")},give=["NE"],
-    out={"Ea":("gun-turret",40),"Sa":("space-platform-foundation",300),"Wb":("fast-inserter",60)}),
+ "parts":dict(req={"iron-plate":60,"copper-plate":40,"iron-gear-wheel":40,"electronic-circuit":40,"steel-plate":40,"copper-cable":40,"flying-robot-frame":4},
+    arms={"N":(A2,"iron-gear-wheel"),"E":(A2,"gun-turret"),"S":(A2,"space-platform-foundation"),"W":(A2,"construction-robot")},give=["NE"],
+    out={"Ea":("gun-turret",40),"Sa":("space-platform-foundation",300),"Wb":("construction-robot",12)}),
 }
 W["b2"]=dict(req={"engine-unit":16,"advanced-circuit":24,"sulfur":8},arms={k:(A2,"chemical-science-pack") for k in "NESW"},out={k:("chemical-science-pack",200) for k in ("Ea","Sa","Wb","Nb")})
 W["b3"]=dict(req={"iron-plate":20,"steel-plate":20,"iron-gear-wheel":20},arms={"N":(A2,"pipe"),"E":(A2,"engine-unit"),"W":(A2,"engine-unit"),"S":(A2,"engine-unit")},give=["NE","NW","ES"],out={k:("engine-unit",100) for k in ("Ea","Sa","Wb")})

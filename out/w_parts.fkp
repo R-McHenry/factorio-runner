@@ -1,18 +1,18 @@
 fkp 3 w_parts
-e w_parts/1 requester-chest 88,26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":40,"index":4,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":6,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":10,"index":7,"name":"inserter","quality":"normal"}],"index":1}]}'
+e w_parts/1 requester-chest 88,26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":40,"index":4,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":6,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":4,"index":7,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
 e w_parts/2 assembling-machine-2 87,23 recipe=iron-gear-wheel
 e w_parts/3 fast-inserter 88,25 S
 e w_parts/4 assembling-machine-2 91,25 recipe=gun-turret
 e w_parts/5 fast-inserter 89,26 W
 e w_parts/6 assembling-machine-2 89,29 recipe=space-platform-foundation
 e w_parts/7 fast-inserter 88,27 N
-e w_parts/8 assembling-machine-2 85,27 recipe=fast-inserter
+e w_parts/8 assembling-machine-2 85,27 recipe=construction-robot
 e w_parts/9 fast-inserter 87,26 E
 e w_parts/10 inserter 89,24 W
 e w_parts/11 inserter 92,27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"gun-turret","type":"item"}}'
 e w_parts/12 passive-provider-chest 92,28
 e w_parts/13 inserter 91,28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
-e w_parts/14 inserter 84,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e w_parts/14 inserter 84,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"construction-robot","type":"item"}}'
 e w_parts/15 passive-provider-chest 84,24
 e w_parts/16 medium-electric-pole 89,27
 e w_parts/17 medium-electric-pole 87,25
