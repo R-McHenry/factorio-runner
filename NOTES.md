@@ -18,6 +18,21 @@ Added at one each: assembler 2, steel furnace (9h), pumpjack, refinery, chemical
 **Raised:** pumps to 11 between 27h and 29h12. The stall was seen on the bench first, not waited for in the real run: with one plant and one assembler 2, the refinery jams on whichever oil is not used, and a second fluid cannot reach a port that holds the first. Three valves and a one-way door at the plant, four and a door at assembler 2, two at the plant's outlets.
 From the kit, standing at the start: six solar panels, two accumulators (to come down to one each).
 
+### Standing at 314h, per surface
+| Surface | One each of | More than one (raised after a stall, dates in the log) |
+|---|---|---|
+| Vulcanus (alive) | foundry, assemblers 1, 2, 3, chemical plant, refinery, stone furnace, lab, roboport, rocket silo, steam turbine, offshore pump, pumpjack, big mining drill, spidertron (the only one of the run) | 2 electric drills (calcite), 13 solar panels at the base and 6 at the mines |
+| Nauvis (stands still since about 230h: no copper ore, no spidertron) | assemblers 1, 2, 3, stone, steel and electric furnace, plant, refinery, lab, roboport, silo | 15 to 17 electric drills, 2 pumpjacks, 50 solar panels, 6 boilers and steam turbines |
+| Orbit over Nauvis | assembler 1, crusher, collector | 4 solar panels |
+
+Science made in the real game: red, green, blue, purple, military, space, metallurgic, yellow. On Vulcanus alone, out of lava, coal, calcite and acid: red, green, blue, purple, yellow (299h on, one list, no swapping).
+
+### What comes next
+1. Let step 81 run: research-speed-5 (500 purple), then mining-productivity-3 or steel-plate-productivity.
+2. A second rocket (50 of 50 parts) stands ready. A platform over Vulcanus must have a gun and rounds in its first load; the science station (about 750 kg) might fit one mixed load, which the game's own requests do not make: not tried.
+3. 1,100 space packs lie at Nauvis' pad and 2,800 in Orbit's hub. A ship back to Nauvis would open every study that needs space science, and bring copper home.
+4. Watch the calcite (29,000 under each drill) and the coal (131,000 in reach): nothing reports a dry drill.
+
 ## Log (game time)
 - 14:00 oil works; 17:56 first blue packs; 24:40 iron drill moved, a second one; 29:12 advanced oil with fluid switching.
 - 0:12 plant built; 0:47 red science; 2:28 iron line; 3:02 circuit network; 3:06 copper line; 5:07 control block runs assembler and furnace.
@@ -92,6 +107,9 @@ The log above is the first game's. The second replays its steps with what they t
 - **307h10 (step 91) the plant's turns were three quarters empty.** The acid valve stood open for 28 ticks of a turn of 1,800 (I had taken the clock for coarser), so a steam turn made two runs of 1,000 and idled; gas and light oil came as a trickle out of nearly empty tanks. Valve open for 900 ticks, plastic and cracking only from 1,500 in the tank: plastic 0 -> 524 in an hour, with production science drawing on it. This had braked everything since 249h.
 - 309h11 (step 92) Vulcanus' assembler 3 (first of its tier there, its four speed modules made there) makes only red circuits.
 - 309h14-310h50 the calcite at the two small drills was mined out and nobody looked: no steam, no iron, blackout at night. Step 93 moved the site 13 tiles south to the field's middle (29,000 under each drill); no drill added. Step 81 fetches from 500 down now.
+- 312h08-313h20 no coal: I stopped the loop (step 81) in the middle of a trip and the spidertron stood at the coal with 2,400 aboard. Look where it stands before the loop is started again.
+- About 312h30 worker-robots-storage-2 studied (300 purple packs, all made on Vulcanus). Then logistics-3 (31 % at 314h24), research-speed-5 waits behind it.
+- 313h30 red circuits 2 -> 218 in an hour with assembler 3: green, red, plastic and packs all flow at once for the first time.
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
