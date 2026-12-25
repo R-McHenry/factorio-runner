@@ -62,6 +62,8 @@ def crumbs():
     for x in (11, 10): L.put("transport-belt", x, 100, "W", tag="far.crumb")
     L.put("transport-belt", 9, 100, "N", tag="far.crumb"); L.put("fast-inserter", 9, 99, "S", tag="far.crumb"); L.pole(13, 100, tag="far.line")
 crumbs()
+L.put("assembling-machine-2", -2, 85, tag="fuel2", recipe="rocket-fuel"); G.hand(-2, YT - 1, "S", "fast-inserter", items=["solid-fuel"], tag="fuel2"); G.hand(-1, YT - 1, "N", limit=("rocket-fuel", 50), tag="fuel2")
+L.put("chemical-plant", 3, 85, tag="solid", recipe="solid-fuel-from-light-oil"); G.hand(3, YT - 1, "N", "fast-inserter", limit=("solid-fuel", 34), tag="solid"); G.pole(5, YT - 1)
 def more():
     """Hour 64: the next four: three to the scrap belt, two inside the ring where the silo's maker stood."""
     for x, y, d in ((12, 48, "S"), (9, 42, "S"), (-1, 46, "E")): L.put("electric-mining-drill", x, y, d, tag="far.more")
@@ -197,6 +199,9 @@ if __name__ == "__main__":
     L.put("offshore-pump", -7, 112, pump["d"], tag="gfluid")
     for c in ((-7, 111), (-6, 111), (-5, 111), (-5, 101), (-6, 101), (-7, 101), (-8, 101)): L.put("pipe", *c, tag="gfluid")
     L.put("pipe-to-ground", -5, 110, "S", tag="gfluid"); L.put("pipe-to-ground", -5, 102, "N", tag="gfluid")
+    # hour 66: the rockets waited for fuel (one maker, 1.5 a minute, and scrap gives solid fuel for two): a second maker, and a plant that makes solid fuel of light oil
+    for c in ((-5, 82), (-4, 82), (-3, 82), (-2, 82), (-2, 83), (2, 82), (2, 83)): L.put("pipe", *c, tag="gfluid")
+    L.put("pipe-to-ground", -1, 82, "W", tag="gfluid"); L.put("pipe-to-ground", 1, 82, "E", tag="gfluid")
     print(rods(), "rods"); L.wire_up(); L.even(G); L.even(Z); L.powered()
     rd = next(L.at[c] for c, _ in G.path if L.e[L.at[c]]["wired"])
     # two thresholds: a maker stops at the limit, a voider takes only what lies five above it. With one for both, each maker kept laying one more and the
