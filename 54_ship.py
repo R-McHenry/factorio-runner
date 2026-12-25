@@ -17,4 +17,4 @@ if __name__ == "__main__":
     for k in range(40):
         if noghosts(g, sf, 600): break
         print(g.clock(), hub(g), flush=True)
-    g.run(30); flush(g, sf); tap(g, sf, b, {"piercing-rounds-magazine": (250, 50), **SPARE}); print("built", g.clock(), hub(g), flush=True); g.save("s54")
+    g.run(30); flush(g, sf); tap(g, sf, b, {"piercing-rounds-magazine": (300, 50), **SPARE}); print("built", g.clock(), hub(g), flush=True); g.save("s54")

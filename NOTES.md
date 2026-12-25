@@ -41,6 +41,11 @@ The log above is the first game's. The second replays its steps with what they t
 - 129h bullet damage 3; 132h shooting speed 3.
 - **Raised:** pumpjacks 1 -> 3 at 147:00 (step 56). A real stall: from 142h on no rocket fuel at all, the well was down to 2 crude a second and six rockets waited.
 - 141:22 second platform ("Ship") up, its floor on the way (step 54).
+- 150:50 blackout again: four of five coal drills dry at once. Step 50 (now it takes the coal out of a storage chest first) had power back in five minutes; the drills stand in the rich middle now.
+- **One replayed hour.** 151h-152h40: a belt to the northern copper (431,000) was built (failed_north.py). The walk made the game generate ground with six nests, and half an hour later big biters (evolution 0.73)
+  had killed the power station, the roboport and the spidertron. The run was set back to its own save of 150:58 and goes on without the north. Everything after that time belongs to the replay.
+- **Raised:** electric drills 15 -> 17 at 151:10 (copper: three of four dry; coal: four of five dry).
+- 151h: copper is the end of the home ground, 29,000 ore: productivity modules in assemblers 2 and 3, science held back (step 57).
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
 ### Only drawn or run on a bench so far (free items)
@@ -80,6 +85,8 @@ The spidertron stays one: the base's own flies to Vulcanus.
 - A plant with one oil port loses the turn after a burn-off turn: the rest in the pipe bars the gas. No by-products, no such turns: basic oil whenever solid fuel is plenty.
 - Pipes are a free tank: a field of fifty on the gas line.
 - **A hub that is full is locked for good**: chunks take a slot each and nothing the machines make can come in. Keep chunk limits low.
+- **Nests lie just outside the ground the game has generated** (nearest 87,-300; 83,-253; -239,-154). Nobody attacks while that ground does not exist; a walk or a radar calls it into being. Survey on a bench copy with the same seed instead.
+- Look at how much ore is left under the drills, not only at whether they run: drills set the same day on like ground run dry in the same hour.
 - A pump with nothing but "off" still holds up to 400 units and lets them go; at a door shared by two fluids flush the pump too.
 - A valve's `below` counts one run plus what the box holds: a run of 50 with `below` 30 never opens it (lubricant barrels held assembler 2 for five hours).
 - `pipes(b, [(x, y)])` with one point draws nothing; write the point twice.
