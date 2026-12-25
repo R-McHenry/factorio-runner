@@ -1,0 +1,31 @@
+fkp 3 cab3
+w 0 copper adv3/7576 cab3/7638
+w 0 copper adv3/7578 cab3/7640
+w 0 copper adv3/7580 cab3/7638
+w 0 copper adv3/7580 cab3/7641
+w 0 copper adv3/7584 cab3/7639
+w 0 copper cab3/7638 cab3/7640
+w 0 copper cab3/7638 cab3/7641
+e adv3/7576 medium-electric-pole 91,21
+e adv3/7578 medium-electric-pole 95,22
+e adv3/7580 medium-electric-pole 88,22
+e adv3/7584 medium-electric-pole 112,22
+e cab3/7623 requester-chest 84,28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e cab3/7624 fast-inserter 85,28 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
+e cab3/7625 assembling-machine-2 87,28 recipe=copper-cable
+e cab3/7626 fast-inserter 89,28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cab3/7627 passive-provider-chest 90,28
+e cab3/7628 requester-chest 93,28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e cab3/7629 fast-inserter 94,28 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
+e cab3/7630 assembling-machine-2 96,28 recipe=copper-cable
+e cab3/7631 fast-inserter 98,28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cab3/7632 passive-provider-chest 99,28
+e cab3/7633 requester-chest 110,28 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e cab3/7634 fast-inserter 111,28 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
+e cab3/7635 assembling-machine-2 113,28 recipe=copper-cable
+e cab3/7636 fast-inserter 115,28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cab3/7637 passive-provider-chest 116,28
+e cab3/7638 medium-electric-pole 91,25
+e cab3/7639 medium-electric-pole 112,26
+e cab3/7640 medium-electric-pole 95,26
+e cab3/7641 medium-electric-pole 88,26

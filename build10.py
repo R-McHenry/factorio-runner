@@ -375,3 +375,33 @@ for k in range(10):
     except Clash as e_: print(e_)
 W.belt(g, [(407, -146), (404, -146)]) if all((x, -146) not in W.occ for x in range(404, 408)) else None
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('steame2', _n, W.unpowered(g))
+g = 'cab3'      # copper cable for the new circuit makers
+for x in (84, 93, 110): cell(g, x, 28, 'copper-cable', 'copper-cable', 4000, copper_plate=200)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('cab3', W.unpowered(g))
+# ==== the great western stone (1.3M at -255..-222,-238..-205): four ports on from the first western ones (which also bring in three chests that stood out of reach)
+_g7 = __import__('fk.terrain', fromlist=['load']).load(os.path.join(HERE, 'ground7.txt')); W.block |= {tuple(c) for c in _g7.blocking()} | {tuple(c) for c in _g7.cliffs}
+g = 'stwp'
+for x, y in ((-124, -196), (-170, -204), (-214, -212), (-250, -214)): near(g, 'roboport', x, y, 4)
+for x, y in ((-112, -194), (-140, -190), (-168, -195), (-196, -200), (-223, -206), (-242, -204)): near(g, 'big-electric-pole', x, y, 1)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('stwp', [(W.ents[k]['name'][:4], W.ents[k]['x'], W.ents[k]['y']) for k in W.groups[g]], W.unpowered(g))
+g = 'stw3'; _left = {tuple(c): 3000 for c in _g7.resources['stone'] if c[0] < -200}; _k = 0; _lay = []
+while _k < 14:
+    best = None
+    for x in range(-262, -218):
+        for y in range(-234, -200):
+            if (x, y) not in _left or any((x + i, y + j) in W.occ or (x + i, y + j) in W.block for i in (-1, 0, 1) for j in (-1, 0, 1)): continue
+            a = sum(_left.get((x + i, y + j), 0) for i in range(-2, 3) for j in range(-2, 3))
+            if best and a <= best[0]: continue
+            for d, (dx, dy) in D.items():
+                fc = (x + 3 * dx, y + 3 * dy)
+                more = [(fc[0] + i, fc[1] + j) for i in (-1, 0, 1) for j in (-1, 0, 1)] + [(x + 5 * dx, y + 5 * dy), (x + 6 * dx, y + 6 * dy)] if _k % 2 else [(x + 2 * dx, y + 2 * dy)]
+                if any(c in W.occ or c in W.block for c in more) or not all(-268 < c[0] < -190 and -236 < c[1] < -188 for c in more): continue
+                best = (a, x, y, d); break
+    if not best or best[0] < 20000: break
+    a, x, y, d = best; dx, dy = D[d]; W.add(g, 'electric-mining-drill', x, y, d); _k += 1
+    if (_k - 1) % 2: W.add(g, 'electric-furnace', x + 3 * dx, y + 3 * dy); hand(g, x + 5 * dx, y + 5 * dy, OPP[d]); W.add(g, 'passive-provider-chest', x + 6 * dx, y + 6 * dy)
+    else: W.add(g, 'passive-provider-chest', x + 2 * dx, y + 2 * dy)
+    for i in range(-2, 3):
+        for j in range(-2, 3):
+            if (x + i, y + j) in _left: _left[x + i, y + j] *= .3
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('stw3', _k, dict(__import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g])), W.unpowered(g))

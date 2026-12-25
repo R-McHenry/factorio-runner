@@ -138,7 +138,14 @@ for y in range(-128, -76):      # three more recyclers of scrap, where one with 
         cs |= {(x - 2, y + 3), (x - 2, y - 3)}
         if any(c in F.occ or c in F.block for c in cs) or not any(abs(x - a) < 23 and abs(y - b) < 23 for a, b in ((-53, -109), (-44, -110), (-44, -86))): continue
         _k += 1; RECS.append(rec(_k, x, y)); print('recycler', x, y)
-GR = ['f_mall', 'f_boot', 'f_base', 'f_pad', 'f_polemaker', 'f_empmaker'] + RECS + ['f_rplas', 'f_rgear'] + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_mall2', 'f_steam', 'f_rf', 'f_port3'] + VOIDS + ['f_silo', 'f_acc', 'f_acc2', 'f_rods', 'f_acm'] + [f'f_drill{i + 1}' for i in range(k)]
+g = 'f_lds'; _k = 0      # light frames out of what the voids would eat: copper, steel, plastic
+for y in range(-128, -74):
+    for x in range(-68, -26):
+        if _k >= 2: break
+        cs = [(x + i, y) for i in range(7)] + [(x + i, y + j) for i in (2, 3, 4) for j in (-1, 1)] + [(x, y + 1)]
+        if any(c in F.occ or c in F.block for c in cs) or not any(abs(x + 3 - a) < 21 and abs(y - b) < 23 for a, b in ((-53, -109), (-44, -110), (-44, -86))): continue
+        ask(g, x, y, copper_plate=100, steel_plate=20, plastic_bar=30); hand(g, x + 1, y, 'W', 'fast-inserter'); F.add(g, A2, x + 3, y, recipe='low-density-structure'); hand(g, x + 5, y, 'W', 'fast-inserter', **limit('low-density-structure', 4000)); give(g, x + 6, y); _k += 1; print('frame maker', x, y)
+GR = ['f_mall', 'f_boot', 'f_base', 'f_pad', 'f_polemaker', 'f_empmaker'] + RECS + ['f_rplas', 'f_rgear'] + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_mall2', 'f_steam', 'f_rf', 'f_port3'] + VOIDS + ['f_silo', 'f_acc', 'f_acc2', 'f_rods', 'f_acm', 'f_lds'] + [f'f_drill{i + 1}' for i in range(k)]
 for g in GR: F.autopole(g); 
 for g in GR: F.connect(g)
 for g in GR: F.write(g); u = F.unpowered(g); print(g, dict(Counter(F.ents[e]['name'] for e in F.groups[g])), 'UNPOWERED ' + str(u) if u else '')

@@ -1,169 +1,172 @@
 fkp 3 f_drill16
-w 0 copper f_mall/1 f_mall/466
-w 0 copper f_mall/466 f_polemaker/477
-w 0 copper f_mall/466 f_rec5/479
-w 0 copper f_boot/467 f_mall/1
-w 0 copper f_boot/467 f_rec5/479
-w 0 copper f_boot/467 f_mall/466
-w 0 copper f_boot/467 f_rods/516
-w 0 copper f_boot/467 f_boot/468
-w 0 copper f_boot/468 f_boot/471
-w 0 copper f_boot/468 f_boot/469
-w 0 copper f_boot/468 f_rec4/478
-w 0 copper f_boot/468 f_rods/520
-w 0 copper f_boot/469 f_boot/471
-w 0 copper f_boot/469 f_boot/470
-w 0 copper f_boot/469 f_boot/472
-w 0 copper f_boot/471 f_boot/472
-w 0 copper f_boot/471 f_rods/520
-w 0 copper f_base/473 f_boot/471
-w 0 copper f_base/473 f_base/474
-w 0 copper f_base/473 f_sol/483
-w 0 copper f_base/473 f_rec4/478
-w 0 copper f_base/473 f_sol/482
-w 0 copper f_base/474 f_base/475
-w 0 copper f_base/475 f_rec7/480
-w 0 copper f_base/475 f_base/476
-w 0 copper f_base/476 f_rec7/480
-w 0 copper f_base/476 f_rec8/481
-w 0 copper f_rec4/478 f_sol/482
-w 0 copper f_rec5/479 f_rods/516
-w 0 copper f_rec8/481 f_void3/496
-w 0 copper f_sol/482 f_sol/483
-w 0 copper f_oil/484 f_void4/497
-w 0 copper f_oil/484 f_rec7/480
-w 0 copper f_oil/484 f_sp/487
-w 0 copper f_oil/484 f_oil/485
-w 0 copper f_oil/484 f_rods/513
-w 0 copper f_oil/485 f_void4/497
-w 0 copper f_oil/485 f_rods/515
-w 0 copper f_oil/485 f_sp/487
-w 0 copper f_oil/485 f_silo/498
-w 0 copper f_el/486 f_void1/495
-w 0 copper f_el/486 f_sol/482
-w 0 copper f_el/486 f_rods/514
-w 0 copper f_el/486 f_sol/483
-w 0 copper f_sc/488 f_steam/491
-w 0 copper f_sc/488 f_steam/492
-w 0 copper f_sc/488 f_sp/487
-w 0 copper f_mall2/489 f_rec4/478
-w 0 copper f_mall2/489 f_rec5/479
-w 0 copper f_mall2/490 f_polemaker/477
-w 0 copper f_steam/491 f_steam/493
-w 0 copper f_steam/491 f_steam/492
-w 0 copper f_steam/492 f_steam/493
-w 0 copper f_rf/494 f_steam/491
-w 0 copper f_rf/494 f_rods/518
-w 0 copper f_rf/494 f_sc/488
-w 0 copper f_silo/498 f_sp/487
-w 0 copper f_acc/499 f_void3/496
-w 0 copper f_acc/499 f_acc/502
-w 0 copper f_acc/499 f_acc/500
-w 0 copper f_acc/499 f_acc/501
-w 0 copper f_acc/499 f_rec8/481
-w 0 copper f_acc/499 f_rods/521
-w 0 copper f_acc/500 f_acc/502
-w 0 copper f_acc/500 f_acc/503
-w 0 copper f_acc/500 f_acc/501
-w 0 copper f_acc/500 f_rods/519
-w 0 copper f_acc/501 f_acc/503
-w 0 copper f_acc/504 f_acc2/508
-w 0 copper f_acc/504 f_rods/521
-w 0 copper f_acc/504 f_void3/496
-w 0 copper f_acc/504 f_rec8/481
-w 0 copper f_acc2/505 f_acc2/507
-w 0 copper f_acc2/505 f_acc2/512
-w 0 copper f_acc2/505 f_acc2/511
-w 0 copper f_acc2/505 f_void1/495
-w 0 copper f_acc2/505 f_rods/522
-w 0 copper f_acc2/505 f_acc2/510
-w 0 copper f_acc2/506 f_polemaker/477
-w 0 copper f_acc2/506 f_mall2/490
-w 0 copper f_acc2/507 f_void1/495
-w 0 copper f_acc2/507 f_acc2/511
-w 0 copper f_acc2/507 f_acc2/509
-w 0 copper f_acc2/508 f_void3/496
-w 0 copper f_acc2/510 f_drill2/526
-w 0 copper f_acc2/510 f_acm/523
-w 0 copper f_acc2/511 f_acc2/512
-w 0 copper f_acc2/512 f_rods/522
-w 0 copper f_rods/513 f_void4/497
-w 0 copper f_rods/514 f_sol/483
-w 0 copper f_rods/515 f_sp/487
-w 0 copper f_rods/517 f_silo/498
-w 0 copper f_rods/518 f_steam/491
-w 0 copper f_rods/519 f_steam/492
-w 0 copper f_acm/523 f_drill4/527
-w 0 copper f_acm/523 f_drill2/526
-w 0 copper f_acm/524 f_mall/1
-w 0 copper f_acm/524 f_rods/516
-w 0 copper f_drill1/525 f_rods/520
-w 0 copper f_drill2/526 f_drill4/527
-w 0 copper f_drill16/528 f_rec8/481
-w 0 copper f_drill16/528 f_void3/496
+w 0 copper f_mall/1 f_mall/476
+w 0 copper f_mall/476 f_polemaker/487
+w 0 copper f_mall/476 f_rec5/489
+w 0 copper f_boot/477 f_mall/476
+w 0 copper f_boot/477 f_rec5/489
+w 0 copper f_boot/477 f_mall/1
+w 0 copper f_boot/477 f_boot/478
+w 0 copper f_boot/477 f_rods/526
+w 0 copper f_boot/478 f_rods/530
+w 0 copper f_boot/478 f_boot/479
+w 0 copper f_boot/478 f_rec4/488
+w 0 copper f_boot/478 f_boot/481
+w 0 copper f_boot/479 f_boot/480
+w 0 copper f_boot/479 f_boot/482
+w 0 copper f_boot/479 f_boot/481
+w 0 copper f_boot/481 f_rods/530
+w 0 copper f_boot/481 f_boot/482
+w 0 copper f_base/483 f_base/484
+w 0 copper f_base/483 f_sol/492
+w 0 copper f_base/483 f_rec4/488
+w 0 copper f_base/483 f_sol/493
+w 0 copper f_base/483 f_boot/481
+w 0 copper f_base/484 f_base/485
+w 0 copper f_base/485 f_rec7/490
+w 0 copper f_base/485 f_base/486
+w 0 copper f_base/486 f_rec7/490
+w 0 copper f_base/486 f_rec8/491
+w 0 copper f_rec4/488 f_sol/492
+w 0 copper f_rec5/489 f_rods/526
+w 0 copper f_rec8/491 f_void3/506
+w 0 copper f_sol/492 f_sol/493
+w 0 copper f_oil/494 f_rec7/490
+w 0 copper f_oil/494 f_void4/507
+w 0 copper f_oil/494 f_sp/497
+w 0 copper f_oil/494 f_oil/495
+w 0 copper f_oil/494 f_rods/523
+w 0 copper f_oil/495 f_void4/507
+w 0 copper f_oil/495 f_sp/497
+w 0 copper f_oil/495 f_silo/508
+w 0 copper f_oil/495 f_rods/525
+w 0 copper f_el/496 f_rods/524
+w 0 copper f_el/496 f_sol/492
+w 0 copper f_el/496 f_sol/493
+w 0 copper f_el/496 f_void1/505
+w 0 copper f_sc/498 f_steam/501
+w 0 copper f_sc/498 f_steam/502
+w 0 copper f_sc/498 f_sp/497
+w 0 copper f_mall2/499 f_rec4/488
+w 0 copper f_mall2/499 f_rec5/489
+w 0 copper f_mall2/500 f_polemaker/487
+w 0 copper f_steam/501 f_steam/503
+w 0 copper f_steam/501 f_steam/502
+w 0 copper f_steam/502 f_steam/503
+w 0 copper f_rf/504 f_steam/501
+w 0 copper f_rf/504 f_sc/498
+w 0 copper f_rf/504 f_rods/528
+w 0 copper f_silo/508 f_sp/497
+w 0 copper f_acc/509 f_acc/512
+w 0 copper f_acc/509 f_rods/531
+w 0 copper f_acc/509 f_rec8/491
+w 0 copper f_acc/509 f_acc/510
+w 0 copper f_acc/509 f_acc/511
+w 0 copper f_acc/509 f_void3/506
+w 0 copper f_acc/510 f_acc/512
+w 0 copper f_acc/510 f_rods/529
+w 0 copper f_acc/510 f_acc/511
+w 0 copper f_acc/510 f_acc/513
+w 0 copper f_acc/511 f_acc/513
+w 0 copper f_acc/514 f_rods/531
+w 0 copper f_acc/514 f_void3/506
+w 0 copper f_acc/514 f_rec8/491
+w 0 copper f_acc/514 f_acc2/518
+w 0 copper f_acc2/515 f_acc2/521
+w 0 copper f_acc2/515 f_acc2/520
+w 0 copper f_acc2/515 f_void1/505
+w 0 copper f_acc2/515 f_acc2/517
+w 0 copper f_acc2/515 f_rods/532
+w 0 copper f_acc2/515 f_acc2/522
+w 0 copper f_acc2/516 f_polemaker/487
+w 0 copper f_acc2/516 f_mall2/500
+w 0 copper f_acc2/517 f_acc2/519
+w 0 copper f_acc2/517 f_void1/505
+w 0 copper f_acc2/517 f_acc2/521
+w 0 copper f_acc2/518 f_void3/506
+w 0 copper f_acc2/520 f_acm/533
+w 0 copper f_acc2/520 f_drill2/537
+w 0 copper f_acc2/521 f_acc2/522
+w 0 copper f_acc2/522 f_rods/532
+w 0 copper f_rods/523 f_void4/507
+w 0 copper f_rods/524 f_sol/493
+w 0 copper f_rods/525 f_sp/497
+w 0 copper f_rods/527 f_silo/508
+w 0 copper f_rods/528 f_steam/501
+w 0 copper f_rods/529 f_steam/502
+w 0 copper f_acm/533 f_drill4/538
+w 0 copper f_acm/533 f_drill2/537
+w 0 copper f_acm/534 f_mall/1
+w 0 copper f_acm/534 f_rods/526
+w 0 copper f_lds/535 f_mall/1
+w 0 copper f_lds/535 f_mall/476
+w 0 copper f_drill1/536 f_rods/530
+w 0 copper f_drill2/537 f_drill4/538
+w 0 copper f_drill16/539 f_void3/506
+w 0 copper f_drill16/539 f_rec8/491
 e f_mall/1 medium-electric-pole -26,-120
-e f_mall/466 medium-electric-pole -30,-116
-e f_boot/467 medium-electric-pole -34,-123
-e f_boot/468 medium-electric-pole -42,-124
-e f_boot/469 medium-electric-pole -42,-132
-e f_boot/470 medium-electric-pole -35,-132
-e f_boot/471 medium-electric-pole -45,-124
-e f_boot/472 medium-electric-pole -45,-133
-e f_base/473 medium-electric-pole -45,-115
-e f_base/474 medium-electric-pole -43,-107
-e f_base/475 medium-electric-pole -45,-99
-e f_base/476 medium-electric-pole -43,-93
-e f_polemaker/477 medium-electric-pole -29,-109
-e f_rec4/478 medium-electric-pole -42,-116
-e f_rec5/479 medium-electric-pole -34,-121
-e f_rec7/480 medium-electric-pole -48,-99
-e f_rec8/481 medium-electric-pole -34,-93
-e f_sol/482 medium-electric-pole -48,-115
-e f_sol/483 medium-electric-pole -49,-113
-e f_oil/484 medium-electric-pole -55,-94
-e f_oil/485 medium-electric-pole -59,-88
-e f_el/486 medium-electric-pole -52,-108
-e f_sp/487 medium-electric-pole -57,-86
-e f_sc/488 medium-electric-pole -53,-81
-e f_mall2/489 medium-electric-pole -38,-115
-e f_mall2/490 medium-electric-pole -29,-104
-e f_steam/491 medium-electric-pole -53,-75
-e f_steam/492 medium-electric-pole -48,-79
-e f_steam/493 medium-electric-pole -48,-71
-e f_rf/494 medium-electric-pole -56,-75
-e f_void1/495 medium-electric-pole -59,-105
-e f_void3/496 medium-electric-pole -32,-93
-e f_void4/497 medium-electric-pole -59,-95
-e f_silo/498 medium-electric-pole -65,-87
-e f_acc/499 medium-electric-pole -31,-86
-e f_acc/500 medium-electric-pole -36,-80
-e f_acc/501 medium-electric-pole -31,-78
-e f_acc/502 medium-electric-pole -36,-85
-e f_acc/503 medium-electric-pole -36,-78
-e f_acc/504 medium-electric-pole -31,-93
-e f_acc2/505 medium-electric-pole -65,-111
-e f_acc2/506 medium-electric-pole -26,-105
-e f_acc2/507 medium-electric-pole -65,-102
-e f_acc2/508 medium-electric-pole -27,-97
-e f_acc2/509 medium-electric-pole -69,-97
-e f_acc2/510 medium-electric-pole -65,-115
-e f_acc2/511 medium-electric-pole -69,-105
-e f_acc2/512 medium-electric-pole -69,-107
-e f_rods/513 medium-electric-pole -60,-95
-e f_rods/514 medium-electric-pole -52,-107
-e f_rods/515 medium-electric-pole -55,-86
-e f_rods/516 medium-electric-pole -31,-123
-e f_rods/517 medium-electric-pole -69,-87
-e f_rods/518 medium-electric-pole -60,-75
-e f_rods/519 medium-electric-pole -44,-79
-e f_rods/520 medium-electric-pole -49,-125
-e f_rods/521 medium-electric-pole -26,-86
-e f_rods/522 medium-electric-pole -70,-112
-e f_acm/523 medium-electric-pole -64,-119
-e f_acm/524 medium-electric-pole -26,-122
-e f_drill1/525 medium-electric-pole -51,-126
-e f_drill2/526 medium-electric-pole -63,-120
-e f_drill4/527 medium-electric-pole -60,-120
+e f_mall/476 medium-electric-pole -30,-116
+e f_boot/477 medium-electric-pole -34,-123
+e f_boot/478 medium-electric-pole -42,-124
+e f_boot/479 medium-electric-pole -42,-132
+e f_boot/480 medium-electric-pole -35,-132
+e f_boot/481 medium-electric-pole -45,-124
+e f_boot/482 medium-electric-pole -45,-133
+e f_base/483 medium-electric-pole -45,-115
+e f_base/484 medium-electric-pole -43,-107
+e f_base/485 medium-electric-pole -45,-99
+e f_base/486 medium-electric-pole -43,-93
+e f_polemaker/487 medium-electric-pole -29,-109
+e f_rec4/488 medium-electric-pole -42,-116
+e f_rec5/489 medium-electric-pole -34,-121
+e f_rec7/490 medium-electric-pole -48,-99
+e f_rec8/491 medium-electric-pole -34,-93
+e f_sol/492 medium-electric-pole -48,-115
+e f_sol/493 medium-electric-pole -49,-113
+e f_oil/494 medium-electric-pole -55,-94
+e f_oil/495 medium-electric-pole -59,-88
+e f_el/496 medium-electric-pole -52,-108
+e f_sp/497 medium-electric-pole -57,-86
+e f_sc/498 medium-electric-pole -53,-81
+e f_mall2/499 medium-electric-pole -38,-115
+e f_mall2/500 medium-electric-pole -29,-104
+e f_steam/501 medium-electric-pole -53,-75
+e f_steam/502 medium-electric-pole -48,-79
+e f_steam/503 medium-electric-pole -48,-71
+e f_rf/504 medium-electric-pole -56,-75
+e f_void1/505 medium-electric-pole -59,-105
+e f_void3/506 medium-electric-pole -32,-93
+e f_void4/507 medium-electric-pole -59,-95
+e f_silo/508 medium-electric-pole -65,-87
+e f_acc/509 medium-electric-pole -31,-86
+e f_acc/510 medium-electric-pole -36,-80
+e f_acc/511 medium-electric-pole -31,-78
+e f_acc/512 medium-electric-pole -36,-85
+e f_acc/513 medium-electric-pole -36,-78
+e f_acc/514 medium-electric-pole -31,-93
+e f_acc2/515 medium-electric-pole -65,-111
+e f_acc2/516 medium-electric-pole -26,-105
+e f_acc2/517 medium-electric-pole -65,-102
+e f_acc2/518 medium-electric-pole -27,-97
+e f_acc2/519 medium-electric-pole -69,-97
+e f_acc2/520 medium-electric-pole -65,-115
+e f_acc2/521 medium-electric-pole -69,-105
+e f_acc2/522 medium-electric-pole -69,-107
+e f_rods/523 medium-electric-pole -60,-95
+e f_rods/524 medium-electric-pole -52,-107
+e f_rods/525 medium-electric-pole -55,-86
+e f_rods/526 medium-electric-pole -31,-123
+e f_rods/527 medium-electric-pole -69,-87
+e f_rods/528 medium-electric-pole -60,-75
+e f_rods/529 medium-electric-pole -44,-79
+e f_rods/530 medium-electric-pole -49,-125
+e f_rods/531 medium-electric-pole -26,-86
+e f_rods/532 medium-electric-pole -70,-112
+e f_acm/533 medium-electric-pole -64,-119
+e f_acm/534 medium-electric-pole -26,-122
+e f_lds/535 medium-electric-pole -25,-116
+e f_drill1/536 medium-electric-pole -51,-126
+e f_drill2/537 medium-electric-pole -63,-120
+e f_drill4/538 medium-electric-pole -60,-120
 e f_drill16/442 electric-mining-drill -39,-98 S
 e f_drill16/443 passive-provider-chest -39,-96
-e f_drill16/528 medium-electric-pole -35,-94
+e f_drill16/539 medium-electric-pole -35,-94

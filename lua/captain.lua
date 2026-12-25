@@ -23,7 +23,7 @@ end)()
 do
 -- Fulgora's void recyclers ask for what lies most over its mark, so that the stores never fill and scrap keeps moving (called with the captain)
 local s=game.surfaces.fulgora local f=game.forces.player local net=s.find_logistic_network_by_position({-46,-100},'player')
-local keep={['processing-unit']=2500,['stone']=2500,['battery']=2000,['electronic-circuit']=2000,['copper-plate']=4000,['steel-plate']=2500,['copper-cable']=1000,['iron-plate']=2000,['low-density-structure']=2000,['iron-gear-wheel']=1000,['advanced-circuit']=2500,['concrete']=1500,['solid-fuel']=1500,['stone-brick']=2500,['plastic-bar']=2500,['ice']=1500,['iron-ore']=500,['pipe']=1000}
+local keep={['processing-unit']=2500,['stone']=2500,['battery']=2000,['electronic-circuit']=2000,['copper-plate']=7000,['steel-plate']=2500,['copper-cable']=1000,['iron-plate']=2000,['low-density-structure']=4000,['iron-gear-wheel']=1000,['advanced-circuit']=2500,['concrete']=1500,['solid-fuel']=1500,['stone-brick']=2500,['plastic-bar']=2500,['ice']=1500,['iron-ore']=500,['pipe']=1000}
 local over={} for k,n in pairs(keep) do local c=net.get_item_count(k) if c>n then over[#over+1]={k,c/n} end end table.sort(over,function(a,b) return a[2]>b[2] end)
 local V={} for _,r in pairs(s.find_entities_filtered{name='recycler',force='player'}) do
  local c=s.find_entities_filtered{name='requester-chest',area={{r.position.x-2,r.position.y+1.5},{r.position.x+2,r.position.y+4}}}[1]
@@ -47,12 +47,12 @@ local function go(to) clear() p.schedule={current=1,records={{station=to}}} p.pa
 if ARGS.kv.go then go(ARGS.kv.go) return end
 if C.off then rcon.print('captain off') return end
 if where=='nauvis' then
- local t=C.next=='vulcanus' and {carbon=2000,['rocket-fuel']=150,['iron-plate']=1000} or {['iron-plate']=1000,['construction-robot']=C.gleba and 10 or 0,['rocket-fuel']=nil}
+ local t=C.next=='vulcanus' and {carbon=2000,['rocket-fuel']=150,['iron-plate']=1000} or {['iron-plate']=1000,['construction-robot']=C.gleba and 10 or 0}
  ask('nauvis',50,t) local ok=rounds>=1300 if C.next=='vulcanus' then ok=ok and v.get_item_count('carbon')>=(mins>45 and 900 or 1900) and v.get_item_count('rocket-fuel')>=90 end
  if mins>=6 and (ok or (mins>90 and rounds>=700)) then local n=C.next C.next=n=='vulcanus' and 'fulgora' or 'vulcanus' go(n) return end
 elseif where=='vulcanus' then ask('vulcanus',100,{['metallurgic-science-pack']=3000,['construction-robot']=C.gleba and 8 or 0}) local have=v.get_item_count('metallurgic-science-pack')
  if rounds<650 or mins>=60 or (have>=900 and mins>=25) then go('nauvis') return end
-elseif where=='fulgora' then ask('fulgora',100,{['electromagnetic-science-pack']=2000,['advanced-circuit']=1000,['low-density-structure']=800,['processing-unit']=600,['spidertron']=C.gleba and 1 or 0,['construction-robot']=C.gleba and 8 or 0,['assembling-machine-2']=C.gleba and 2 or 0})
+elseif where=='fulgora' then ask('fulgora',100,{['electromagnetic-science-pack']=2000,['advanced-circuit']=1000,['low-density-structure']=800,['processing-unit']=600,['medium-electric-pole']=C.g2 and 8 or 0,['fast-inserter']=C.g2 and 8 or 0,['passive-provider-chest']=C.g2 and 3 or 0,['spidertron']=C.gleba and 1 or 0,['construction-robot']=C.gleba and 8 or 0,['assembling-machine-2']=C.gleba and 2 or 0})
  if rounds<650 or free<=3 or mins>=60 then go('nauvis') return end end
 if where=='gleba' and rounds<500 then go('nauvis') return end
 rcon.print('captain: '..where..' '..math.floor(mins)..' min, next '..C.next..', rounds '..rounds..', free '..free)

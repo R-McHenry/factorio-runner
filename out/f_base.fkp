@@ -1,26 +1,26 @@
 fkp 3 f_base
-w 0 copper f_mall/1 f_mall/466
-w 0 copper f_boot/467 f_mall/1
-w 0 copper f_boot/467 f_mall/466
-w 0 copper f_boot/467 f_boot/468
-w 0 copper f_boot/468 f_boot/471
-w 0 copper f_boot/468 f_boot/469
-w 0 copper f_boot/469 f_boot/471
-w 0 copper f_boot/469 f_boot/470
-w 0 copper f_boot/469 f_boot/472
-w 0 copper f_boot/471 f_boot/472
-w 0 copper f_base/473 f_boot/471
-w 0 copper f_base/473 f_base/474
-w 0 copper f_base/474 f_base/475
-w 0 copper f_base/475 f_base/476
+w 0 copper f_mall/1 f_mall/476
+w 0 copper f_boot/477 f_mall/476
+w 0 copper f_boot/477 f_mall/1
+w 0 copper f_boot/477 f_boot/478
+w 0 copper f_boot/478 f_boot/479
+w 0 copper f_boot/478 f_boot/481
+w 0 copper f_boot/479 f_boot/480
+w 0 copper f_boot/479 f_boot/482
+w 0 copper f_boot/479 f_boot/481
+w 0 copper f_boot/481 f_boot/482
+w 0 copper f_base/483 f_base/484
+w 0 copper f_base/483 f_boot/481
+w 0 copper f_base/484 f_base/485
+w 0 copper f_base/485 f_base/486
 e f_mall/1 medium-electric-pole -26,-120
-e f_mall/466 medium-electric-pole -30,-116
-e f_boot/467 medium-electric-pole -34,-123
-e f_boot/468 medium-electric-pole -42,-124
-e f_boot/469 medium-electric-pole -42,-132
-e f_boot/470 medium-electric-pole -35,-132
-e f_boot/471 medium-electric-pole -45,-124
-e f_boot/472 medium-electric-pole -45,-133
+e f_mall/476 medium-electric-pole -30,-116
+e f_boot/477 medium-electric-pole -34,-123
+e f_boot/478 medium-electric-pole -42,-124
+e f_boot/479 medium-electric-pole -42,-132
+e f_boot/480 medium-electric-pole -35,-132
+e f_boot/481 medium-electric-pole -45,-124
+e f_boot/482 medium-electric-pole -45,-133
 e f_base/2 roboport -46,-112
 e f_base/3 roboport -46,-88
 e f_base/5 storage-chest -51,-83
@@ -35,7 +35,7 @@ e f_base/13 storage-chest -47,-83
 e f_base/14 storage-chest -47,-82
 e f_base/15 requester-chest -43,-112 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"construction-robot","quality":"normal"}],"index":1}]}'
 e f_base/16 inserter -44,-112 E
-e f_base/473 medium-electric-pole -45,-115
-e f_base/474 medium-electric-pole -43,-107
-e f_base/475 medium-electric-pole -45,-99
-e f_base/476 medium-electric-pole -43,-93
+e f_base/483 medium-electric-pole -45,-115
+e f_base/484 medium-electric-pole -43,-107
+e f_base/485 medium-electric-pole -45,-99
+e f_base/486 medium-electric-pole -43,-93
