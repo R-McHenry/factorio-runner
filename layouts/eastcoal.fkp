@@ -1,0 +1,11 @@
+fkp 3 eastcoal
+inst b literal origin 0,0 rot 0
+w 0 copper b/7 b/8
+e b/1 fast-inserter 239,-24 W
+e b/2 requester-chest 238,-24 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":300}]}]}'
+e b/3 fast-inserter 239,-25 W
+e b/4 requester-chest 238,-25 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":300}]}]}'
+e b/5 fast-inserter 239,-27 W
+e b/6 requester-chest 238,-27 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":300}]}]}'
+e b/7 medium-electric-pole 241,-27
+e b/8 medium-electric-pole 238,-26
