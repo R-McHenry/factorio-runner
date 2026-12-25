@@ -1,9 +1,9 @@
 fkp 3 liq
 net liq
 w 0 copper iron2/3973 liq/7470
-w 0 copper liq/7467 liq/7469
-w 0 copper liq/7467 reds2/3489
 w 0 copper liq/7467 reds2/3490
+w 0 copper liq/7467 reds2/3489
+w 0 copper liq/7467 liq/7469
 w 0 copper liq/7468 oil2/3318
 w 0 copper liq/7469 reds2/3490
 w liq red liq/6847 liq/6835
@@ -79,7 +79,7 @@ e liq/7170 pipe 90,-24
 e liq/7171 pipe 89,-24
 e liq/7172 pipe 88,-24
 e liq/7173 pipe-to-ground 91,-27 S
-e liq/7174 pipe-to-ground 91,-31
+e liq/7174 pipe-to-ground 91,-31 W
 e liq/7175 pipe 91,-32
 e liq/7176 pipe 90,-32
 e liq/7177 pipe 90,-31
@@ -108,7 +108,7 @@ e liq/7199 pipe 101,-27
 e liq/7200 pipe 100,-27
 e liq/7201 pipe 83,-39
 e liq/7202 pipe 83,-40
-e liq/7203 pipe 83,-41
+e liq/7203 pipe-to-ground 83,-41 E
 e liq/7204 pipe 83,-42
 e liq/7205 pipe 84,-42
 e liq/7206 pipe 84,-41
@@ -209,7 +209,7 @@ e liq/7300 pipe 60,-39
 e liq/7301 pipe 59,-39
 e liq/7302 pipe 58,-39
 e liq/7303 pipe-to-ground 57,-39 E
-e liq/7304 pipe-to-ground 47,-39 W
+e liq/7304 pipe-to-ground 47,-39
 e liq/7305 pipe 46,-39
 e liq/7306 pipe 46,-40
 e liq/7307 pipe 47,-40
@@ -234,7 +234,7 @@ e liq/7325 pipe-to-ground 89,-33 E
 e liq/7326 pipe 90,-33
 e liq/7327 pipe 88,-25
 e liq/7328 pipe 88,-26
-e liq/7329 pipe 89,-26
+e liq/7329 pipe-to-ground 89,-26 E
 e liq/7330 pipe 89,-27
 e liq/7331 pipe 90,-27
 e liq/7332 pipe 90,-26
@@ -264,7 +264,7 @@ e liq/7355 pipe 95,-41
 e liq/7356 pipe 94,-41
 e liq/7357 pipe 94,-39
 e liq/7358 pipe-to-ground 83,-38 S
-e liq/7359 pipe-to-ground 83,-44
+e liq/7359 pipe-to-ground 83,-44 E
 e liq/7360 pipe 83,-45
 e liq/7361 pipe 84,-45
 e liq/7362 pipe 84,-44
@@ -278,7 +278,7 @@ e liq/7369 pipe-to-ground 83,-33 E
 e liq/7370 pipe 84,-33
 e liq/7371 pipe-to-ground 92,-35 W
 e liq/7372 pipe-to-ground 100,-35 E
-e liq/7373 pipe 101,-35
+e liq/7373 pipe-to-ground 101,-35 E
 e liq/7374 pipe 101,-34
 e liq/7375 pipe 102,-34
 e liq/7376 pipe 102,-35

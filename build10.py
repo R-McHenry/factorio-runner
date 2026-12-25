@@ -213,10 +213,14 @@ def link(a, b, k=6, pad=14):
         for da in 'NESW':
             try: r = W.path(g, p, da, q, da, kind='pipe', pad=pad, dry=True)
             except Clash: continue
+            if len({q_[1:3] for q_ in r}) < len(r): continue      # it came back over its own cell
             if best is None or len(r) < len(best): best = r
             break
     if best is None: raise Clash(f'no pipe {a}-{b} {len(A)} {len(B)}')
-    for nm, x, y, d, a_ in best:
+    bd_ = {}
+    for q_ in best:      # a path may come back over its own cell to dive: the dive wins
+        if q_[0] != 'pipe' or q_[1:3] not in bd_: bd_[q_[1:3]] = q_
+    for nm, x, y, d, a_ in bd_.values():
         if (x, y) in W.occ: continue
         if nm == 'pipe': W.add(g, nm, x, y); NETS[a].add((x, y))
         else: W.add(g, nm, x, y, OPP[d] if a_['ug'] == 'in' else d)
@@ -252,3 +256,11 @@ for t_ in range(150):       # the order the pipes are laid in decides whether th
 if not _ok: print('LIQ FAILED', _w)
 W.autopole(g); W.connect(g); W.flush(); trim(g)
 print('liq', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]), W.unpowered(g))
+g = 'steel4'      # the north iron stands full while steel holds rails, furnaces, light frames and packs: electric steel beside it, by robots
+_n = 0
+for y in (-142, -133, -124):
+    for x in range(136, 182, 3):
+        cs = [(x + i, y + j) for i in (-1, 0, 1) for j in (2, 3, 4)] + [(x, y + j) for j in (0, 1, 5, 6)] + [(x + 1, y), (x + 1, y + 6)]
+        if _n >= 20 or any(c in W.occ or c in W.block for c in cs): continue
+        W.add(g, 'requester-chest', x, y, **reqs(iron_plate=200)); hand(g, x, y + 1, 'N', 'fast-inserter'); W.add(g, 'electric-furnace', x, y + 3); hand(g, x, y + 5, 'N', **limit('steel-plate', 4000)); W.add(g, 'passive-provider-chest', x, y + 6); _n += 1
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('steel4', _n, W.unpowered(g))
