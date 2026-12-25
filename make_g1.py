@@ -29,8 +29,8 @@ if __name__ == "__main__":
     N.pole((110, -22), (119, -17))
     for x in (116, 118, 120, 122): N.tl("accumulator", x, -16 + 1); N.tl("accumulator", x, -13)
     N.write(); N.wires = []; N.name = "g2_plant"
-    unit(N, 96, 6, A2, "yumako-processing", {"yumako": 60}, "yumako-mash", 400)
-    unit(N, 100, 6, A2, "jellynut-processing", {"jellynut": 40}, "jelly", 200)
+    unit(N, 96, 6, A2, "yumako-processing", {"yumako": 60}, "yumako-mash", 150)
+    unit(N, 100, 6, A2, "jellynut-processing", {"jellynut": 40}, "jelly", 120)
     unit(N, 104, 6, A2, "nutrients-from-spoilage", {"spoilage": 4000}, "nutrients", 60)
     for x in (103, 104, 105): N.ins(x, 8, "S"); N.add(REQ, x, 9, **reqs(spoilage=1000))  # ten spoilage a nutrient: one hand is too slow
     N.pole((106, 9))
