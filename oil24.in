@@ -291,13 +291,13 @@ from rg
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  when made steel-chest >= 30
+  when made steel-chest >= 32
   recipe @58,-1 assembling-machine-2 passive-provider-chest
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  carry steel-chest 30 in @58,-1
-  when made passive-provider-chest >= 30
+  carry steel-chest 32 in @58,-1
+  when made passive-provider-chest >= 32
   recipe @58,-1 assembling-machine-2 speed-module
   remove 57,-3,57,-3
   at +15s
