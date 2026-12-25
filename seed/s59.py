@@ -15,7 +15,7 @@ def hop(x,a,b):
             if free((x,y)) and free((x,e)) and (e==b or free((x,e-1))): break
         else: raise SystemExit(f'no way at {x},{y}')
         L.at('pipe-to-ground',x,y,d=S); L.at('pipe-to-ground',x,e,d=N); y=e-1
-hop(159,-66,-105)
+hop(159,-66,-84); L.at('pipe-to-ground',159,-85,d=S); L.at('pipe-to-ground',159,-91,d=N); L.at('pipe-to-ground',159,-92,d=S); L.at('pipe-to-ground',159,-102,d=N); L.at('pipe-to-ground',159,-103,d=S); L.at('pipe-to-ground',159,-104,d=N); L.at('pipe',159,-105)   # under the street: its curves and rails stand on -101, -97..-93
 L.at('pipe',159,-106)
 for x in range(160,X[-1]+3):
     if x==164: L.at('pipe-to-ground',x,-106,d=W)
