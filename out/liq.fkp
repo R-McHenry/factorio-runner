@@ -1,12 +1,12 @@
 fkp 3 liq
 net liq
-w 0 copper iron2/3971 liq/8976
-w 0 copper iron2/3973 liq/8976
-w 0 copper liq/8974 reds2/3490
-w 0 copper liq/8974 liq/8977
-w 0 copper liq/8974 reds2/3489
-w 0 copper liq/8975 oil2/3318
-w 0 copper liq/8977 reds2/3490
+w 0 copper iron2/3971 liq/8802
+w 0 copper iron2/3973 liq/8802
+w 0 copper liq/8800 reds2/3490
+w 0 copper liq/8800 reds2/3489
+w 0 copper liq/8800 liq/8803
+w 0 copper liq/8801 oil2/3318
+w 0 copper liq/8803 reds2/3490
 w liq red liq/6868 liq/6835
 e oil2/3318 big-electric-pole 94,-21
 e reds2/3489 medium-electric-pole 74,-35
@@ -71,246 +71,267 @@ e liq/6866 pipe 95,-23
 e liq/6867 pipe 96,-23
 e liq/6868 storage-tank 102,-34
 e liq/6869 pipe 101,-36
-e liq/8735 pipe 92,-36
-e liq/8736 pipe 91,-36
-e liq/8737 pipe 91,-35
-e liq/8738 pipe 91,-34
-e liq/8739 pipe 91,-33
-e liq/8740 pipe 91,-32
-e liq/8741 pipe 91,-31
-e liq/8742 pipe 91,-30
-e liq/8743 pipe 92,-30
-e liq/8744 pipe-to-ground 87,-40 W
-e liq/8745 pipe-to-ground 97,-40 E
-e liq/8746 pipe 98,-40
-e liq/8747 pipe 98,-39
-e liq/8748 pipe 99,-39
-e liq/8749 pipe 100,-39
-e liq/8750 pipe 101,-39
-e liq/8751 pipe-to-ground 101,-38
-e liq/8752 pipe-to-ground 101,-31 S
-e liq/8753 pipe 101,-30
-e liq/8754 pipe 100,-30
-e liq/8755 pipe 100,-31
-e liq/8756 pipe-to-ground 89,-39
-e liq/8757 pipe-to-ground 89,-29 S
-e liq/8758 pipe 89,-28
-e liq/8759 pipe 89,-27
-e liq/8760 pipe 89,-26
-e liq/8761 pipe 89,-25
-e liq/8762 pipe 89,-24
-e liq/8763 pipe 88,-24
-e liq/8764 pipe 95,-37
-e liq/8765 pipe 95,-38
-e liq/8766 pipe 94,-38
-e liq/8767 pipe 93,-38
-e liq/8768 pipe 92,-38
-e liq/8769 pipe 91,-38
-e liq/8770 pipe 90,-38
-e liq/8771 pipe 90,-39
-e liq/8772 pipe 90,-40
-e liq/8773 pipe 90,-41
-e liq/8774 pipe 90,-42
-e liq/8775 pipe 89,-42
-e liq/8776 pipe 88,-42
-e liq/8777 pipe 87,-42
-e liq/8778 pipe 86,-42
-e liq/8779 pipe 85,-42
-e liq/8780 pipe 84,-42
-e liq/8781 pipe 83,-42
-e liq/8782 pipe 83,-41
-e liq/8783 pipe 83,-40
-e liq/8784 pipe 84,-40
-e liq/8785 pipe 89,-23
-e liq/8786 pipe 90,-23
-e liq/8787 pipe 91,-23
-e liq/8788 pipe-to-ground 86,-25
-e liq/8789 pipe-to-ground 86,-16 S
-e liq/8790 pipe 86,-15
-e liq/8791 pipe 87,-15
-e liq/8792 pipe 88,-15
-e liq/8793 pipe 89,-15
-e liq/8794 pipe 90,-15
-e liq/8795 pipe 91,-15
-e liq/8796 pipe 92,-15
-e liq/8797 pipe 93,-15
-e liq/8798 pipe 94,-15
-e liq/8799 pipe 95,-15
-e liq/8800 pipe 96,-15
-e liq/8801 pipe 97,-15
-e liq/8802 pipe 97,-16
-e liq/8803 pipe 97,-17
-e liq/8804 pipe 97,-18
-e liq/8805 pipe 97,-19
-e liq/8806 pipe 97,-20
-e liq/8807 pipe 97,-21
-e liq/8808 pipe 98,-21
-e liq/8809 pipe 99,-21
-e liq/8810 pipe 100,-21
-e liq/8811 pipe 101,-21
-e liq/8812 pipe 102,-21
-e liq/8813 pipe-to-ground 102,-22 S
-e liq/8814 pipe-to-ground 102,-29
-e liq/8815 pipe 102,-30
-e liq/8816 pipe-to-ground 90,-36 S
-e liq/8817 pipe-to-ground 90,-44
-e liq/8818 pipe 90,-45
-e liq/8819 pipe 89,-45
-e liq/8820 pipe 88,-45
-e liq/8821 pipe 87,-45
-e liq/8822 pipe 86,-45
-e liq/8823 pipe 85,-45
-e liq/8824 pipe 84,-45
-e liq/8825 pipe-to-ground 83,-45 E
-e liq/8826 pipe-to-ground 73,-45 W
-e liq/8827 pipe 72,-45
-e liq/8828 pipe 71,-45
-e liq/8829 pipe 70,-45
-e liq/8830 pipe 70,-44
-e liq/8831 pipe 70,-43
-e liq/8832 pipe 70,-42
-e liq/8833 pipe 70,-41
-e liq/8834 pipe 70,-40
-e liq/8835 pipe 70,-39
-e liq/8836 pipe 70,-38
-e liq/8837 pipe 69,-38
-e liq/8838 pipe 68,-38
-e liq/8839 pipe 67,-38
-e liq/8840 pipe 66,-38
-e liq/8841 pipe 65,-38
-e liq/8842 pipe 64,-38
-e liq/8843 pipe 63,-38
-e liq/8844 pipe-to-ground 62,-38 E
-e liq/8845 pipe-to-ground 52,-38 W
-e liq/8846 pipe 51,-38
-e liq/8847 pipe 51,-37
-e liq/8848 pipe 51,-36
-e liq/8849 pipe 51,-35
-e liq/8850 pipe-to-ground 50,-35 E
-e liq/8851 pipe-to-ground 47,-35 W
-e liq/8852 pipe 46,-35
-e liq/8853 pipe 46,-36
-e liq/8854 pipe 96,-36
-e liq/8855 pipe 97,-36
-e liq/8856 pipe 98,-36
-e liq/8857 pipe 99,-36
-e liq/8858 pipe 100,-36
-e liq/8859 pipe-to-ground 83,-23
-e liq/8860 pipe-to-ground 83,-17 S
-e liq/8861 pipe 83,-16
-e liq/8862 pipe 84,-16
-e liq/8863 pipe 84,-17
-e liq/8864 pipe-to-ground 85,-28 E
-e liq/8865 pipe-to-ground 81,-28 W
-e liq/8866 pipe 80,-28
-e liq/8867 pipe 80,-29
-e liq/8868 pipe-to-ground 81,-29 W
-e liq/8869 pipe-to-ground 90,-29 E
-e liq/8870 pipe 91,-29
-e liq/8871 pipe-to-ground 88,-30 E
-e liq/8872 pipe-to-ground 79,-30 W
-e liq/8873 pipe 78,-30
-e liq/8874 pipe 78,-29
-e liq/8875 pipe 78,-28
-e liq/8876 pipe 78,-27
-e liq/8877 pipe 78,-26
-e liq/8878 pipe 78,-25
-e liq/8879 pipe 78,-24
-e liq/8880 pipe 78,-23
-e liq/8881 pipe 78,-22
-e liq/8882 pipe 78,-21
-e liq/8883 pipe 79,-21
-e liq/8884 pipe-to-ground 80,-21 W
-e liq/8885 pipe-to-ground 90,-21 E
-e liq/8886 pipe 91,-21
-e liq/8887 pipe 91,-20
-e liq/8888 pipe 91,-19
-e liq/8889 pipe 91,-18
-e liq/8890 pipe 91,-17
-e liq/8891 pipe 90,-17
-e liq/8892 pipe 89,-17
-e liq/8893 pipe 88,-17
-e liq/8894 pipe 88,-28
-e liq/8895 pipe 87,-28
-e liq/8896 pipe 87,-27
-e liq/8897 pipe 86,-27
-e liq/8898 pipe-to-ground 85,-27 E
-e liq/8899 pipe-to-ground 75,-27 W
-e liq/8900 pipe 74,-27
-e liq/8901 pipe 73,-27
-e liq/8902 pipe 72,-27
-e liq/8903 pipe 71,-27
-e liq/8904 pipe 70,-27
-e liq/8905 pipe 69,-27
-e liq/8906 pipe 68,-27
-e liq/8907 pipe 67,-27
-e liq/8908 pipe 67,-28
-e liq/8909 pipe 66,-28
-e liq/8910 pipe 65,-28
-e liq/8911 pipe 64,-28
-e liq/8912 pipe 63,-28
-e liq/8913 pipe 62,-28
-e liq/8914 pipe-to-ground 83,-39 E
-e liq/8915 pipe-to-ground 81,-39 W
-e liq/8916 pipe 80,-39
-e liq/8917 pipe-to-ground 80,-38
-e liq/8918 pipe-to-ground 80,-34 S
-e liq/8919 pipe 80,-33
-e liq/8920 pipe-to-ground 81,-33 W
-e liq/8921 pipe-to-ground 83,-33 E
-e liq/8922 pipe 84,-33
-e liq/8923 pipe-to-ground 80,-32
-e liq/8924 pipe-to-ground 80,-26 S
-e liq/8925 pipe-to-ground 80,-25
-e liq/8926 pipe-to-ground 80,-17 S
-e liq/8927 pipe 80,-16
-e liq/8928 pipe 81,-16
-e liq/8929 pipe 82,-16
-e liq/8930 pipe 79,-33
-e liq/8931 pipe 78,-33
-e liq/8932 pipe 77,-33
-e liq/8933 pipe 77,-32
-e liq/8934 pipe 77,-31
-e liq/8935 pipe 76,-31
-e liq/8936 pipe 76,-30
-e liq/8937 pipe 76,-29
-e liq/8938 pipe 75,-29
-e liq/8939 pipe 74,-29
-e liq/8940 pipe 73,-29
-e liq/8941 pipe 72,-29
-e liq/8942 pipe 71,-29
-e liq/8943 pipe 70,-29
-e liq/8944 pipe 69,-29
-e liq/8945 pipe-to-ground 68,-29 E
-e liq/8946 pipe-to-ground 58,-29 W
-e liq/8947 pipe 57,-29
-e liq/8948 pipe 57,-28
-e liq/8949 pipe 57,-27
-e liq/8950 pipe 57,-26
-e liq/8951 pipe-to-ground 56,-26 E
-e liq/8952 pipe-to-ground 51,-26 W
-e liq/8953 pipe 50,-26
-e liq/8954 pipe-to-ground 50,-27 S
-e liq/8955 pipe-to-ground 50,-31
-e liq/8956 pipe 50,-32
-e liq/8957 pipe 49,-32
-e liq/8958 pipe 48,-32
-e liq/8959 pipe 47,-32
-e liq/8960 pipe 46,-32
-e liq/8961 pipe 46,-31
-e liq/8962 pipe 45,-31
-e liq/8963 pipe 45,-30
-e liq/8964 pipe 44,-30
-e liq/8965 pipe 43,-30
-e liq/8966 pipe 42,-30
-e liq/8967 pipe 41,-30
-e liq/8968 pipe 40,-30
-e liq/8969 pipe 39,-30
-e liq/8970 pipe 38,-30
-e liq/8971 pipe 37,-30
-e liq/8972 pipe 36,-30
-e liq/8973 pipe 35,-30
-e liq/8974 medium-electric-pole 81,-34
-e liq/8975 medium-electric-pole 85,-23
-e liq/8976 medium-electric-pole 96,-38
-e liq/8977 medium-electric-pole 81,-32
+e liq/8540 pipe 89,-39
+e liq/8541 pipe 90,-39
+e liq/8542 pipe 90,-38
+e liq/8543 pipe 90,-37
+e liq/8544 pipe 90,-36
+e liq/8545 pipe 90,-35
+e liq/8546 pipe 90,-34
+e liq/8547 pipe 90,-33
+e liq/8548 pipe 90,-32
+e liq/8549 pipe 90,-31
+e liq/8550 pipe 90,-30
+e liq/8551 pipe 90,-29
+e liq/8552 pipe 90,-28
+e liq/8553 pipe 90,-27
+e liq/8554 pipe 90,-26
+e liq/8555 pipe 90,-25
+e liq/8556 pipe 90,-24
+e liq/8557 pipe 89,-24
+e liq/8558 pipe 88,-24
+e liq/8559 pipe-to-ground 87,-40 W
+e liq/8560 pipe-to-ground 97,-40 E
+e liq/8561 pipe 98,-40
+e liq/8562 pipe 98,-39
+e liq/8563 pipe 99,-39
+e liq/8564 pipe 100,-39
+e liq/8565 pipe 101,-39
+e liq/8566 pipe-to-ground 101,-38
+e liq/8567 pipe-to-ground 101,-31 S
+e liq/8568 pipe 101,-30
+e liq/8569 pipe 100,-30
+e liq/8570 pipe 100,-31
+e liq/8571 pipe 93,-37
+e liq/8572 pipe 93,-38
+e liq/8573 pipe-to-ground 94,-38 W
+e liq/8574 pipe-to-ground 102,-38 E
+e liq/8575 pipe 103,-38
+e liq/8576 pipe-to-ground 103,-37
+e liq/8577 pipe-to-ground 103,-27 S
+e liq/8578 pipe 103,-26
+e liq/8579 pipe 103,-25
+e liq/8580 pipe 102,-25
+e liq/8581 pipe 101,-25
+e liq/8582 pipe 101,-24
+e liq/8583 pipe 101,-23
+e liq/8584 pipe 101,-22
+e liq/8585 pipe 101,-21
+e liq/8586 pipe 100,-21
+e liq/8587 pipe 99,-21
+e liq/8588 pipe 98,-21
+e liq/8589 pipe 97,-21
+e liq/8590 pipe 96,-21
+e liq/8591 pipe 96,-20
+e liq/8592 pipe 96,-19
+e liq/8593 pipe 95,-19
+e liq/8594 pipe-to-ground 95,-20 S
+e liq/8595 pipe-to-ground 95,-27
+e liq/8596 pipe 95,-28
+e liq/8597 pipe 95,-37
+e liq/8598 pipe 95,-38
+e liq/8599 pipe 95,-39
+e liq/8600 pipe 95,-40
+e liq/8601 pipe 95,-41
+e liq/8602 pipe-to-ground 94,-41 E
+e liq/8603 pipe-to-ground 84,-41 W
+e liq/8604 pipe 83,-41
+e liq/8605 pipe 83,-40
+e liq/8606 pipe 84,-40
+e liq/8607 pipe 83,-42
+e liq/8608 pipe 84,-42
+e liq/8609 pipe 84,-43
+e liq/8610 pipe-to-ground 83,-43 E
+e liq/8611 pipe-to-ground 81,-43 W
+e liq/8612 pipe 80,-43
+e liq/8613 pipe-to-ground 80,-42
+e liq/8614 pipe-to-ground 80,-34 S
+e liq/8615 pipe 80,-33
+e liq/8616 pipe-to-ground 81,-33 W
+e liq/8617 pipe-to-ground 83,-33 E
+e liq/8618 pipe 84,-33
+e liq/8619 pipe 87,-29
+e liq/8620 pipe 87,-28
+e liq/8621 pipe 87,-27
+e liq/8622 pipe 87,-26
+e liq/8623 pipe-to-ground 87,-25
+e liq/8624 pipe-to-ground 87,-15 S
+e liq/8625 pipe 87,-14
+e liq/8626 pipe 86,-14
+e liq/8627 pipe 86,-15
+e liq/8628 pipe 86,-16
+e liq/8629 pipe 87,-16
+e liq/8630 pipe 90,-23
+e liq/8631 pipe 91,-23
+e liq/8632 pipe-to-ground 85,-24 E
+e liq/8633 pipe-to-ground 79,-24 W
+e liq/8634 pipe 78,-24
+e liq/8635 pipe 78,-25
+e liq/8636 pipe 78,-26
+e liq/8637 pipe 78,-27
+e liq/8638 pipe 78,-28
+e liq/8639 pipe 78,-29
+e liq/8640 pipe 78,-30
+e liq/8641 pipe-to-ground 78,-31 S
+e liq/8642 pipe-to-ground 78,-41
+e liq/8643 pipe 78,-42
+e liq/8644 pipe-to-ground 79,-42 W
+e liq/8645 pipe-to-ground 86,-42 E
+e liq/8646 pipe 87,-42
+e liq/8647 pipe 87,-41
+e liq/8648 pipe 86,-41
+e liq/8649 pipe 92,-38
+e liq/8650 pipe 92,-39
+e liq/8651 pipe 92,-40
+e liq/8652 pipe 92,-41
+e liq/8653 pipe 91,-41
+e liq/8654 pipe 90,-41
+e liq/8655 pipe 89,-41
+e liq/8656 pipe 89,-42
+e liq/8657 pipe 89,-43
+e liq/8658 pipe 89,-44
+e liq/8659 pipe 88,-44
+e liq/8660 pipe 87,-44
+e liq/8661 pipe 86,-44
+e liq/8662 pipe-to-ground 85,-44 E
+e liq/8663 pipe-to-ground 75,-44 W
+e liq/8664 pipe 74,-44
+e liq/8665 pipe 73,-44
+e liq/8666 pipe 72,-44
+e liq/8667 pipe 71,-44
+e liq/8668 pipe 70,-44
+e liq/8669 pipe 69,-44
+e liq/8670 pipe 68,-44
+e liq/8671 pipe 68,-43
+e liq/8672 pipe 68,-42
+e liq/8673 pipe 68,-41
+e liq/8674 pipe 68,-40
+e liq/8675 pipe 68,-39
+e liq/8676 pipe 68,-38
+e liq/8677 pipe 68,-37
+e liq/8678 pipe 68,-36
+e liq/8679 pipe 67,-36
+e liq/8680 pipe 66,-36
+e liq/8681 pipe 65,-36
+e liq/8682 pipe 64,-36
+e liq/8683 pipe 63,-36
+e liq/8684 pipe-to-ground 62,-36 E
+e liq/8685 pipe-to-ground 52,-36 W
+e liq/8686 pipe 51,-36
+e liq/8687 pipe 51,-35
+e liq/8688 pipe-to-ground 50,-35 E
+e liq/8689 pipe-to-ground 47,-35 W
+e liq/8690 pipe 46,-35
+e liq/8691 pipe 46,-36
+e liq/8692 pipe-to-ground 89,-34 E
+e liq/8693 pipe-to-ground 79,-34 W
+e liq/8694 pipe-to-ground 78,-34 E
+e liq/8695 pipe-to-ground 68,-34 W
+e liq/8696 pipe 67,-34
+e liq/8697 pipe 66,-34
+e liq/8698 pipe 65,-34
+e liq/8699 pipe 64,-34
+e liq/8700 pipe 63,-34
+e liq/8701 pipe 62,-34
+e liq/8702 pipe-to-ground 85,-32
+e liq/8703 pipe-to-ground 85,-26 S
+e liq/8704 pipe 85,-25
+e liq/8705 pipe 84,-25
+e liq/8706 pipe 83,-25
+e liq/8707 pipe 83,-24
+e liq/8708 pipe 83,-23
+e liq/8709 pipe 80,-32
+e liq/8710 pipe 79,-32
+e liq/8711 pipe 78,-32
+e liq/8712 pipe 77,-32
+e liq/8713 pipe 77,-31
+e liq/8714 pipe 76,-31
+e liq/8715 pipe 76,-30
+e liq/8716 pipe 76,-29
+e liq/8717 pipe 76,-28
+e liq/8718 pipe 76,-27
+e liq/8719 pipe 76,-26
+e liq/8720 pipe 75,-26
+e liq/8721 pipe 74,-26
+e liq/8722 pipe 73,-26
+e liq/8723 pipe 72,-26
+e liq/8724 pipe 71,-26
+e liq/8725 pipe 70,-26
+e liq/8726 pipe-to-ground 69,-26 E
+e liq/8727 pipe-to-ground 59,-26 W
+e liq/8728 pipe-to-ground 58,-26 E
+e liq/8729 pipe-to-ground 51,-26 W
+e liq/8730 pipe 50,-26
+e liq/8731 pipe-to-ground 50,-27 S
+e liq/8732 pipe-to-ground 50,-31
+e liq/8733 pipe 50,-32
+e liq/8734 pipe 49,-32
+e liq/8735 pipe 48,-32
+e liq/8736 pipe 47,-32
+e liq/8737 pipe 46,-32
+e liq/8738 pipe 46,-31
+e liq/8739 pipe 45,-31
+e liq/8740 pipe 45,-30
+e liq/8741 pipe 44,-30
+e liq/8742 pipe 43,-30
+e liq/8743 pipe 42,-30
+e liq/8744 pipe 41,-30
+e liq/8745 pipe 40,-30
+e liq/8746 pipe 39,-30
+e liq/8747 pipe 38,-30
+e liq/8748 pipe 37,-30
+e liq/8749 pipe 36,-30
+e liq/8750 pipe 35,-30
+e liq/8751 pipe 84,-27
+e liq/8752 pipe-to-ground 83,-27 E
+e liq/8753 pipe-to-ground 81,-27 W
+e liq/8754 pipe 80,-27
+e liq/8755 pipe 80,-26
+e liq/8756 pipe 80,-25
+e liq/8757 pipe 80,-24
+e liq/8758 pipe 80,-23
+e liq/8759 pipe 80,-22
+e liq/8760 pipe 80,-21
+e liq/8761 pipe-to-ground 81,-21 W
+e liq/8762 pipe-to-ground 91,-21 E
+e liq/8763 pipe 92,-21
+e liq/8764 pipe 92,-20
+e liq/8765 pipe 93,-20
+e liq/8766 pipe-to-ground 94,-20 W
+e liq/8767 pipe-to-ground 104,-20 E
+e liq/8768 pipe 105,-20
+e liq/8769 pipe 106,-20
+e liq/8770 pipe 107,-20
+e liq/8771 pipe 108,-20
+e liq/8772 pipe 109,-20
+e liq/8773 pipe 109,-21
+e liq/8774 pipe 109,-22
+e liq/8775 pipe 109,-23
+e liq/8776 pipe 109,-24
+e liq/8777 pipe 109,-25
+e liq/8778 pipe 109,-26
+e liq/8779 pipe 109,-27
+e liq/8780 pipe-to-ground 108,-27 E
+e liq/8781 pipe-to-ground 102,-27 W
+e liq/8782 pipe 101,-27
+e liq/8783 pipe 101,-26
+e liq/8784 pipe-to-ground 76,-25
+e liq/8785 pipe-to-ground 76,-18 S
+e liq/8786 pipe 76,-17
+e liq/8787 pipe 77,-17
+e liq/8788 pipe 78,-17
+e liq/8789 pipe 79,-17
+e liq/8790 pipe 80,-17
+e liq/8791 pipe 81,-17
+e liq/8792 pipe 82,-17
+e liq/8793 pipe 83,-17
+e liq/8794 pipe 84,-17
+e liq/8795 pipe 96,-36
+e liq/8796 pipe 97,-36
+e liq/8797 pipe 98,-36
+e liq/8798 pipe 99,-36
+e liq/8799 pipe 100,-36
+e liq/8800 medium-electric-pole 81,-34
+e liq/8801 medium-electric-pole 86,-25
+e liq/8802 medium-electric-pole 96,-38
+e liq/8803 medium-electric-pole 81,-32

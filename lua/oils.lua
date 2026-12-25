@@ -1,0 +1,4 @@
+-- refineries, plants, tanks: status and fluids; and rocket fuel's makers
+local s=game.surfaces.nauvis local st={} for k,v in pairs(defines.entity_status) do st[v]=k end
+for _,e in pairs(s.find_entities_filtered{name={"oil-refinery","chemical-plant","storage-tank","boiler","assembling-machine-2"},force="player"}) do local ok,r=pcall(e.get_recipe) local n=ok and r and r.name or "" if e.name~="assembling-machine-2" and (e.name~="boiler" or e.position.x<100 and e.position.x>50) or n=="rocket-fuel" then local t="" for i=1,5 do local ok,l=pcall(e.get_fluid,i) if ok and l then t=t.." "..l.name.."="..math.floor(l.amount) end end rcon.print(e.name.." "..n.." "..e.position.x..","..e.position.y.." "..(st[e.status] or "")..t) end end
+local n=s.find_logistic_network_by_position({30,-3},"player") for _,i in pairs{"rocket-fuel","solid-fuel","passive-provider-chest","stone-brick","stone","processing-unit"} do rcon.print(i.." "..n.get_item_count(i)) end
