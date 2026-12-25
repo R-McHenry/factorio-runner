@@ -1,0 +1,14 @@
+fkp 3 stonesink
+e stonesink1 long-handed-inserter -13,-48 W
+e stonesink2 passive-provider-chest -11,-48
+e stonesink3 fast-inserter -30,-74 W connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":2600,"first_signal":{"name":"stone","type":"item"}}'
+e stonesink4 requester-chest -31,-74 request_filters='{"sections":[{"filters":[{"comparator":"=","count":800,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e stonesink5 fast-inserter -30,-73 W connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":2600,"first_signal":{"name":"stone","type":"item"}}'
+e stonesink6 requester-chest -31,-73 request_filters='{"sections":[{"filters":[{"comparator":"=","count":800,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e stonesink7 medium-electric-pole -30,-72
+e fnd1124 medium-electric-pole -29,-69
+e metal2149 medium-electric-pole -37,-73
+e iron37 medium-electric-pole -23,-72
+w 0 copper stonesink7 fnd1124
+w 0 copper stonesink7 iron37
+w 0 copper stonesink7 metal2149

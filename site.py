@@ -946,3 +946,8 @@ print("   eng5 power", polechain(t, (3, 127), (-6, 127))); print("   eng5 acid",
 for n, at in (("advs6", (-60, 44)), ("advs7", (20, 60))): bench(n, {z: ("advanced-circuit", 600) for z in "NESW"}, {"electronic-circuit": 100, "plastic-bar": 100, "copper-cable": 200}, near=at, hand="fast-inserter")
 q = site.layer("link7"); P = min((p for p in site.poles if p[1:3] not in ((18, -10), (22, -6))), key=lambda p: math.dist(p[1:3], (18, -10))); print("   link7 from", P[1:3], polechain(q, tuple(P[1:3]), (18, -10))); q.pole(18, -10) if (18, -10) not in site.cells else None
 q.write()
+q = site.layer("stonesink")      # the east copper melter stood on its stone, its belt was full: carriers take the rest to the lava, while the store is full
+for y in (-48, -44):
+    if (-13, y) not in site.cells and (-11, y) not in site.cells: q.add("long-handed-inserter", -13, y, "W"); q.add("passive-provider-chest", -11, y)
+for y in (-74, -73): q.add("fast-inserter", -30, y, "W", connect_to_logistic_network="true", logistic_condition=J({"comparator": ">", "constant": 2600, "first_signal": {"name": "stone", "type": "item"}})); q.add("requester-chest", -31, y, **requests({"stone": 800}))
+print("    sink", polechain(q, (-29, -69), (-30, -72))); q.pole(-30, -72); q.write()
