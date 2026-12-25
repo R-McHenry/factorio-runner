@@ -1,6 +1,6 @@
 # Run 20: base game, no Space Age
 
-**First rocket launched at about 17h40 game time (real game, tick ~3,815,000, 23:34 UTC), satellite aboard; 1000 space science packs came down to the pad at (145,88).**
+**First rocket launched in the real game with a satellite aboard; 1000 space science packs came down to the pad at (145,88).** Three times over, from the same save h1630: `ring` at 17h40 and 17h53 (base lost by 18h), and `keep` at 17h27 (tick 3,769,175, 23:54 UTC), the line that goes on.
 
 Branch `run/20-base-game`. Started 24 December 2026, 19:57 UTC. Goal: 100 rocket parts and a launch, then space science, then growth.
 
@@ -49,7 +49,8 @@ home's two iron columns ran out at about 8h20, so the mall made no rounds, no gu
 | on → (hand) h14 | 14h24 | lasers4 south, logistic-system 12h43, benches, 3 more plastic plants, red circuits by robot to the blue packs, 36 MW of coal steam |
 | go → (hand) h1630 | 16h29 | rocket-silo researched about 16h20, silo standing at (284,60), 24 solar tiles, 1st satellite made |
 | (fly, given up at 17h42) | | silo lost to a raid at 16h45 (it stood outside the wall), 12 steam engines at 17h20, western copper at 17h35 |
-| ring → r17h, r17h30 ... | from h1630 | `ring.sh`: lasers at silo, steam plant and western copper first; western iron (-150,80) into the south half of home's second array; purple and yellow paused, all processing units to the silo |
+| keep → k17, k17h (17h30), k18 ... | from h1630 | the line that stands: `hold1.sh` at once, `hold2.sh` by day, `suploop.sh` beside it; launch 17h27, nests cleared by laser creep, 34 solar tiles, coal drills with speed modules |
+| (ring, given up at 18h) → r17h, r17h30 ... | from h1630 | `ring.sh`: lasers at silo, steam plant and western copper first; western iron (-150,80) into the south half of home's second array; purple and yellow paused, all processing units to the silo |
 
 Between saves much was laid by hand into the running game with `challenge/lay.sh LAYER ...` (paste ghosts + hook wires); the order is in the head of `go.px`
 and in the git log. For a rebuild from the plans alone, `lay` them in that order when the plan before has ended.
@@ -94,3 +95,6 @@ western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home a
 - A mining row wants its belt drawn from the FIRST drill on; drills without one say `waiting_for_space_in_destination`.
 - An array's two feeds each carry coal on one lane, ore on the other, from two sides: look at the lanes (`lua/tiles.lua`) before cutting one.
 - A requester chest a tile outside the ports' reach waits for ever without an alert (the landing pad's bench, five hours).
+- Construction robots die in raids: 330 fell to none in 75 game minutes, and with none left nothing can be repaired or even put into a port. `lua/danger.lua` (run by `suploop.sh`) takes the ghosts and orders out of the west while enemies are there and lays them again after; `lua/supply.lua` puts robots first when fewer than 40 are left.
+- Laser creep works: nine to sixteen lasers 19 tiles short of a nest, poles first, guns all at once, clear a cluster of nine nests in half a minute (`creep.sh 16 X,Y`, `lua/creep.lua`, targets from `lua/clusters.lua`).
+- Limits found one after the other, each by `eaters.py` and `lack.lua`: one long hand per processing-unit maker (13 → 25 a minute), one long hand of sulfur for all acid, five laser makers instead of two, plates for the battery makers, coal (boilers first at the splitters, speed modules into the coal drills: 433 → 727 a minute), a third cable maker, brick for walls; at 18h50 it is crude oil.
