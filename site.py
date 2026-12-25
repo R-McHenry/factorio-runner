@@ -756,3 +756,38 @@ for x in (23, 35): q.add("requester-chest", x, 107, **requests({"coal": 200}))
 for x in (17, 29, 41): q.add("passive-provider-chest", x, 107)
 for x in (18, 22, 28, 34, 40): q.pole(x, 109)
 q.pole(41, 104); q.write()
+class Off:
+    """a layer whose places are all moved by dx,dy"""
+    def __init__(s, L, dx, dy): s.L, s.dx, s.dy, s.site = L, dx, dy, L.site
+    def add(s, e, x, y, *a, **k): return s.L.add(e, x + s.dx, y + s.dy, *a, **k)
+    def pole(s, x, y): return s.L.pole(x + s.dx, y + s.dy)
+    def line(s, e, x0, y0, x1, y1): return s.L.line(e, x0 + s.dx, y0 + s.dy, x1 + s.dx, y1 + s.dy)
+# the oil block again, 36 to the west and 37 to the south: three refineries, two heavy and two light crackers, a condenser; its gas goes to plast2
+L4 = site.layer("oil4"); o = Off(L4, -36, 37); FI = "fast-inserter"; C = "chemical-plant"
+o.add("roboport", 38, 92); o.pole(40, 90)
+for x in (42, 50, 58):
+    o.add("oil-refinery", x, 80, "S", recipe="coal-liquefaction"); o.add("inserter", x + 3, 79, "E"); o.add("requester-chest", x + 4, 79, **requests({"coal": 100}))
+    o.add("pipe-to-ground", x + 2, 83, "N"); o.add("pipe-to-ground", x + 2, 85, "S"); o.pole(x + 3, 82); o.add("pipe", x + 1, 77)
+    o.add("pipe-to-ground", x - 1, 74, "N"); o.add("pipe-to-ground", x - 1, 77, "S")
+    o.line("pipe", x, 83, x, 84); o.add("pipe", x - 2, 83)
+o.pole(39, 82)
+o.line("pipe", 41, 73, 51, 73); o.add("pipe-to-ground", 52, 73, "W"); o.add("pipe-to-ground", 56, 73, "E"); o.add("pipe", 57, 73)
+o.line("pipe", 43, 76, 59, 76); o.add("pipe-to-ground", 60, 76, "W"); o.add("pipe-to-ground", 62, 76, "E"); o.line("pipe", 63, 76, 63, 86); o.line("pipe", 61, 86, 62, 86)
+for a, z in ((55, 49), (47, 41)): o.add("pipe-to-ground", a, 83, "E"); o.add("pipe-to-ground", z, 83, "W")
+o.add("pipe", 39, 83); o.add("pipe-to-ground", 39, 84, "N"); o.add("pipe-to-ground", 39, 88, "S"); o.line("pipe", 39, 89, 41, 89); o.add("pipe-to-ground", 41, 90, "N"); o.add("pipe-to-ground", 41, 98, "S"); o.line("pipe", 41, 99, 42, 99)
+for a, z in ((43, 45), (47, 49), (51, 57)): o.add("pipe-to-ground", a, 84, "W"); o.add("pipe-to-ground", z, 84, "E")
+o.add("pipe", 46, 84); o.add("pipe-to-ground", 46, 85, "N"); o.add("pipe-to-ground", 46, 89, "S"); o.line("pipe", 46, 90, 46, 91)
+o.line("pipe", 44, 86, 60, 86)
+for x in (44, 50):
+    o.add(C, x, 90, recipe="heavy-oil-cracking"); o.line("pipe", x + 1, 87, x + 1, 88)
+    o.add(C, x, 96, recipe="light-oil-cracking"); o.line("pipe", x + 1, 93, x + 1, 94); o.add("pipe", x - 1, 98)
+for y in (88, 94): o.add("pipe", 43, y); o.add("pipe-to-ground", 44, y, "W"); o.add("pipe-to-ground", 46, y, "E"); o.line("pipe", 47, y, 49, y); o.add("pipe", 42, y)
+o.add("pipe-to-ground", 42, 89, "N"); o.add("pipe-to-ground", 42, 93, "S")
+o.line("pipe", 43, 92, 51, 92); o.line("pipe", 43, 99, 49, 99)
+o.add(C, 56, 90, recipe="steam-condensation"); o.add("pipe-to-ground", 50, 94, "W"); o.add("pipe-to-ground", 52, 94, "E"); o.line("pipe", 53, 94, 53, 92); o.line("pipe", 54, 92, 55, 92)
+for q in ((47, 90), (47, 96), (53, 90), (59, 90)): o.pole(*q)
+o.line("pipe", 55, 88, 59, 88); BX = dict(box=(-2, 60, 80, 142))
+L4.add(C, 32, 121, recipe="acid-neutralisation"); L4.add("inserter", 34, 121, "E"); L4.add("requester-chest", 35, 121, **requests({"calcite": 50})); L4.pole(34, 122)
+print("   oil4 acid", pipehop(L4, (34, 77), (33, 119), **BX)); print("   oil4 heavy", pipehop(L4, (35, 87), (28, 118), **BX))
+print("   oil4 steam", pipehop(L4, (31, 123), (24, 125), **BX), "steam2", pipehop(L4, (24, 124), (22, 110), **BX)); print("   oil4 gas", pipehop(L4, (18, 105), (2, 120), **BX))
+print("   oil4 poles", polechain(L4, (18, 109), (9, 119))); L4.write()
