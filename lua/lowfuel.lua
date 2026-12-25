@@ -1,0 +1,2 @@
+-- furnaces short of coal in a box (ARGS X0,Y0,X1,Y1), one a line, for carry
+local x0,y0,x1,y1=ARGS.words[1]:match('(-?%d+),(-?%d+),(-?%d+),(-?%d+)') local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name={'stone-furnace','steel-furnace'},force='player',area={{tonumber(x0),tonumber(y0)},{tonumber(x1),tonumber(y1)}}}) do if e.get_fuel_inventory().get_item_count()<3 then o[#o+1]=e.name..' '..math.floor(e.position.x)..','..math.floor(e.position.y) end end rcon.print(table.concat(o,'\n'))
