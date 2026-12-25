@@ -7,11 +7,11 @@ The job began 19:57 UTC on 24 December 2026. Rail is the base's main transport.
 **Played** means it happened in the real game (`.game/main`). **Drawn** means it exists only as a plan or script.
 Bench tests ran in a separate free game (`.game/survey`: everything researched, items free). Nothing from it entered the real run.
 
-## Where it stands (played, game minute ~2790)
+## Where it stands (played, game minute ~3090)
 - **The Line**: one-way ring drawn as double track, eastbound y=55, westbound y=51, x -390 to x 430 (turning loops at both ends), stub stations
   every 32 tiles, 37 stops (8 are depots), 21 trains (engine, wagon, wagon, engine; one train to a stop). By rail: iron and copper ore, plates, steel, coal,
   crude, plastic, sulfur, and the west works' goods. Robots do the last stretch.
-- **Iron**: two mines, 27 drills at x 291 and 40 drills on an 11 M field at (545,-70), and two smelters (x 105 and x 341, 24 steel furnaces in the new one).
+- **Iron**: two mines, 27 drills at x 291 and 40 drills on an 11 M field at (545,-70), and one smelter (x 105; the second at x 341 was razed at minute ~3060 and given up).
 - **Copper**: one mine far west (-430..-395,217), 39 drills, and the smelter at x 169.
 - **Coal**: a 4.3 M field at (395,-155), stub at x 325.
 - **Oil**: seven southern pumpjacks with two speed modules each, two crude trains; home refineries on advanced processing with one heavy and four light crackers; west oil block.
@@ -21,6 +21,7 @@ Bench tests ran in a separate free game (`.game/survey`: everything researched, 
   west works (-130..-50,124..145), rocket silo (-112,172), parts pods at home (27..70,0..25).
 - **Robots**: 223 logistic, about 210 construction. New construction robots go into the roboport at (40,30) through a requester chest and a hand.
 - **Space**: *Keel* flew to Vulcanus and back (minutes ~1936 to ~1943) and makes space science over Nauvis; its iron and the pack store are used up (needs about 1000 plates a rocket).
+- **Science at 3090**: 4 to 18 a minute, held back by raids, crude and modules.
 - **Science at 2790**: about 45 packs a minute of red, green and blue, with purple going straight into the labs; yellow (300) and space (1000) wait in store. Between raids it falls to 0..24.
 - **Science earlier**: 70 packs a minute of red, green, blue with purple or space from stock (seen at minutes 2134, 2206, 2208); purple and yellow are made at about 7 a minute each.
   Vulcanus and Fulgora discovered; mining productivity 3, physical damage 5, inserter capacity 4 done.
@@ -70,6 +71,15 @@ Each script holds its functions; the calls were given one at a time from the she
 - Poles landing in separate networks after a build: `tf/nets.py` shows what is dark.
 - Wide removal boxes took things I wanted: keep them tight.
 
+- **One broken train stops the ring.** A train that lost a carriage goes to manual and holds its stop. `heal_trains()` runs in every cycle now: engine back, fuel in, depot for the one that waits.
+- **An interrupt can freeze a train.** With the target of the fuel interrupt full, the depot interrupt does not fire (it was not allowed inside an interrupt). `fuel_rule()`:
+  the fuel interrupt asks `specific_destination_not_full`, and the depot rule works inside it.
+- The spidertron had no construction robots for hours while 348 lay in the roboport at (40,30), which got every new one first. A filtered hand can lift robots out of a roboport (`robots_out()`).
+- A storage chest where a coal chest belonged: robots filled it with repair packs and magazines, and those jammed the coal lane of half a smelter.
+- When a roboport falls, its chests leave the network without a word: "not to be had" was the only sign, with the spare roboport in one of them. Lifting the chest by construction robots freed it.
+- After a recipe change the feeding hand may hold the old ingredient for ever: `remake()` changes the recipe and sets the hand again.
+- Goods locked in a plain chest by a station come into the robot network by lifting the chest: 1,200 steel in under a minute of play.
+
 ## Log (played, game minutes)
 - 106 railway; 121 signals; 188 first trains; ~300 copper line; ~328 red-green works and 20 labs.
 - 335 plastics and sulfur; then blue works, steel works, depots, line west to the 8.6 M copper field.
@@ -106,6 +116,16 @@ Each script holds its functions; the calls were given one at a time from the she
 - 2650..2720 steel works doubled; fourth coal train; two trains that had lost an engine stood in manual mode and blocked stops: `mend_trains()` puts the engine back.
 - 2445, 2712, 2735, 2772 the far plant's belt, drills or boilers cut by raids, mended each time by the spidertron with rocket fuel for a warm start.
 - 2425..2768 about 20 nests cleared. Researched since 2376: laser damage 4, research laser 3, inserter capacity 5, military 4, logistics 3, automation 3, quality and efficiency modules.
+
+- 2790..2830 `s41_coal_swap.py`: the row of drills at y=-153.5 turned round to feed the coal trains, seven new drills further south for the plant: coal 720 to 1130 a minute.
+  At every smelter stop the coal of the first wagon had gone into the engines' fuel chest and stayed there (2,000 to 7,000 lay idle while half the furnaces were dark):
+  a hand and a short belt loop now bring it to the furnaces. A second iron train for the steel works.
+- 2830..2870 four nests; 18 purple packs a minute straight into the labs, efficiency and quality modules 2 from the space packs in store.
+- **2880..2930 the whole railway stood still**: `Coal 2` lost its engine to a raid on the stop `Coal mine`, the next train waited for that stop out on the ring, and all 22 trains stood.
+  After the repair it jammed a second time: trains that wanted fuel while the fuel stop was taken froze on the stop they were on. See "What failed".
+- 2950..3010 heavy raids (evolution 0.83, medium and big biters): iron smelter 2 razed twice, the steel train cut in two at the blue works, rails gone at `Home goods`; at home four refineries,
+  the acid plant and the roboport at (50,-16). Science 0 for about 90 minutes of play. All rebuilt by ~3035 except smelter 2, given up at ~3060 (iron is plentiful without it).
+- 3035..3080 science 4 to 18 a minute; 18 lasers more at home north and round the plant; nests (78,-113), (-245,184), (97,-106), (113,-133) cleared.
 
 ## What comes next
 Circuits for the robots' shops (drills, repair packs, beacons and modules all wait for them); more beacons at the wells; productivity modules in refineries and plastic

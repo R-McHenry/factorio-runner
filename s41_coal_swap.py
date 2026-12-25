@@ -96,3 +96,28 @@ def home_north():
     """lasers along the north edge of the oil works and the battery maker: a raid took four refineries, 80 pipes and the roboport there (minute ~2990)"""
     from s38_home_steam import ring
     return ring(HOME_NORTH, "home north")
+def without_fe2():
+    """iron smelter 2 was razed for the fourth time (minute ~3060) and iron is plentiful: its trains serve the others, its ghosts go"""
+    print(calls("Coal", [("Coal mine", "full", 120), ("Fe smelter", "empty", 60), ("Cu smelter", "empty", 60)]))
+    print(calls("Coal 3", [("Coal mine", "full", 120), ("Steel works", "empty", 45), ("Fe smelter", "empty", 45)]))
+    print(calls("Iron ore 2", [("Fe mine 2", "full", 120), ("Fe smelter", "empty", 60)]))
+    return lua("local n=0 for _,e in pairs(S.find_entities_filtered{name='entity-ghost',area={{312,98},{366,145}}}) do if not e.ghost_type:find('rail') and e.ghost_type~='train-stop' then e.destroy() n=n+1 end end P(n)")
+POD = {"N": ((57.5, .5), (59.5, .5), (57, 2), N), "W": ((54.5, 3.5), (54.5, 5.5), (56, 3), W), "E": ((60.5, 3.5), (60.5, 1.5), (58, 3), E)}
+def remake(side, item, limit):
+    """a machine of the pod at (57,3) makes something else. The hand that feeds it often still holds an ingredient of the old recipe and blocks it for good
+    (rails left a stone in it, and twice nothing was made): it is taken up and set again"""
+    from s32_robots_fuel import recipe
+    m, h, (x, y), to = POD[side]; r = recipe(*m, item, *h, limit); run(150)
+    held = lua(f"local e=S.find_entities_filtered{{position={{{x+.5},{y+.5}}},type='inserter'}}[1] if e and e.held_stack.valid_for_read and e.status~=1 then P(e.held_stack.name) e.order_deconstruction(F) else P('') end")
+    if held:
+        for i in range(8):
+            run(120)
+            if not jl(f"R=S.count_entities_filtered{{position={{{x+.5},{y+.5}}},type='inserter'}}"): break
+        p = Plan("hand"); p.ins(x, y, to, "fast-inserter"); p.place(poles=False); run(300)
+    return r, held
+def oil_first():
+    """`Oil works` belongs to the two crude trains and one coal train; the other coal trains keep to steel and iron"""
+    print(calls("Coal 2", [("Coal mine", {"coal": 3000}, 120), ("Steel works", "empty", 60)]))
+    print(calls("Coal 3", [("Coal mine", "full", 120), ("Steel works", "empty", 45), ("Fe smelter", "empty", 45)]))
+    print(calls("Coal 4", [("Coal mine", "full", 120), ("Oil works", "empty", 40), ("Home steam", "empty", 60)]))
+    print(calls("Crude", [("Crude oil", "full", 90), ("Oil works", "empty", 60)]))
