@@ -347,7 +347,7 @@ def parts():
     ci.add("tp", M, -8, 76, again=True), ci.copper("tp", "m_pole"), ci.red("tp", "m_pole")
     ci.run("ore", [(-1, 84), (1, 84), (1, 71)])
     bs = part("bsteel")
-    c, o, _ = smelter(8, "iron-plate", "steel-plate", tip=1, linked=False)
+    c, o, _ = smelter(8, "iron-plate", "steel-plate", tip=1, linked=False, most=STEEL)
     bs.merge(c, 20, 62, "s_")
     bs.run("head", [(12, 62), (13, 62)])
     bs.under("p", 13, 63, 11, 63, W)
