@@ -29,7 +29,7 @@ KEYS = "iron-ore copper-ore iron-plate copper-plate steel-plate iron-gear-wheel 
 if __name__ == "__main__":
     g = Game(sys.argv[1] if len(sys.argv) > 1 else "main"); h = Hand(g); learn(g)
     b = BP(); B = rows(b, am2=False); stockwire(b, B); g.paste(b); tidy(g, b); built(g, 1800, "first block, new list")
-    g.lua("while #F.research_queue>0 do F.cancel_current_research() end"); h.research("automation-2", "advanced-material-processing", "engine", "fluid-handling", "oil-gathering", "research-speed-1", "research-speed-2")
+    h.research("automation-2", "advanced-material-processing", "engine", "fluid-handling", "oil-gathering", "research-speed-1", "research-speed-2")
     targets(g, 20, stone_brick=10, steel_plate=20); b2 = BP(); B = rows(b2); stockwire(b2, B); n = count(b2)
     print(n); bring(g, {"steel-plate": 8, "stone-brick": 10}); targets(g, 20, stone_brick=0)
     g.until("F.technologies['automation-2'].researched", 9000, 30); targets(g, 5, assembling_machine_2=1, decider_combinator=n["decider-combinator"]-int(g.lua("rcon.print(S.count_entities_filtered{name='decider-combinator'})")), constant_combinator=6, arithmetic_combinator=4)

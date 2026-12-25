@@ -73,7 +73,8 @@ class Hand:
         if st.get(p.replace("plate", "ore"), 0) < 5: p = "iron-plate"
         if getattr(s, "ore", None) != p: s.ore = p; s.request(REQ_X, ROW["stone"], {p.replace("plate", "ore"): 50, "coal": 5})
     def research(s, *techs):
-        s.g.lua("F.cancel_current_research() " + " ".join(f"F.add_research('{t}')" for t in techs))
+        """these first; the driver keeps the queue filled from here on (Game.study)"""
+        s.g.lua("while #F.research_queue>0 do F.cancel_current_research() end"); s.g.first = list(techs); s.g.studies = True; s.g.study()
     def known(s, t, limit=7200): return s.g.until(f"F.technologies['{t}'].researched", limit, 20, t)
     def status(s):
         return s.g.lua("""local st={} for k,v in pairs(defines.entity_status) do st[v]=k end

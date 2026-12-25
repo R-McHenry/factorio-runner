@@ -11,7 +11,7 @@ s9.AM2, s9.T2 = AM2, T2; s7.T1.update({"engine-unit": 12, "iron-stick": 60})
 def stone():
     b = BP(); E(b, "electric-mining-drill", 65, -13, 12, w=3, h=3); belt(b, [(64, -12), (33, -12)])
     E(b, "inserter", 32, -12, 4, **capped("stone", 1000)); E(b, "passive-provider-chest", 31, -12)
-    c = [(13, -10), (22, -10), (31, -10), (40, -10), (49, -10), (58, -10), (63, -10)]; poles(b, c, links=list(zip(c, c[1:]))); return b
+    c = [(13, -10), (20, -7), (29, -7), (31, -10), (40, -10), (49, -10), (58, -10), (63, -10)]; poles(b, c, links=list(zip(c, c[1:]))); return b
 def modules(g, name, x, y, items, inv):
     """ask for modules in a machine, as its window lets a player do; robots bring them"""
     plan = ",".join(f"{{id={{name='{m}'}},items={{in_inventory={{{','.join(f'{{inventory={inv},stack={k}}}' for k in ks)}}}}}}}" for m, ks in items.items())

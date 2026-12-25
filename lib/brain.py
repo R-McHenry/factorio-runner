@@ -67,7 +67,7 @@ class Brain:
         m = s.row(c, recipes, speed, targets, dwell_s=dwell_s, hold=True)
         a = E(s.b, name, -11, c-1, kw.pop("direction", 0), w=3, h=3, control_behavior=dict(set_recipe=True, **(dict(read_contents=True, include_in_crafting=False, read_ingredients=True, **WORK) if reads else WORK)), **kw)
         q = E(s.b, chest, REQ_X, c, **req(circuit=True)); s.b.wire(m["recipe"], 4, a, 2); s.b.wire(m["parts"], 4, q, 2); m.update(machine=a, chest=q)
-        E(s.b, hand, INS_X, c, 12); E(s.b, hand, OUT_X, c+out_y, 12); E(s.b, "active-provider-chest", PRV_X, c+out_y); return m      # active: leftovers and surplus must never fill the machine's only way out
+        E(s.b, hand, INS_X, c, 12); E(s.b, hand, OUT_X, c+out_y, 12); E(s.b, "passive-provider-chest", PRV_X, c+out_y); return m      # the kit holds one active chest and more need logistic-system: the plant has it, for its solid fuel
     def valve(s, pump_xy, d, fluid, dec_xy, below, early=110):
         """a pump that lets its fluid to a shared port one pulse (a tick, 20 units) at a time. The machine writes what its recipe takes and what
         it holds on one wire (red): the sum is 0 while it has another recipe, else one run's worth + its box. Open below `below`, shut near a

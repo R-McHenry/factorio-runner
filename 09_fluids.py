@@ -66,8 +66,9 @@ def fluids(b, B, a2):
     for u, z in zip(e, e[1:]): b.wire(pole(*u), 5, pole(*z), 5); b.wire(pole(*u), 1, pole(*z), 1)
     b.wire(pole(5, -14), 1, rf, 1)
     for u, z in (((4, 1), (2, -6)), ((-4, 1), (4, 1)), ((-4, 1), (-4, 5)), ((-4, 5), (-1, 9))): b.wire(pole(*u), 5, pole(*z), 5)
+WELLS = [1]      # pumpjacks set; step 20 makes it three
 def whole():
-    b = BP(); B, a2 = rows(b); fluids(b, B, a2); cells = {}
+    b = BP(); B, a2 = rows(b); fluids(b, B, a2); cells = {}; b.ents = [e for e in b.ents if e["name"] != "pumpjack" or WELLS[0] > 1 or e["position"]["x"] > 16]
     for e in b.ents:
         k = (e["position"]["x"], e["position"]["y"])
         if k in cells: print("  !! twice at", k, cells[k], e["name"])
@@ -83,7 +84,7 @@ def orders(g, b, **k):
 if __name__ == "__main__":
     g = Game(sys.argv[1]); h = Hand(g); learn(g); b = whole(); print(s7.count(b))
     if len(sys.argv) > 2 and sys.argv[2] == "go":
-        import play; play.fill(g, play.RESEARCH)
+        Hand(g).research("plastics", "sulfur-processing", "advanced-circuit", "chemical-science-pack", "modules", "speed-module", "advanced-oil-processing", "lubricant", "processing-unit")
         g.until("F.technologies['advanced-oil-processing'].researched and F.technologies['lubricant'].researched and F.technologies['processing-unit'].researched", 36000, 60, "studies for the fluids")
         strip(g, b, "{{-12,-23},{18,12}}"); g.lua("S.find_entity('assembling-machine-2',{-9.5,10.5}).direction=4")
         g.paste(b); tidy(g, b); orders(g, b); built(g, 14400, "fluid works"); g.save("s09")

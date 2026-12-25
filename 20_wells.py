@@ -1,6 +1,7 @@
 """Step 20 (82h): the one pumpjack's well is down to a fifth, the refinery waits for crude 88 of 100 looks and plastic stands at 0: a real stall. Limit raised: pumpjacks 1 -> 3, on the two fresh wells."""
 import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s18 = importlib.import_module("18_storage"); from brain import *
+s18.s9.WELLS[0] = 3
 if __name__ == "__main__":
     g = Game(sys.argv[1]); learn(g); b = s18.s9.whole(); reg = lambda x, y, n: 4 <= x < 18 and -14 <= y < -4 and n in ("pipe", "pipe-to-ground", "pumpjack")
     if len(sys.argv) < 3: print({n: k for n, k in s18.s7.count(b.part(reg)).items()}); sys.exit()

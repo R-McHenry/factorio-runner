@@ -13,6 +13,7 @@ class Game:
         host, port = cmd[cmd.index("--rcon-bind")+1].split(":")
         s.sock = socket.create_connection((host, int(port)), 60); s.sock.settimeout(300)
         s._send(3, cmd[cmd.index("--rcon-password")+1]); s._recv()
+        s.studies = s.lua("rcon.print(tostring(F.technologies['circuit-network'].researched))") == "true"
     def _send(s, kind, body):
         b = struct.pack("<ii", 7, kind)+body.encode()+b"\0\0"; s.sock.sendall(struct.pack("<i", len(b))+b)
     def _recv(s):
@@ -32,12 +33,32 @@ class Game:
         return json.loads(r) if js else r
     def tick(s): return int(s.lua("rcon.print(game.tick)"))
     def clock(s): t = s.tick()//60; return f"{t//3600}h{t//60%60:02d}m{t%60:02d}"
+    WISH = """automation electric-mining-drill logistic-science-pack steel-processing circuit-network automation-2 advanced-material-processing engine fluid-handling oil-gathering research-speed-1 research-speed-2
+plastics sulfur-processing advanced-circuit chemical-science-pack modules speed-module advanced-oil-processing lubricant low-density-structure battery processing-unit concrete productivity-module
+electric-engine advanced-material-processing-2 fast-inserter bulk-inserter logistic-robotics flammables rocket-fuel effect-transmission research-speed-3 railway rocket-silo research-speed-4 production-science-pack automation-3
+mining-productivity-1 mining-productivity-2 speed-module-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 space-platform-thruster logistic-system electric-energy-accumulators landfill robotics utility-science-pack
+planet-discovery-vulcanus planet-discovery-fulgora planet-discovery-gleba uranium-mining uranium-processing worker-robots-speed-2 worker-robots-storage-2""".split()
+    first = []
+    def study(s):
+        """keep the queue filled, as a player looks after it: the first names whose studies can be paid with packs, what they rest on before them"""
+        names = ",".join(f"'{n}'" for n in [*s.first, *s.WISH])
+        s.lua("if #F.research_queue<4 then local q={} for _,t in pairs(F.research_queue) do q[t.name]=true end local function add(n) local t=F.technologies[n] if not t or t.researched or q[n] then return true end if t.prototype.research_trigger or not t.enabled then return false end "
+              "for p in pairs(t.prerequisites) do if not add(p) then return false end end for _,i in pairs(t.research_unit_ingredients) do if not F.recipes[i.name].enabled then return false end end if #F.research_queue>=7 then return false end if F.add_research(n) then q[n]=true return true end return false end for _,n in pairs{"+names+"} do add(n) end end")
     def run(s, sec):
+        if s.studies: s.study()
+        s.since = getattr(s, "since", 0)+sec
+        if s.since >= 3600: s.since = 0; print(s.tell(), flush=True)
         n = int(sec*60); s.lua(f"game.speed=1000 game.tick_paused=true game.ticks_to_run={n}")
         while True:
             left = int(s.lua("rcon.print(game.ticks_to_run)"))
             if left <= 0: return
             time.sleep(min(0.5, max(0.01, left/9000/2)))
+    def tell(s):
+        """one line: the hour, what lies in stock, the study, what the machines do, and what is wrong with drills, power and fuel"""
+        return s.clock()+" "+s.lua("""local n=S.find_logistic_network_by_position({8,8},F) local o='' for _,k in pairs{'iron-ore','copper-ore','stone','iron-plate','copper-plate','steel-plate','stone-brick','electronic-circuit','advanced-circuit','processing-unit','plastic-bar','sulfur','solid-fuel','low-density-structure','rocket-fuel','electric-engine-unit','concrete','automation-science-pack','logistic-science-pack','chemical-science-pack','production-science-pack','space-science-pack'} do local c=n.get_item_count(k) if c~=0 or k:find('plate') then o=o..k:gsub('%-science%-pack','_p'):gsub('electronic%-circuit','ec'):gsub('advanced%-circuit','ac'):gsub('processing%-unit','pu'):gsub('low%-density%-structure','lds')..'='..c..' ' end end
+local st={} for k,v in pairs(defines.entity_status) do st[v]=k end local w='' for _,e in pairs(S.find_entities_filtered{force=F,type={'mining-drill','assembling-machine','furnace','lab','reactor','generator','offshore-pump','rocket-silo','beacon'}}) do local k=st[e.status] or '?' local m=e.type=='assembling-machine' or e.type=='furnace' if m or k=='no_minable_resources' or k=='no_power' or k=='low_power' or (k=='no_fuel' and e.type~='reactor') then local r='' if m then local q=e.get_recipe() r=q and ':'..q.name or ':-' end w=w..' ['..e.name:gsub('assembling%-machine','am')..r..' '..(k=='working' and 'ok' or k)..']' end end
+local a,c=0,0 for _,x in pairs(S.find_entities_filtered{name='storage-chest'}) do a=a+x.get_inventory(1).count_empty_stacks() end local hit=F.get_entity_build_count_statistics(S).get_output_count('medium-electric-pole')
+rcon.print(o..'| '..(F.current_research and F.current_research.name..string.format(' %.2f',F.research_progress) or 'NO RESEARCH')..' |'..w..' | free '..a..' ghosts '..S.count_entities_filtered{name='entity-ghost'}..' cells '..n.get_item_count('uranium-fuel-cell')..' foe '..S.count_entities_filtered{force='enemy'})""")
     def until(s, cond, limit=3600, step=20, what=""):
         """run till the Lua expression `cond` is true; False once `limit` seconds have gone"""
         t = 0
