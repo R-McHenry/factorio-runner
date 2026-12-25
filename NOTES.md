@@ -7,6 +7,10 @@ Every production machine eats from a belt that carries many items at once. No be
 `./build.sh` writes every layout into `out/`. Then play the plans in order: `./play.sh o1`, `o2`, `o3`, ... (`play.sh` checks the plan,
 plays it `--fresh` on `.game/main`, and prints what matters). Each plan starts from the save the one before it made. `./rings.sh` reads
 what lies on each ring and which machines wait.
+Checked at the end on a clean clone with `out/` emptied: `build.sh` makes the same pieces for `full1`, station, ship, Fulgora and the guard
+as stand in the game. The `*_standing.fkp` files (oil, the two guards, Fulgora with its pipes) were worked out once and are inputs. The plans before o6 and the first
+Fulgora plans paste older variants (`core_a`, `m_*`, `fulgora_a` to `_s`): those lie in `out/` in git, so do not empty it before playing them.
+What was done by hand between plans is in `BY_HAND.md`. The plans have not been replayed end to end from o1 in one go.
 
 | file | what it is |
 |---|---|
