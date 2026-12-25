@@ -9,7 +9,7 @@ on lq repeat 1m when time < 400h do game --file lua/loadq.lua name=g3 surface=fu
 on rs repeat 1m when time < 400h do game --file lua/shuttle.lua name=robin a=nauvis b=fulgora full=2100 low=1000 unless=landfill queue=g3 carbon=60 ice=60
 on hopr repeat 1m when time < 400h do game --file lua/hop.lua name=robin from=nauvis to=gleba landfill=2 firearm-magazine=1900 carbon=60 ice=60 open=1
 request @98,-8 cargo-landing-pad solar-panel=60 medium-electric-pole=30 accumulator=30 pipe=10 iron-plate=200 electronic-circuit=60 landfill=8 repair-pack=60 gun-turret=6 firearm-magazine=300 on gleba
-game --file lua/vground.lua planet=gleba x=0 y=0 r=11
+game --file lua/vground.lua planet=gleba x=60 y=0 r=13
 paste out/g2_plant.fkp @0,0 ghosts on gleba
 paste out/g6_power.fkp @0,0 ghosts force on gleba
 decon 127,16,127,16 on gleba
