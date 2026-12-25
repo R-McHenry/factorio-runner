@@ -8695,6 +8695,7 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
 ]
 on bu1 repeat 1m when have yumako-seed >= 150 do carry yumako-seed 10 in @39,64
 on bu2 repeat 1m when have yumako-seed >= 150 do carry yumako-seed 10 in @-1,74
+on spe repeat 1h when time >= 20s do carry depleted-uranium-fuel-cell 40 out @80,77
 on fee repeat 45s when time >= 20s do game --file lua/feedfix.lua
 game --file lua/cap.lua at=35,55 item=electric-engine-unit n=90
 game --file lua/cap.lua at=41,55 item=electric-engine-unit n=90

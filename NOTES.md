@@ -68,6 +68,8 @@ off, so the count of biochambers is fixed.
 - The spider carried 7,000 rotten fruit; unloading everything kept the robots from the fresh fruit. It unloads fruit only now.
 - A platform must not be left without rockets: with flights held it was gone in about two hours, and a paste on a surface
   that no longer exists ends the play.
+- At 39.5 h the whole base went dark: the reactor stops when 50 spent cells lie in it, and nothing took them out. `spent.lua` does, every hour.
+- `mkx()` closes its order after a few minutes; with processors eating all copper a batch stayed three guns short for good. Goods first, then rocket parts.
 - Red, green and blue packs share chests with the pipe and cable makers: stop a bench by asking for less, not for nothing.
 
 ## Shown on the bench only (goods or technologies given free; `lua/*_bench.lua`)

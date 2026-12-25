@@ -21,3 +21,5 @@
 - `carry` tops a furnace up to a full stack of fuel each time it is called with a small number: seven furnaces took 140 rocket fuel.
 - A script that fails (`ARGS` nil when no words follow the file name) is recorded as a normal line and does not stop the play.
 - `when have A >= n` counts only what lies in stores: circuits that requesters take the moment they are made never add up.
+
+- `carry depleted-uranium-fuel-cell 40 out @80,77` looks only into the reactor's fuel slots ("0 out of nuclear-reactor, inventory 1") and says it was done. The spent slots need a removal order of their own (`lua/spent.lua`).

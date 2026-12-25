@@ -1,0 +1,4 @@
+-- The reactor stops for good when 50 spent cells lie in it: robots take them out into storage (a removal order, as a player's click lays it)
+local s=game.surfaces.gleba local e=s.find_entities_filtered{name="nuclear-reactor",force="player"}[1] local v=e.get_burnt_result_inventory() local L={} for i=1,#v do if v[i].valid_for_read then L[#L+1]={inventory=defines.inventory.burnt_result,stack=i-1,count=v[i].count} end end
+for _,p in pairs(s.find_entities_filtered{name="item-request-proxy",position=e.position,radius=3}) do if p.proxy_target==e then p.destroy() end end
+if #L>0 and v.get_item_count()>=10 then s.create_entity{name="item-request-proxy",position=e.position,force="player",target=e,modules={},removal_plan={{id={name="depleted-uranium-fuel-cell"},items={in_inventory=L}}}} end rcon.print("spent cells "..v.get_item_count().." core "..math.floor(e.temperature))
