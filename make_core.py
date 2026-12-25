@@ -32,7 +32,11 @@ R.furnace(eo, 29, "stone", "stone-brick", 20)
 # inside: parts and science
 i_ = [24, 28, 31, 35, 38, 42, 45, 49, 52, 56, 59, 63, 66]
 def inside(u, rec, lim, **k): R.asm(ei, u, rec, limit=lim, **k)
-inside(28, "copper-cable", 90); inside(31, "electronic-circuit", 60, second=True); inside(35, "iron-gear-wheel", 80, kind="fast-inserter", second=True); inside(38, "copper-cable", 90, tag="cable2"); inside(42, "electronic-circuit", 60, second=True, tag="circuit2")
+inside(28, "copper-cable", 90); inside(31, "electronic-circuit", 60, second=True); inside(42, "electronic-circuit", 60, second=True, tag="circuit2")
+if "--late" not in sys.argv: inside(35, "iron-gear-wheel", 80, kind="fast-inserter", second=True); inside(38, "copper-cable", 90, tag="cable2")
+else:        # hour 67: seven thousand copper ore lay under these two machines
+    for y in (35, 38): L.put("electric-mining-drill", -38, y, "W", tag="core.strip")
+    L.put("electric-mining-drill", -49, 24, "W", tag="core.strip")
 inside(45, "automation-science-pack", 34); inside(49, "automation-science-pack", 34, tag="red2"); inside(52, "automation-science-pack", 34, tag="red3")
 inside(56, "logistic-science-pack", 34, tag="green1"); inside(59, "logistic-science-pack", 34, tag="green2"); inside(63, "logistic-science-pack", 34, tag="green3"); inside(66, "logistic-science-pack", 34, tag="green4"); inside(24, "iron-gear-wheel", 80, tag="gear2", kind="fast-inserter", second=True)
 # outside, east: the first mall, its goods on a mixed belt to two chests
