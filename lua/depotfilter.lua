@@ -1,0 +1,2 @@
+-- depotfilter: every storage chest far from home (x < -90 or y > 150) takes magazines only; otherwise builders and carriers fly home's leavings out there, across whatever lives between
+local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name="storage-chest",force="player"}) do if e.position.x<-90 or e.position.y>150 then e.storage_filter={name="firearm-magazine",quality="normal"} n=n+1 end end rcon.print(n.." depot chests filtered")
