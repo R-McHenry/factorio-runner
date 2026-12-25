@@ -1,0 +1,2 @@
+-- an upgrade order, as the planner's: ARGS NEW x,y x,y ... (nauvis)
+local s,f=game.surfaces.nauvis,game.forces.player local n=0 for i=2,#ARGS.words do local x,y=ARGS.words[i]:match('(-?[%d.]+),(-?[%d.]+)') for _,e in pairs(s.find_entities_filtered{position={tonumber(x),tonumber(y)},radius=0.4,type='inserter',force=f}) do if e.order_upgrade{target=ARGS.words[1],force=f} then n=n+1 end end end rcon.print(n..' upgrades ordered')
