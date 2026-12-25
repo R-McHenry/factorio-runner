@@ -9,7 +9,7 @@ def move(g, field):
     area, place, line, spots = FIELDS[field]; dry = f"for _,e in pairs(S.find_entities_filtered{{name='electric-mining-drill',area={area}}}) do if e.status==defines.entity_status.no_minable_resources"
     n = int(g.lua(f"local n=0 {dry} then n=n+1 e.order_deconstruction(F) end end rcon.print(n)"))
     if not n: return
-    fetch(g, {"transport-belt": 12, "medium-electric-pole": 3}); spid(g, "go", place); g.until(f"S.count_entities_filtered{{name='electric-mining-drill',to_be_deconstructed=true,area={area}}}==0", 300, 5, "up"); g.run(5); b = BP(); line(b); g.paste(b); left = n
+    have = Hand(g).stock("electric-mining-drill")[0]; fetch(g, {"transport-belt": 12, "medium-electric-pole": 3, **({"electric-mining-drill": min(n, have)} if have else {})}); spid(g, "go", place); g.until(f"S.count_entities_filtered{{name='electric-mining-drill',to_be_deconstructed=true,area={area}}}==0", 300, 5, "up"); g.run(5); b = BP(); line(b); g.paste(b); left = n
     for x, y, d in spots:
         if left and g.lua(f"rcon.print(S.find_entity('electric-mining-drill',{{{x+1.5},{y+1.5}}}) and 1 or 0)") == "0": b = BP(); E(b, "electric-mining-drill", x, y, d, w=3, h=3); g.paste(b); left -= 1
     print(field, "dry", n, "no spot for", left, "set", g.until(f"S.count_entities_filtered{{name='entity-ghost',area={area}}}==0", 600, 5, "drills"), g.clock(), flush=True); spid(g, "go", "14,4")
