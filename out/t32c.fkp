@@ -1,0 +1,4 @@
+fkp 3 t32c
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+e s/m0 long-handed-inserter 32,1 S use_filters=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]'
+e s/m1 long-handed-inserter 33,1 S use_filters=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]'

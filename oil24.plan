@@ -107,6 +107,10 @@ warn "opening 1a76842b76c0"
   et: paste out/etap.fkp @0,0 ghosts
   when built et
   wire @72,-52 small-electric-pole @74,-49 small-electric-pole copper
+  when made fast-inserter >= 28 and made gun-turret >= 40
+  remove 32,1,33,1      # both hands hold a gear from the turrets' time
+  at +10s
+  paste out/t32c.fkp @0,0 force
 ]
 [ # every upgrade given out: the bench of second-tier assemblers makes the first speed modules, for the pumps
   when research speed-module and have assembling-machine-2 >= 4
