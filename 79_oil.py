@@ -48,7 +48,7 @@ def oil(am2=M.AM22, chem=CHEM2, found=M.FOUND2):
     # steam to the turbine as well, under the acid
     pump(-18.5, -8, 8, fluid_filter="steam"); pipes(b, [(-19, -7), (-19, -6), (-17, -6)]); ptg(b, -16, -6, 12); ptg(b, -12, -6, 4); pipes(b, [(-11, -6), (-9, -6), (-9, -4)])
     # acid up to its valve and to both mouths of the refinery; heavy oil from all three of its outlets
-    pipes(b, [(-6, -9), (-6, -16), (-2, -16)]); pipes(b, [(-7, -22), (-1, -22)]); E(b, "oil-refinery", -5, -21, w=5, h=5, recipe="simple-coal-liquefaction", control_behavior=dict(circuit_enabled=True, circuit_condition=dict(first_signal=dict(name="heavy-oil", type="fluid"), comparator="<", constant=8000)))
+    pipes(b, [(-6, -9), (-6, -16), (-2, -16)]); pipes(b, [(-7, -22), (-1, -22)]); E(b, "oil-refinery", -5, -21, w=5, h=5, recipe="simple-coal-liquefaction", control_behavior=dict(circuit_enabled=True, circuit_condition=dict(first_signal=dict(name="heavy-oil", type="fluid"), comparator="<", constant=1500)))
     for u, w in (("p3", "p5"), ("p5", "p6"), ("p6", "p8")): b.wire(P[u], 1, P[w], 1)
     b.wire(P["p8"], 1, cell(-3, -19, "refinery"), 1)
     E(b, "inserter", 0, -17, 4); E(b, "requester-chest", 1, -17, **req({"coal": 60, "calcite": 12}))

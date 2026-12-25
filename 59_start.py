@@ -10,8 +10,8 @@ def has(g, *k): return {n: int(g.lua(f"rcon.print({SP}.get_inventory(defines.inv
 def unload(g):
     """home, and all but its robots goes to the network's chests"""
     walk(g, *HOME); spid(g, "requests", "clear", "construction-robot=10:10", "trash=yes"); g.until(f"(function() local e={SP} return e.get_inventory(defines.inventory.spider_trash).is_empty() and e.get_inventory(defines.inventory.spider_trunk).count_empty_stacks()>=78 end)()", 400, 5, "unloaded")
-def robots(g):
-    g.lua(f"local e={V}.find_entities_filtered{{name='roboport',force=F}}[1] {V}.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='logistic-robot'}},items={{in_inventory={{{{inventory=defines.inventory.roboport_robot,stack=0,count=10}}}}}}}}}}}}")
+def robots(g, n=10):
+    g.lua(f"local e={V}.find_entities_filtered{{name='roboport',force=F}}[1] {V}.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='logistic-robot'}},items={{in_inventory={{{{inventory=defines.inventory.roboport_robot,stack=1-{int(n==10)},count={n}}}}}}}}}}}}}")
     print("robots in the port", g.until(f"#{V}.find_entities_filtered{{type='item-request-proxy'}}==0", 120, 5, "port"))
 def gather(g, want, stops=40, r=20):
     """from rock field to rock field, nearest first, until the trunk holds `want` tungsten ore"""

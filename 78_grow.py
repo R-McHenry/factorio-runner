@@ -22,7 +22,7 @@ def grown(found=FOUND2, am2=AM22):
     ptg(b, -12, 23, 0); ptg(b, -12, 26, 8); pipes(b, [(-12, 27), (-8, 27), (-8, 23)])
     B = Brain(b); z1 = B.valve((-6, 20.5), 12, "molten-copper", (-6, 21), 45); z2 = B.valve((-7.5, 22), 0, "molten-iron", (-5, 21), 61); t = B.pulse(-4, 21, -4, 23)
     # they feed for the first part of a turn only, and never more than one run ahead: what the box cannot take stays in the door and bars the other metal (244h, 261h)
-    measured(b, z1, "molten-copper", (5, 20), cond("signal-C", "<", 1100, G)); measured(b, z2, "molten-iron", (10, 20, 30), cond("signal-C", "<", 1100, G))
+    measured(b, z1, "molten-copper", (5, 20), [cond("signal-C", "<", 1100, G), cond("signal-C", ">", 20, G)]); measured(b, z2, "molten-iron", (10, 20, 30), [cond("signal-C", "<", 1100, G), cond("signal-C", ">", 20, G)])      # not in the first ticks either: the old recipe's parts still stand on the wire then
     p = E(b, "medium-electric-pole", -5, 23); p0 = cell(-9, 20)["entity_number"]; f = next(e for e in b.ents if e["name"] == "foundry"); f["control_behavior"].update(read_contents=True, include_in_crafting=False, read_ingredients=True); q = cell(-13, 15)["entity_number"]
     b.wire(p, 5, p0, 5); b.wire(q, 2, p0, 2); b.wire(p0, 2, z1, 2); b.wire(z1, 2, z2, 2); b.wire(f["entity_number"], 1, z1, 1); b.wire(z1, 1, z2, 1); b.wire(t, 3, z2, 1)
     return b
@@ -30,7 +30,7 @@ def measured(b, z, f, qs, stop):
     """a valve whose measure follows the recipe: for each size of run q the box holds at most q before the next pulse"""
     cs = []
     for q in qs:
-        for last in (cond("signal-C", "<", 110, G), cond(f, ">", f, R, G), cond("signal-W", ">", 0, R)): cs += [cond(f, "=", q, G, kind="or" if cs else "and"), cond(f, "<", 2*q+1, R), stop, cond("signal-T", "=", 1, R), last]
+        for last in (cond("signal-C", "<", 110, G), cond(f, ">", f, R, G), cond("signal-W", ">", 0, R)): cs += [cond(f, "=", q, G, kind="or" if cs else "and"), cond(f, "<", 2*q+1, R)]+(stop if isinstance(stop, list) else [stop])+[cond("signal-T", "=", 1, R), last]
     next(e for e in b.ents if e["entity_number"] == z)["control_behavior"] = decider([dict(c) for c in cs], [out("signal-V", 1)])
 def ptg(b, x, y, d): return E(b, "pipe-to-ground", x, y, d)
 def lack(g, b):

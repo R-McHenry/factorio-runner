@@ -2,7 +2,7 @@
 The plant makes lubricant and solid fuel as well. 82_doors.py GAME [parts] [lay]"""
 import sys, importlib; sys.path[:0] = ["challenge/lib", "challenge"]
 O = importlib.import_module("79_oil"); M = O.M; from vulcan import *; import vulcan; V, SP, L, S9, P7, ptg, st, aboard = O.V, O.SP, O.L, O.S9, O.P7, O.ptg, O.st, importlib.import_module('80_mines').aboard
-CHEM3 = O.CHEM2[:4]+[("lubricant", 1, 1, [st("heavy-oil", 300)]), ("solid-fuel-from-light-oil", 1, 1, [st("light-oil", 1200)])]+O.CHEM2[4:]
+CHEM3 = O.CHEM2[:4]+[("battery", 1, 10), ("lubricant", 1, 1, [st("heavy-oil", 300)]), ("solid-fuel-from-light-oil", 1, 1, [st("light-oil", 1200)])]+O.CHEM2[4:]
 AM23 = [("concrete", 1, 10, [st("water", 1000)]), ("low-density-structure", 1, 3), ("rocket-fuel", 1, 5, [st("light-oil", 300)]), ("processing-unit", 1, 4), ("electric-engine-unit", 1, 5, [st("lubricant", 200)]), "chemical-science-pack", "logistic-science-pack", "automation-science-pack", "advanced-circuit", "engine-unit", "inserter", "transport-belt", "electronic-circuit"]
 def doors(am2=AM23, chem=CHEM3):
     b = O.oil(am2, chem); at_ = lambda x, y: [e for e in b.ents if (x, y) in O.cells(e)]
@@ -42,3 +42,7 @@ if __name__ == "__main__":
         M.hand(g, M.F_, None, M.FC); M.vlay(g, b, r0={"steam": 30500, "water": 4000, "light-oil": 8000, "petroleum-gas": 8000, "plastic-bar": 300, "sulfur": 100, "lubricant": 2000, "solid-fuel": 100}, r5={**TA, "electronic-circuit": 400, "advanced-circuit": 150})
         for p in ((-14, -34), (-22, -36), (-22, -44), (-10, -44), (-6, -40), S9.HOME): L.walk(g, *p); g.run(8); L.calm(g, 60)
         M.flush(g); O.wash(g); print(g.clock(), M.lack(g, b)); P7.ask(g, trash="yes")
+    if "robots" in sys.argv:      # ten robots carried coal while the circuits waited (265h): batteries by the plant, twenty robots by hand orders
+        h = b.part(lambda x, y, n: x < -11.9 and -36.1 < y < -31.4 and "combinator" in n); print(len(h.ents), L.walk(g, -14, -34), aboard(g, decider_combinator=2)); L.walk(g, -14, -34); print(paste_on(g, "vulcanus", h), L.ghosts(g, 60)); vset(g, 0, steam=30500, water=4000, light_oil=8000, petroleum_gas=8000, plastic_bar=300, sulfur=0, lubricant=2000, solid_fuel=500, battery=60); g.run(1); O.wash(g); L.walk(g, *S9.HOME); P7.ask(g, trash="yes")
+    if "robots2" in sys.argv:
+        for i, n in (("electronic-circuit", 150), ("advanced-circuit", 40), ("electronic-circuit", 60)): M.fit(g, i, n)
