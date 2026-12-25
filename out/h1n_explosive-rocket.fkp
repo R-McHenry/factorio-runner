@@ -1,0 +1,3 @@
+fkp 3 h1n_explosive-rocket
+e a0 inserter 22,3 S
+e a1 inserter 24,2 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"explosive-rocket","type":"item"}}'

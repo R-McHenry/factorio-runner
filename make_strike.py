@@ -10,3 +10,5 @@ x.ins(-2, -41, "W"); x.add("chemical-plant", -4, -41, recipe="explosives", **loa
 for c in ((-3, -47), (-4, -47), (-5, -47), (-6, -47), (-6, -46), (-6, -45), (-6, -44), (-6, -43), (-5, -43)): x.add("pipe", *c)
 x.cover(near=["blue", "taps"]); x.link(near=["blue", "taps"]); x.save()
 r = Lay("h1s_rocket", over=["plant", "op_frame"]); r.ins(22, 5, "S"); r.ins(20, 7, "W", **upto("rocket", 200)); r.save()
+for it, lim in (("explosive-rocket", 400), ("rocket", 200)): v = Lay(f"h1n_{it}", over=["plant"]); v.ins(22, 3, "N"); v.ins(24, 2, "E", **upto(it, lim)); v.save()
+v = Lay("h1w_explosive-rocket", over=["plant", "op_frame"]); v.ins(21, 4, "W"); v.ins(20, 2, "N", **upto("explosive-rocket", 400)); v.save()

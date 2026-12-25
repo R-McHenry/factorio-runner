@@ -1,0 +1,21 @@
+# How far do rockets take the spidertron: a try from h400, logged closely
+from h400
+[ at +2s
+  game --file lua/spinfo.lua
+  game --file spider.lua go 2,20
+  at +15s
+  game --file spider.lua requests clear rocket=800
+  at +90s
+  game --file lua/spinfo.lua
+  game --file spider.lua go -70,70 -110,62
+  at +40s
+  game --file spider.lua go -140,50
+]
+on sp repeat 3s when made gun-turret >= 1 do game --file lua/spid.lua
+on sq repeat 6s when made gun-turret >= 1 do game --file lua/spinfo.lua
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
+on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
+[ at 4h5m
+  save strike_t
+]
+end 4h5m10s
