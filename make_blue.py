@@ -33,7 +33,7 @@ f3(bwo, 77, "iron-plate", "steel-plate", 80); [B.furnace(bwo, u, "iron-plate", "
 for u in (-53, -51, -47, -45, -43): B.furnace(((0, BL), E, N), u, "iron-plate", "steel-plate", 80, name="steel-furnace", kind="fast-inserter", over=500)      # five more on the inside of the bottom run
 for p in (49, 56, 63): f3(beo, p, "copper-ore", "copper-plate", CU)
 B.furnace(beo, 45, "stone", "stone-brick", 36, name="steel-furnace")
-CABLE, CIRC, GEAR = 180, 170, 80
+CABLE, CIRC, GEAR = 90, 90, 80        # hour 64: copper is short, plates must get past the cable makers to the structures
 def outer(u, rec, lim, n, fast=False, **k): B.asm(bwo, u, rec, limit=lim, tag=f"{rec}{n}", second=True, kind="fast-inserter" if fast else "inserter", **k)
 outer(68, "iron-gear-wheel", GEAR, 1, True); outer(65, "pipe", 40, 1, True); outer(61, "iron-gear-wheel", GEAR, 2, True); outer(58, "iron-gear-wheel", GEAR, 3, True)
 for i, u in enumerate((54, 51, 47, 44, 40, 37)): outer(u, "engine-unit", 40, i + 1)
