@@ -134,10 +134,10 @@ def stoke(r, n=10, low=3):
     if r.stock("coal") < 60: return
     dry = r.js(f"local o={{}} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='furnace',force='player',area={{{{98,-1}},{{156,3}}}}}}) do if e.get_item_count('coal')<{low} and game.surfaces.nauvis.count_entities_filtered{{type='item-request-proxy',position=e.position,radius=1}}==0 then o[#o+1]={{e.position.x,e.position.y}} end end return o")
     for x, y in (dry or [])[:max(0, r.stock("coal") // n)]: r.carry(int(x), int(y), "coal", n)
-def reach(r, sp, w, g, x=330, y=52):
+def reach(r, sp, w, g, x=330, y=52, hook=None):
     """One pole fell at (357,36), outside every roboport, and the copper mine, the steel station and the depots' east were dark for hours, with 7437 steel behind it.
     A port for that stretch: whatever carries the railway's current has to stand within reach of robots."""
-    w.want = {}; w.only = True; look = post(r, sp, w, g)
+    w.want = {}; w.only = True; look = hook or post(r, sp, w, g)
     have = lambda: r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{name='roboport',force='player',position={{{x},{y}}},radius=16}})") != "0"
     w.first = {"roboport": 1, "big-electric-pole": 3, "medium-electric-pole": 14}
     if not have():
@@ -146,6 +146,43 @@ def reach(r, sp, w, g, x=330, y=52):
     w.first = {"big-electric-pole": 3, "medium-electric-pole": 20}
     lit = lambda: r.lua("local s=game.surfaces.nauvis local a=s.find_entities_filtered{type='electric-pole',position={424,47},radius=4}[1] local b=s.find_entities_filtered{type='electric-pole',position={109.5,35.5},radius=1}[1] rcon.print(tostring(a and b and a.electric_network_id==b.electric_network_id))") == "true"
     w.until(lit, "the east has current", limit=60 * MIN, hook=look); w.first = {}; w.only = False; r.save("s21k")
+def steel_out(r, on):
+    """The engines' chest hoards two hundred steel. While poles are missing it keeps ten."""
+    return r.lua(f"local e=game.surfaces.nauvis.find_entities_filtered{{name='requester-chest',position={{78.5,-8.5}},radius=.4}}[1] local p=e.get_requester_point() p.trash_not_requested=true for i,S in pairs(p.sections) do for k,f in pairs(S.filters) do if f.value and f.value.name=='steel-plate' then S.set_slot(k,{{value=f.value,min={10 if on else 200}}}) end end end rcon.print(1)")
+def iron_in(r, n=40):
+    """Plates from the stores by air into the same furnaces: 24 of them make eight steel each of one load."""
+    if r.stock("steel-plate") > 300 or r.stock("iron-plate") < 4000: return
+    for x, y in r.js("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='furnace',force='player',area={{98,-1},{156,3}}}) do if e.get_item_count('iron-plate')<5 and game.surfaces.nauvis.count_entities_filtered{type='item-request-proxy',position=e.position,radius=1}==0 then o[#o+1]={e.position.x,e.position.y} end end return o") or []: r.carry(int(x), int(y), "iron-plate", n)
+def south_pipe(r):
+    """The southern line broke at (85,75): one roboport's reach ends at x 85, the next begins at 87. Two pieces on the near sides of the strip instead of one in it."""
+    r.lua("for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost',position={85.5,75.5},radius=.4}) do e.destroy() end rcon.print(1)")
+    r.decon(84, 75, 84, 75, ["pipe"]); r.decon(95, 75, 95, 75, ["pipe-to-ground"]); r.go(40 * SEC)
+    S = Sheet2(); S.tile("pipe-to-ground", 84, 75, 12); S.tile("pipe-to-ground", 94, 75, 4); S.tile("pipe", 95, 75); r.lay(S, "the southern line over the strip nobody reaches")
+def again(r, sp, w, g):
+    """From s21j (59:44) a second time: the first run of these hours ended at 61:30, when a hundred and twenty came through the south, where eight flame turrets were missing and eight had no crude."""
+    r.lay(side_door(r), "side door"); steel_out(r, True); south_pipe(r); g.small(); look = post(r, sp, w, g); w.want = {}; w.only = True
+    def hook(): look(); iron_in(r)
+    area = (-75, -90, 215, 95)
+    def ok():
+        b = {k: v for k, v in bill_of_ghosts(r, *area).items() if k in ("flamethrower-turret", "pipe", "pipe-to-ground")}; w.first = {**b, "medium-electric-pole": 6}; return not b
+    w.until(ok, "the ring of fire is whole", limit=90 * MIN, hook=hook); r.save("s21k0"); reach(r, sp, w, g, hook=hook); steel_out(r, False)
+def ring_se(r):
+    """Fire as a means of attack: the southern line goes on east until the nest at (290,100) lies inside thirty tiles of six turrets. Turrets burn spawners as well as biters."""
+    no = power.taken(r, 185, 40, 320, 90); own = {(x, 75) for x in range(186, 194)}; S = Sheet2()
+    beads(S, no - own, (191, 75), [(306, 75)], {0: [279, 291]}, n=3); return S
+def southeast(r, sp, w, g):
+    look = post(r, sp, w, g); w.want = {}; w.only = True; w.later = ()
+    def hook(): look(); iron_in(r)
+    have = lambda x, y: r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{name='roboport',force='player',position={{{x},{y}}},radius=14}})") != "0"
+    for i in range(3):
+        if have(238, 58): break
+        w.first = {"roboport": 1, "medium-electric-pole": 12}; w.until(lambda: r.stock("roboport") > 0 and r.stock("medium-electric-pole") >= 4, "a roboport for 240,56", limit=60 * MIN, hook=hook)
+        laser_post(r, 238, 58, port=True); w.until(lambda: have(238, 58), "it stands", limit=10 * MIN, hook=hook)
+    S = Sheet2(); a = S.put(MP, 333.5, 27.5); b = S.tile(MP, 332, 35); c = S.put(MP, 331.5, 43.5); S.wire(a, b); S.wire(b, c); r.lay(S, "the pole between")
+    F = ring_se(r); r.say("fire southeast", F.bill()); r.lay(F, "fire southeast")
+    left = lambda: {k: v for k, v in bill_of_ghosts(r, 185, 20, 375, 90).items() if k in ("flamethrower-turret", "pipe", "pipe-to-ground", "big-electric-pole", "medium-electric-pole")}
+    def ok(): w.first = left(); return not w.first
+    w.until(ok, "fire southeast stands", limit=60 * MIN, hook=hook); w.first = {}; w.only = False; r.save("s21l")
 def keep21(r, sp, w, g, hours=1, name="s21j"):
     """Hours of plain running: what is broken is laid again, robots and poles are kept on the shelf."""
     w.want = {"repair-pack": 80, "construction-robot": 12, "medium-electric-pole": 30, "transport-belt": 150, "pipe": 60, "electric-mining-drill": 12}; w.first = {"construction-robot": 4}; w.later = ("gun-turret", "flamethrower-turret"); look = post(r, sp, w, g); t0 = r.tick
@@ -184,6 +221,8 @@ if __name__ == "__main__":
     if a == "mine": mine21(r, sp, w, g); a = "space"
     if a == "crew": crew21(r, sp, w, g); a = "space"
     if a == "mine2": mine22(r, sp, w, g); a = "space"
+    if a == "se": southeast(r, sp, w, g); steel_out(r, False); a = "whole"
+    if a == "again": again(r, sp, w, g); a = "whole"
     if a == "reach": reach(r, sp, w, g); a = "whole"
     if a[:4] == "keep": keep21(r, sp, w, g, float(a[4:] or 1)); a = "done"
     if a == "whole": whole(r, sp, w, g); a = "done"

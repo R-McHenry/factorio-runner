@@ -1,0 +1,6 @@
+local s=game.surfaces.nauvis local o={} local c={} for _,e in pairs(s.find_entities_filtered{force='enemy',type='unit',area={{-250,-200},{345,250}}}) do local k=math.floor(e.position.x/20)*20 ..','..math.floor(e.position.y/20)*20 c[k]=(c[k] or 0)+1 end for k,v in pairs(c) do if v>2 then o[#o+1]=k..':'..v end end
+o[#o+1]='\nFLAME' for _,e in pairs(s.find_entities_filtered{name='flamethrower-turret'}) do o[#o+1]=math.floor(e.position.x)..','..math.floor(e.position.y)..'='..math.floor(e.get_fluid_count()) end
+o[#o+1]='\nGH' for _,e in pairs(s.find_entities_filtered{type='entity-ghost',area={{-70,-90},{215,95}}}) do local n=e.ghost_name if n:find('pipe') or n:find('flame') or n:find('laser') or n:find('gun') then o[#o+1]=n:sub(1,5)..math.floor(e.position.x)..','..math.floor(e.position.y) end end
+local l,g,gz=0,0,0 for _,e in pairs(s.find_entities_filtered{name='laser-turret'}) do l=l+1 end for _,e in pairs(s.find_entities_filtered{name='gun-turret',area={{-70,-90},{215,95}}}) do g=g+1 if e.get_inventory(1).get_item_count()==0 then gz=gz+1 end end o[#o+1]='\nlasers '..l..' guns '..g..' empty '..gz
+o[#o+1]='\nWALLS '..s.count_entities_filtered{name='stone-wall'}
+rcon.print(table.concat(o,' '))

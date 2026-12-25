@@ -10479,3 +10479,134 @@
 61:26:10  quad 1: 4 machines -> copper-cable, up to 473
 61:28:10  quad 2: 4 machines -> iron-gear-wheel, up to 48
 61:28:10  bench 0: iron-gear-wheel -> copper-cable, up to 493
+62:00:50  LIGHTS LOW {'mw': 0, 'low': True, 'heat': 504, 'cells': 0}
+62:04:10  LIGHTS LOW {'mw': 0.3, 'low': True, 'heat': 504, 'cells': 0}
+62:07:30  LIGHTS LOW {'mw': 0, 'low': True, 'heat': 504, 'cells': 0}
+62:10:50  LIGHTS LOW {'mw': 0.3, 'low': True, 'heat': 504, 'cells': 0}
+62:14:10  LIGHTS LOW {'mw': 0.1, 'low': True, 'heat': 504, 'cells': 0}
+59:44:20  after Fuel to a Depot 0
+59:44:20  lay side door import 0 entities 2 ghosts 2 revived 0 bad 0
+59:45:00  lay the southern line over the strip nobody reaches import 0 entities 3 ghosts 3 revived 0 bad 0
+59:45:00  quad 0: 4 machines -> iron-gear-wheel, up to 143
+59:45:00  quad 1: 4 machines -> pipe, up to 144
+59:45:00  quad 2: 4 machines -> iron-gear-wheel, up to 143
+59:45:00  bench 0: electronic-circuit -> iron-gear-wheel, up to 143
+59:47:40  quad 0: 4 machines -> engine-unit, up to 38
+59:47:40  quad 1: 4 machines -> medium-electric-pole, up to 9
+59:47:40  quad 2: 4 machines -> engine-unit, up to 38
+59:47:40  bench 0: iron-gear-wheel -> engine-unit, up to 38
+59:51:00  quad 0: 4 machines -> pipe, up to 73
+59:51:00  quad 2: 4 machines -> iron-gear-wheel, up to 107
+59:51:00  bench 0: engine-unit -> iron-stick, up to 27
+59:51:40  quad 0: 4 machines -> copper-cable, up to 15
+59:52:20  quad 2: 4 machines -> engine-unit, up to 37
+59:52:20  bench 0: iron-stick -> engine-unit, up to 37
+59:53:00  quad 0: 4 machines -> iron-gear-wheel, up to 114
+59:53:40  quad 1: 4 machines -> pipe, up to 72
+59:53:40  quad 2: 4 machines -> pipe, up to 72
+59:53:40  bench 0: engine-unit -> pipe, up to 72
+59:54:20  quad 0: 4 machines -> flamethrower-turret, up to 10
+59:54:20  quad 1: 4 machines -> engine-unit, up to 37
+59:54:20  quad 2: 4 machines -> flamethrower-turret, up to 10
+59:54:20  bench 0: pipe -> flamethrower-turret, up to 10
+60:00:20  quad 0: 4 machines -> iron-gear-wheel, up to 123
+60:00:20  quad 1: 4 machines -> pipe, up to 123
+60:00:20  quad 2: 4 machines -> iron-gear-wheel, up to 123
+60:00:20  bench 0: flamethrower-turret -> pipe, up to 123
+60:01:00  quad 0: 4 machines -> flamethrower-turret, up to 9
+60:01:00  quad 2: 4 machines -> engine-unit, up to 32
+60:06:20  quad 1: 4 machines -> iron-gear-wheel, up to 83
+60:07:00  quad 0: 3 machines -> iron-gear-wheel, up to 83
+60:07:00  quad 2: 4 machines -> pipe, up to 82
+60:07:40  quad 2: 4 machines -> engine-unit, up to 27
+60:07:40  bench 0: pipe -> engine-unit, up to 27
+60:09:00  quad 2: 4 machines -> iron-gear-wheel, up to 77
+60:09:00  bench 0: engine-unit -> iron-gear-wheel, up to 77
+60:10:20  quad 0: 3 machines -> flamethrower-turret, up to 8
+60:10:20  quad 1: 4 machines -> engine-unit, up to 27
+60:10:20  quad 2: 4 machines -> flamethrower-turret, up to 8
+60:15:00  bench 0: iron-gear-wheel -> pipe, up to 103
+60:16:20  quad 0: 3 machines -> iron-gear-wheel, up to 63
+60:16:20  quad 1: 4 machines -> iron-gear-wheel, up to 63
+60:16:20  quad 2: 4 machines -> pipe, up to 63
+60:17:00  quad 0: 3 machines -> flamethrower-turret, up to 5
+60:17:40  quad 2: 4 machines -> iron-gear-wheel, up to 43
+60:20:20  bench 0: pipe -> iron-gear-wheel, up to 43
+60:23:00  quad 0: 3 machines -> engine-unit, up to 13
+60:23:00  quad 1: 4 machines -> engine-unit, up to 13
+60:23:00  quad 2: 4 machines -> engine-unit, up to 13
+60:23:00  bench 0: iron-gear-wheel -> engine-unit, up to 13
+60:24:20  quad 0: 3 machines -> pipe, up to 23
+60:24:20  quad 1: 4 machines -> iron-gear-wheel, up to 32
+60:24:20  quad 2: 4 machines -> pipe, up to 23
+60:25:00  quad 0: 3 machines -> flamethrower-turret, up to 5
+60:25:40  quad 1: 4 machines -> pipe, up to 43
+60:27:00  ok: the ring of fire is whole
+60:27:00  saved s21k0
+60:27:00  quad 0: 3 machines -> iron-gear-wheel, up to 48
+60:27:00  quad 1: 4 machines -> copper-cable, up to 25
+60:27:00  quad 2: 4 machines -> iron-gear-wheel, up to 48
+60:27:00  bench 0: engine-unit -> iron-gear-wheel, up to 48
+60:27:40  quad 0: 3 machines -> roboport, up to 4
+60:28:20  quad 1: 4 machines -> copper-cable, up to 204
+60:28:20  quad 2: 4 machines -> advanced-circuit, up to 48
+60:33:00  ok: a roboport for the railway's pole
+60:33:00  lay a roboport at 330,52 import 0 entities 6 ghosts 4 revived 0 bad 0
+60:33:00    REFUSED by the ground: 1 [('medium-electric-pole', 333.5, 35.5, 0)]
+60:33:00  quad 0: 3 machines -> copper-cable, up to 30
+60:33:00  quad 1: 4 machines -> medium-electric-pole, up to 16
+60:33:40  quad 2: 4 machines -> iron-stick, up to 39
+60:35:00  ok: it stands
+60:35:00  quad 1: 4 machines -> medium-electric-pole, up to 22
+60:35:00  bench 0: iron-gear-wheel -> iron-stick, up to 43
+60:39:40  quad 0: 3 machines -> big-electric-pole, up to 6
+60:40:20  quad 1: 4 machines -> copper-cable, up to 7
+61:04:20  quad 0: 3 machines -> medium-electric-pole, up to 22
+61:25:00  after Fuel to a Depot 0
+61:25:00  quad 0: 3 machines -> advanced-circuit, up to 47
+61:25:00  quad 1: 4 machines -> copper-cable, up to 46
+61:25:00  quad 2: 4 machines -> iron-gear-wheel, up to 47
+61:26:20  quad 0: 3 machines -> roboport, up to 4
+61:27:00  quad 1: 4 machines -> advanced-circuit, up to 48
+61:27:00  quad 2: 4 machines -> copper-cable, up to 182
+61:27:00  bench 0: iron-stick -> advanced-circuit, up to 48
+61:32:20  quad 0: 3 machines -> electronic-circuit, up to 93
+61:33:00  quad 0: 3 machines -> roboport, up to 4
+61:33:40  quad 1: 4 machines -> copper-cable, up to 452
+61:33:40  quad 2: 4 machines -> electronic-circuit, up to 93
+61:33:40  bench 0: advanced-circuit -> iron-gear-wheel, up to 48
+61:37:00  quad 2: 4 machines -> copper-cable, up to 183
+61:39:00  quad 0: 3 machines -> advanced-circuit, up to 48
+61:39:00  quad 1: 4 machines -> advanced-circuit, up to 48
+61:39:00  quad 2: 4 machines -> advanced-circuit, up to 48
+61:39:40  quad 0: 3 machines -> roboport, up to 4
+61:40:20  quad 1: 4 machines -> copper-cable, up to 453
+61:40:20  quad 2: 4 machines -> iron-gear-wheel, up to 48
+61:40:20  bench 0: iron-gear-wheel -> copper-cable, up to 453
+61:41:00  ok: a roboport for 240,56
+61:41:00  lay a roboport at 233,55 import 0 entities 3 ghosts 2 revived 0 bad 0
+61:41:00  ok: it stands
+61:41:00  lay the pole between import 0 entities 3 ghosts 0 revived 0 bad 0
+61:41:00    REFUSED by the ground: 1 [('medium-electric-pole', 332.5, 35.5, 0)]
+61:41:00  fire southeast {'flamethrower-turret': 6, 'pipe': 5, 'pipe-to-ground': 18}
+61:41:00  lay fire southeast import 0 entities 29 ghosts 29 revived 0 bad 0
+61:41:00  quad 0: 3 machines -> pipe, up to 217
+61:41:00  quad 1: 4 machines -> pipe-to-ground, up to 21
+61:41:00  bench 0: copper-cable -> pipe, up to 217
+61:41:40  quad 2: 4 machines -> pipe, up to 218
+61:47:00  quad 1: 4 machines -> pipe, up to 123
+61:47:40  quad 0: 3 machines -> engine-unit, up to 33
+61:47:40  quad 1: 4 machines -> engine-unit, up to 33
+61:47:40  quad 2: 4 machines -> engine-unit, up to 33
+61:47:40  bench 0: pipe -> engine-unit, up to 33
+61:49:40  quad 0: 3 machines -> iron-gear-wheel, up to 92
+61:49:40  quad 1: 4 machines -> pipe, up to 63
+61:49:40  quad 2: 4 machines -> iron-gear-wheel, up to 92
+61:49:40  bench 0: engine-unit -> pipe, up to 63
+61:50:20  quad 0: 3 machines -> flamethrower-turret, up to 9
+61:50:20  quad 2: 4 machines -> flamethrower-turret, up to 9
+61:55:40  quad 1: 4 machines -> iron-gear-wheel, up to 123
+61:56:20  quad 0: 3 machines -> iron-gear-wheel, up to 123
+61:56:20  quad 2: 4 machines -> pipe, up to 123
+61:57:00  quad 2: 4 machines -> flamethrower-turret, up to 9
+61:57:00  bench 0: pipe -> engine-unit, up to 32
