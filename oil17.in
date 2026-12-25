@@ -1,0 +1,660 @@
+from rg
+[ paste out/gearback.fkp @0,0 ghosts
+  remove 28,1,28,1
+]
+[ # iron for steel, the trunks north, coal
+  paste out/red1b.fkp @0,0 ghosts
+  i4: paste out/iron4.fkp @0,0 ghosts
+  i4d: paste out/iron4d.fkp @0,0 ghosts
+  pl4: paste out/plate4.fkp @0,0 ghosts
+  i4e: paste out/iron4e.fkp @0,0 ghosts
+  when built i4
+  p4: paste out/port4.fkp @0,0 ghosts
+  br: paste out/brick.fkp @0,0 ghosts
+  tr: paste out/trunks.fkp @0,0 ghosts
+  c3: paste out/coal3.fkp @0,0 ghosts
+  when built p4
+  st: paste out/steel.fkp @0,0 ghosts
+  gn: paste out/gearnorth.fkp @0,0 ghosts
+  t0: paste out/taps0.fkp @0,0 ghosts
+  l2: paste out/labs2.fkp @0,0 ghosts
+  when built gn
+  paste out/sciprio.fkp @0,0 force
+  remove 24,36,24,36
+  remove 26,36,26,36
+  remove 27,36,27,36
+  remove 29,36,29,36
+  remove 30,36,30,36
+  remove 32,36,32,36
+  at +15s
+  when robots construction idle >= 13
+  cu1: paste out/copper1.fkp @0,0 ghosts
+  pc1: paste out/platecu1.fkp @0,0 ghosts
+]
+[ # the first steel's coal
+  s0t: paste out/st0.fkp @0,0 ghosts
+  when built s0t and research steel-processing
+  when have coal >= 125
+  carry coal 20 in @61,0
+  carry coal 20 in @63,0
+  carry coal 20 in @65,0
+  carry coal 20 in @67,0
+  carry coal 20 in @69,0
+  carry coal 20 in @71,0
+]
+[ # the second drill bench makes inserters: the north wants 500
+  when built cu1 and made pipe-to-ground >= 40
+  recipe @52,6 assembling-machine-1 inserter
+  remove 52,8,52,8
+  at +10s
+  paste out/t51.fkp @0,0 force
+]
+[ # gas is short until the pumps have their modules: sulfur comes in portions, fifty for a hundred packs, and circuits get the rest
+  when made sulfur >= 130
+  remove 10,-50,10,-50
+  when made chemical-science-pack >= 80
+  paste out/sulhand.fkp @0,0 ghosts
+  when made chemical-science-pack >= 150
+  r2: paste out/rc2.fkp @0,0 ghosts      # the gas runs over by now: sulfur flows, and circuits get a tenth bench
+  paste out/cushare2.fkp @0,0 ghosts
+  when built r2
+  wire @43,-52 small-electric-pole @45,-56 small-electric-pole copper
+  at +30s
+  when have coal >= 135
+  carry coal 45 in @61,0
+  carry coal 45 in @63,0
+  carry coal 45 in @65,0
+  at +60s
+  when have coal >= 135
+  carry coal 45 in @67,0
+  carry coal 45 in @69,0
+  carry coal 45 in @71,0
+]
+[ when research advanced-oil-processing
+  paste out/taps0b.fkp @0,0 force
+  paste out/feshare.fkp @0,0 ghosts
+]
+[ # every upgrade given out: the bench of second-tier assemblers makes the first speed modules, for the pumps
+  when research speed-module and have assembling-machine-2 >= 4
+  paste out/rctap2.fkp @0,0 ghosts
+  request @50,-4 requester-chest advanced-circuit=15 electronic-circuit=15
+  recipe @51,-1 assembling-machine-2 speed-module
+  remove 50,-3,51,-3
+  at +10s
+  paste out/t51m.fkp @0,0 force
+  when made speed-module >= 22
+  request @50,-4 requester-chest steel-plate=20 electronic-circuit=10 iron-gear-wheel=10 assembling-machine-1=8
+  recipe @51,-1 assembling-machine-2 assembling-machine-2
+  remove 50,-3,51,-3
+  at +10s
+  paste out/t51a.fkp @0,0 force
+]
+[ # poles enough
+  when made small-electric-pole >= 300
+  recipe @35,11 assembling-machine-1 roboport
+]
+{UP7}
+[ # something to study while the wells go up
+  when research oil-gathering
+  research gun-turret research-speed-1 advanced-material-processing concrete
+]
+[ # oil and what stands on it
+  when made pipe-to-ground >= 40 and research oil-gathering
+  recipe @58,-1 assembling-machine-1 pumpjack
+  w: paste out/wells.fkp @0,0 ghosts
+  g: paste out/gas.fkp @0,0 ghosts
+  wa: paste out/water.fkp @0,0 ghosts
+  when made pumpjack >= 3
+  recipe @58,-1 assembling-machine-1 wooden-chest      # the bench rests: nothing brings it wood
+  when research oil-processing
+  recipe @58,-1 assembling-machine-1 oil-refinery
+  when have stone-brick >= 10
+  carry stone-brick 10 in @58,-1
+  game --file queue.lua gun-turret engine plastics advanced-circuit sulfur-processing chemical-science-pack flammables
+  r: paste out/refine.fkp @0,0 ghosts
+  when made oil-refinery >= 1
+  recipe @58,-1 assembling-machine-1 chemical-plant
+  when made chemical-plant >= 4
+  recipe @58,-1 assembling-machine-1 oil-refinery
+  when have stone-brick >= 10
+  carry stone-brick 10 in @58,-1
+  when made oil-refinery >= 2
+  recipe @58,-1 assembling-machine-1 chemical-plant
+  when made chemical-plant >= 10
+  recipe @58,-1 assembling-machine-1 pipe-to-ground
+  remove 57,-3,57,-3
+  at +15s
+  paste out/t58.fkp @0,0 force
+  when made pipe-to-ground >= 64
+  recipe @58,-1 assembling-machine-1 wooden-chest      # the bench rests: nothing brings it wood
+]
+[ # circuits, engines, blue packs
+  when built p4
+  at +25s
+  at +15s
+  when robots construction idle >= 13
+  ec: paste out/ec.fkp @0,0 ghosts
+  at +15s
+  when robots construction idle >= 13
+  pl: paste out/plastic.fkp @0,0 ghosts
+  su: paste out/sulfur.fkp @0,0 ghosts
+  rc: paste out/rc.fkp @0,0 ghosts
+  at +15s
+  when robots construction idle >= 13
+  en: paste out/engines.fkp @0,0 ghosts
+  at +15s
+  when robots construction idle >= 13
+  bl: paste out/blue.fkp @0,0 ghosts
+  at +15s
+  when robots construction idle >= 13
+  i5: paste out/iron5.fkp @0,0 ghosts
+  l3: paste out/labs3.fkp @0,0 ghosts
+]
+[ when built bl
+  paste out/copper1c.fkp @0,0 ghosts
+  paste out/cushare.fkp @0,0 ghosts
+]
+[ # blue studies: the game keeps seven in its queue. Studies without blue fill the time until blue flows
+  when research chemical-science-pack
+  game --file queue.lua modules speed-module research-speed-1 research-speed-2 concrete advanced-material-processing battery
+  when made chemical-science-pack >= 72
+  game --file queue.lua advanced-oil-processing lubricant modules speed-module research-speed-1 concrete battery
+  when research lubricant and research speed-module
+  research electric-engine advanced-material-processing battery robotics logistic-robotics      # the chests robots take from come before what goes into them
+  when research robotics and research concrete
+  research research-speed-1 processing-unit flammables rocket-fuel research-speed-2
+  when research processing-unit
+  research low-density-structure advanced-material-processing-2 rocket-silo
+]
+[ # the second half of the oil
+  when built bl and made chemical-plant >= 3
+  when research advanced-oil-processing
+  cr: paste out/crack.fkp @0,0 ghosts
+  when built cr
+  recipe @10,-17 oil-refinery advanced-oil-processing
+  recipe @20,-17 oil-refinery advanced-oil-processing
+  when research electric-engine
+  lu: paste out/lube.fkp @0,0 ghosts
+  tp: paste out/taps.fkp @0,0 ghosts
+  when research processing-unit
+  e2: paste out/ec2.fkp @0,0 ghosts
+  pu: paste out/pu.fkp @0,0 ghosts
+  when built pu
+  when have iron-plate >= 40
+  carry iron-plate 40 in @30,-74 --name iron-chest
+  when have sulfur >= 45
+  carry sulfur 45 in @30,-74 --name iron-chest
+  at +90s
+  when have sulfur >= 45
+  carry sulfur 45 in @30,-74 --name iron-chest
+  at +90s
+  when have sulfur >= 45
+  carry sulfur 45 in @30,-74 --name iron-chest
+  at +90s
+  when have sulfur >= 45
+  carry sulfur 45 in @30,-74 --name iron-chest
+  when made electric-engine-unit >= 201
+  recipe @33,-33 assembling-machine-2 wooden-chest
+  recipe @39,-33 assembling-machine-2 wooden-chest
+  when made processing-unit >= 272
+  recipe @35,-74 assembling-machine-2 wooden-chest
+  recipe @41,-74 assembling-machine-2 wooden-chest
+]
+[ # concrete all the while
+  when research concrete and built bl
+  co: paste out/concrete.fkp @0,0 ghosts
+  when made concrete >= 1030
+  recipe @49,-24 assembling-machine-2 wooden-chest
+]
+[ # speed modules: the three wells first, then red circuits; in between the chests, as soon as they are known
+  when research speed-module and made chemical-plant >= 9 and made pipe-to-ground >= 64
+  upgrade @58,-1 assembling-machine-1 assembling-machine-2
+  at +60s
+  recipe @58,-1 assembling-machine-2 speed-module
+  remove 57,-3,57,-3
+  at +15s
+  paste out/t58.fkp @0,0 force
+  when made speed-module >= 26
+  when research advanced-material-processing      # steel furnaces for the steel row: twice as fast
+  recipe @58,-1 assembling-machine-2 steel-furnace
+  remove 57,-3,57,-3
+  at +15s
+  paste out/t58.fkp @0,0 force
+  when have stone-brick >= 40
+  carry stone-brick 40 in @58,-1
+  at +20s
+  when have stone-brick >= 40
+  carry stone-brick 40 in @58,-1
+  at +20s
+  when have stone-brick >= 40
+  carry stone-brick 40 in @58,-1
+  at +20s
+  when have stone-brick >= 40
+  carry stone-brick 40 in @58,-1
+  at +20s
+  when made steel-furnace >= 4
+  upgrade @13,-46 stone-furnace steel-furnace
+  upgrade @13,-40 stone-furnace steel-furnace
+  upgrade @15,-46 stone-furnace steel-furnace
+  upgrade @15,-40 stone-furnace steel-furnace
+  when made steel-furnace >= 8
+  upgrade @17,-46 stone-furnace steel-furnace
+  upgrade @17,-40 stone-furnace steel-furnace
+  upgrade @20,-46 stone-furnace steel-furnace
+  upgrade @20,-40 stone-furnace steel-furnace
+  when made steel-furnace >= 12
+  upgrade @22,-46 stone-furnace steel-furnace
+  upgrade @22,-40 stone-furnace steel-furnace
+  upgrade @24,-46 stone-furnace steel-furnace
+  upgrade @24,-40 stone-furnace steel-furnace
+  when made steel-furnace >= 16
+  upgrade @27,-46 stone-furnace steel-furnace
+  upgrade @27,-40 stone-furnace steel-furnace
+  upgrade @29,-46 stone-furnace steel-furnace
+  upgrade @29,-40 stone-furnace steel-furnace
+  recipe @58,-1 assembling-machine-2 wooden-chest
+  when research logistic-robotics
+  recipe @58,-1 assembling-machine-2 steel-chest
+  remove 57,-3,57,-3
+  at +15s
+  paste out/t58.fkp @0,0 force
+  when made steel-chest >= 27
+  recipe @58,-1 assembling-machine-2 passive-provider-chest
+  remove 57,-3,57,-3
+  at +15s
+  paste out/t58.fkp @0,0 force
+  carry steel-chest 27 in @58,-1
+  when made passive-provider-chest >= 27
+  recipe @58,-1 assembling-machine-2 speed-module
+  remove 57,-3,57,-3
+  at +15s
+  paste out/t58.fkp @0,0 force
+  when made speed-module >= 56
+  recipe @58,-1 assembling-machine-2 wooden-chest
+]
+[ # the rocket's goods, fuel first: one bench makes four a minute
+  when research rocket-fuel
+  fu: paste out/fuel.fkp @0,0 ghosts
+  when research low-density-structure
+  ld: paste out/lds.fkp @0,0 ghosts
+  when made low-density-structure >= 51      # each good stops at what the rocket wants: more is copper, plastic and iron lost to the studies
+  recipe @53,-18 assembling-machine-2 wooden-chest
+  recipe @59,-18 assembling-machine-2 wooden-chest
+  when made rocket-fuel >= 51
+  recipe @42,-27 assembling-machine-2 wooden-chest
+]
+[ # the silo's bench and the platform's floor, filled while the last study runs
+  when research robotics
+  when research rocket-fuel and made iron-chest >= 14
+  fo: paste out/found.fkp @0,0 ghosts
+  sb: paste out/silob.fkp @0,0 ghosts
+  remove 31,8,31,8
+  at +30s
+  paste out/cable.fkp @0,0 force
+]
+[ when built sb
+  when have steel-plate >= 334
+  carry steel-plate 334 in @50,-29 --name iron-chest
+  at +20s
+  when have steel-plate >= 334
+  carry steel-plate 334 in @50,-28 --name iron-chest
+  at +20s
+  when have steel-plate >= 334
+  carry steel-plate 334 in @50,-27 --name iron-chest
+  at +20s
+  when have pipe >= 100
+  carry pipe 100 in @50,-29 --name iron-chest
+]
+[ when built sb
+  when have concrete >= 334
+  carry concrete 334 in @56,-29 --name iron-chest
+  at +20s
+  when have concrete >= 334
+  carry concrete 334 in @56,-28 --name iron-chest
+  at +20s
+  when have concrete >= 332
+  carry concrete 333 in @56,-27 --name iron-chest
+]
+[ when built sb
+  when have electric-engine-unit >= 40
+  carry electric-engine-unit 40 in @56,-28 --name iron-chest
+  at +20s
+  when have electric-engine-unit >= 40
+  carry electric-engine-unit 40 in @56,-28 --name iron-chest
+  at +20s
+  when have electric-engine-unit >= 40
+  carry electric-engine-unit 40 in @56,-28 --name iron-chest
+  at +20s
+  when have electric-engine-unit >= 40
+  carry electric-engine-unit 40 in @56,-28 --name iron-chest
+  at +20s
+  when have electric-engine-unit >= 40
+  carry electric-engine-unit 40 in @56,-28 --name iron-chest
+]
+[ when built sb
+  when have processing-unit >= 40
+  carry processing-unit 40 in @50,-28 --name iron-chest
+  at +20s
+  when have processing-unit >= 40
+  carry processing-unit 40 in @50,-28 --name iron-chest
+  at +20s
+  when have processing-unit >= 40
+  carry processing-unit 40 in @50,-28 --name iron-chest
+  at +20s
+  when have processing-unit >= 40
+  carry processing-unit 40 in @50,-28 --name iron-chest
+  at +20s
+  when have processing-unit >= 40
+  carry processing-unit 40 in @50,-28 --name iron-chest
+  at +20s
+  when built fo
+  when have processing-unit >= 20
+  carry processing-unit 20 in @56,-11 --name iron-chest
+]
+[ when built fo
+  when have steel-plate >= 20
+  carry steel-plate 20 in @56,-11 --name iron-chest
+  at +15s
+  when have steel-plate >= 180
+  carry steel-plate 180 in @26,-14 --name iron-chest
+  at +15s
+  when have steel-plate >= 180
+  carry steel-plate 180 in @30,-14 --name iron-chest
+  at +15s
+  when have steel-plate >= 180
+  carry steel-plate 180 in @34,-14 --name iron-chest
+  at +15s
+  when have steel-plate >= 180
+  carry steel-plate 180 in @38,-14 --name iron-chest
+  at +15s
+  when have steel-plate >= 180
+  carry steel-plate 180 in @42,-14 --name iron-chest
+  at +15s
+  when have steel-plate >= 180
+  carry steel-plate 180 in @46,-14 --name iron-chest
+  at +15s
+  when have steel-plate >= 180
+  carry steel-plate 180 in @50,-14 --name iron-chest
+  at +80s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @26,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @30,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @34,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @38,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @42,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @46,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @50,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @26,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @30,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @34,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @38,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @42,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @46,-14 --name iron-chest
+  at +20s
+  when have copper-cable >= 90
+  carry copper-cable 90 in @50,-14 --name iron-chest
+]
+[ when built fo and built sb      # the ghost and its full chest wait for the silo
+  when research low-density-structure
+  si: paste out/silo.fkp @0,0 ghosts
+  when built si
+  game --file orbit.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+]
+[ when research rocket-silo
+  game --file ../fk/library/platform.lua create name=P
+]
+[ # fast hands: the kit's twenty are gone
+  when research fast-inserter
+  t31: paste out/t31.fkp @0,0 force
+  recipe @32,-1 assembling-machine-1 fast-inserter
+  when have inserter >= 15
+  carry inserter 15 in @32,-1
+  at +30s
+  when have inserter >= 15
+  carry inserter 15 in @32,-1
+  when made fast-inserter >= 28
+  recipe @32,-1 assembling-machine-1 firearm-magazine      # iron only, before the arm ever holds copper
+  remove 32,1,32,1
+  at +20s
+  p31: paste out/t31.fkp @0,0 force
+]
+[ # guns to the north
+  when research gun-turret
+  when made firearm-magazine >= 200
+  recipe @32,-1 assembling-machine-1 iron-chest
+  when made iron-chest >= 14
+  when have assembling-machine-2 >= 1
+  upgrade @32,-1 assembling-machine-1 assembling-machine-2
+  at +25s
+  recipe @32,-1 assembling-machine-2 gun-turret
+  when built en
+  p5: paste out/port5.fkp @0,0 ghosts
+  when built p5
+  when built bl
+  gu: paste out/guard.fkp @0,0 ghosts
+  when built gu and have firearm-magazine >= 80
+{GUNS:5}
+]
+[ # the guards of the north-west (the water) and of the west (the mines)
+  when built gu
+  g4: paste out/guard4.fkp @0,0 ghosts
+  when built g4 and have firearm-magazine >= 40
+{GUNS4:5}
+  g3: paste out/guard3.fkp @0,0 ghosts
+  g2: paste out/guard2.fkp @0,0 ghosts
+  when built g3 and have firearm-magazine >= 40
+{GUNS3:5}
+  when built g2
+  at +20s
+  when have firearm-magazine >= 40
+{GUNS2:5}
+  at +10m
+  when have firearm-magazine >= 160
+{GUNS2}
+{GUNS3}
+  recipe @35,11 assembling-machine-1 small-electric-pole      # spares, against raids
+]
+[ # more rounds at once, then the hands and pipes of the last benches: the arm lets go of the copper it holds, then iron alone
+  when made gun-turret >= 32
+  when made gun-turret >= 40
+  remove 31,1,31,1
+  at +15s
+  paste out/t31b.fkp @0,0 force
+  recipe @32,-1 assembling-machine-2 firearm-magazine
+  when have firearm-magazine >= 160
+{GUNS}
+  at +20s
+  when have firearm-magazine >= 120
+{GUNS4:5}
+{GUNS3:5}
+{GUNS2:5}
+  recipe @32,-1 assembling-machine-2 fast-inserter      # the hands of the last benches
+  when have inserter >= 15
+  carry inserter 15 in @32,-1
+  at +40s
+  when have inserter >= 15
+  carry inserter 15 in @32,-1
+  at +40s
+  when have inserter >= 15
+  carry inserter 15 in @32,-1
+  when made fast-inserter >= 70
+  recipe @32,-1 assembling-machine-2 pipe-to-ground
+  when have pipe >= 60
+  carry pipe 60 in @32,-1
+  at +60s
+  when have pipe >= 60
+  carry pipe 60 in @32,-1
+  at +60s
+  recipe @32,-1 assembling-machine-2 firearm-magazine
+  at +4m
+  when have firearm-magazine >= 100
+{GUNS:7}
+  at +4m
+  when have firearm-magazine >= 100
+{GUNS:7}
+  at +30s
+  when have firearm-magazine >= 60
+{GUNS2:6}
+{GUNS3:2}
+  at +4m
+  when have firearm-magazine >= 100
+{GUNS:7}
+  when made firearm-magazine >= 900      # enough: rounds eat a sixth of the iron
+  recipe @32,-1 assembling-machine-2 wooden-chest
+  at +4m
+  when have firearm-magazine >= 100
+{GUNS:7}
+  at +30s
+  when have firearm-magazine >= 60
+{GUNS2:6}
+{GUNS3:2}
+  at +4m
+  when have firearm-magazine >= 100
+{GUNS:7}
+]
+{SPIDER}
+end 2h40m
