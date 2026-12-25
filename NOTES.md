@@ -15,7 +15,8 @@ Nauvis to the shattered planet: **3 h 53 min**. The last leg (4,000,000 km) took
 It arrived whole, with 1090 floor tiles, 281 walls, 87 collectors, 81 railguns and 492 repair packs left. 3583 tiles, 9 thrusters, two fusion sets, 18 railguns, 20 launchers; all ammunition and fuel made on the way.
 
 **What was given, not earned:** the start. The kit (`start/kit.lua`) holds a one-time counted stock (681 rockets' worth of finished parts and ore) and all research, with the infinite levels chosen by me:
-explosives 25, physical damage 25, laser 13, railgun damage 1, railgun speed 8. So the time counts building, launching and flying, not a factory or science. With explosives and physical at 16 no ship got past 61.5 %.
+explosives 25, physical damage 25, laser 13, railgun damage 1, railgun speed 8. So the time counts building, launching and flying, not a factory or science. The parts are of legendary quality. With explosives and physical at 16 the furthest ship got to 51.6 % (61.5 % from a loaded save), but those ships also carried too few spare collectors, so the levels alone are not proven necessary.
+It was the eighteenth attempt; the other real ones failed and are listed below.
 From then on nothing was created by script: robots built the pad, silos lifted the goods, the hub built and mended the ship. The script did a player's hand work: pasting, ordering, wiring, setting limits and speed, calling for fuel cells and coolant.
 
 ## Where it stands
