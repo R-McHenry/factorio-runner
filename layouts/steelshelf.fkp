@@ -1,0 +1,9 @@
+fkp 3 steelshelf
+inst b literal origin 0,0 rot 0
+e b/1 fast-inserter 165,-2 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1500}'
+e b/2 passive-provider-chest 164,-2
+e b/3 fast-inserter 165,0 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1500}'
+e b/4 passive-provider-chest 164,0
+e b/5 fast-inserter 165,2 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1500}'
+e b/6 passive-provider-chest 164,2
+e b/7 medium-electric-pole 164,1
