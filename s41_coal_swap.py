@@ -88,3 +88,11 @@ def steel_train():
 def steel_train_go():
     print(go_group("Steel", "steel-plate"))
     return calls("Steel", [("Steel", {"steel-plate": 1500}, 90), ("Home goods", "empty", 40), ("Blue works goods", "empty", 30), ("West oil", "empty", 30)], "Steel")
+def purple_rails(n):
+    """how many rails the two purple science pods ask for; 0 while the railway itself needs them"""
+    for y in (4, 28): want(250, y, rail=n)
+HOME_NORTH = [(76, -32), (88, -34), (98, -36), (108, -36), (118, -36), (130, -34), (142, -32), (60, -32), (44, -30), (30, -28)]
+def home_north():
+    """lasers along the north edge of the oil works and the battery maker: a raid took four refineries, 80 pipes and the roboport there (minute ~2990)"""
+    from s38_home_steam import ring
+    return ring(HOME_NORTH, "home north")
