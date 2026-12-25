@@ -62,6 +62,9 @@ if __name__ == "__main__":
     for y in (211, 215, 217): F.tl("accumulator", -11, y)
     F.write()
     T = Lay("g10_tower"); unit(T, 108, 6, A2, "agricultural-tower", {"steel-plate": 10, "electronic-circuit": 3, "spoilage": 20, "landfill": 1}, "agricultural-tower", 2); T.write()
+    H = Lay("g11_guard2")
+    for x, y in ((117, -23), (106, -21), (127, 3), (127, 10), (90, 10), (88, -3), (98, 18), (126, -20)): H.tl("gun-turret", x, y)
+    H.write()
     R = Lay("g_raid")
     for x in range(3):
         for y in range(3): R.tl("gun-turret", 2 * x, 2 * y)
