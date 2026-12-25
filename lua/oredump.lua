@@ -1,0 +1,4 @@
+-- every ore cell of a box with its amount, then every solid thing's cells. ARGS SURFACE ORE x0,y0,x1,y1
+local s=game.surfaces[ARGS.words[1]] local a,b,c,d=ARGS.words[3]:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") a,b,c,d=tonumber(a),tonumber(b),tonumber(c),tonumber(d)
+local o={} for _,e in pairs(s.find_entities_filtered{name=ARGS.words[2],area={{a,b},{c+1,d+1}}}) do o[#o+1]=math.floor(e.position.x)..","..math.floor(e.position.y)..","..e.amount end rcon.print("O "..table.concat(o," ")) o={}
+for _,e in pairs(s.find_entities_filtered{area={{a,b},{c+1,d+1}}}) do if e.type~="resource" and e.type~="construction-robot" and e.type~="logistic-robot" and e.type~="tile-ghost" and e.type~="spider-vehicle" and e.type~="spider-leg" then local B=e.bounding_box o[#o+1]=e.name..":"..math.floor(B.left_top.x)..","..math.floor(B.left_top.y)..","..(math.ceil(B.right_bottom.x)-1)..","..(math.ceil(B.right_bottom.y)-1) end end rcon.print("S "..table.concat(o," "))

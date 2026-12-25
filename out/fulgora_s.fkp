@@ -57,18 +57,18 @@ e spark.take/inserter@38,80 inserter 38,80 W use_filters=true filters='[{"index"
 e spark.take/inserter@38,82 inserter 38,82 W use_filters=true filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="}]'
 e yard.pad/cargo-landing-pad@28,82 cargo-landing-pad 28,82 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"transport-belt","quality":"normal","comparator":"=","count":220},{"index":2,"name":"inserter","quality":"normal","comparator":"=","count":30},{"index":3,"name":"long-handed-inserter","quality":"normal","comparator":"=","count":4},{"index":4,"name":"fast-inserter","quality":"normal","comparator":"=","count":44},{"index":5,"name":"assembling-machine-2","quality":"normal","comparator":"=","count":13},{"index":6,"name":"chemical-plant","quality":"normal","comparator":"=","count":5},{"index":7,"name":"offshore-pump","quality":"normal","comparator":"=","count":1},{"index":8,"name":"pipe-to-ground","quality":"normal","comparator":"=","count":44},{"index":9,"name":"pipe","quality":"normal","comparator":"=","count":240},{"index":10,"name":"electric-engine-unit","quality":"normal","comparator":"=","count":200},{"index":11,"name":"electric-mining-drill","quality":"normal","comparator":"=","count":15},{"index":12,"name":"medium-electric-pole","quality":"normal","comparator":"=","count":110},{"index":13,"name":"arithmetic-combinator","quality":"normal","comparator":"=","count":2},{"index":14,"name":"constant-combinator","quality":"normal","comparator":"=","count":4},{"index":15,"name":"decider-combinator","quality":"normal","comparator":"=","count":1},{"index":16,"name":"passive-provider-chest","quality":"normal","comparator":"=","count":9},{"index":17,"name":"storage-chest","quality":"normal","comparator":"=","count":3},{"index":18,"name":"solar-panel","quality":"normal","comparator":"=","count":40},{"index":19,"name":"accumulator","quality":"normal","comparator":"=","count":32},{"index":20,"name":"steel-plate","quality":"normal","comparator":"=","count":500},{"index":21,"name":"iron-gear-wheel","quality":"normal","comparator":"=","count":300},{"index":22,"name":"processing-unit","quality":"normal","comparator":"=","count":100},{"index":23,"name":"concrete","quality":"normal","comparator":"=","count":200},{"index":24,"name":"copper-cable","quality":"normal","comparator":"=","count":600},{"index":25,"name":"stone-brick","quality":"normal","comparator":"=","count":200},{"index":26,"name":"construction-robot","quality":"normal","comparator":"=","count":20},{"index":27,"name":"logistic-robot","quality":"normal","comparator":"=","count":15}]}]}'
 e yard.rod/lightning-rod@11,64 lightning-rod 11,64
+e yard.rod/lightning-rod@19,84 lightning-rod 19,84
 e yard.rod/lightning-rod@20,64 lightning-rod 20,64
 e yard.rod/lightning-rod@20,74 lightning-rod 20,74
-e yard.rod/lightning-rod@21,81 lightning-rod 21,81
 e yard.rod/lightning-rod@21,93 lightning-rod 21,93
 e yard.rod/lightning-rod@32,93 lightning-rod 32,93
 e yard.rod/lightning-rod@33,84 lightning-rod 33,84
 e yard.rod/lightning-rod@34,64 lightning-rod 34,64
 e yard.rod/lightning-rod@35,74 lightning-rod 35,74
-e yard.rod/lightning-rod@41,69 lightning-rod 41,69
 e yard.rod/lightning-rod@41,74 lightning-rod 41,74
 e yard.rod/lightning-rod@45,84 lightning-rod 45,84
 e yard.rod/lightning-rod@45,95 lightning-rod 45,95
+e yard.rod/lightning-rod@51,63 lightning-rod 51,63
 e yard.rod/lightning-rod@9,76 lightning-rod 9,76
 e yard.sun/medium-electric-pole@15,60 medium-electric-pole 15,60
 e yard.sun/medium-electric-pole@22,60 medium-electric-pole 22,60

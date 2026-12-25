@@ -12,16 +12,34 @@ no = ((0, YT), (1, 0), (0, -1)); so = ((0, YL), (1, 0), (0, 1)); ni = ((0, YT), 
 G.limits.update({"iron-gear-wheel": 45, "solid-fuel": 40, "concrete": 60, "ice": 40, "steel-plate": 60, "battery": 40, "stone": 24, "advanced-circuit": 12, "copper-cable": 30, "processing-unit": 40, "low-density-structure": 40, "holmium-ore": 60,
     "electronic-circuit": 40, "plastic-bar": 16, "copper-plate": 16, "iron-plate": 24, "stone-brick": 8, "iron-ore": 6, "copper-ore": 4, "coal": 4, "recycler": 3, "pipe": 24, "electric-engine-unit": 10})
 FULL = 430
+SPENT = {(-2, 85), (-2, 97), (1, 82), (3, 85), (3, 97), (6, 97), (9, 100), (11, 97), (14, 85), (17, 82), (19, 85)}      # dug out by hour 52, their drills taken to the far field
 def dig(side, r):
     """A recycler on cells r..r+1 with its mouth on the ring, and a drill on each side and one behind it."""
     out, inn = G.dirs(side); up = side[2][1] < 0
     lo = G.place(side, r, 1); hi = G.place(side, r + 1, 4); x0, y0 = min(lo[0], hi[0]), min(lo[1], hi[1])
     L.put("recycler", x0 + (inn == "N"), y0 + (2 if inn == "N" else 1), inn, tag="gold.dig")
     on = dict(ring="gold", wired=True, circuit_enabled=True, circuit_read_resources=False, circuit_condition=cond("signal-T", "<", FULL, "virtual"))
-    for u, v, d in ((r - 2, 3, "E"), (r + 3, 3, "W"), (r + 1, 6, inn)): L.put("electric-mining-drill", *G.place(side, u, v), d, tag="gold.dig", **on)
+    for u, v, d in ((r - 2, 3, "E"), (r + 3, 3, "W"), (r + 1, 6, inn)):
+        if G.place(side, u, v) not in SPENT: L.put("electric-mining-drill", *G.place(side, u, v), d, tag="gold.dig", **on)
     G.pole(*G.place(side, r - 1, 5))
 for r in (0, 8, 16): dig(no, r)
 for r in (0, 8): dig(so, r)
+def far():
+    """The field north-east of the ring: five recyclers mouth to mouth with one belt, three drills on each, so the belt carries what scrap gives and
+    never scrap; its last belt is a gate that lets it onto the ring's outer lane while the ring has room."""
+    B, D = 59, 85
+    for sd, r in ((-1, 61), (1, 61), (1, 69), (1, 53), (-1, 53)):
+        if sd < 0: L.put("recycler", B - 3, r + 1, "E", tag="far.dig")
+        else: L.put("recycler", B + 3, r, "W", tag="far.dig")
+        for dx, y, d in ((3, r - 2, "S"), (3, r + 3, "N"), (6, r + 1, "E" if sd < 0 else "W")): L.put("electric-mining-drill", B + sd * dx, y, d, tag="far.dig")
+        L.pole(B + sd * 5, r - 1, tag="far.line")
+    for y in range(53, D): L.put("transport-belt", B, y, "S", tag="far.belt")
+    for x in range(B, 43, -1): L.put("transport-belt", x, D, "W", tag="far.belt")
+    for y in (D, D + 1): L.put("transport-belt", 43, y, "S", tag="far.belt")
+    L.put("transport-belt", 43, D + 2, "S", tag="far.gate", ring="gold", wired=True, circuit_enabled=True, circuit_condition=cond("signal-T", "<", FULL, "virtual"))
+    for c in ((50, 86), (57, 84), (58, 76), (61, 74), (54, 68)): L.pole(*c, tag="far.line")
+    for c in ((53, 58), (53, 70), (65, 58), (65, 66), (65, 50), (53, 50), (60, 80), (52, 83)): L.put("lightning-rod", *c, tag="far.rod")
+far()
 def void(side, u):
     """Hands on u..u+2, told by the guard's wire what is over; a recycler lying above them; three belts bring what is left back."""
     for k in range(3):
@@ -163,6 +181,6 @@ if __name__ == "__main__":
     # what the spider builds alone out of its trunk, before any port: pad, north sun, rod loop, the rods round them (lua/pick.lua brings the rods into the trunk)
     solo = lambda k, e: k in north or e["tag"] == "yard.pad" or e["tag"] == "yard.sun" and e["y"] < 100 or k.startswith("spark") or e["tag"] == "yard.rod" and e["x"] > 8 and e["y"] < 96
     print("solo", dict(L.write("fulgora_s", solo)))
-    L.write("fulgora_a", first); L.write("fulgora_b", lambda k, e: first(k, e) or k.startswith("spark") or e["tag"] == "yard.rod" and (e["x"] > 20 or e["y"] > 100)); late = lambda k: any(t in k for t in ("in.rocket-silo", "in.electromagnetic-plant", "in.accumulator", "in.acc2", "in.iron-stick")); L.write("fulgora_c", lambda k, e: not late(k))
+    L.write("fulgora_a", first); L.write("fulgora_b", lambda k, e: first(k, e) or k.startswith("spark") or e["tag"] == "yard.rod" and (e["x"] > 20 or e["y"] > 100)); late = lambda k: k.startswith("far") or any(t in k for t in ("in.rocket-silo", "in.electromagnetic-plant", "in.accumulator", "in.acc2", "in.iron-stick")); L.write("fulgora_c", lambda k, e: not late(k))
     # the first three recyclers: the two that void and one that digs; with three diggers and no voider the ring filled with gears and stood
     L.write("fulgora_c0", lambda k, e: not late(k) and not (e["tag"] == "gold.dig" and not (e["y"] < 88 and e["x"] < 6))); L.write("fulgora_d", lambda k, e: "in.rocket-silo" not in k); n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()
