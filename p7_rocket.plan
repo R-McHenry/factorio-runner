@@ -10,7 +10,7 @@ from h400
   at +5s
   paste out/brick2.fkp @0,0 ghosts
 ]
-[ at +2s                                 # robots: frames at the mall's west side, robots at the small shop, then rockets there
+[ at +2s                                 # robots: frames at the mall's west side, robots at the small shop, then repair packs there
   decon 22,3,22,3
   decon 24,2,24,2
   decon 15,27,15,27
@@ -31,9 +31,9 @@ from h400
   when made construction-robot >= 40
   decon 22,3,22,3
   decon 24,2,24,2
-  recipe @22,1 assembling-machine-2 rocket
+  recipe @22,1 assembling-machine-2 repair-pack
   at +8s
-  paste out/h1n_rocket.fkp @0,0 ghosts
+  paste out/h1n_repair-pack.fkp @0,0 ghosts
 ]
 [ when made construction-robot >= 40       # the west iron field, when the spider has cleared the ground. First its shops: drills, and roboports in the place of robots' frames
   decon -6,18,-6,18
@@ -120,7 +120,7 @@ from h400
   save pack_made
 ]
 on conv repeat 20s when made chemical-plant >= 5 do game --file lua/conv.lua
-on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1300 full=110 fit=2200
+on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1300 full=110 fit=1700
 on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
 on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=construction-robotics,rocket-fuel,concrete,processing-unit,rocket-silo,physical-projectile-damage-3,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4
