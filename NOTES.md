@@ -78,8 +78,8 @@ West field: `lua/occ.lua` at h400, then `python west.py h400` (roboports, trunk 
 
 ### Learned after 9:00
 - **A reactor stops for good when 50 spent cells lie in it.** It came 12 and a half hours in: every machine, lab and laser of the base dark at once, seen only as "no power". A hand
-  that takes the spent cells out belongs beside the hand that brings fresh ones (`lua/spent.lua`). The two exchangers use half its heat, so the feeding hand now waits
-  until it is below 560 degrees.
+  that takes the spent cells out belongs beside the hand that brings fresh ones (`lua/spent.lua`). Gating the fresh cells by heat over a wire was tried and failed: the hand
+  heard 504 degrees, wanted less than 560, and never woke. No gate is needed: the hand brings a cell by itself once the reactor is cool, 50 cells in 12 hours.
 - **A platform's hold fills with what nobody uses.** 1,900 carbon took 38 of the 59 slots, and the silo sends a mixed load only when every good fits: the rocket waited for hours. Now hands
   throw carbon above 400 and ice above 700 overboard, and the crushers' hands stop there too (`lua/dump.lua`).
 - The silo flies a load as soon as it has one: ask for iron in loads of 300 (`load=300`), or a rocket goes up with ten plates.

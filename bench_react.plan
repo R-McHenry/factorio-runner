@@ -1,36 +1,40 @@
 # TEST BENCH: does the feeding hand wake when the reactor cools
 from h1200
 [ at +2s
-  game --file lua/spent.lua t=780
+  game --file lua/spent.lua t=950
   at +30s
-  game --file lua/spent.lua t=780
-  game --file lua/hand1.lua at=-14.5,-13.5
+  game --file lua/spent.lua t=950
+  game --file lua/react.lua a=1
   at +30s
-  game --file lua/spent.lua t=780
-  game --file lua/hand1.lua at=-14.5,-13.5
+  game --file lua/spent.lua t=950
+  game --file lua/react.lua a=1
   at +30s
-  game --file lua/spent.lua t=780
-  game --file lua/hand1.lua at=-14.5,-13.5
+  game --file lua/spent.lua t=950
+  game --file lua/react.lua a=1
   at +30s
-  game --file lua/spent.lua t=780
-  game --file lua/hand1.lua at=-14.5,-13.5
+  game --file lua/spent.lua t=950
+  game --file lua/react.lua a=1
   at +30s
-  game --file lua/spent.lua t=780
-  game --file lua/hand1.lua at=-14.5,-13.5
+  game --file lua/spent.lua t=950
+  game --file lua/react.lua a=1
   at +30s
-  game --file lua/spent.lua t=780
-  game --file lua/hand1.lua at=-14.5,-13.5
+  game --file lua/spent.lua t=950
+  game --file lua/react.lua a=1
   at +30s
-  game --file lua/spent.lua t=780
-  game --file lua/hand1.lua at=-14.5,-13.5
+  game --file lua/spent.lua t=950
+  game --file lua/react.lua a=1
   at +30s
-  game --file lua/spent.lua t=780
-  game --file lua/hand1.lua at=-14.5,-13.5
+  game --file lua/spent.lua t=950
+  game --file lua/react.lua a=1
   at +30s
-  game --file lua/spent.lua t=780
-  game --file lua/hand1.lua at=-14.5,-13.5
+  game --file lua/spent.lua t=950
+  game --file lua/react.lua a=1
   at +30s
-  game --file lua/spent.lua t=780
-  game --file lua/hand1.lua at=-14.5,-13.5
+  game --file lua/spent.lua t=950
+  game --file lua/react.lua a=1
+  at +4m
+  game --file lua/spent.lua t=950
+  at +2m
+  game --file lua/spent.lua t=950
 ]
-end 12h6m
+end 12h20m
