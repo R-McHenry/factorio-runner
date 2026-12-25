@@ -1,0 +1,5 @@
+-- Standing things replaced by better ones, by an ordinary upgrade order robots carry out, as many as lie in store. ARGS on=SURFACE item=ENTITY q=QUALITY [n=MAX] [box=x,y,x2,y2]
+local k=ARGS.kv local s=game.surfaces[k.on or "nauvis"] local F=game.forces.player local have=0 for _,w in pairs(F.logistic_networks[s.name] or {}) do have=math.max(have,w.get_item_count{name=k.item,quality=k.q}) end
+local lv=prototypes.quality[k.q].level local f={name=k.item,force=F} if k.box then local b={} for v in k.box:gmatch("[^,]+") do b[#b+1]=tonumber(v) end f.area={{b[1],b[2]},{b[3],b[4]}} end
+local n,p=0,0 for _,e in pairs(s.find_entities_filtered(f)) do if e.get_upgrade_target and e.to_be_upgraded() then p=p+1 end end
+for _,e in pairs(s.find_entities_filtered(f)) do if n<math.min(have-p,tonumber(k.n or 999)) and e.quality.level<lv and not e.to_be_upgraded() then if e.order_upgrade{target={name=k.item,quality=k.q},force=F} then n=n+1 end end end rcon.print(k.item.." "..k.q..": in store "..have..", ordered "..n)
