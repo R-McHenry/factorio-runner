@@ -428,4 +428,12 @@ on calm repeat 1m when time >= 1138m do game --file lua/cancel.lua 8,8 4,49     
   recipe @17,46 assembling-machine-2 gun-turret
   carry iron-gear-wheel 200 in @14,46 --name iron-chest
 ]
+[ # floor enough: all steel to the structures now
+  when time >= 1221m
+  recipe @-31,41 assembling-machine-2 low-density-structure
+  recipe @-57,75 assembling-machine-2 copper-cable
+  game --file lua/asks.lua on -32,38 -24,38
+  paste out/ldsfeed.fkp @0,0 ghosts
+]
+on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -34,55 2,96
 end +900m

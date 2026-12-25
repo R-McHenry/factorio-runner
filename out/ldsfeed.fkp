@@ -1,0 +1,18 @@
+fkp 3 ldsfeed
+inst m literal origin -30,38 rot 0 box 0,0,20,13
+e m/e1 fast-inserter -30,50 S
+e m/e2 requester-chest -30,51 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40}]}]}'
+e m/e3 fast-inserter -26,50 S
+e m/e4 requester-chest -26,51 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40}]}]}'
+e m/e5 fast-inserter -22,50 S
+e m/e6 requester-chest -22,51 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40}]}]}'
+e m/e7 fast-inserter -18,50 S
+e m/e8 requester-chest -18,51 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40}]}]}'
+e m/e9 fast-inserter -10,50 S
+e m/e10 requester-chest -10,51 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40}]}]}'
+e m/e11 fast-inserter -20,39
+e m/e12 requester-chest -20,38 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40}]}]}'
+e m/e13 fast-inserter -14,39
+e m/e14 requester-chest -14,38 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40}]}]}'
+e m/e15 fast-inserter -12,39
+e m/e16 requester-chest -12,38 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40}]}]}'

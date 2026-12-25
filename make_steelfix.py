@@ -18,3 +18,8 @@ L.save()
 L = Lay("pufeed")
 for x in (-28, -22, -16): L.ins(x, 18, "E", kind="fast-inserter"); L.ask(x + 1, 18, {"electronic-circuit": 80, "advanced-circuit": 8})
 L.save()
+# structures: steel by robot to each maker, their belt carries too little
+L = Lay("ldsfeed")
+for x in (-30, -26, -22, -18, -10): L.ins(x, 50, "S", kind="fast-inserter"); L.ask(x, 51, {"steel-plate": 40})
+for x in (-20, -14, -12): L.ins(x, 39, "N", kind="fast-inserter"); L.ask(x, 38, {"steel-plate": 40})
+L.save()
