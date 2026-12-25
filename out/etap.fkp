@@ -1,0 +1,5 @@
+fkp 3 etap
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+e s/m0 inserter 73,-49 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"engine-unit","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"engine-unit","type":"item"}}' use_filters=true
+e s/m1 passive-provider-chest 73,-48
+e s/m2 small-electric-pole 74,-49

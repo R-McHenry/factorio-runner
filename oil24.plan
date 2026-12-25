@@ -103,6 +103,10 @@ warn "opening 1a76842b76c0"
   upgrade @31,41 assembling-machine-1 assembling-machine-2
   when have assembling-machine-2 >= 1
   upgrade @23,41 assembling-machine-1 assembling-machine-2
+  when research electric-engine
+  et: paste out/etap.fkp @0,0 ghosts
+  when built et
+  wire @72,-52 small-electric-pole @74,-49 small-electric-pole copper
 ]
 [ # every upgrade given out: the bench of second-tier assemblers makes the first speed modules, for the pumps
   when research speed-module and have assembling-machine-2 >= 4

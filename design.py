@@ -212,6 +212,8 @@ if __name__ == "__main__":
     for x, h in ((67, 68), (69, 69), (71, 71)): _e += [f"steel-furnace {x},-7", f"inserter {h},-5 S", f"inserter {h},-8 S", f"passive-provider-chest {h},-9"]
     _e += ["small-electric-pole 70,-8", "small-electric-pole 70,-5"]
     open(os.path.join(HERE, "out", "st1.fkp"), "w").write("fkp 3 st1\ninst s module origin 0,0 rot 0 box -300,-300,300,300\n" + "".join(f"e s/m{i} {l}\n" for i, l in enumerate(_e)))      # three steel furnaces across the mall's standing iron belt, their steel straight into the network
+    _t = next(l for l in open(os.path.join(HERE, "out", "taps.fkp")) if "inserter 45,-50 E" in l).split("45,-50 E")[1]
+    open(os.path.join(HERE, "out", "etap.fkp"), "w").write("fkp 3 etap\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 inserter 73,-49" + _t + "e s/m1 passive-provider-chest 73,-48\ne s/m2 small-electric-pole 74,-49\n")      # engines for the electric ones, before the last nine blue benches take them all
     open(os.path.join(HERE, "out", "gearnorth.fkp"), "w").write("fkp 3 gearnorth\ninst s module origin 0,0 rot 0 box -300,-300,300,300\n" + "".join(f"e s/m{i} long-handed-inserter {x},32\n" for i, x in enumerate((24, 25, 27, 29, 30, 31))))      # the three gear benches of the science line eat from the standing iron belt north of them, not from the one lane green lives on
     ta = next(l for l in open(os.path.join(HERE, "out", "rctap.fkp")) if "inserter 45,-52 S" in l).split("45,-52 S")[1]
     open(os.path.join(HERE, "out", "rctap2.fkp"), "w").write("fkp 3 rctap2\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 inserter 42,-50" + ta + "e s/m1 passive-provider-chest 42,-49\n")      # the circuits' tap on the belt's other side: the tenth bench wants its place
