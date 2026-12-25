@@ -11,6 +11,7 @@ on robots32 repeat 1m when stands lab >= 0 do game --file lua/topup.lua on=vulca
 on packs24 repeat 1m when stands lab >= 0 do game --file lua/topup.lua on=fulgora x=-48 y=-76 platform=raft leg=24 electromagnetic-science-pack=800 advanced-circuit=1800 roboport=1 solar-panel=34 accumulator=10 substation=4 assembling-machine-2=4 inserter=30 requester-chest=5 passive-provider-chest=6 storage-chest=2 iron-plate=200 electronic-circuit=100 steel-plate=100 gun-turret=40 pipe=60 offshore-pump=1
 on gleba repeat 5s when stands lab >= 0 do game --file lua/gleba_run.lua x=1
 request @0,-4 cargo-landing-pad solar-panel=100 accumulator=60 low-density-structure=130 rocket-fuel=130 processing-unit=130 landfill=12 on gleba
+on plastic repeat 1m when stands lab >= 0 do game --file lua/topup.lua on=nauvis x=-69.5 y=-33.5 platform=raft leg=43 plastic-bar=400 advanced-circuit=100
 on feed repeat 1m when stands lab >= 0 do game --file lua/feed_silo.lua n=50
 game --file lua/sect.lua on=vulcanus at=118,60 set=automation-science-pack:40,logistic-science-pack:40,chemical-science-pack:40,metallurgic-science-pack:20,space-science-pack:40,utility-science-pack:40,electromagnetic-science-pack:40,production-science-pack:40,agricultural-science-pack:40
 game --file lua/sect.lua on=vulcanus at=127,60 set=automation-science-pack:40,logistic-science-pack:40,chemical-science-pack:40,metallurgic-science-pack:20,space-science-pack:40,utility-science-pack:40,electromagnetic-science-pack:40,production-science-pack:40,agricultural-science-pack:40
