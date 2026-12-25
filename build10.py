@@ -210,12 +210,12 @@ def link(a, b, k=6, pad=14):
     A, B = _cand(a), _cand(b); pr = sorted(((abs(p[0] - q[0]) + abs(p[1] - q[1]), p, q) for p in A for q in B))[:k * k * 4]; best = None
     for dd, p, q in pr[::4] if len(pr) > 40 else pr:
         if best and dd >= len(best): continue
-        for da in 'NESW':
-            try: r = W.path(g, p, da, q, da, kind='pipe', pad=pad, dry=True)
-            except Clash: continue
-            if len({q_[1:3] for q_ in r}) < len(r): continue      # it came back over its own cell
-            if best is None or len(r) < len(best): best = r
-            break
+        r = None
+        for db in ('*',) if False else 'NESW':      # the last piece is a plain pipe: any heading that is reached first will do
+            try: r = W.path(g, p, '*', q, db, kind='pipe', pad=pad, dry=True); break
+            except Clash: pass
+            if db == 'N': break
+        if r and len({q_[1:3] for q_ in r}) == len(r) and (best is None or len(r) < len(best)): best = r
     if best is None: raise Clash(f'no pipe {a}-{b} {len(A)} {len(B)}')
     bd_ = {}
     for q_ in best:      # a path may come back over its own cell to dive: the dive wins
@@ -248,7 +248,7 @@ LK = [('h1', 'h1i'), ('h2', 'h2i'), ('steam', 'st2'), ('hh', 'ht'), ('h1i', 'h2'
 _r = __import__('random').Random(5); _snap = (dict(W.occ), dict(W.ents), list(W.groups[g]), {k: set(v) for k, v in NETS.items()}); _ok = False; _w = {}
 for t_ in range(150):       # the order the pipes are laid in decides whether they all fit: what failed goes earlier
     try:
-        for a, b in sorted(LK, key=lambda q: -_w.get(q, 0) + (0.5 * _r.random() if t_ else 0)): cur_ = (a, b); link(a, b, pad=30 if 'HOME' in b else 14, k=4)
+        for a, b in sorted(LK, key=lambda q: -_w.get(q, 0) + (0.5 * _r.random() if t_ else 0)): cur_ = (a, b); link(a, b, pad=30 if 'HOME' in b else 10, k=3)
         _ok = True; print('liq pipes laid at try', t_); break
     except Clash:
         _w[cur_] = _w.get(cur_, 0) + 1

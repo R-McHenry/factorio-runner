@@ -183,7 +183,7 @@ class World:
             return False
         x0, x1 = min(a[0], b[0]) - pad, max(a[0], b[0]) + pad; y0, y1 = min(a[1], b[1]) - pad, max(a[1], b[1]) + pad
         def h(c): return abs(c[0] - b[0]) + abs(c[1] - b[1])
-        st = (a, da, 'g'); pq = [(h(a), 0, st)]; best = {st: 0}; prev = {}
+        sts = [(a, q, 'g') for q in ('NESW' if da == '*' else (da,))]; pq = [(h(a), 0, q) for q in sts]; best = {q: 0 for q in sts}; prev = {}
         end = None
         while pq:
             f, c, cur = heapq.heappop(pq)
