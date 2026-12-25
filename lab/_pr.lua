@@ -1,0 +1,2 @@
+local f=game.forces.player.get_item_production_statistics(game.surfaces[1])
+for _,n in pairs{"iron-ore","iron-plate","steel-plate","advanced-circuit","plastic-bar","electronic-circuit"} do local o={} for _,p in pairs{"one_minute","ten_minutes","one_hour"} do o[#o+1]=math.floor(f.get_flow_count{name=n,category="input",precision_index=defines.flow_precision_index[p]}) .."/"..math.floor(f.get_flow_count{name=n,category="output",precision_index=defines.flow_precision_index[p]}) end rcon.print(n.." "..table.concat(o,"  ")) end
