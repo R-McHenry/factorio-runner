@@ -24,7 +24,7 @@ def grown(found=FOUND2, am2=AM22):
     for e in b.ents:      # they feed for the first half of a turn only: the hand at the foundry's out side is slower than its casting, and 40 iron left in the door barred the copper for the rest of the day (244h)
         if e["entity_number"] in (z1, z2):
             for k in e["control_behavior"]["decider_conditions"]["conditions"]:
-                if k["first_signal"]["name"] == "signal-S": k.update(first_signal=sig("signal-C"), comparator="<", constant=1000)
+                if k["first_signal"]["name"] == "signal-S": k.update(first_signal=sig("signal-C"), comparator="<", constant=700)
     p = E(b, "medium-electric-pole", -5, 23); p0 = cell(-9, 20)["entity_number"]; f = next(e for e in b.ents if e["name"] == "foundry"); f["control_behavior"].update(read_contents=True, include_in_crafting=False, read_ingredients=True); q = cell(-13, 15)["entity_number"]
     b.wire(p, 5, p0, 5); b.wire(q, 2, p0, 2); b.wire(p0, 2, z1, 2); b.wire(z1, 2, z2, 2); b.wire(f["entity_number"], 1, z1, 1); b.wire(z1, 1, z2, 1); b.wire(t, 3, z2, 1)
     return b
