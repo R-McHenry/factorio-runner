@@ -207,6 +207,8 @@ def bills():
             if stands.get(k) != e["name"]:
                 b[e["name"]] = b.get(e["name"], 0) + 1
                 stands[k] = e["name"]
+        if name == "coal B":     # its own bench makes them from now on; the packs row may have eaten the kit's last
+            b.pop("underground-belt", None)
         for n, v in (gate or {}).items():    # a page may also wait for a thing it does not lay
             b[n] = max(b.get(n, 0), v)
         out.append((name, c, trades, b, cut))
