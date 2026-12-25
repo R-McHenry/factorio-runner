@@ -212,11 +212,11 @@ def stage15(hours, save, bench=False, surface="platform-1"):      # the ship: fo
     return o + [f"end +{int(hours * 60)}m", ""]
 def stage16(hours, save, tech="planet-discovery-vulcanus", surface="platform-1"):      # the packs home, the ship back to Nauvis' quiet orbit, the next planet's research, the voyage there
     fly = "cruise=25 fill=20 rounds=180"
-    o = ["from " + save] + ground(hours) + ["request @38,46 cargo-landing-pad space-science-pack=1400", "request @75,119 requester-chest iron-plate=30 engine-unit=12 advanced-circuit=18 sulfur=8", "request @64,55 requester-chest stone=1", SILO, G("front.lua " + tech).strip()]
+    o = ["from " + save] + ground(hours) + ["request @38,46 cargo-landing-pad space-science-pack=1400", SILO] + block("the research once the ship is off", ["  at +50m", "  request @75,119 requester-chest iron-plate=30 engine-unit=12 advanced-circuit=18 sulfur=8", "  request @64,55 requester-chest stone=1", G("front.lua " + tech)])
     o += ["on sup repeat 30s when time >= 10s do " + G("supply.lua").strip(), "on wir repeat 1m when time >= 1m do " + G(f"wireup.lua surface={surface}").strip(), "on col repeat 30s when time >= 1m do " + G("collect.lua -3=metallic+carbonic+oxide 2=metallic").strip()]
     o += [f"on rp{n} repeat 2m when time >= 1m do paste out/orb{n}.fkp @0,0 ghosts on {surface}" for n in "gabcd"]
     o += ["on shp repeat 1m when time >= 15s do " + G("ship.lua arm=600 cruise=25").strip(),
-        "on tr1 repeat 10s when time >= 2m do " + G("ship.lua trip=1 go=nauvis from=gleba mags=450 plates=800 cruise=25 fill=20 rounds=200").strip(),
+        "on tr1 repeat 10s when time >= 2m do " + G("ship.lua trip=1 go=nauvis from=gleba mags=400 stock=720 cruise=25 fill=20 rounds=200").strip(),
         "on tr2 repeat 10s when time >= 20m do " + G(f"ship.lua trip=2 go=gleba from=nauvis mags=1500 {fly}").strip(),
         "on tr3 repeat 10s when time >= 40m do " + G(f"ship.lua trip=3 go=nauvis from=gleba none=space-science-pack mags=400 {fly}").strip(),
         f"on tr4 repeat 10s when research {tech} do " + G(f"ship.lua trip=4 go=vulcanus from=nauvis mags=1500 {fly}").strip()]
