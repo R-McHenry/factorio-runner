@@ -10,7 +10,7 @@ start holds a fixed 10,000 stone-equivalent and the run is about spending it wel
 | what is left of it | 220 standing in ten furnaces and the refinery, 50 on belts, 20 a spare refinery | 120 standing in five furnaces and the refinery, 20 a spare refinery |
 | technologies bought with stone | 12 | 13 (explosive rocketry too) |
 | technologies known in all | 123 at hour 125 | **124 at hour 116** |
-| flights, there and home | Gleba, Vulcanus twice, Fulgora | Gleba |
+| flights, there and home | Gleba, Vulcanus twice, Fulgora | Gleba, Vulcanus |
 
 No other technology on the list can be studied without either more stone or packs from the planets. Both are real games: no items by script. What was only tried on a free bench is marked BENCH.
 
@@ -100,6 +100,7 @@ It is faster than both games before it:
 | engines and guns on (`s13`) | h63 | | h76 |
 | first Gleba and back, nothing lost | h68 | | h82.6–82.9 (`flight5.txt`) |
 | every technology within reach | h125 (123) | | h116 (124) |
+| Vulcanus and back, nothing lost | h128 | | h118.8–119.1 (`flight6.txt`), by the corrected `play_fly.sh`; an hour later the ring still turned and 184 blue packs had been made |
 
 ## What was learnt (measured in the game)
 - **A mixed ring hands things out in bunches.** 40 of one thing pass in five seconds, then none for a minute, so an ordinary hand takes a few and the machine starves beside a full hold. Big hands on what comes in bulk doubled the oil chain.
