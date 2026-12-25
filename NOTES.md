@@ -10,9 +10,9 @@ recipes and research. No item is made by script. No bench game has given the run
 
 ## Where the run ends
 **49:01:18 of game time (save b93, scripts to `boot93`).** Standing there: rocket silo, reactor (its cells are used up; coal carries the load), 21 labs, 181 gun turrets,
-thirty of them the new block in the west, 88 technologies, the eastern iron field delivering; in store about 4,000 iron plates and 340 magazines. In orbit: the station Alder (232 tiles)
+thirty of them the new block in the west, 88 technologies, the eastern iron field delivering; in store 5,400 iron plates and 470 magazines. In orbit: the station Alder (232 tiles)
 and the ship Magpie (444 tiles), which has been to Vulcanus, Gleba and Fulgora and back. Logistic robots flying: 0. Requester and buffer chests: 0.
-Some 180 things of the drawing are still missing, most of them guns and parts of the iron field; raids go on and are being held, not ended.
+Some 240 things of the drawing are still missing, most of them guns and parts of the iron field; raids go on and are being held, not ended.
 No later script than the last one named here has been judged.
 
 **How it was held (`boot90`, `boot91`):** from 47:42, thirty guns in the open west at (-34..-4, 4..51), finished by 47:48, then the four
