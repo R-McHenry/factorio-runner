@@ -1,0 +1,11 @@
+fkp 3 flat
+cover w
+e +w/gd_g_0 requester-chest 20,0 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"spoilage","quality":"normal","comparator":"=","count":200},{"index":2,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"=","count":40},{"index":4,"name":"steel-plate","quality":"normal","comparator":"=","count":20},{"index":5,"name":"stone","quality":"normal","comparator":"=","count":100},{"index":6,"name":"landfill","quality":"normal","comparator":"=","count":5},{"index":7,"name":"nutrients","quality":"normal","comparator":"=","count":20}]}]}'
+e +w/gd_g_1 passive-provider-chest 23,3
+e +w/gd_g_2 passive-provider-chest 17,-3
+e +w/gd_g_3 inserter 20,-1 S
+e +w/gd_g_4 assembling-machine-2 20,-3 recipe=nutrients-from-spoilage
+e +w/gd_g_5 inserter 18,-3 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"nutrients"},"comparator":"<","constant":60}'
+e +w/gd_g_6 inserter 21,0 W
+e +w/gd_g_7 assembling-machine-2 23,0 recipe=landfill
+e +w/gd_g_8 inserter 23,2 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"landfill"},"comparator":"<","constant":10}'
