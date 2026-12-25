@@ -4,6 +4,7 @@
 -- the later loads, put on two lines the plan calls anyway
 do local a,L=ARGS.kv,storage.leg or 1 local function set(t) for k in pairs(a) do if prototypes.item[k] then a[k]=nil end end for k,n in pairs(t) do a[k]=n end a.leg=tostring(L) end
  if a.leg=="32" and L==36 then set{["electric-engine-unit"]="200",["solar-panel"]="40"} elseif a.leg=="30" and L==38 then set{["steel-plate"]="1000",["stone-brick"]="500",["processing-unit"]="260",pipe="70",["low-density-structure"]="70",["rocket-fuel"]="70"}
+ elseif a.leg=="30" and (L==48 or L==52) then a.on="gleba" a.x="6.5" a.y="-17.5" set{["agricultural-science-pack"]=tostring(math.max(1,game.surfaces.gleba.find_logistic_network_by_position({7,-2},"player").get_item_count("agricultural-science-pack")))}
  elseif a.leg=="30" and L==42 then set{["advanced-circuit"]="1000"} elseif a.leg=="32" and L==44 then set{["solar-panel"]="27",["logistic-robot"]="10",thruster="1",pipe="10"} end end
 if ARGS.kv.leg and (storage.leg or 1)~=tonumber(ARGS.kv.leg) then return end
 -- the wait over Vulcanus at leg 12 cost her the thruster and all spare deck: they ride along
@@ -22,7 +23,7 @@ local asked for _,c in pairs(s.find_entities_filtered{type="item-request-proxy",
 local held=inv.get_contents()
 if asked then rcon.print("robots bring") return end
 if #held>0 then local ok=silo.launch_rocket{type=defines.cargo_destination.station,station=p.hub} local o={} for _,v in pairs(held) do o[#o+1]=v.name.."="..v.count end rcon.print((ok and "up: " or "not ready: ")..table.concat(o," ")) return end
-local hub,net=p.hub.get_inventory(defines.inventory.hub_main),s.find_logistic_network_by_position(silo.position,"player") if not net then rcon.print("no network") return end
+local hub,net=p.hub.get_inventory(defines.inventory.hub_main),(s.find_logistic_network_by_position(silo.position,"player") or kv.on=="gleba" and s.find_logistic_network_by_position({7,-2},"player")) if not net then rcon.print("no network") return end
 local miss={} for k,n in pairs(kv) do k=k:gsub('"',"") if prototypes.item[k] and tonumber(n) and k~="on" and k~="leg" then local m=tonumber(n)-hub.get_item_count(k) if m>0 then miss[#miss+1]={k,m,prototypes.item[k].weight} end end end
 if #miss==0 then rcon.print("all aboard") return end
 table.sort(miss,function(a,b) if a[2]*a[3]==b[2]*b[3] then return a[1]<b[1] end return a[2]*a[3]>b[2]*b[3] end)

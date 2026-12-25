@@ -20,6 +20,7 @@ game --file lua/cap.lua on=gleba x=14 y=20 item=nutrients n=0
 game --file lua/cap.lua on=gleba x=18 y=-3 item=nutrients n=8
 game --file lua/cap.lua on=gleba x=17 y=-2 item=yumako-mash n=120
 game --file lua/sect.lua on=gleba at=20,0 set=yumako:20,jellynut:20,spoilage:60
+game --file lua/cap.lua on=gleba x=23 y=2 item=jelly n=100
 game --file lua/goal.lua n=900
 request @0,-4 cargo-landing-pad solar-panel=100 accumulator=60 logistic-robot=30 landfill=12 on gleba
 [ at +200h
