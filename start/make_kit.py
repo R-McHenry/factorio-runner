@@ -3,7 +3,7 @@ import json, math, os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); s
 import base64, zlib; from collections import Counter
 PER = {"thruster": 5, "railgun-turret": 1, "rocket-turret": 10, "gun-turret": 50, "asteroid-collector": 10, "beacon": 20, "fusion-generator": 5, "fusion-reactor": 1, "assembling-machine-3": 25, "crusher": 10, "foundry": 5, "substation": 50, "pump": 50,
        "chemical-plant": 10, "cryogenic-plant": 5, "turbo-splitter": 25, "turbo-transport-belt": 50, "turbo-underground-belt": 50, "pipe": 200, "pipe-to-ground": 50, "space-platform-foundation": 50, "cargo-bay": 10, "railgun-ammo": 5, "explosive-rocket": 25, "firearm-magazine": 100,
-       "fusion-power-cell": 50, "bulk-inserter": 50, "fast-inserter": 50, "stack-inserter": 50, "long-handed-inserter": 50, "speed-module-3": 50, "productivity-module-3": 50, "efficiency-module-3": 50, "repair-pack": 100, "solar-panel": 4, "stone-wall": 100, "fluoroketone-cold-barrel": 10}
+       "fusion-power-cell": 50, "bulk-inserter": 50, "fast-inserter": 50, "stack-inserter": 150, "long-handed-inserter": 50, "speed-module-3": 50, "productivity-module-3": 50, "efficiency-module-3": 50, "repair-pack": 100, "solar-panel": 4, "stone-wall": 100, "fluoroketone-cold-barrel": 10}
 def bill(f):
     b = json.loads(zlib.decompress(base64.b64decode(open(f).read().strip()[1:])))["blueprint"]; c = Counter()
     for e in b["entities"]:
@@ -11,7 +11,7 @@ def bill(f):
         for i in e.get("items", []): c[i["id"]["name"], i["id"].get("quality", "normal")] += sum(q.get("count", 1) for q in i["items"]["in_inventory"])
     for t in b.get("tiles", []): c[t["name"], "normal"] += 1
     return c
-SPARE = {"thruster": 40, "railgun-turret": 130, "rocket-turret": 80, "gun-turret": 40, "bulk-inserter": 150, "fast-inserter": 50, "stack-inserter": 50, "asteroid-collector": 100, "beacon": 50, "speed-module-3": 150, "productivity-module-3": 100, "efficiency-module-3": 10, "fusion-generator": 15, "fusion-reactor": 4,
+SPARE = {"thruster": 40, "railgun-turret": 130, "rocket-turret": 80, "gun-turret": 40, "bulk-inserter": 200, "fast-inserter": 50, "stack-inserter": 150, "asteroid-collector": 100, "beacon": 50, "speed-module-3": 150, "productivity-module-3": 100, "efficiency-module-3": 10, "fusion-generator": 15, "fusion-reactor": 3,
          "assembling-machine-3": 50, "crusher": 20, "foundry": 40, "stone-wall": 1500, "substation": 50, "pump": 10, "long-handed-inserter": 10, "chemical-plant": 10, "cryogenic-plant": 10, "solar-panel": 6}
 PLAIN = {"space-platform-foundation": 3500, "repair-pack": 3000, "turbo-transport-belt": 600, "pipe": 400, "pipe-to-ground": 100, "turbo-underground-belt": 10, "turbo-splitter": 10, "fusion-power-cell": 50}
 # raw goods for the first load of ammunition, fuel and oxidizer: Nauvis' orbit has too few asteroids. (what the hub keeps, what the base has, a rocketful)

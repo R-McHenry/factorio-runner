@@ -2,6 +2,22 @@
 
 Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **REAL** = the run's own game (`.game/main`).
 
+## RESULT (what a real game did)
+**The ship reached the shattered planet** in REAL attempt 18 (`.game/real18`, every half minute of it in `log/real18.txt`), in one unbroken run from an empty map, no save loaded.
+
+| | game tick | from the empty map |
+|---|---|---|
+| ship whole and loaded, leaves Nauvis | ~150,000 | 42 min |
+| solar system edge, last leg begins | ~186,000 | 52 min |
+| arrives at the shattered planet | ~987,500 | **4 h 34 min** |
+
+Nauvis to the shattered planet: **3 h 53 min**. The last leg (4,000,000 km) took 3 h 43 min, 300 km/s on average: 331 to half way, 300 to 70 %, 270 to 80 %, 250 to the end.
+It arrived whole, with 1090 floor tiles, 281 walls, 87 collectors, 81 railguns and 492 repair packs left. 3583 tiles, 9 thrusters, two fusion sets, 18 railguns, 20 launchers; all ammunition and fuel made on the way.
+
+**What was given, not earned:** the start. The kit (`start/kit.lua`) holds a one-time counted stock (681 rockets' worth of finished parts and ore) and all research, with the infinite levels chosen by me:
+explosives 25, physical damage 25, laser 13, railgun damage 1, railgun speed 8. So the time counts building, launching and flying, not a factory or science. With explosives and physical at 16 no ship got past 61.5 %.
+From then on nothing was created by script: robots built the pad, silos lifted the goods, the hub built and mended the ship. The script did a player's hand work: pasting, ordering, wiring, setting limits and speed, calling for fuel cells and coolant.
+
 ## Where it stands
 - **REAL attempt 1** (`log/real1.txt`): whole ship at 26 min of game time, left Nauvis at 37 min, last leg from about 55 min at 250 km/s,
   **wrecked at 12.3 % of the last leg** (spare foundries and a reactor used up, rounds ran dry). Its folder is `.game/real1`.
@@ -34,7 +50,9 @@ Started 2026-12-24 19:57 UTC. **BENCH** = private test game with free items. **R
 - **REAL attempts 15 and 16**: the same with 120 and 100 spare collectors; the hub was full to the last slot (191 barrels left over, 800 sulfur), no iron aboard, drifted. Stopped.
 - **REAL attempt 17** (`.game/real17`, `log/real17.txt`): the load put right. Left at tick ~147,000 (41 min), last leg from ~182,000 (51 min), full throttle.
   **Lost at 21.9 %, my mistake**: I lowered the sulfur limit to 600 with 1000 in store. The crusher that gives both then stands still until sulfur is used, sulfur is only used with coal, coal needs carbon: a deadlock. It had lost next to nothing until then.
-- **REAL attempt 18** (`.game/real18`, `log/real18.txt`): empty map, 100 spare collectors, lighter load, nothing touched in flight but the speed. Flying.
+- **REAL attempt 18** (`.game/real18`, `log/real18.txt`): **ARRIVED**, see the result above.
+- **REAL attempt 19** (`.game/real19`, `log/real19.txt`): the same load, slower (290 from 30 %, 250 from 55 %, 235 from 80 %). **Lost at 92.4 %**: spare stack hands used up, the works lost their arms one by one.
+- **REAL attempts 20 and 21** (`log/real20.txt`, `log/real21.txt`): 150 spare stack hands; 20 flies full throttle to 60 %, 320 to 80 %, 300 to the end; 21 full throttle all the way. Flying.
 - Speed of both is steered by hand (by script, every 30 s of game time) through the pumps' circuit limit, `real.py fly`.
 
 ## The plan
