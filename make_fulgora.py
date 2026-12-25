@@ -67,7 +67,7 @@ for p in range(-14, 43, 7): G.pole(p, 91)
 dry(ni, -12, "iron-stick", 24); dry(ni, -9, "accumulator", 10);
 G.asm(ni, -5, "accumulator", limit=10, machine=AM2, second=True, kind="fast-inserter", tag="in.acc2")
 dry(ni, -2, "lightning-rod", 6)
-dry(si, 2, "electromagnetic-plant", 1); dry(si, 5, "recycler", 2); dry(si, 9, "rocket-silo", 1)
+dry(si, 2, "electromagnetic-plant", 1); dry(si, 5, "recycler", 2); dry(si, 9, "firearm-magazine", 24)        # made the silo until hour 56
 
 # the way home for the packs: a silo at the east end, three hands lay in what a rocket is made of
 L.put("rocket-silo", 50, 91, tag="yard.silo", recipe="rocket-part", use_transitional_requests=True)
@@ -78,7 +78,7 @@ total = L.put("arithmetic-combinator", 40, 91, tag="gold.guard", arithmetic_cond
 G.pole(38, 89)
 # out of the ring, into the robots' stock
 k0 = 0
-for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "recycler", 4), (35, "accumulator", 200), (37, "lightning-rod", 30), (38, "rocket-silo", 1), (39, "holmium-plate", 100)): G.tap(no, u, it, n)
+for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "recycler", 4), (35, "accumulator", 200), (37, "lightning-rod", 30), (38, "firearm-magazine", 1000), (39, "holmium-plate", 100)): G.tap(no, u, it, n)
 G.pole(36, YT - 1); G.pole(42, YT - 1)
 # the yard north of the ring: accumulators, twelve to a pole; ports, the landing pad
 for i, x in enumerate((2, 11, 20)):
@@ -181,6 +181,6 @@ if __name__ == "__main__":
     # what the spider builds alone out of its trunk, before any port: pad, north sun, rod loop, the rods round them (lua/pick.lua brings the rods into the trunk)
     solo = lambda k, e: k in north or e["tag"] == "yard.pad" or e["tag"] == "yard.sun" and e["y"] < 100 or k.startswith("spark") or e["tag"] == "yard.rod" and e["x"] > 8 and e["y"] < 96
     print("solo", dict(L.write("fulgora_s", solo)))
-    L.write("fulgora_a", first); L.write("fulgora_b", lambda k, e: first(k, e) or k.startswith("spark") or e["tag"] == "yard.rod" and (e["x"] > 20 or e["y"] > 100)); late = lambda k: k.startswith("far") or any(t in k for t in ("in.rocket-silo", "in.electromagnetic-plant", "in.accumulator", "in.acc2", "in.iron-stick")); L.write("fulgora_c", lambda k, e: not late(k))
+    L.write("fulgora_a", first); L.write("fulgora_b", lambda k, e: first(k, e) or k.startswith("spark") or e["tag"] == "yard.rod" and (e["x"] > 20 or e["y"] > 100)); late = lambda k: k.startswith("far") or any(t in k for t in ("in.xx", "in.electromagnetic-plant", "in.accumulator", "in.acc2", "in.iron-stick")); L.write("fulgora_c", lambda k, e: not late(k))
     # the first three recyclers: the two that void and one that digs; with three diggers and no voider the ring filled with gears and stood
-    L.write("fulgora_c0", lambda k, e: not late(k) and not (e["tag"] == "gold.dig" and not (e["y"] < 88 and e["x"] < 6))); L.write("fulgora_d", lambda k, e: "in.rocket-silo" not in k); n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()
+    L.write("fulgora_c0", lambda k, e: not late(k) and not (e["tag"] == "gold.dig" and not (e["y"] < 88 and e["x"] < 6))); L.write("fulgora_d", lambda k, e: "in.xx" not in k); n = L.write("fulgora"); L.write("fulgora0", lambda k, e: e["tag"].startswith("yard") or any(t in k for t in ("gold.belt", "electric-pole", "combinator"))); print(dict(n)); G.report()

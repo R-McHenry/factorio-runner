@@ -1,0 +1,4 @@
+-- Fulgora's silo: parts, status, cargo aboard, what comes; "send" launches it to platform name=P as the player's button does. ARGS x [send] name=P
+for _,e in pairs(game.surfaces.fulgora.find_entities_filtered{name="rocket-silo"}) do local r=e.get_inventory(defines.inventory.rocket_silo_rocket) rcon.print("parts "..e.rocket_parts.." st "..e.rocket_silo_status.." cargo "..(r and serpent.line(r.get_contents()) or "-").." network "..tostring(e.logistic_network and e.logistic_network.network_id))
+ for i=0,4 do local p=e.get_logistic_point(i) if p then rcon.print("point "..i.." mode "..p.mode.." asks "..serpent.line(p.filters and #p.filters or 0).." coming "..serpent.line(p.targeted_items_deliver)) end end
+ if ARGS.words[2]=="send" then for _,p in pairs(game.forces.player.platforms) do if p.name==ARGS.kv.name then rcon.print(tostring(e.launch_rocket{type=defines.cargo_destination.station,station=p.hub})) end end end end
