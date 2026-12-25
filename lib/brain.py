@@ -96,7 +96,7 @@ class Brain:
         b = s.b; m = s.row(c, recipes, speed, targets, smelt=True, ox=ox, dwell_s=dwell_s); o = ox-9 if size == 2 else ox-8
         f = E(b, name, ox-11, c-1, w=size, h=size, control_behavior=dict(read_contents=True, include_in_crafting=False))
         q = E(b, "requester-chest", ox+REQ_X, c, **req(circuit=True)); i = E(b, "inserter", ox+INS_X, c, 12, use_filters=True, control_behavior=dict(circuit_set_filters=True))
-        (E(b, "inserter", o, c, 12), E(b, "passive-provider-chest", o+1, c)) if size == 2 else (E(b, "inserter", o-3, c+2, 0), E(b, "passive-provider-chest", o-3, c+3)); x = o+2      # size 3 gives downwards: east of it the logistic ground ends
+        (E(b, "inserter", o, c, 12), E(b, "passive-provider-chest", o+1, c)) if size == 2 or Brain.TRUNK else (E(b, "inserter", o-3, c+2, 0), E(b, "passive-provider-chest", o-3, c+3)); x = o+2      # size 3 gives downwards: east of it the logistic ground ends (in the old place; in row 30 of the column it ends below, at y 33, and it gives east)
         a1 = s.ari(x, c-2, "iron-plate", "%", 5, "iron-plate"); a2 = s.ari(x+1, c-2, "stone", "%", 2, "stone")
         a3 = s.ari(x+2, c-2, "signal-each", "+", 0, "signal-M"); a4 = s.ari(x+3, c-2, "signal-each", "*", 5, "signal-each")
         z1 = s.dec(x+4, c-2, [cond("signal-M", "=", 0, R), cond("signal-each", ">", 0, G)], [out("signal-each", nets=G)])

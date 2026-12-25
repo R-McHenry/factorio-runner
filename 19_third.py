@@ -1,6 +1,7 @@
 """Step 19: assembler 3 in row 15, four speed modules and the beacon's reach: speed 3. It takes the same dry goods as the other two; bulk hands feed it."""
 import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s18 = importlib.import_module("18_storage"); s9 = s18.s9; s13 = importlib.import_module("13_production"); low = s13.low; from brain import *
+Brain.TRUNK = True      # step 34 came first in the second game
 AM3 = [low(f"{k}-science-pack") for k in ("automation", "logistic", "chemical", "production")]+["speed-module", "productivity-module", "rocket-silo", "cargo-landing-pad", "space-platform-starter-pack", "crusher", "asteroid-collector", "thruster", "space-platform-foundation", "advanced-circuit", "electronic-circuit", "copper-cable", "iron-gear-wheel", "engine-unit", "pipe", "iron-stick", "transport-belt",
        "electric-furnace", "low-density-structure", ("rail", 12, None), "inserter", "bulk-inserter", "decider-combinator", "production-science-pack", "chemical-science-pack", "logistic-science-pack", "automation-science-pack"]
 T3 = {"advanced-circuit": 40, "electronic-circuit": 100, "copper-cable": 200, "iron-gear-wheel": 60, "engine-unit": 20, "pipe": 20, "iron-stick": 60, "transport-belt": 30, "electric-furnace": 6, "productivity-module": 6, "rail": 240, "inserter": 15,
