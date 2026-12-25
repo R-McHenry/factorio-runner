@@ -42,38 +42,6 @@ warn "opening 1a76842b76c0"
   carry coal 20 in @67,0
   carry coal 20 in @69,0
   carry coal 20 in @71,0
-  at +8m
-  when have coal >= 135
-  carry coal 45 in @61,0
-  carry coal 45 in @63,0
-  carry coal 45 in @65,0
-  at +60s
-  when have coal >= 135
-  carry coal 45 in @67,0
-  carry coal 45 in @69,0
-  carry coal 45 in @71,0
-  at +60s
-  at +22m
-  when have coal >= 135
-  carry coal 45 in @61,0
-  carry coal 45 in @63,0
-  carry coal 45 in @65,0
-  at +60s
-  when have coal >= 135
-  carry coal 45 in @67,0
-  carry coal 45 in @69,0
-  carry coal 45 in @71,0
-  at +60s
-  at +25m
-  when have coal >= 135
-  carry coal 45 in @61,0
-  carry coal 45 in @63,0
-  carry coal 45 in @65,0
-  at +60s
-  when have coal >= 135
-  carry coal 45 in @67,0
-  carry coal 45 in @69,0
-  carry coal 45 in @71,0
 ]
 [ # the second drill bench makes inserters: the north wants 500
   when built cu1 and made pipe-to-ground >= 40

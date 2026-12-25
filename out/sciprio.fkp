@@ -1,0 +1,3 @@
+fkp 3 sciprio
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+e s/m0 splitter 2,29 E output_priority=right
