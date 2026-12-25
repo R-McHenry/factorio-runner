@@ -20,7 +20,16 @@ green (quality-module), epic needs Gleba's packs too.
 | s07f | 60 turrets round home after an attack that cost 236 pieces; the west has its own robots and its own depot | 18h47 |
 | s08 | silo; first rocket launched at about 22h40; the station stands in orbit | being played |
 
-No quality item has been made in the real run yet. Quality modules are researched.
+| s09 | requester chests, the east street (21 machines), second depot | about 31.4 h |
+| s10 / s10b | the Swift stands complete (43.9 h) and is being loaded for Fulgora; quality modules in 25 machines | being played, 48 h |
+
+First quality goods of the real run (counted at 45.3 h): uncommon copper-cable 2, engine-unit 8, flying-robot-frame 4; **rare** engine-unit 1,
+flying-robot-frame 2. They come from two quality modules in each machine of the east street; nothing has a use for them yet.
+
+At about 45 h the east iron mine fell (42 turrets, 10 of 16 drills, the port at 202) and iron stood at nothing for an hour. The middle port had no power:
+a medium pole at (156,-67) was missing. With that pole home's builders got through and put it back up; iron came back from 0 to 12,500 an hour by 47.9 h.
+
+`lua/holdbuild.lua` was used once on the Swift: the hub held 18 floor tiles and did not lay them, so the script laid each one for one tile taken out of the hub.
 
 ## Drawn, and partly tried on a free bench (`.game/bench`: goods given, technologies known)
 - s09 requester chests and the east street; s10 ship and Fulgora; s11 Fulgora at work; s12 Gleba; s13 Gleba's packs home and epic quality. None of these has been finished in the real run.
