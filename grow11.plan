@@ -454,7 +454,7 @@ on calm repeat 1m when time >= 1138m do game --file lua/cancel.lua 8,8 4,49     
 on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -34,55 2,96
 [ # three ports for Fulgora from what the first bench holds; gears for all on the second
   when time >= 1262m
-  recipe @17,46 assembling-machine-2 roboport
+  game --file lua/power.lua
   recipe @17,53 assembling-machine-2 iron-gear-wheel
   carry iron-plate 1000 in @14,53 --name iron-chest
   when made roboport >= 38
@@ -471,5 +471,14 @@ on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -
   game --file lua/asks.lua on -11,123 -22,132 -9,57
   at +4m
   recipe @17,53 assembling-machine-2 flying-robot-frame
+]
+[ # repair packs for the hold
+  when time >= 1229m
+  recipe @17,46 assembling-machine-2 repair-pack
+  carry electronic-circuit 160 in @20,46 --name iron-chest
+  carry iron-gear-wheel 240 in @14,46 --name iron-chest
+  when made repair-pack >= 340
+  recipe @17,46 assembling-machine-2 roboport
+  carry iron-gear-wheel 140 in @14,46 --name iron-chest
 ]
 end +900m
