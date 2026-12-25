@@ -1,0 +1,3 @@
+for _,f in pairs{'player','enemy','neutral'} do local st=game.forces[f].get_kill_count_statistics('gleba') rcon.print(f..' killed '..serpent.line(st.input_counts)..' lost '..serpent.line(st.output_counts)) end
+local s=game.surfaces.gleba local c={} for _,e in pairs(s.find_entities_filtered{force='enemy'}) do local d=math.floor(math.sqrt((e.position.x-112)^2+(e.position.y-2)^2)/50)*50 local k=e.name..'@'..d if not e.name:find('leg') then c[k]=(c[k] or 0)+1 end end rcon.print(serpent.line(c))
+for _,e in pairs(s.find_entities_filtered{type={'item-entity','corpse','fire','cargo-pod-container'},position={113,0},radius=15}) do rcon.print(e.name..' '..(e.type=='item-entity' and e.stack.name..' '..e.stack.count or '')) end

@@ -1,0 +1,35 @@
+# Gleba's plant at work, with a second load of landfill, turrets and panels from Fulgora. From p28b, saved by hand (p29 from the same save ended with 31 wrigglers hatched out of a shelf of eggs, and the spidertron lost)
+from p28b
+on helm1 repeat 5m when time < 400h do game --file lua/helm.lua name=wren -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on helm2 repeat 5m when time < 400h do game --file lua/helm.lua name=robin -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on bow repeat 1m when time < 400h do game --file lua/bow.lua
+on way repeat 1m when time < 400h do game --file lua/where.lua
+on backr repeat 1m when time < 400h do game --file lua/away.lua name=robin from=gleba to=nauvis low=1000
+on lq repeat 1m when time < 400h do game --file lua/loadq.lua name=g3 surface=fulgora x=-61.5 y=-114.5 ship=robin loads=landfill:8+gun-turret:8+solar-panel:20/accumulator:20+solar-panel:20+efficiency-module:8
+on rs repeat 1m when time < 400h do game --file lua/shuttle.lua name=robin a=nauvis b=fulgora full=2100 low=1000 unless=landfill queue=g3 carbon=60 ice=60
+on hopr repeat 1m when time < 400h do game --file lua/hop.lua name=robin from=nauvis to=gleba landfill=2 firearm-magazine=1900 carbon=60 ice=60 open=1
+request @98,-8 cargo-landing-pad solar-panel=60 medium-electric-pole=30 accumulator=30 pipe=10 iron-plate=200 electronic-circuit=60 landfill=8 repair-pack=60 gun-turret=6 firearm-magazine=300 on gleba
+game --file lua/vground.lua planet=gleba x=0 y=0 r=11
+paste out/g2_plant.fkp @0,0 ghosts on gleba
+paste out/g6_power.fkp @0,0 ghosts force on gleba
+decon 127,16,127,16 on gleba
+[
+  decon -23,-108,-23,-108
+  at +1m
+  paste out/_m_turret3.fkp @0,0 ghosts
+]
+on walk repeat 1m when time < 400h do game --file lua/gwalk.lua x=112 y=2 yumako=600 jellynut=250 low=60 eggs=6 maker=107.5,3.5
+[
+  when research biochamber
+  g3: paste out/g3_chambers.fkp @0,0 ghosts on gleba
+  at +30m
+  g3b: paste out/g3b_mash.fkp @0,0 ghosts force on gleba
+  when research bioflux
+  g4: paste out/g4_flux.fkp @0,0 ghosts force on gleba
+  when research agricultural-science-pack
+  g5: paste out/g5_science.fkp @0,0 ghosts force on gleba
+  when built g5
+  at +60m
+  save p30a
+]
+end +3000m

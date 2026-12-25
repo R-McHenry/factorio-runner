@@ -13,6 +13,8 @@ if home then for _,n in pairs{'yumako','jellynut','pentapod-egg','spoilage','yum
 if kv.maker then local mx,my=kv.maker:match('([^,]+),([^,]+)') local c=s.find_entities_filtered{name='requester-chest',position={mx+0,my+0},radius=.6}[1] local br=false for _,b in pairs(s.find_entities_filtered{name='biochamber',force=f}) do local r=b.get_recipe() if r and r.name=='pentapod-egg' then br=true end end
  if c then local want=(not br or have('pentapod-egg')>=2) and 1 or 0 for _,sec in pairs(c.get_logistic_sections().sections) do for i,q in pairs(sec.filters) do if q.value and q.value.name=='pentapod-egg' and q.min~=want then q.min=want sec.set_slot(i,q) end end end end
  for _,t in pairs(s.find_entities_filtered{name='gun-turret',position={hx,hy},radius=40}) do if t.get_inventory(defines.inventory.turret_ammo).is_empty() and #s.find_entities_filtered{name='item-request-proxy',position=t.position,radius=.7}==0 then s.create_entity{name='item-request-proxy',position=t.position,force=f,target=t,modules={{id={name='firearm-magazine'},items={in_inventory={{inventory=defines.inventory.turret_ammo,stack=0,count=10}}}}}} end end end
+-- eggs that have lain too long are thrown away before they hatch in the shelf; the two freshest of the network stay longest
+do local E={} for _,c in pairs(s.find_entities_filtered{type='logistic-container',force=f}) do local I=c.get_inventory(defines.inventory.chest) for i=1,#I do local t=I[i] if t.valid_for_read and t.name=='pentapod-egg' then E[#E+1]={t=t,p=t.spoil_percent} end end end table.sort(E,function(a,b) return a.p<b.p end) local n=0 for _,x in ipairs(E) do if x.p>.8 or (x.p>.55 and n>=2) then rcon.print('thrown away: '..x.t.count..' eggs at '..string.format('%.0f%%',100*x.p)) x.t.clear() else n=n+x.t.count end end end
 -- the raid
 if G.raid then local R=G.raid
  if home then G.raid=nil return say('home from the raid') end
@@ -40,4 +42,4 @@ local function dummy() end
 local function safe(a,b) local dx,dy=b.x-a.x,b.y-a.y local l=dx*dx+dy*dy for _,n in pairs(N) do local u=l>0 and math.max(0,math.min(1,((n.x-a.x)*dx+(n.y-a.y)*dy)/l)) or 0 if (a.x+u*dx-n.x)^2+(a.y+u*dy-n.y)^2<75*75 then return false end end return true end
 local b,bd local H={x=hx,y=hy} for _,t in pairs(s.find_entities_filtered{name=want}) do local q=t.position local d=math.sqrt((q.x-P.x)^2+(q.y-P.y)^2)+1.2*math.sqrt((q.x-hx)^2+(q.y-hy)^2)
  if (not bd or d-160<bd) and safe(P,q) and safe(q,H) then d=d-32*math.min(5,s.count_entities_filtered{name=want,position=q,radius=16}) if not bd or d<bd then b,bd=t,d end end end
-if b then go(b.position.x,b.position.y,'to '..want) else say('no '..want..' known') end
+if b then go(b.position.x,b.position.y,'to '..want) elseif home then G.trip=nil say('no safe '..want..' known') else go(hx,hy,'no safe '..want..' from here, homeward') end

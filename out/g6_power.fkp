@@ -1,0 +1,91 @@
+fkp 3 g6_power
+w 0 copper P_109_-12 P_109_-8
+w 0 copper P_109_-3 P_109_-8
+w 0 copper P_109_-12 P_112_-17
+w 0 copper P_102_-33 P_102_-39
+w 0 copper P_102_-39 P_102_-45
+w 0 copper P_110_-33 P_110_-39
+w 0 copper P_110_-39 P_110_-45
+w 0 copper P_118_-33 P_118_-39
+w 0 copper P_118_-39 P_118_-45
+w 0 copper P_120_-10 P_120_-4
+w 0 copper P_126_-33 P_126_-39
+w 0 copper P_126_-39 P_126_-45
+w 0 copper P_94_-33 P_94_-39
+w 0 copper P_94_-39 P_94_-45
+w 0 copper P_105_-17 P_109_-12
+w 0 copper P_112_-17 P_119_-17
+w 0 copper P_119_-17 P_120_-10
+w 0 copper P_102_-33 P_110_-33
+w 0 copper P_102_-33 P_94_-33
+w 0 copper P_110_-33 P_118_-33
+w 0 copper P_118_-33 P_126_-33
+e k1 solar-panel 92,-39
+e k2 solar-panel 96,-39
+e k3 solar-panel 92,-42
+e k4 solar-panel 96,-42
+e k5 solar-panel 92,-45
+e k6 solar-panel 96,-45
+e P_94_-33 medium-electric-pole 94,-33
+e P_94_-39 medium-electric-pole 94,-39
+e P_94_-45 medium-electric-pole 94,-45
+e k10 solar-panel 100,-39
+e k11 solar-panel 104,-39
+e k12 solar-panel 100,-42
+e k13 solar-panel 104,-42
+e k14 solar-panel 100,-45
+e k15 solar-panel 104,-45
+e P_102_-33 medium-electric-pole 102,-33
+e P_102_-39 medium-electric-pole 102,-39
+e P_102_-45 medium-electric-pole 102,-45
+e k19 solar-panel 108,-39
+e k20 solar-panel 112,-39
+e k21 solar-panel 108,-42
+e k22 solar-panel 112,-42
+e k23 solar-panel 108,-45
+e k24 solar-panel 112,-45
+e P_110_-33 medium-electric-pole 110,-33
+e P_110_-39 medium-electric-pole 110,-39
+e P_110_-45 medium-electric-pole 110,-45
+e k28 solar-panel 116,-39
+e k29 solar-panel 120,-39
+e k30 solar-panel 116,-42
+e k31 solar-panel 120,-42
+e k32 solar-panel 116,-45
+e k33 solar-panel 120,-45
+e P_118_-33 medium-electric-pole 118,-33
+e P_118_-39 medium-electric-pole 118,-39
+e P_118_-45 medium-electric-pole 118,-45
+e k37 solar-panel 124,-39
+e k38 solar-panel 128,-39
+e k39 solar-panel 124,-42
+e k40 solar-panel 128,-42
+e k41 solar-panel 124,-45
+e k42 solar-panel 128,-45
+e P_126_-33 medium-electric-pole 126,-33
+e P_126_-39 medium-electric-pole 126,-39
+e P_126_-45 medium-electric-pole 126,-45
+e k46 accumulator 117,-10
+e k47 accumulator 117,-8
+e k48 accumulator 117,-6
+e k49 accumulator 117,-4
+e k50 accumulator 119,-10
+e k51 accumulator 119,-8
+e k52 accumulator 119,-6
+e k53 accumulator 119,-4
+e k54 accumulator 122,-10
+e k55 accumulator 122,-8
+e k56 accumulator 122,-6
+e k57 accumulator 122,-4
+e k58 accumulator 124,-10
+e k59 accumulator 124,-8
+e k60 accumulator 124,-6
+e k61 accumulator 124,-4
+e P_119_-17 medium-electric-pole 119,-17
+e P_120_-10 medium-electric-pole 120,-10
+e P_120_-4 medium-electric-pole 120,-4
+e P_109_-3 big-electric-pole 109,-3
+e P_109_-8 medium-electric-pole 109,-8
+e P_109_-12 medium-electric-pole 109,-12
+e P_112_-17 medium-electric-pole 112,-17
+e P_105_-17 medium-electric-pole 105,-17

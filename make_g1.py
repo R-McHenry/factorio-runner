@@ -1,9 +1,10 @@
 """g1: the foothold on Gleba: fruit by the spidertron, two processors, nutrients out of spoilage and mash, eggs bred by the water, bioflux, agricultural science. Everything by robots from chest to chest: what spoils goes round again as spoilage."""
 import json, lib, collections
 from lib import *
+from make_s19 import ask as eff
 BC, SP = "biochamber", "solar-panel"
 def unit(L, cx, cy, kind, rec, ask, item, lim, d=None, bar=8):
-    L.add(kind, cx, cy, *([d] if d else []), recipe=rec); L.ins(cx - 1, cy - 2, "N")
+    L.add(kind, cx, cy, *([d] if d else []), recipe=rec, **(dict(items=eff(A2)) if kind == A2 else {})); L.ins(cx - 1, cy - 2, "N")
     j = json.loads(reqs(**{k.replace("-", "_"): v for k, v in ask.items()})["request_filters"]); j["trash_not_requested"] = True
     L.add(REQ, cx - 1, cy - 3, request_filters=json.dumps(j, separators=(",", ":")))
     L.ins(cx + 1, cy - 2, "S", **limit(item, lim)); L.add(PASS, cx + 1, cy - 3, bar=bar); (cx, cy) == (108, 14) or L.pole((cx, cy - 2))
@@ -14,6 +15,13 @@ if __name__ == "__main__":
     L.pole((109, -8), (109, -12), (112, -17), (105, -17))
     for x, y in ((110, -15), (107, -15), (110, -18), (107, -18)): L.add(SP, x, y)
     L.write()
+    W = Lay("g6_power")
+    for px in (94, 102, 110, 118, 126):
+        for y in (-39, -42, -45): W.add(SP, px - 2, y); W.add(SP, px + 2, y)
+        W.pole((px, -33), (px, -39), (px, -45))
+    for x in (116, 118, 121, 123):
+        for y in (-11, -9, -7, -5): W.tl("accumulator", x, y)
+    W.pole((119, -17), (120, -10), (120, -4)); W.write(); lib.POLES.clear(); lib.POLES.update({f"P_{x}_{y}": [x, y, k] for x, y, k in [(109, -3, BIG)] + [(a, b, POLE) for a, b in ((109, -8), (109, -12), (112, -17), (105, -17))]})
     N = Lay("g1_power"); N.used.update(L.used)
     for px in (94, 102, 110, 118, 126):
         for y in (-24, -27, -30, -33, -36): N.add(SP, px - 2, y); N.add(SP, px + 2, y)
@@ -26,11 +34,12 @@ if __name__ == "__main__":
     unit(N, 104, 6, A2, "nutrients-from-spoilage", {"spoilage": 4000}, "nutrients", 60)
     for x in (103, 104, 105): N.ins(x, 8, "S"); N.add(REQ, x, 9, **reqs(spoilage=1000))  # ten spoilage a nutrient: one hand is too slow
     N.pole((106, 9))
+    N.add(REQ, 91, 3, **reqs(yumako_seed=400)); N.add(REQ, 92, 3, **reqs(jellynut_seed=400))  # seeds stack by ten and would fill the shelves
     unit(N, 108, 6, A2, "biochamber", {"iron-plate": 40, "electronic-circuit": 10, "nutrients": 10, "pentapod-egg": 1, "landfill": 2}, "biochamber", 1)
     N.write(); N.wires = []; N.name = "g3_chambers"
     unit(N, 120, 14, BC, "pentapod-egg", {"pentapod-egg": 1, "nutrients": 100}, "pentapod-egg", 8, d="S"); N.ins(120, 11, "E", filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"}]', use_filters="true")  # one egg asked for: the maker of chambers must get the others
     N.pole((112, 11), (116, 12), (108, 12))
-    N.add("offshore-pump", 127, 16, "E"); N.pipe((126, 16), (121, 16))
+    N.add("offshore-pump", 126, 15, "E"); N.pipe((125, 15), (125, 16)); N.pipe((124, 16), (121, 16))
     N.write(); N.wires = []; N.name = "g3b_mash"
     unit(N, 100, 14, BC, "nutrients-from-yumako-mash", {"yumako-mash": 60, "nutrients": 10}, "nutrients", 200)
     N.write(); N.wires = []; N.name = "g4_flux"
@@ -39,6 +48,9 @@ if __name__ == "__main__":
     unit(N, 108, 14, BC, "agricultural-science-pack", {"bioflux": 20, "pentapod-egg": 3, "nutrients": 20}, "agricultural-science-pack", 2000)
     N.write()
     P = Lay("g2b_pipe"); P.add(A2, 108, 6, recipe="pipe"); P.add(REQ, 107, 3, **reqs(iron_plate=12)); P.ins(109, 4, "S", **limit("pipe", 8)); P.write()  # the maker of chambers first makes the pipes for the pump; then g2_plant is laid again
+    U = Lay("g7_guard")
+    for x, y in ((117, 8), (123, 9), (116, 17), (110, 9)): U.tl("gun-turret", x, y)
+    U.write()  # the raid's four turrets, afterwards, against what hatches
     R = Lay("g_raid")
     for x in range(3):
         for y in range(3): R.tl("gun-turret", 2 * x, 2 * y)

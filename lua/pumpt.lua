@@ -1,0 +1,4 @@
+-- where a pump can stand by the plant's water: ARGS none
+local s=game.surfaces.gleba for _,g in pairs(s.find_entities_filtered{name={'entity-ghost','tile-ghost'},position={127.5,16.5},radius=1.5}) do if g.name=='tile-ghost' or g.ghost_name=='offshore-pump' then g.destroy() end end
+for _,m in pairs{'manual','script','manual_ghost','blueprint_ghost','ghost_revive'} do for _,d in pairs{'north','east','south','west'} do if s.can_place_entity{name='offshore-pump',position={127.5,16.5},direction=defines.direction[d],force='player',build_check_type=defines.build_check_type[m]} then rcon.print(m..' '..d) end end end
+local n=0 for x=119,130 do for y=8,30 do for _,d in pairs{'north','east','south','west'} do if n<14 and s.can_place_entity{name='offshore-pump',position={x+.5,y+.5},direction=defines.direction[d],force='player',build_check_type=defines.build_check_type.manual} then rcon.print(x..','..y..' '..d) n=n+1 end end end end
