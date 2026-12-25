@@ -955,3 +955,7 @@ bench("circ4", {z: ("electronic-circuit", 4000) for z in "NESW"}, {"iron-plate":
 q = site.layer("cabletap3")      # the east cable foundry stood against two full benches: six hands give the rest to the robots
 for hx, hy, cx, cy, d in ((18, -53, 18, -52, "N"), (22, -53, 22, -52, "N"), (17, -54, 16, -54, "E"), (17, -58, 16, -58, "E"), (23, -54, 24, -54, "W"), (23, -58, 24, -58, "W")): q.add("fast-inserter", hx, hy, d, **below("copper-cable", 9000)); q.add("passive-provider-chest", cx, cy)
 q.write()
+q = site.layer("cable4")      # a fourth cable foundry, on the west end of the copper melter's pipe; no speed modules: 5 MW are free at night
+q.add("foundry", -70, -40, "S", recipe="casting-copper-cable"); q.line("pipe", -71, -43, -66, -43); q.pole(-67, -37); q.pole(-73, -40)
+for y in (-42, -41, -39, -38): q.add("fast-inserter", -73, y, "E", **below("copper-cable", 9000)); q.add("passive-provider-chest", -74, y)
+q.write()

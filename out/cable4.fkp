@@ -1,0 +1,23 @@
+fkp 3 cable4
+e cable41 foundry -70,-40 S recipe=casting-copper-cable
+e cable42 pipe -71,-43
+e cable43 pipe -70,-43
+e cable44 pipe -69,-43
+e cable45 pipe -68,-43
+e cable46 pipe -67,-43
+e cable47 pipe -66,-43
+e cable48 medium-electric-pole -67,-37
+e cable49 medium-electric-pole -73,-40
+e cable410 fast-inserter -73,-42 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cable411 passive-provider-chest -74,-42
+e cable412 fast-inserter -73,-41 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cable413 passive-provider-chest -74,-41
+e cable414 fast-inserter -73,-39 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cable415 passive-provider-chest -74,-39
+e cable416 fast-inserter -73,-38 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cable417 passive-provider-chest -74,-38
+e metal2154 medium-electric-pole -61,-42
+e metal2253 medium-electric-pole -61,-37
+w 0 copper cable48 metal2253
+w 0 copper cable49 cable48
+w 0 copper cable48 metal2154
