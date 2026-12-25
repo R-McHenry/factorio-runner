@@ -2,13 +2,13 @@
 -- into the guns, mend and reload there, go again.   hunt.lua [sides=W,E,..] [low=1500 ammo=30 foes=25 full=70 fit=2700]
 -- Its state is the spider's colour (red: going home), so nothing is kept in the save. The sides are cleared in the order given.
 --   side = {box of nests, home (inside the robots' reach, behind the guns), the point outside the guns it goes by}
-local SIDES={ W={{-310,-80,-130,110},{-46,44},{-110,52}}, E={{125,-60,215,60},{62,22},{105,20}}, SE={{110,60,215,150},{62,50},{100,75}}, S={{-60,130,60,260},{-5,76},{0,120}},
+local SIDES={ NN={{-60,-160,50,-90},{2,-16},{0,-72}}, W={{-310,-80,-130,110},{-46,44},{-110,52}}, E={{125,-60,215,60},{62,22},{105,20}}, SE={{110,60,215,150},{62,50},{100,75}}, S={{-60,130,60,260},{-5,76},{0,120}},
   NE={{110,-190,230,-90},{40,-34},{90,-85}}, SW={{-300,100,-90,260},{-46,70},{-95,115}}, NW={{-210,-210,-90,-120},{-14,-14},{-70,-80}}, N={{-90,-270,110,-150},{16,-34},{30,-110}} }
 local kv,s,F=ARGS.kv,game.surfaces.nauvis,game.forces.player
 local function nums(t) local o={} for w in tostring(t):gmatch("[%-%d%.]+") do o[#o+1]=tonumber(w) end return o end
 local e=s.find_entities_filtered{name="spidertron"}[1] if not e then rcon.print("H dead") return end
 local p,nests,b,h,v,side=e.position
-for w in (kv.sides or "W,E,SE,S,NE,SW,NW,N"):gmatch("%a+") do b,h,v=SIDES[w][1],SIDES[w][2],SIDES[w][3] side=w
+for w in (kv.sides or "W,NN,E,SE,S,NE,SW,NW,N"):gmatch("%a+") do b,h,v=SIDES[w][1],SIDES[w][2],SIDES[w][3] side=w
   nests=s.find_entities_filtered{type={"unit-spawner","turret"},force="enemy",area={{b[1],b[2]},{b[3],b[4]}}} if #nests>0 then break end end
 local function d(a,x,y) return ((a.x-x)^2+(a.y-y)^2)^0.5 end
 local ammo=0 for _,i in pairs(e.get_inventory(defines.inventory.spider_ammo).get_contents()) do ammo=ammo+i.count end

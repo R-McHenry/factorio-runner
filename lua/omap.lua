@@ -1,0 +1,6 @@
+-- ore and what stands on it, drawn.   omap.lua box=X0,Y0,X1,Y1 ore=copper-ore      (0-9: hundreds of ore, # stands, = belt, ~ water)
+local a,b,c,d=ARGS.kv.box:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") a,b,c,d=tonumber(a),tonumber(b),tonumber(c),tonumber(d) local s=game.surfaces.nauvis local g={}
+for _,e in pairs(s.find_entities_filtered{area={{a,b},{c+1,d+1}},name=ARGS.kv.ore}) do g[math.floor(e.position.x)..","..math.floor(e.position.y)]=tostring(math.min(9,math.floor(e.amount/100))) end
+for _,e in pairs(s.find_entities_filtered{area={{a,b},{c+1,d+1}},force="player"}) do if e.type~="construction-robot" and e.type~="logistic-robot" and e.type~="spider-leg" then local B=e.bounding_box local m=({["mining-drill"]="D",["transport-belt"]="=",["underground-belt"]="u",["electric-pole"]="+",["pipe"]="p",["pipe-to-ground"]="p",["ammo-turret"]="T",["fluid-turret"]="F",["inserter"]="i"})[e.type] or "#"
+ for x=math.floor(B.left_top.x+.01),math.ceil(B.right_bottom.x-.01)-1 do for y=math.floor(B.left_top.y+.01),math.ceil(B.right_bottom.y-.01)-1 do g[x..","..y]=m end end end end
+rcon.print("x "..a.." to "..c) for y=b,d do local r={} for x=a,c do local k=x..","..y r[#r+1]=g[k] or (s.get_tile(x,y).collides_with("player") and "~" or ".") end rcon.print(y.." "..table.concat(r)) end

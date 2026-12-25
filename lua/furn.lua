@@ -1,0 +1,3 @@
+-- the furnaces by what they smelt, and how many work
+local t={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type="furnace"}) do local r=e.get_recipe() or e.previous_recipe local n=r and (r.name.name or r.name) or "none" local k=e.name.." "..tostring(n) t[k]=t[k] or {0,0,0,e.position.x,e.position.y,e.position.x,e.position.y} local w=t[k] w[1]=w[1]+1 if e.status==defines.entity_status.working then w[2]=w[2]+1 end if e.status==defines.entity_status.no_ingredients then w[3]=w[3]+1 end w[4]=math.min(w[4],e.position.x) w[5]=math.min(w[5],e.position.y) w[6]=math.max(w[6],e.position.x) w[7]=math.max(w[7],e.position.y) end
+for k,w in pairs(t) do rcon.print(k.." n "..w[1].." work "..w[2].." starved "..w[3].." in "..w[4]..","..w[5].." to "..w[6]..","..w[7]) end

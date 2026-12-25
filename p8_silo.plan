@@ -1,0 +1,105 @@
+# From the silo's science to the rocket: copper doubled, stone for the concrete, engines before processing units, the silo by robots' hands
+from h530
+[ at +2s                                 # drills off the dry cells of the home iron go to copper and stone
+  decon -32,72,-32,72
+  decon -32,76,-32,76
+  decon -32,79,-32,79
+  decon -32,83,-32,83
+  decon -30,86,-30,86
+  decon -28,72,-28,72
+  decon -28,76,-28,76
+  decon -24,86,-24,86
+  decon -18,72,-18,72
+  decon -21,72,-21,72
+  game --file lua/upg.lua box=-3,-5,-3,-5 from=inserter to=fast-inserter     # the circuit shop's last hand was too slow for it
+  at +10s
+  paste out/stone2.fkp @0,0 ghosts
+  paste out/cu2.fkp @0,0 ghosts
+  game --file lua/poles.lua
+]
+[ at +2s                                 # the small shop: repair packs in the north, fast hands in the south, then rockets again
+  decon 22,3,22,3
+  decon 24,2,24,2
+  decon 22,5,22,5
+  decon 20,7,20,7
+  recipe @22,1 assembling-machine-2 repair-pack
+  recipe @22,7 assembling-machine-2 fast-inserter
+  request @22,4 requester-chest iron-plate=80 iron-gear-wheel=40 copper-plate=30 copper-cable=20 steel-plate=30 iron-stick=20 electronic-circuit=30 inserter=10 explosives=30
+  at +8s
+  paste out/h1n_repair-pack.fkp @0,0 ghosts
+  paste out/h1s_fast-inserter.fkp @0,0 ghosts
+  when have fast-inserter >= 12
+  decon 22,5,22,5
+  decon 20,7,20,7
+  recipe @22,7 assembling-machine-2 rocket
+  game --file lua/upg.lua box=-4,-11,10,1 from=inserter to=fast-inserter
+  at +8s
+  paste out/h1s_rocket.fkp @0,0 ghosts
+]
+[ at +2s                                 # the mall's west side: no more frames (they eat the silo's engines), one roboport for the silo's ground
+  decon 15,27,15,27
+  decon 13,25,13,25
+  recipe @13,27 assembling-machine-2 roboport
+  request @16,27 requester-chest iron-plate=120 steel-plate=90 iron-gear-wheel=100 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10 advanced-circuit=90
+  at +8s
+  paste out/m1w_roboport.fkp @0,0 ghosts
+  when have roboport >= 1
+  decon 15,27,15,27
+  request @16,27 requester-chest iron-plate=120 steel-plate=60 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10
+]
+[ when have processing-unit >= 225       # enough of them for the silo and the pack: the circuits go to the electric engines
+  decon 54,-34,54,-34
+  save pu_enough
+  when have electric-engine-unit >= 200
+  paste out/pu_hand.fkp @0,0 ghosts
+]
+[ when research rocket-silo
+  save silo_known
+  decon 16,26,16,26
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-2 rocket-silo
+  request @16,27 requester-chest iron-plate=60 steel-plate=200 concrete=300 processing-unit=100 electric-engine-unit=100 pipe=50 iron-gear-wheel=30 electronic-circuit=20 copper-plate=30 firearm-magazine=20 engine-unit=10
+  at +8s
+  paste out/m1n_rocket-silo.fkp @0,0 ghosts
+  at +20s
+  game --file lua/upg.lua box=16,26,16,26 from=inserter to=fast-inserter
+  when have rocket-silo >= 1
+  save silo_made
+  paste out/silo.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  decon 16,26,16,26
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-2 space-platform-foundation
+  request @16,27 requester-chest iron-plate=120 steel-plate=200 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10 copper-cable=100
+  at +8s
+  paste out/m1n_space-platform-foundation.fkp @0,0 ghosts
+  at +20s
+  game --file lua/upg.lua box=16,26,16,26 from=inserter to=fast-inserter
+  save silo_stands
+  when have space-platform-foundation >= 60
+  decon 16,26,16,26
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-2 space-platform-starter-pack
+  request @16,27 requester-chest iron-plate=120 steel-plate=60 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10 processing-unit=20 space-platform-foundation=60
+  at +8s
+  paste out/m1n_space-platform-starter-pack.fkp @0,0 ghosts
+  when have space-platform-starter-pack >= 1
+  save pack_made
+]
+on fill repeat 10s when research rocket-silo and made rocket-silo < 1 do game --file lua/fill.lua at=16,24
+on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1300 full=110 fit=1700
+on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
+on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
+on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=rocket-silo,physical-projectile-damage-4,refined-flammables-2,weapon-shooting-speed-3
+on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=0,30 keep=40
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
+on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
+[ at 6h
+  save h600
+  at 6h30m
+  save h630
+  at 7h
+  save h700
+]
+end 7h10s

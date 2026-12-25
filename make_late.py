@@ -1,0 +1,7 @@
+"""Late small works: stone for the concrete (two drills to one chest, and the first drill's chest again), the small shop's south side for fast hands."""
+import fac; from parts import *
+fac.STANDING[:] = ["silo_works", "taps", "blue", "blue_port", "port_ne", "ring", "coalway"]; fac.LATER[:] = []
+s = Lay("stone2", over=[]); s.add("electric-mining-drill", 62, -18, "W"); s.add("electric-mining-drill", 58, -18, "E"); s.add("passive-provider-chest", 60, -18); s.add("passive-provider-chest", 60, -13)
+s.cover(near=["silo_works", "port_ne"]); s.link(near=["silo_works", "port_ne"]); s.save()
+v = Lay("h1s_fast-inserter", over=["plant", "op_frame"]); v.ins(22, 5, "S"); v.ins(20, 7, "W", **upto("fast-inserter", 14)); v.save()
+v = Lay("pu_hand", over=["silo_works"]); v.ins(54, -34, "E", "fast-inserter"); v.save()

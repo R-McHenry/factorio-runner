@@ -1,0 +1,11 @@
+# TEST BENCH, not the run: do robots fill the silo's machine by hand orders? The recipe is given by script here.
+from h530
+[ at +2s
+  game --file lua/bench_silo.lua
+  decon 16,26,16,26
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-2 rocket-silo
+  request @16,27 requester-chest iron-plate=60 steel-plate=40
+]
+on fill repeat 5s when made gun-turret >= 1 do game --file lua/fill.lua at=16,24
+end 5h38m10s
