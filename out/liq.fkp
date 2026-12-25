@@ -1,0 +1,378 @@
+fkp 3 liq
+net liq
+w 0 copper iron2/3973 liq/7470
+w 0 copper liq/7467 liq/7469
+w 0 copper liq/7467 reds2/3489
+w 0 copper liq/7467 reds2/3490
+w 0 copper liq/7468 oil2/3318
+w 0 copper liq/7469 reds2/3490
+w liq red liq/6847 liq/6835
+e oil2/3318 big-electric-pole 94,-21
+e reds2/3489 medium-electric-pole 74,-35
+e reds2/3490 medium-electric-pole 77,-34
+e iron2/3973 medium-electric-pole 96,-39
+e liq/6812 oil-refinery 86,-36 recipe=coal-liquefaction
+e liq/6813 fast-inserter 83,-36 W
+e liq/6814 oil-refinery 86,-20 recipe=coal-liquefaction
+e liq/6815 fast-inserter 83,-22 W
+e liq/6816 inserter 83,-30 W
+e liq/6817 boiler 84,-30 E
+e liq/6818 pipe 86,-30
+e liq/6819 pipe 87,-30
+e liq/6820 pipe 87,-31
+e liq/6821 pipe 87,-32
+e liq/6822 pipe 87,-33
+e liq/6823 pipe 87,-17
+e liq/6824 pipe 84,-39
+e liq/6825 pipe 85,-33
+e liq/6826 pipe 84,-23
+e liq/6827 pipe 85,-17
+e liq/6828 pipe 86,-39
+e liq/6829 pipe 86,-40
+e liq/6830 pipe 86,-23
+e liq/6831 pipe 86,-24
+e liq/6832 pipe 88,-39
+e liq/6833 pipe 88,-23
+e liq/6834 pipe 84,-28
+e liq/6835 chemical-plant 94,-34 circuit_condition='{"comparator":">","constant":8000,"first_signal":{"name":"heavy-oil","type":"fluid"}}' circuit_enabled=true recipe=heavy-oil-cracking
+e liq/6836 pipe 93,-36
+e liq/6837 pipe 95,-36
+e liq/6838 pipe 93,-32
+e liq/6839 chemical-plant 93,-25 recipe=light-oil-cracking
+e liq/6840 pipe 92,-27
+e liq/6841 pipe 94,-27
+e liq/6842 pipe 92,-23
+e liq/6843 chemical-plant 98,-25 recipe=light-oil-cracking
+e liq/6844 pipe 97,-27
+e liq/6845 pipe 99,-27
+e liq/6846 pipe 97,-23
+e liq/6847 storage-tank 98,-33
+e liq/6848 pipe 97,-35
+e liq/7143 pipe 86,-25
+e liq/7144 pipe 86,-26
+e liq/7145 pipe 86,-27
+e liq/7146 pipe 86,-28
+e liq/7147 pipe 87,-28
+e liq/7148 pipe 88,-28
+e liq/7149 pipe 88,-29
+e liq/7150 pipe 89,-29
+e liq/7151 pipe 90,-29
+e liq/7152 pipe 91,-29
+e liq/7153 pipe 92,-29
+e liq/7154 pipe 93,-29
+e liq/7155 pipe 93,-28
+e liq/7156 pipe 94,-28
+e liq/7157 pipe 93,-31
+e liq/7158 pipe 94,-31
+e liq/7159 pipe 94,-30
+e liq/7160 pipe 93,-30
+e liq/7161 pipe 88,-40
+e liq/7162 pipe 89,-40
+e liq/7163 pipe 90,-40
+e liq/7164 pipe 90,-39
+e liq/7165 pipe 90,-38
+e liq/7166 pipe 90,-37
+e liq/7167 pipe 90,-36
+e liq/7168 pipe-to-ground 90,-35
+e liq/7169 pipe-to-ground 90,-25 S
+e liq/7170 pipe 90,-24
+e liq/7171 pipe 89,-24
+e liq/7172 pipe 88,-24
+e liq/7173 pipe-to-ground 91,-27 S
+e liq/7174 pipe-to-ground 91,-31
+e liq/7175 pipe 91,-32
+e liq/7176 pipe 90,-32
+e liq/7177 pipe 90,-31
+e liq/7178 pipe-to-ground 100,-31 E
+e liq/7179 pipe 101,-31
+e liq/7180 pipe 101,-30
+e liq/7181 pipe 100,-30
+e liq/7182 pipe 99,-30
+e liq/7183 pipe 98,-30
+e liq/7184 pipe 98,-29
+e liq/7185 pipe 98,-28
+e liq/7186 pipe 97,-28
+e liq/7187 pipe-to-ground 94,-29 S
+e liq/7188 pipe-to-ground 94,-37
+e liq/7189 pipe 94,-38
+e liq/7190 pipe 95,-38
+e liq/7191 pipe 96,-38
+e liq/7192 pipe 97,-38
+e liq/7193 pipe 98,-38
+e liq/7194 pipe 99,-38
+e liq/7195 pipe 100,-38
+e liq/7196 pipe 101,-38
+e liq/7197 pipe-to-ground 101,-37
+e liq/7198 pipe-to-ground 101,-28 S
+e liq/7199 pipe 101,-27
+e liq/7200 pipe 100,-27
+e liq/7201 pipe 83,-39
+e liq/7202 pipe 83,-40
+e liq/7203 pipe 83,-41
+e liq/7204 pipe 83,-42
+e liq/7205 pipe 84,-42
+e liq/7206 pipe 84,-41
+e liq/7207 pipe-to-ground 73,-41 W
+e liq/7208 pipe 72,-41
+e liq/7209 pipe 71,-41
+e liq/7210 pipe 70,-41
+e liq/7211 pipe 69,-41
+e liq/7212 pipe 68,-41
+e liq/7213 pipe 68,-40
+e liq/7214 pipe 68,-39
+e liq/7215 pipe 68,-38
+e liq/7216 pipe 68,-37
+e liq/7217 pipe 68,-36
+e liq/7218 pipe 67,-36
+e liq/7219 pipe 66,-36
+e liq/7220 pipe 65,-36
+e liq/7221 pipe 64,-36
+e liq/7222 pipe 63,-36
+e liq/7223 pipe 62,-36
+e liq/7224 pipe-to-ground 61,-36 E
+e liq/7225 pipe-to-ground 51,-36 W
+e liq/7226 pipe 50,-36
+e liq/7227 pipe 50,-35
+e liq/7228 pipe 50,-34
+e liq/7229 pipe 50,-33
+e liq/7230 pipe 50,-32
+e liq/7231 pipe 49,-32
+e liq/7232 pipe 48,-32
+e liq/7233 pipe 47,-32
+e liq/7234 pipe 46,-32
+e liq/7235 pipe 46,-31
+e liq/7236 pipe 45,-31
+e liq/7237 pipe 45,-30
+e liq/7238 pipe 44,-30
+e liq/7239 pipe 43,-30
+e liq/7240 pipe 42,-30
+e liq/7241 pipe 41,-30
+e liq/7242 pipe 40,-30
+e liq/7243 pipe 39,-30
+e liq/7244 pipe 38,-30
+e liq/7245 pipe 37,-30
+e liq/7246 pipe 36,-30
+e liq/7247 pipe 35,-30
+e liq/7248 pipe-to-ground 86,-31 E
+e liq/7249 pipe-to-ground 81,-31 W
+e liq/7250 pipe 80,-31
+e liq/7251 pipe 80,-30
+e liq/7252 pipe 80,-29
+e liq/7253 pipe 80,-28
+e liq/7254 pipe 80,-27
+e liq/7255 pipe-to-ground 80,-26
+e liq/7256 pipe-to-ground 80,-16 S
+e liq/7257 pipe 80,-15
+e liq/7258 pipe 81,-15
+e liq/7259 pipe 82,-15
+e liq/7260 pipe 83,-15
+e liq/7261 pipe 84,-15
+e liq/7262 pipe 85,-15
+e liq/7263 pipe 86,-15
+e liq/7264 pipe 87,-15
+e liq/7265 pipe 87,-16
+e liq/7266 pipe 92,-36
+e liq/7267 pipe 92,-37
+e liq/7268 pipe 92,-38
+e liq/7269 pipe 92,-39
+e liq/7270 pipe 92,-40
+e liq/7271 pipe 92,-41
+e liq/7272 pipe 91,-41
+e liq/7273 pipe 91,-42
+e liq/7274 pipe 91,-43
+e liq/7275 pipe 90,-43
+e liq/7276 pipe 89,-43
+e liq/7277 pipe 88,-43
+e liq/7278 pipe 87,-43
+e liq/7279 pipe 86,-43
+e liq/7280 pipe-to-ground 85,-43 E
+e liq/7281 pipe-to-ground 75,-43 W
+e liq/7282 pipe 74,-43
+e liq/7283 pipe 73,-43
+e liq/7284 pipe 72,-43
+e liq/7285 pipe 71,-43
+e liq/7286 pipe 70,-43
+e liq/7287 pipe 69,-43
+e liq/7288 pipe 68,-43
+e liq/7289 pipe 67,-43
+e liq/7290 pipe 66,-43
+e liq/7291 pipe 66,-42
+e liq/7292 pipe 66,-41
+e liq/7293 pipe 66,-40
+e liq/7294 pipe 66,-39
+e liq/7295 pipe 65,-39
+e liq/7296 pipe 64,-39
+e liq/7297 pipe 63,-39
+e liq/7298 pipe 62,-39
+e liq/7299 pipe 61,-39
+e liq/7300 pipe 60,-39
+e liq/7301 pipe 59,-39
+e liq/7302 pipe 58,-39
+e liq/7303 pipe-to-ground 57,-39 E
+e liq/7304 pipe-to-ground 47,-39 W
+e liq/7305 pipe 46,-39
+e liq/7306 pipe 46,-40
+e liq/7307 pipe 47,-40
+e liq/7308 pipe-to-ground 47,-35 S
+e liq/7309 pipe 47,-34
+e liq/7310 pipe 46,-34
+e liq/7311 pipe 46,-35
+e liq/7312 pipe 46,-36
+e liq/7313 pipe 84,-27
+e liq/7314 pipe-to-ground 83,-27 E
+e liq/7315 pipe-to-ground 78,-27 W
+e liq/7316 pipe 77,-27
+e liq/7317 pipe 77,-28
+e liq/7318 pipe 77,-29
+e liq/7319 pipe 77,-30
+e liq/7320 pipe 77,-31
+e liq/7321 pipe 77,-32
+e liq/7322 pipe 77,-33
+e liq/7323 pipe 78,-33
+e liq/7324 pipe-to-ground 79,-33 W
+e liq/7325 pipe-to-ground 89,-33 E
+e liq/7326 pipe 90,-33
+e liq/7327 pipe 88,-25
+e liq/7328 pipe 88,-26
+e liq/7329 pipe 89,-26
+e liq/7330 pipe 89,-27
+e liq/7331 pipe 90,-27
+e liq/7332 pipe 90,-26
+e liq/7333 pipe-to-ground 79,-26 W
+e liq/7334 pipe 78,-26
+e liq/7335 pipe 78,-25
+e liq/7336 pipe 77,-25
+e liq/7337 pipe 76,-25
+e liq/7338 pipe 75,-25
+e liq/7339 pipe 74,-25
+e liq/7340 pipe 73,-25
+e liq/7341 pipe 72,-25
+e liq/7342 pipe 71,-25
+e liq/7343 pipe 70,-25
+e liq/7344 pipe 69,-25
+e liq/7345 pipe 68,-25
+e liq/7346 pipe 67,-25
+e liq/7347 pipe 66,-25
+e liq/7348 pipe 65,-25
+e liq/7349 pipe 64,-25
+e liq/7350 pipe 63,-25
+e liq/7351 pipe 62,-25
+e liq/7352 pipe-to-ground 85,-40 W
+e liq/7353 pipe-to-ground 94,-40 E
+e liq/7354 pipe 95,-40
+e liq/7355 pipe 95,-41
+e liq/7356 pipe 94,-41
+e liq/7357 pipe 94,-39
+e liq/7358 pipe-to-ground 83,-38 S
+e liq/7359 pipe-to-ground 83,-44
+e liq/7360 pipe 83,-45
+e liq/7361 pipe 84,-45
+e liq/7362 pipe 84,-44
+e liq/7363 pipe-to-ground 81,-44 W
+e liq/7364 pipe 80,-44
+e liq/7365 pipe-to-ground 80,-43
+e liq/7366 pipe-to-ground 80,-34 S
+e liq/7367 pipe 80,-33
+e liq/7368 pipe-to-ground 81,-33 W
+e liq/7369 pipe-to-ground 83,-33 E
+e liq/7370 pipe 84,-33
+e liq/7371 pipe-to-ground 92,-35 W
+e liq/7372 pipe-to-ground 100,-35 E
+e liq/7373 pipe 101,-35
+e liq/7374 pipe 101,-34
+e liq/7375 pipe 102,-34
+e liq/7376 pipe 102,-35
+e liq/7377 pipe 91,-35
+e liq/7378 pipe 91,-34
+e liq/7379 pipe 91,-33
+e liq/7380 pipe-to-ground 93,-23 W
+e liq/7381 pipe-to-ground 95,-23 E
+e liq/7382 pipe 96,-23
+e liq/7383 pipe 96,-36
+e liq/7384 pipe 96,-35
+e liq/7385 pipe 84,-24
+e liq/7386 pipe-to-ground 83,-24 E
+e liq/7387 pipe-to-ground 81,-24 W
+e liq/7388 pipe 80,-24
+e liq/7389 pipe-to-ground 80,-23
+e liq/7390 pipe-to-ground 80,-18 S
+e liq/7391 pipe 80,-17
+e liq/7392 pipe 81,-17
+e liq/7393 pipe 82,-17
+e liq/7394 pipe 83,-17
+e liq/7395 pipe 84,-17
+e liq/7396 pipe-to-ground 66,-35 S
+e liq/7397 pipe-to-ground 66,-45
+e liq/7398 pipe 66,-46
+e liq/7399 pipe 67,-46
+e liq/7400 pipe 68,-46
+e liq/7401 pipe 69,-46
+e liq/7402 pipe 70,-46
+e liq/7403 pipe-to-ground 70,-45
+e liq/7404 pipe-to-ground 70,-35 S
+e liq/7405 pipe 70,-34
+e liq/7406 pipe-to-ground 70,-33
+e liq/7407 pipe-to-ground 70,-23 S
+e liq/7408 pipe 70,-22
+e liq/7409 pipe 71,-22
+e liq/7410 pipe 72,-22
+e liq/7411 pipe 73,-22
+e liq/7412 pipe 74,-22
+e liq/7413 pipe 75,-22
+e liq/7414 pipe 76,-22
+e liq/7415 pipe 77,-22
+e liq/7416 pipe 78,-22
+e liq/7417 pipe 79,-22
+e liq/7418 pipe 79,-23
+e liq/7419 pipe 79,-24
+e liq/7420 pipe-to-ground 97,-36 W
+e liq/7421 pipe-to-ground 103,-36 E
+e liq/7422 pipe 104,-36
+e liq/7423 pipe 104,-37
+e liq/7424 pipe 104,-38
+e liq/7425 pipe 104,-39
+e liq/7426 pipe 104,-40
+e liq/7427 pipe-to-ground 104,-41 S
+e liq/7428 pipe-to-ground 104,-51
+e liq/7429 pipe 104,-52
+e liq/7430 pipe 104,-53
+e liq/7431 pipe 104,-54
+e liq/7432 pipe 103,-54
+e liq/7433 pipe 102,-54
+e liq/7434 pipe 101,-54
+e liq/7435 pipe 100,-54
+e liq/7436 pipe 99,-54
+e liq/7437 pipe 98,-54
+e liq/7438 pipe 97,-54
+e liq/7439 pipe 96,-54
+e liq/7440 pipe 96,-53
+e liq/7441 pipe 95,-53
+e liq/7442 pipe 94,-53
+e liq/7443 pipe 93,-53
+e liq/7444 pipe 92,-53
+e liq/7445 pipe 91,-53
+e liq/7446 pipe 90,-53
+e liq/7447 pipe 90,-52
+e liq/7448 pipe 90,-51
+e liq/7449 pipe 90,-50
+e liq/7450 pipe 90,-49
+e liq/7451 pipe 90,-48
+e liq/7452 pipe 89,-48
+e liq/7453 pipe 88,-48
+e liq/7454 pipe 87,-48
+e liq/7455 pipe 86,-48
+e liq/7456 pipe 85,-48
+e liq/7457 pipe 84,-48
+e liq/7458 pipe-to-ground 83,-48 E
+e liq/7459 pipe-to-ground 73,-48 W
+e liq/7460 pipe 72,-48
+e liq/7461 pipe 71,-48
+e liq/7462 pipe 70,-48
+e liq/7463 pipe 69,-48
+e liq/7464 pipe 69,-47
+e liq/7465 pipe 90,-23
+e liq/7466 pipe 91,-23
+e liq/7467 medium-electric-pole 81,-34
+e liq/7468 medium-electric-pole 85,-23
+e liq/7469 medium-electric-pole 81,-32
+e liq/7470 medium-electric-pole 96,-37

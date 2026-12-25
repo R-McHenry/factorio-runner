@@ -194,3 +194,61 @@ g = 'boilcoal'      # a branch of the eastern coal belt to the boilers' own belt
 W.rm(70, -20, 70, -20); W.add(g, 'splitter', 70, -21, 'W')
 W.path(g, (69, -21), 'W', (46, 55), 'N', pad=40); W.autopole(g); W.connect(g); W.flush(); trim(g)
 print('boilcoal', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]))
+# ==== coal liquefaction beside the eastern coal belt: crude is what every plastic waits for (11 wells near their floor), coal is plenty
+g = 'liq'; NETS = {}
+def port(net, *cs):
+    for x, y in cs: W.add(g, 'pipe', x, y); NETS.setdefault(net, set()).add((x, y))
+def _cand(net):
+    o = set()
+    for x, y in NETS[net]:
+        for dx, dy in D.values():
+            c = (x + dx, y + dy)
+            if c in W.occ or c in W.block or c in W.reserve: continue
+            if all((c[0] + ex, c[1] + ey) in NETS[net] or not W.at(c[0] + ex, c[1] + ey) or not any(w in W.at(c[0] + ex, c[1] + ey)['name'] for w in ('pipe', 'tank')) for ex, ey in D.values()): o.add(c)
+    return o
+def link(a, b, k=6, pad=14):
+    A, B = _cand(a), _cand(b); pr = sorted(((abs(p[0] - q[0]) + abs(p[1] - q[1]), p, q) for p in A for q in B))[:k * k * 4]; best = None
+    for dd, p, q in pr[::4] if len(pr) > 40 else pr:
+        if best and dd >= len(best): continue
+        for da in 'NESW':
+            try: r = W.path(g, p, da, q, da, kind='pipe', pad=pad, dry=True)
+            except Clash: continue
+            if best is None or len(r) < len(best): best = r
+            break
+    if best is None: raise Clash(f'no pipe {a}-{b} {len(A)} {len(B)}')
+    for nm, x, y, d, a_ in best:
+        if (x, y) in W.occ: continue
+        if nm == 'pipe': W.add(g, nm, x, y); NETS[a].add((x, y))
+        else: W.add(g, nm, x, y, OPP[d] if a_['ug'] == 'in' else d)
+    NETS[a] |= NETS[b]; NETS[b] = NETS[a]
+for y, yh in ((-36, -36), (-20, -22)): W.add(g, 'oil-refinery', 86, y, recipe='coal-liquefaction'); hand(g, 83, yh, 'W', 'fast-inserter')
+hand(g, 83, -30, 'W'); W.add(g, 'boiler', 84, -30, 'E')
+port('steam', (86, -30), (87, -30), (87, -31), (87, -32), (87, -33)); port('st2', (87, -17))
+port('h1', (84, -39)); port('h1i', (85, -33)); port('h2', (84, -23)); port('h2i', (85, -17))
+port('l1', (86, -39), (86, -40)); port('l2', (86, -23), (86, -24)); port('g1', (88, -39)); port('g2', (88, -23)); port('wb', (84, -28))
+HC = W.add(g, 'chemical-plant', 94, -34, recipe='heavy-oil-cracking', **when('heavy-oil', 8000)); port('wh', (93, -36)); port('hh', (95, -36)); port('lh', (93, -32))
+for i, x in enumerate((93, 98)): W.add(g, 'chemical-plant', x, -25, recipe='light-oil-cracking'); port(f'w{i}', (x - 1, -27)); port(f'lc{i}', (x + 1, -27)); port(f'gc{i}', (x - 1, -23))
+TH2 = W.add(g, 'storage-tank', 98, -33); W.wire(TH2, HC, 'red'); port('ht', (97, -35))
+for c in ((84, -32), (95, -32), (94, -23), (99, -23), (96, -31), (99, -31), (100, -34)): W.reserve[c] = 'liq'      # openings that stay shut
+def _flood(x, y):
+    seen = {(x, y)}; st = [(x, y)]
+    while st:
+        c = st.pop()
+        for dx, dy in D.values():
+            n = (c[0] + dx, c[1] + dy)
+            if n not in seen and W.at(*n) and W.at(*n)['name'] == 'pipe': seen.add(n); st.append(n)
+    return seen
+NETS['HOMEh'] = _flood(34, -30); NETS['HOMEg'] = _flood(61, -30); NETS['HOMEw'] = _flood(40, -37)
+print({k: len(v) for k, v in NETS.items() if 'HOME' in k})
+LK = [('h1', 'h1i'), ('h2', 'h2i'), ('steam', 'st2'), ('hh', 'ht'), ('h1i', 'h2'), ('hh', 'h1'), ('lc0', 'lc1'), ('l2', 'lc0'), ('lh', 'lc0'), ('l1', 'lh'), ('gc0', 'gc1'), ('g2', 'gc0'), ('g1', 'g2'), ('w0', 'w1'), ('wh', 'w0'), ('wb', 'w0'), ('g1', 'HOMEg'), ('wh', 'HOMEw'), ('h1', 'HOMEh')]
+_r = __import__('random').Random(5); _snap = (dict(W.occ), dict(W.ents), list(W.groups[g]), {k: set(v) for k, v in NETS.items()}); _ok = False; _w = {}
+for t_ in range(150):       # the order the pipes are laid in decides whether they all fit: what failed goes earlier
+    try:
+        for a, b in sorted(LK, key=lambda q: -_w.get(q, 0) + (0.5 * _r.random() if t_ else 0)): cur_ = (a, b); link(a, b, pad=30 if 'HOME' in b else 14, k=4)
+        _ok = True; print('liq pipes laid at try', t_); break
+    except Clash:
+        _w[cur_] = _w.get(cur_, 0) + 1
+        W.occ.clear(); W.occ.update(_snap[0]); W.ents.clear(); W.ents.update(_snap[1]); W.groups[g][:] = _snap[2]; NETS.clear(); NETS.update({k: set(v) for k, v in _snap[3].items()})
+if not _ok: print('LIQ FAILED', _w)
+W.autopole(g); W.connect(g); W.flush(); trim(g)
+print('liq', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]), W.unpowered(g))
