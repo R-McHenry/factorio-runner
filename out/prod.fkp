@@ -1,0 +1,20 @@
+fkp 3 flat
+cover w
+w 0 copper +w/pp_p_15 +w/pp_p_16
+e +w/pp_p_0 requester-chest 100,37 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":100},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":100},{"index":3,"name":"iron-stick","quality":"normal","comparator":"=","count":100},{"index":4,"name":"advanced-circuit","quality":"normal","comparator":"=","count":50},{"index":5,"name":"stone-brick","quality":"normal","comparator":"=","count":50},{"index":6,"name":"electronic-circuit","quality":"normal","comparator":"=","count":50},{"index":7,"name":"rail","quality":"normal","comparator":"=","count":200},{"index":8,"name":"electric-furnace","quality":"normal","comparator":"=","count":5},{"index":9,"name":"productivity-module","quality":"normal","comparator":"=","count":5}]}]}'
+e +w/pp_p_1 passive-provider-chest 103,40
+e +w/pp_p_2 passive-provider-chest 97,34
+e +w/pp_p_3 inserter 101,37 W
+e +w/pp_p_4 assembling-machine-2 103,37 recipe=production-science-pack
+e +w/pp_p_5 inserter 103,39 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"production-science-pack"},"comparator":"<","constant":1000}'
+e +w/pp_p_6 inserter 100,36 S
+e +w/pp_p_7 assembling-machine-2 100,34 recipe=rail
+e +w/pp_p_8 inserter 98,34 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rail"},"comparator":"<","constant":600}'
+e +w/pp_p_9 inserter 99,37 E
+e +w/pp_p_10 assembling-machine-2 97,37 recipe=electric-furnace
+e +w/pp_p_11 inserter 97,35 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-furnace"},"comparator":"<","constant":30}'
+e +w/pp_p_12 inserter 100,38
+e +w/pp_p_13 assembling-machine-2 100,40 recipe=productivity-module
+e +w/pp_p_14 inserter 102,40 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"productivity-module"},"comparator":"<","constant":30}'
+e +w/pp_p_15 medium-electric-pole 102,39
+e +w/pp_p_16 medium-electric-pole 98,35

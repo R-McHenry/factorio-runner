@@ -1,0 +1,4 @@
+-- the request sections of a chest as they stand; set=ITEM:N,... writes them anew: on= at=x,y
+local x,y=ARGS.kv.at:match("([^,]+),([^,]+)") for _,e in pairs(game.surfaces[ARGS.kv.on].find_entities_filtered{type="logistic-container",position={tonumber(x)+0.5,tonumber(y)+0.5},radius=0.4}) do local L=e.get_logistic_sections()
+ if ARGS.kv.set then while L.sections_count>0 do L.remove_section(1) end local c=L.add_section() local i=0 for n,k in ARGS.kv.set:gmatch("([%w-]+):(%d+)") do i=i+1 c.set_slot(i,{value={type="item",name=n,quality="normal",comparator="="},min=tonumber(k)}) end end
+ for k,c in pairs(L.sections) do rcon.print(k.." active "..tostring(c.active).." x"..c.multiplier.." group "..tostring(c.group).." "..serpent.line(c.filters)) end rcon.print("circuit "..serpent.line(e.get_control_behavior() and {e.get_control_behavior().circuit_exclusive_mode_of_operation} or {})) end
