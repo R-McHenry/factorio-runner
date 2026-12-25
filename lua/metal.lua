@@ -1,0 +1,3 @@
+-- The left collector catches metal only (rounds come first): with two kinds in it the one nobody takes fills it. ARGS on=PLATFORM [flush=N]: the ice hand lifts up to N chunks to empty it
+for _,p in pairs(game.forces.player.platforms) do if p.name==ARGS.kv.on then local s=p.surface for _,c in pairs(s.find_entities_filtered{type="asteroid-collector"}) do if c.position.x<0 then for i=1,5 do pcall(function() c.set_filter(i,i==1 and "metallic-asteroid-chunk" or nil) end) end
+ local h=s.find_entities_filtered{type="inserter",position={-4.5,-1.5}}[1] local b=h.get_control_behavior() local k=b.circuit_condition k.fulfilled=nil k.constant=tonumber(ARGS.kv.flush or 1) b.circuit_condition=k rcon.print("left holds "..serpent.line(c.get_inventory(1).get_contents())) end end end end

@@ -98,3 +98,9 @@ before logistic-system, which costs white packs, so each one feeds up to four ma
   game (`.game/bench`). The others read, or write what a player's windows would: requests, timetables, a decon with a filter, the silo's switch, a spidertron's orders and name.
 - `lua/mined.lua` marks a technology known (see "A decision to know about"). `lua/spider.lua` puts the spidertron into and out of rocket and ship.
 - Output hands use logistic conditions, some before circuit-network was researched (in stages 1 to 4): the toolkit pastes them, a player's screen may not offer them yet.
+
+## Oil is the ceiling (55 h)
+The three wells are at their least yield (20 % each); no other oil lies in the charted land. Plastic, red circuits, processing units and rockets all hang on some
+7 petroleum a second. At 52.8 h by hand: both light-oil crackers always on, three of the solid-fuel plants (32.5,-20.5 / 36.5,-36.5 / 29.5,-28.5) taken down (2,400 solid fuel in store),
+and 40 productivity modules put along the chain (refineries, plastic, one cracker, red circuits, processing units, low density structure, the silo).
+Speed modules (20) went into the circuit and cable machines.

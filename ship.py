@@ -10,10 +10,10 @@ def swift(name,panels=10,mag="firearm-magazine",keep=200,rounds=400):
     def crush(k,hin,din,hout,dout,at,d):
         s.add("crusher",*at,d,recipe=CR[k][0]); s.hub(*hin,din,only=[CHUNK[k]],when=(CR[k][1],"<",keep)); s.hub(*hout,dout)
     # north: three turrets and the ice crusher
-    for x in (-3,1,3): s.hub(x,-5,"S",only=[mag]); s.add("gun-turret",x,-6,"N")
+    for x in (-3,1,3): s.hub(x,-5,"S",only=[mag],kind="fast-inserter"); s.add("gun-turret",x,-6,"N")
     crush("ice",(-2,-5),"S",(-1,-5),"N",(-1,-7),"N")
     for hx,d,back,tx,cx,k in ((4,"W","E",6,6,"iron"),(-5,"E","W",-6,-7,"coal")):
-        s.hub(hx,-4,d,only=[mag]); s.add("gun-turret",tx,-4,"N")
+        s.hub(hx,-4,d,only=[mag],kind="fast-inserter"); s.add("gun-turret",tx,-4,"N")
         s.collector(cx,-2,back,CHUNK.values())
         for y,c in ((-3,k),(-2,"ice")): s.hub(hx,y,back,only=[CHUNK[c]],when=(CHUNK[c],"<",15))
         crush(k,(hx,0),d,(hx,1),back,(cx,1),"E")
