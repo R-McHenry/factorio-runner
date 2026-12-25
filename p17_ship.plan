@@ -1,0 +1,50 @@
+# The ship's last pieces (four guns, two pipes under ground), heaps of copper and circuits to the red circuit works; Vulcanus known, and it leaves
+from h1700
+[ at +2s
+  decon 15,27,15,27
+  decon 13,25,13,25
+  recipe @13,27 assembling-machine-2 pipe-to-ground
+  at +10s
+  paste out/m1w_pipe-to-ground.fkp @0,0 ghosts
+]
+on react repeat 2m when made gun-turret >= 1 do game --file lua/spent.lua a=1
+on fl repeat 30s when have space-platform-foundation >= 78 do game --file lua/flight.lua surface=platform-1 step=auto
+on fl2 repeat 30s when made thruster >= 1 do game --file lua/flight.lua surface=platform-1 step=auto
+on ask2 repeat 60s when have iron-ore >= 250 do game --file lua/ask_hub.lua name=Firstlight slot=2 item=iron-ore n=200 load=200
+on ask3 repeat 60s when made thruster >= 1 do game --file lua/ask_hub.lua name=Firstlight slot=3 item=piercing-rounds-magazine n=100 load=100
+on go repeat 60s when research planet-discovery-vulcanus and made thruster >= 1 do game --file lua/leave.lua name=Firstlight to=vulcanus
+on v repeat 1m when made thruster >= 1 do game --file lua/ship.lua a=1
+on askhub repeat 60s when made crusher >= 2 do game --file lua/ask_hub.lua name=Firstlight item=iron-plate n=500 load=300
+on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
+on keep repeat 20s when research space-science-pack do game --file lua/queue.lua to=weapon-shooting-speed-4,space-platform-thruster,planet-discovery-vulcanus,refined-flammables-2,physical-projectile-damage-4,planet-discovery-vulcanus,physical-projectile-damage-5,refined-flammables-3,mining-productivity-1
+on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=0,30 keep=40
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
+on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
+on o repeat 1m when made rocket-silo >= 1 do game --file lua/orbit.lua a=1
+on pad repeat 20s when made cargo-landing-pad >= 1 do game --file lua/pad.lua at=30,-20
+on tr repeat 15m when made crusher >= 1 do game --file lua/trace.lua at=-139,83
+on study repeat 5m when made gun-turret >= 1 do game --file lua/study.lua a=1
+on chem repeat 10m when made gun-turret >= 1 do game --file lua/chem.lua a=1
+on cu repeat 30m when made gun-turret >= 1 do game --file lua/copper.lua a=1
+on f0 repeat 15s when have copper-plate >= 250 do game --file lua/stack.lua at=8,-40 item=copper-plate n=100
+on f1 repeat 15s when have copper-plate >= 250 do game --file lua/stack.lua at=8,-35 item=copper-plate n=100
+on e0 repeat 20s when have electronic-circuit >= 60 do game --file lua/stack.lua at=14,-43 item=electronic-circuit n=40
+on e1 repeat 20s when have electronic-circuit >= 60 do game --file lua/stack.lua at=19,-43 item=electronic-circuit n=40
+on e2 repeat 20s when have electronic-circuit >= 60 do game --file lua/stack.lua at=24,-43 item=electronic-circuit n=40
+on e3 repeat 20s when have electronic-circuit >= 60 do game --file lua/stack.lua at=29,-43 item=electronic-circuit n=40
+on e4 repeat 20s when have electronic-circuit >= 60 do game --file lua/stack.lua at=34,-43 item=electronic-circuit n=40
+on g1 repeat 15s when have firearm-magazine >= 1 do game --file lua/fill.lua at=0,20 per=20
+[ when research planet-discovery-vulcanus
+  save vulcanus_known
+]
+[ at 18h
+  save h1800
+  at 19h
+  save h1900
+  at 20h
+  save h2000
+  at 21h
+  save h2100
+]
+end 21h0m10s

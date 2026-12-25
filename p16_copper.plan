@@ -50,11 +50,5 @@ on e4 repeat 20s when have electronic-circuit >= 60 do game --file lua/fill.lua 
 on cu repeat 30m when made gun-turret >= 1 do game --file lua/copper.lua a=1
 [ at 17h
   save h1700
-  at 18h
-  save h1800
-  at 19h
-  save h1900
-  at 20h
-  save h2000
 ]
-end 20h0m10s
+end 17h0m10s

@@ -1,0 +1,3 @@
+-- What the ship still waits for: its ghosts, and of each the stock on Nauvis; what the west shops lack.   shipneed.lua a=1
+local n=game.surfaces.nauvis.find_logistic_network_by_position({-13,0},"player") for _,p in pairs(game.forces.player.platforms) do if p.surface then local c={} for _,g in pairs(p.surface.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do c[g.ghost_name]=(c[g.ghost_name] or 0)+1 end for k,v in pairs(c) do rcon.print("SN "..k.." "..v.." stock "..n.get_item_count(k)) end end end
+for _,k in pairs{"gun-turret","piercing-rounds-magazine","firearm-magazine","iron-plate","copper-plate","rocket-fuel","low-density-structure","processing-unit","plastic-bar"} do rcon.print("SN net "..k.." "..n.get_item_count(k)) end
