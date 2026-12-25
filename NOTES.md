@@ -67,6 +67,13 @@ The first yard's west half lay outside every robot network (its port, -37,114, w
 - A floor drawing pasted over floor still waiting doubles the ghosts, and the hub asks for both (`dedupe.lua`).
 - A chest that is shot loses what it holds: the ship's parts were lost once with the bench's chest. Guns stand southeast of the benches since.
 
+### The night the lights went out (played, 20h20)
+- The kit's 100 uranium fuel cells were burnt by 20h20 and nothing here makes more. A first telling went dark for good at about 20h35; the present one stands fourteen boilers and 28 engines by the
+  lake before that (`make_power.py`, `out/steam_home.fkp`: 25 MW on the coal belt's end, stored coal and rocket fuel on its other lane). **Look at `lua/reactor.lua` before trusting a kit's plant.**
+- The coal mine (40,-420) has no robot highway: a raid at about 20h30 took 11 of 14 drills while the spider was off duty waiting to board, and with it steel, plates and gears. The spider rebuilt it
+  with ten more guns (18). A highway to the north (nine ports) is what is missing.
+- A hub's lot of 50 never leaves a store that stops at 40: `lua/mincut.lua` lowers the lots.
+
 ## How to look
 - `python look.py grow6 1`: the last look a play recorded, and what it did. `now.sh` loads the newest state into a second game, `lk.sh lua/idle.lua` asks it why machines stand.
 

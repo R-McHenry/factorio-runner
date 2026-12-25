@@ -494,4 +494,23 @@ on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -
   at +3m
   game --file lua/spider.lua trash unrequested=no
 ]
+[ # lots the store can hold
+  when time >= 1277m
+  game --file lua/mincut.lua hub=swallow logistic-robot=34 construction-robot=13 roboport=1 repair-pack=10
+  recipe @17,46 assembling-machine-2 roboport
+  when made roboport >= 40
+  recipe @17,46 assembling-machine-2 repair-pack
+]
+[ # rounds for the coal mine's guns
+  when time >= 1287m
+  game --file lua/duty.lua on
+  at +13m
+  game --file lua/duty.lua off
+  game --file lua/spider.lua requests clear
+  game --file lua/spider.lua go 14,4 14,28
+  at +5m
+  game --file lua/spider.lua trash unrequested=yes
+  at +2m
+  game --file lua/spider.lua trash unrequested=no
+]
 end +900m
