@@ -182,3 +182,9 @@ def train_here(group, item, load, unload, c=143, side="n", end=8):
     for e in p.ents:
         for i in e.get("items", []): i["items"]["in_inventory"] = [{"inventory": 1, "stack": 0, "count": 50}, {"inventory": 1, "stack": 1, "count": 50}]
     return p
+def brick_pod(x, y, furnace="steel-furnace", out="storage-chest"):
+    """stone bricks for the electric furnaces of purple science: 17,900 had lain in store, and at minute ~3275 the last was gone. Four furnaces round a chest of stone and coal"""
+    p = Plan("brick pod"); p.chest(x, y, "requester-chest", req={"stone": 200, "coal": 50})
+    for (hx, hy, to), (fx, fy), (ox, oy), (cx, cy) in (((1, 0, E), (2, 0), (4, 0), (5, 0)), ((-1, 0, W), (-3, -1), (-4, 0), (-5, 0)), ((0, 1, S), (-1, 2), (0, 4), (0, 5)), ((0, -1, N), (0, -3), (0, -4), (0, -5))):
+        p.ins(x+hx, y+hy, to, "fast-inserter"); p.add(furnace, x+fx, y+fy); p.ins(x+ox, y+oy, to, "fast-inserter"); p.add(out, x+cx, y+cy)
+    p.add("medium-electric-pole", x+1, y+1); p.add("medium-electric-pole", x-1, y-1); return p
