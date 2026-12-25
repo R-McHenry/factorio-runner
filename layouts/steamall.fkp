@@ -1,0 +1,382 @@
+fkp 3 steamall
+inst b literal origin 0,0 rot 0
+e b/1 electric-mining-drill -22,67 E
+e b/2 electric-mining-drill -22,70 E
+e b/3 electric-mining-drill -18,70 W
+e b/4 electric-mining-drill -22,74 E
+e b/5 electric-mining-drill -18,74 W
+e b/6 electric-mining-drill -22,77 E
+e b/7 electric-mining-drill -18,77 W
+e b/8 electric-mining-drill -22,81 E
+e b/9 electric-mining-drill -18,81 W
+e b/10 electric-mining-drill -22,84 E
+e b/11 electric-mining-drill -18,84 W
+e b/12 electric-mining-drill -22,88 E
+e b/13 electric-mining-drill -18,88 W
+e b/14 transport-belt -20,89
+e b/15 transport-belt -20,88
+e b/16 transport-belt -20,87
+e b/17 transport-belt -20,86
+e b/18 transport-belt -20,85
+e b/19 transport-belt -20,84
+e b/20 transport-belt -20,83
+e b/21 transport-belt -20,82
+e b/22 transport-belt -20,81
+e b/23 transport-belt -20,80
+e b/24 transport-belt -20,79
+e b/25 transport-belt -20,78
+e b/26 transport-belt -20,77
+e b/27 transport-belt -20,76
+e b/28 transport-belt -20,75
+e b/29 transport-belt -20,74
+e b/30 transport-belt -20,73
+e b/31 transport-belt -20,72
+e b/32 transport-belt -20,71
+e b/33 transport-belt -20,70
+e b/34 transport-belt -20,69
+e b/35 transport-belt -20,68
+e b/36 transport-belt -20,67
+e b/37 transport-belt -20,66
+e b/38 transport-belt -20,65
+e b/39 transport-belt -20,64
+e b/40 transport-belt -20,63
+e b/41 transport-belt -20,62
+e b/42 electric-mining-drill -15,67 E
+e b/43 electric-mining-drill -11,67 W
+e b/44 electric-mining-drill -15,70 E
+e b/45 electric-mining-drill -11,70 W
+e b/46 electric-mining-drill -15,74 E
+e b/47 electric-mining-drill -11,74 W
+e b/48 electric-mining-drill -15,77 E
+e b/49 electric-mining-drill -11,77 W
+e b/50 electric-mining-drill -15,81 E
+e b/51 electric-mining-drill -11,81 W
+e b/52 electric-mining-drill -15,84 E
+e b/53 electric-mining-drill -11,84 W
+e b/54 electric-mining-drill -15,88 E
+e b/55 electric-mining-drill -11,88 W
+e b/56 transport-belt -13,89
+e b/57 transport-belt -13,88
+e b/58 transport-belt -13,87
+e b/59 transport-belt -13,86
+e b/60 transport-belt -13,85
+e b/61 transport-belt -13,84
+e b/62 transport-belt -13,83
+e b/63 transport-belt -13,82
+e b/64 transport-belt -13,81
+e b/65 transport-belt -13,80
+e b/66 transport-belt -13,79
+e b/67 transport-belt -13,78
+e b/68 transport-belt -13,77
+e b/69 transport-belt -13,76
+e b/70 transport-belt -13,75
+e b/71 transport-belt -13,74
+e b/72 transport-belt -13,73
+e b/73 transport-belt -13,72
+e b/74 transport-belt -13,71
+e b/75 transport-belt -13,70
+e b/76 transport-belt -13,69
+e b/77 transport-belt -13,68
+e b/78 transport-belt -13,67
+e b/79 transport-belt -13,66
+e b/80 transport-belt -13,65
+e b/81 transport-belt -13,64
+e b/82 transport-belt -13,63
+e b/83 transport-belt -13,62
+e b/84 inserter -19,63 W
+e b/85 passive-provider-chest -18,63 bar=5
+e b/86 transport-belt -40,102 E
+e b/87 transport-belt -39,102 E
+e b/88 transport-belt -38,102 E
+e b/89 transport-belt -37,102 E
+e b/90 transport-belt -36,102 E
+e b/91 transport-belt -35,102 E
+e b/92 transport-belt -34,102 E
+e b/93 transport-belt -33,102 E
+e b/94 transport-belt -32,102 E
+e b/95 transport-belt -31,102
+e b/96 transport-belt -31,101
+e b/97 transport-belt -31,100
+e b/98 transport-belt -31,99
+e b/99 transport-belt -31,98
+e b/100 transport-belt -31,97
+e b/101 transport-belt -31,96
+e b/102 transport-belt -31,95
+e b/103 transport-belt -31,94
+e b/104 transport-belt -31,93
+e b/105 transport-belt -31,92
+e b/106 transport-belt -31,91
+e b/107 transport-belt -31,90
+e b/108 transport-belt -31,89
+e b/109 transport-belt -31,88
+e b/110 transport-belt -31,87
+e b/111 transport-belt -31,86
+e b/112 transport-belt -31,85
+e b/113 transport-belt -31,84
+e b/114 transport-belt -31,83
+e b/115 transport-belt -31,82
+e b/116 transport-belt -31,81
+e b/117 transport-belt -31,80
+e b/118 transport-belt -31,79
+e b/119 transport-belt -31,78
+e b/120 transport-belt -31,77
+e b/121 transport-belt -31,76
+e b/122 transport-belt -31,75
+e b/123 transport-belt -31,74
+e b/124 transport-belt -31,73
+e b/125 transport-belt -31,72
+e b/126 transport-belt -31,71
+e b/127 transport-belt -31,70
+e b/128 transport-belt -31,69
+e b/129 transport-belt -31,68
+e b/130 transport-belt -31,67
+e b/131 transport-belt -31,66
+e b/132 transport-belt -31,65
+e b/133 transport-belt -31,64
+e b/134 transport-belt -31,63
+e b/135 transport-belt -31,62
+e b/136 laser-turret -20,100
+e b/137 laser-turret -23,97
+e b/138 laser-turret -23,100
+e b/139 laser-turret -23,103
+e b/140 fast-inserter 19,91 S
+e b/141 boiler 19,90
+e b/142 steam-engine 19,86
+e b/143 steam-engine 19,81
+e b/144 fast-inserter 19,93
+e b/145 boiler 19,94 S
+e b/146 steam-engine 19,98
+e b/147 steam-engine 19,103
+e b/148 fast-inserter 22,91 S
+e b/149 boiler 22,90
+e b/150 steam-engine 22,86
+e b/151 steam-engine 22,81
+e b/152 fast-inserter 22,93
+e b/153 boiler 22,94 S
+e b/154 steam-engine 22,98
+e b/155 steam-engine 22,103
+e b/156 fast-inserter 26,91 S
+e b/157 boiler 26,90
+e b/158 steam-engine 26,86
+e b/159 steam-engine 26,81
+e b/160 fast-inserter 26,93
+e b/161 boiler 26,94 S
+e b/162 steam-engine 26,98
+e b/163 steam-engine 26,103
+e b/164 fast-inserter 29,91 S
+e b/165 boiler 29,90
+e b/166 steam-engine 29,86
+e b/167 steam-engine 29,81
+e b/168 fast-inserter 29,93
+e b/169 boiler 29,94 S
+e b/170 steam-engine 29,98
+e b/171 steam-engine 29,103
+e b/172 fast-inserter 33,91 S
+e b/173 boiler 33,90
+e b/174 steam-engine 33,86
+e b/175 steam-engine 33,81
+e b/176 fast-inserter 33,93
+e b/177 boiler 33,94 S
+e b/178 steam-engine 33,98
+e b/179 steam-engine 33,103
+e b/180 fast-inserter 36,91 S
+e b/181 boiler 36,90
+e b/182 steam-engine 36,86
+e b/183 steam-engine 36,81
+e b/184 fast-inserter 36,93
+e b/185 boiler 36,94 S
+e b/186 steam-engine 36,98
+e b/187 steam-engine 36,103
+e b/188 fast-inserter 40,91 S
+e b/189 boiler 40,90
+e b/190 steam-engine 40,86
+e b/191 steam-engine 40,81
+e b/192 fast-inserter 40,93
+e b/193 boiler 40,94 S
+e b/194 steam-engine 40,98
+e b/195 steam-engine 40,103
+e b/196 fast-inserter 43,91 S
+e b/197 boiler 43,90
+e b/198 steam-engine 43,86
+e b/199 steam-engine 43,81
+e b/200 fast-inserter 43,93
+e b/201 boiler 43,94 S
+e b/202 steam-engine 43,98
+e b/203 steam-engine 43,103
+e b/204 fast-inserter 47,91 S
+e b/205 boiler 47,90
+e b/206 steam-engine 47,86
+e b/207 steam-engine 47,81
+e b/208 fast-inserter 47,93
+e b/209 boiler 47,94 S
+e b/210 steam-engine 47,98
+e b/211 steam-engine 47,103
+e b/212 fast-inserter 50,91 S
+e b/213 boiler 50,90
+e b/214 steam-engine 50,86
+e b/215 steam-engine 50,81
+e b/216 fast-inserter 50,93
+e b/217 boiler 50,94 S
+e b/218 steam-engine 50,98
+e b/219 steam-engine 50,103
+e b/220 pipe 24,90
+e b/221 pipe 24,94
+e b/222 pipe 31,90
+e b/223 pipe 31,94
+e b/224 pipe 38,90
+e b/225 pipe 38,94
+e b/226 pipe 45,90
+e b/227 pipe 45,94
+e b/228 pipe 17,90
+e b/229 pipe 16,90
+e b/230 pipe 16,91
+e b/231 pipe 16,92
+e b/232 pipe 16,93
+e b/233 pipe 16,94
+e b/234 pipe 17,94
+e b/235 transport-belt 53,92 W
+e b/236 transport-belt 52,92 W
+e b/237 transport-belt 51,92 W
+e b/238 transport-belt 50,92 W
+e b/239 transport-belt 49,92 W
+e b/240 transport-belt 48,92 W
+e b/241 transport-belt 47,92 W
+e b/242 transport-belt 46,92 W
+e b/243 transport-belt 45,92 W
+e b/244 transport-belt 44,92 W
+e b/245 transport-belt 43,92 W
+e b/246 transport-belt 42,92 W
+e b/247 transport-belt 41,92 W
+e b/248 transport-belt 40,92 W
+e b/249 transport-belt 39,92 W
+e b/250 transport-belt 38,92 W
+e b/251 transport-belt 37,92 W
+e b/252 transport-belt 36,92 W
+e b/253 transport-belt 35,92 W
+e b/254 transport-belt 34,92 W
+e b/255 transport-belt 33,92 W
+e b/256 transport-belt 32,92 W
+e b/257 transport-belt 31,92 W
+e b/258 transport-belt 30,92 W
+e b/259 transport-belt 29,92 W
+e b/260 transport-belt 28,92 W
+e b/261 transport-belt 27,92 W
+e b/262 transport-belt 26,92 W
+e b/263 transport-belt 25,92 W
+e b/264 transport-belt 24,92 W
+e b/265 transport-belt 23,92 W
+e b/266 transport-belt 22,92 W
+e b/267 transport-belt 21,92 W
+e b/268 transport-belt 20,92 W
+e b/269 transport-belt 19,92 W
+e b/270 transport-belt 18,92 W
+e b/271 roboport 57,100
+e b/272 roboport 60,138
+e b/273 transport-belt 63,62 S
+e b/274 transport-belt 63,63 S
+e b/275 transport-belt 63,64 S
+e b/276 transport-belt 63,65 S
+e b/277 transport-belt 63,66 S
+e b/278 transport-belt 63,67 S
+e b/279 transport-belt 63,68 S
+e b/280 transport-belt 63,69 S
+e b/281 transport-belt 63,70 S
+e b/282 transport-belt 63,71 S
+e b/283 transport-belt 63,72 S
+e b/284 transport-belt 63,73 S
+e b/285 transport-belt 63,74 S
+e b/286 transport-belt 63,75 S
+e b/287 transport-belt 63,76 S
+e b/288 transport-belt 63,77 S
+e b/289 transport-belt 63,78 S
+e b/290 transport-belt 63,79 S
+e b/291 transport-belt 63,80 S
+e b/292 transport-belt 63,81 S
+e b/293 transport-belt 63,82 S
+e b/294 transport-belt 63,83 S
+e b/295 transport-belt 63,84 S
+e b/296 transport-belt 63,85 S
+e b/297 transport-belt 63,86 S
+e b/298 transport-belt 63,87 S
+e b/299 transport-belt 63,88 S
+e b/300 transport-belt 63,89 S
+e b/301 transport-belt 63,90 S
+e b/302 transport-belt 63,91 S
+e b/303 transport-belt 63,92 W
+e b/304 transport-belt 62,92 W
+e b/305 transport-belt 61,92 W
+e b/306 transport-belt 60,92 W
+e b/307 transport-belt 59,92 W
+e b/308 transport-belt 58,92 W
+e b/309 transport-belt 57,92 W
+e b/310 transport-belt 56,92 W
+e b/311 transport-belt 55,92 W
+e b/312 transport-belt 54,92 W
+e b/313 pipe 16,95
+e b/314 pipe-to-ground 16,140
+e b/315 pipe-to-ground 16,139 S
+e b/316 pipe-to-ground 16,129
+e b/317 pipe-to-ground 16,128 S
+e b/318 pipe-to-ground 16,118
+e b/319 pipe-to-ground 16,117 S
+e b/320 pipe-to-ground 16,107
+e b/321 pipe-to-ground 16,106 S
+e b/322 pipe-to-ground 16,96
+e b/323 transport-belt 33,62 S
+e b/324 transport-belt 33,63 S
+e b/325 transport-belt 33,64 E
+e b/326 transport-belt 34,64 E
+e b/327 transport-belt 35,64 E
+e b/328 transport-belt 36,64 E
+e b/329 transport-belt 37,64 E
+e b/330 transport-belt 38,64 E
+e b/331 transport-belt 39,64 E
+e b/332 transport-belt 40,64 E
+e b/333 transport-belt 41,64 E
+e b/334 transport-belt 42,64 E
+e b/335 transport-belt 43,64 E
+e b/336 transport-belt 44,64 E
+e b/337 transport-belt 45,64 E
+e b/338 transport-belt 46,64 E
+e b/339 transport-belt 47,64 E
+e b/340 transport-belt 48,64 E
+e b/341 transport-belt 49,64 E
+e b/342 transport-belt 50,64 E
+e b/343 transport-belt 51,64 E
+e b/344 transport-belt 52,64 E
+e b/345 transport-belt 53,64 E
+e b/346 transport-belt 54,64 E
+e b/347 transport-belt 55,64 E
+e b/348 transport-belt 56,64 E
+e b/349 transport-belt 57,64 E
+e b/350 transport-belt 58,64 E
+e b/351 transport-belt 59,64 E
+e b/352 transport-belt 60,64 E
+e b/353 transport-belt 61,64 E
+e b/354 transport-belt 62,64 E
+e b/355 laser-turret 10,80
+e b/356 laser-turret 7,77
+e b/357 laser-turret 7,80
+e b/358 laser-turret 8,94
+e b/359 laser-turret 5,91
+e b/360 laser-turret 5,94
+e b/361 laser-turret 12,108
+e b/362 laser-turret 9,105
+e b/363 laser-turret 9,108
+e b/364 laser-turret 9,111
+e b/365 laser-turret 32,112
+e b/366 laser-turret 29,109
+e b/367 laser-turret 29,112
+e b/368 laser-turret 29,115
+e b/369 laser-turret 54,110
+e b/370 laser-turret 51,107
+e b/371 laser-turret 51,110
+e b/372 laser-turret 51,113
+e b/373 laser-turret -36,66
+e b/374 laser-turret -39,63
+e b/375 laser-turret -39,66
+e b/376 laser-turret -39,69
+e b/377 laser-turret -6,72
+e b/378 laser-turret -6,69
+e b/379 laser-turret -6,75
+e b/380 laser-turret -3,69

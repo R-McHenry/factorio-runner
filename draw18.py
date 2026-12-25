@@ -86,4 +86,12 @@ def region(name, x0, y0, x1, y1):       # what stands in a box in the end, but t
         for k, (n, x, y, d, a) in list(q.e.items()):
             if x0 <= x <= x1 and y0 <= y <= y1 and "pole" not in n and any(W.occ.get(c, [0] * 5)[4] == q.name for c in foot(n, x, y, d)): l.e[k] = (n, x, y, d, a)
     l.write()
-region("westroad", -329, 60, -62, 110); region("mallnorth", 80, -35, 172, 3)
+n13 = W.layer("lasers13")               # the raid of 19h15 came from the north, right into the mall
+guns_at(n13, [(58, -36, 4), (76, -36, 4), (94, -36, 4), (112, -36, 4), (130, -36, 4)]); n13.cover(MP); n13.write()
+s14 = W.layer("lasers14")               # and another from the south into the solar field
+guns_at(s14, [(100, 342, 4), (122, 342, 4), (148, 342, 4), (170, 300, 4), (24, 262, 4), (26, 296, 4)]); s14.cover(MP); s14.write()
+sl_ = Layer(W, "steelhands")
+for (x, y), v in list(W.occ.items()):
+    if y == 43 and 63 <= x <= 80 and "inserter" in v[0]: sl_.put("fast-inserter", x, y, v[3], force=True)
+sl_.write()
+region("westroad", -329, 60, -62, 110); region("mallnorth", 60, -42, 172, 3); region("sunall", 24, 190, 175, 350); region("steamall", -40, 62, 70, 140)

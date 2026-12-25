@@ -1,12 +1,10 @@
 #!/bin/bash
-# suploop.sh: every few seconds while a play runs: lua/supply.lua, and the western watch (no robots into a raid; what fell is laid again when it has passed)
+# suploop.sh: every few seconds while a play runs: lua/safe.lua (no robots into a raid), lua/supply.lua, and once a minute the regions laid again, what fell in them
 cd /home/runner/factorio-toolkit; export PYTHONPATH=$PWD FK_PACK=base-game
-L=x; k=0
+G="timeout 60 python -m fk game --sim --folder .game/main --file"; k=0; R=(westall westroad mallnorth sunall steamall)
 while true; do
-  timeout 60 python -m fk game --file challenge/lua/supply.lua --sim --folder .game/main 2>&1 | grep -v "^supply {}" 
-  D=$(timeout 60 python -m fk game --file challenge/lua/danger.lua --sim --folder .game/main " -450,165,-358,248" 3 2>/dev/null | grep -o "DANGER.*\|CALM.*")
-  [ "${D%% *}" != "${L%% *}" ] && echo "$(date +%T) $D"
-  k=$((k+1))
-  if [ "${D%% *}" = CALM ] && { [ "${L%% *}" = DANGER ] || [ $((k%12)) = 0 ]; }; then challenge/lay.sh westall 2>&1 | grep "ghosts built" ; fi
-  L=$D; sleep 6
+  $G challenge/lua/safe.lua 2 38 2>/dev/null | grep off | sed "s/^/$(date +%T) /"
+  $G challenge/lua/supply.lua 2>/dev/null | grep "ghosts off" | sed "s/^/$(date +%T) /"
+  k=$((k+1)); if [ $((k%3)) = 0 ]; then l=${R[$(((k/3)%5))]}; challenge/lay.sh $l 2>&1 | grep "ghosts built" | grep -v " 0 ghosts" | sed "s/^/$(date +%T) /"; $G challenge/lua/safe.lua 2 38 >/dev/null 2>&1; fi
+  sleep 4
 done
