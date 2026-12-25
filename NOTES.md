@@ -63,6 +63,8 @@ recipes and research. No item is made by script. No bench game has given the run
 | 40:33 | **planet-discovery-gleba** researched: Vulcanus, Fulgora and Gleba are all open |
 | 41:10-42:07 | the network joined again by two new ports; about 20 things lost in the hour, nothing missing |
 | 42:07-42:13 | **the Magpie flies to Gleba and back**: 1,500 rounds and 400 plates at departure, 996 over Gleba, 538 on return; 273 of 446 floor tiles left (`boot52.py gleba,nauvis`, save b64). A first try with 1,386 rounds and no plates was lost on the way home and taken back |
+| 42:20-45:50 | the ship mended (174 tiles, eight guns, seven panels: seven rockets). The rocket works' belts ran bare, so steel, green and red circuits went into its benches by hand (`boot65`, `works()`) |
+| 45:51-45:58 | **the Magpie flies to Fulgora and back**: 1,443 rounds at departure, 881 over Fulgora, 138 on return, 444 of 446 floor tiles left (save b73). All three inner planets visited and left again |
 
 The run goes back to a save whenever a play fails (about a dozen times by now, mostly around the copper field and its nests): the clock is that of the line that was kept.
 
@@ -102,3 +104,7 @@ The run goes back to a save whenever a play fails (about a dozen times by now, m
 - Tile ghosts of an older, wider ship plan ate the foundation sent for the new one: ghosts of a dropped plan must go first.
 - A plain inserter feeds a round maker 0.8 plates a second, 12 rounds a minute; a fast one nearly three times that. First flight (38:15, another line): 900 rounds, half the ship lost on the way home. A full hub also stops the maker, for want of a free slot.
 - Bench flights (`.game/bench`, free items): the seven-panel ship makes Vulcanus and back whole with 1,500 rounds; the wide ship made Gleba and back; Fulgora and back cost a third of the ship. Ships that wait over Vulcanus are lost.
+
+- **Firearm rounds fell off the repair loop's list** (`boot65`) and every gun ran dry within half an hour: the silo went (44:55, line given up). Rounds belong in every loop, first.
+- The eastern iron field is both the base's bread and its burden. With it off the base stands whole for hours (pollution falls, attacks stop); with it on, 1,000 ore a minute and a raid every few minutes. 15,000 plates last about three hours of game.
+- A repair loop and a rocket want the same turrets. What the ship needs last has to be set aside first (`boot72` stops all else for five minutes).
