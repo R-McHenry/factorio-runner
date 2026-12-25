@@ -12,6 +12,12 @@ read from a wire or from the robots' network. Every builder script ends with an 
 - **What was put in by script in the real run**: one floor cell of the Kite (paid for from its hub); machines' recipes, gates and setpoints; ghosts, orders to take up and orders for rounds, all of which robots carried out. When a bench got another recipe, what lay in it was moved to its new slots or the nearest chest by script (`lua/swap.lua`, `lua/fbx.lua`). No items were made by script. Benches with free items were in another folder.
 - **Only drawn, not standing**: `fcirc` (Fulgora circuits), the first western copper try, a pad on Fulgora (no ground).
 
+**After 01:07 (66.4 h on), a last quarter of an hour of real time**
+- The upper row of home iron furnaces runs on solid fuel by robot (`lua/rowfuel.lua`); no furnace there lacks fuel now, only ore.
+- 40 more guns at the far iron (49 there) and the southern oil (32) (`lua/thicken.lua`).
+- **The labs' ports at (51,49..52) had stood without power** since the coal belt was turned: their pole (49,53) hung on no other. 468 black packs lay beside a loop that read none. `lua/joinpole.lua 49 53`; tank and distractor followed within two minutes. A gate says "off" and "no power" the same way on the loop's reading: look at the hand's status.
+- One of the green taps carries red packs now, and the yellow port too (`lua/portset.lua`, `lua/tapset.lua`): red was the next to run out.
+
 ### What comes next
 1. A second ore belt, or express, from the eastern iron: steel and plates share 1,800 ore a minute; opening the steel tap (`lua/steeltap.lua`, 800) starved ring 1 within three minutes. It is at 200 now.
 2. The outposts bleed: the far iron lost a pole and fifteen drills, the southern oil all its jacks, once more in the last hour. Cure so far: paste `far_1..4 far_guard far_mine far_mine2 farfast` and `of_1..6 of_pipe of_guard of_jacks` again; it takes a minute. Better: 20 guns more at each, and laser turrets, for which there is now power by day.

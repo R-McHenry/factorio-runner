@@ -1,0 +1,3 @@
+-- portset X Y ITEM N: the store-to-loop port whose hand stands at X,Y (chest one west) carries ITEM from now on, gate ITEM < N on its loop's wire
+local w=ARGS.words local s=game.surfaces.nauvis local x,y,it,N=tonumber(w[1])+.5,tonumber(w[2])+.5,w[3],tonumber(w[4]) local h=s.find_entities_filtered{type="inserter",position={x,y},radius=.4}[1] local c=s.find_entities_filtered{name="requester-chest",position={x-1,y},radius=.4}[1]
+c.get_logistic_sections().sections[1].set_slot(1,{value={type="item",name=it,quality="normal",comparator="="},min=100}) h.set_filter(1,it) h.get_control_behavior().circuit_condition={first_signal={type="item",name=it},comparator="<",constant=N} rcon.print("port "..it.."<"..N)
