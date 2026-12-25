@@ -1,0 +1,16 @@
+# Labs for Gleba, so that the packs made there (48 in p31) are used where they are fresh. From p31b, saved by hand at 151.6h
+from p31b
+on helm1 repeat 5m when time < 400h do game --file lua/helm.lua name=wren -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on helm2 repeat 5m when time < 400h do game --file lua/helm.lua name=robin -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on bow repeat 1m when time < 400h do game --file lua/bow.lua
+on way repeat 1m when time < 400h do game --file lua/where.lua
+on backr repeat 1m when time < 400h do game --file lua/away.lua name=robin from=gleba to=nauvis low=1000
+on backw repeat 1m when time < 400h do game --file lua/away.lua name=wren from=gleba to=nauvis low=1000
+on lq repeat 1m when time < 400h do game --file lua/loadq.lua name=g5 surface=fulgora x=-61.5 y=-114.5 ship=wren loads=lab:5+automation-science-pack:80+logistic-science-pack:80+chemical-science-pack:80+gun-turret:8/gun-turret:10+steel-plate:80+solar-panel:20+inserter:10
+on rs repeat 1m when time < 400h do game --file lua/shuttle.lua name=wren a=nauvis b=fulgora full=2100 low=1000 unless=lab queue=g5 carbon=60 ice=60
+on hopw repeat 1m when time < 400h do game --file lua/hop.lua name=wren from=nauvis to=gleba lab=4 firearm-magazine=1350 carbon=60 ice=60 open=1
+request @98,-8 cargo-landing-pad lab=5 automation-science-pack=80 logistic-science-pack=80 chemical-science-pack=80 space-science-pack=80 gun-turret=12 steel-plate=80 solar-panel=30 inserter=14 medium-electric-pole=30 accumulator=30 iron-plate=200 repair-pack=60 firearm-magazine=400 efficiency-module=8 on gleba
+decon 107,3,107,3 on gleba
+on walk repeat 1m when time < 400h do game --file lua/gwalk.lua x=112 y=2 yumako=600 jellynut=250 low=60 eggs=6 maker=107.5,3.5
+on foe repeat 3m when time < 400h do game --file lua/foes.lua
+end +3000m

@@ -8,6 +8,9 @@ on backr repeat 1m when time < 400h do game --file lua/away.lua name=robin from=
 on backw repeat 1m when time < 400h do game --file lua/away.lua name=wren from=gleba to=nauvis low=1000
 on walk repeat 1m when time < 400h do game --file lua/gwalk.lua x=112 y=2 yumako=600 jellynut=250 low=60 eggs=6 maker=107.5,3.5
 on foe repeat 3m when time < 400h do game --file lua/foes.lua
+decon 91,3,92,3 on gleba
+paste out/g2_plant.fkp @0,0 ghosts force on gleba
+paste out/g7_guard.fkp @0,0 ghosts on gleba
 [
   g3: paste out/g3_chambers.fkp @0,0 ghosts force on gleba
   g3b: paste out/g3b_mash.fkp @0,0 ghosts force on gleba

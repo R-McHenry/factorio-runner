@@ -29,21 +29,21 @@ if __name__ == "__main__":
     N.pole((110, -22), (119, -17))
     for x in (116, 118, 120, 122): N.tl("accumulator", x, -16 + 1); N.tl("accumulator", x, -13)
     N.write(); N.wires = []; N.name = "g2_plant"
-    unit(N, 96, 6, A2, "yumako-processing", {"yumako": 60}, "yumako-mash", 150)
+    unit(N, 96, 6, A2, "yumako-processing", {"yumako": 60}, "yumako-mash", 90)
     unit(N, 100, 6, A2, "jellynut-processing", {"jellynut": 40}, "jelly", 120)
     unit(N, 104, 6, A2, "nutrients-from-spoilage", {"spoilage": 4000}, "nutrients", 60)
     for x in (103, 104, 105): N.ins(x, 8, "S"); N.add(REQ, x, 9, **reqs(spoilage=1000))  # ten spoilage a nutrient: one hand is too slow
     N.pole((106, 9))
-    N.add(REQ, 91, 3, **reqs(yumako_seed=400)); N.add(REQ, 92, 3, **reqs(jellynut_seed=400))  # seeds stack by ten and would fill the shelves
+    # N.add(REQ, 91, 3, **reqs(yumako_seed=400)); N.add(REQ, 92, 3, **reqs(jellynut_seed=400)): the flux and pack chambers need these two chests  # seeds stack by ten and would fill the shelves
     unit(N, 108, 6, A2, "biochamber", {"iron-plate": 40, "electronic-circuit": 10, "nutrients": 10, "pentapod-egg": 1, "landfill": 2}, "biochamber", 1)
     N.write(); N.wires = []; N.name = "g3_chambers"
     unit(N, 120, 14, BC, "pentapod-egg", {"pentapod-egg": 1, "nutrients": 100}, "pentapod-egg", 8, d="S"); N.ins(120, 11, "E", filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"}]', use_filters="true")  # one egg asked for: the maker of chambers must get the others
     N.pole((112, 11), (116, 12), (108, 12))
     N.add("offshore-pump", 126, 15, "E"); N.pipe((125, 15), (125, 16)); N.pipe((124, 16), (121, 16))
     N.write(); N.wires = []; N.name = "g3b_mash"
-    unit(N, 100, 14, BC, "nutrients-from-yumako-mash", {"yumako-mash": 60, "nutrients": 10}, "nutrients", 200)
+    unit(N, 100, 14, BC, "nutrients-from-yumako-mash", {"yumako-mash": 40, "nutrients": 10}, "nutrients", 200)
     N.write(); N.wires = []; N.name = "g4_flux"
-    unit(N, 104, 14, BC, "bioflux", {"yumako-mash": 60, "jelly": 48, "nutrients": 20}, "bioflux", 200)
+    unit(N, 104, 14, BC, "bioflux", {"yumako-mash": 45, "jelly": 36, "nutrients": 20}, "bioflux", 200)
     N.write(); N.wires = []; N.name = "g5_science"
     unit(N, 108, 14, BC, "agricultural-science-pack", {"bioflux": 20, "pentapod-egg": 3, "nutrients": 20}, "agricultural-science-pack", 2000)
     N.write()
