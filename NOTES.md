@@ -159,3 +159,11 @@ Each script holds its functions; the calls were given one at a time from the she
 - Black start: `scavenge()` lets the spidertron's own robots take chests and spare parts apart,
   since they run without the grid. With those parts the far plant is being mended.
 - Save "auto" is minute 3339, inside the blackout.
+- Minute 3346: far plant relit (21 boilers), home reconnected. Then the standard cycle was run,
+  which took the spidertron west; a raid flattened the mine by minute 3366 and the cycle saved
+  "auto" over the good state. Lesson: numbered saves, and the spidertron stays by the plant.
+- Minute 3377: second black start stands. Water runs through the boilers, so one missing boiler
+  dries every boiler behind it; five were moved from the tails into the gaps. Coal came from the
+  coal station's chests at (327,-157). The mine keeps a grid of its own (`isolate`), so a
+  brownout at home cannot stop the drills. 24 boilers burning, roboports charging. Save "relit2".
+- Tried on the way: loading "auto" at 3366, which was already the dark state. No game time gained.
