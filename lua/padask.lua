@@ -1,0 +1,2 @@
+-- padask ITEM N: the home landing pad asks the platforms for N of ITEM
+local w=ARGS.words local p=game.surfaces.nauvis.find_entities_filtered{type="cargo-landing-pad"}[1] local q=p.get_logistic_sections().sections[1] local at for i=1,12 do local f=q.get_slot(i) if f and f.value and f.value.name==w[1] then at=i break elseif not (f and f.value) then at=at or i end end q.set_slot(at,{value={type="item",name=w[1],quality="normal",comparator="="},min=tonumber(w[2])}) rcon.print("pad slot "..at)
