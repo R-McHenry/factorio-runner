@@ -92,7 +92,7 @@ KINDS = {"space-science-pack": ["speed-module-2", "productivity-module-2", "plan
          "military-science-pack": ["laser-weapons-damage-3", "laser-shooting-speed-3", "laser-weapons-damage-4", "laser-shooting-speed-4"],
          "production-science-pack": ["inserter-capacity-bonus-5", "logistics-3", "steel-plate-productivity", "automation-3", "braking-force-4"],
          "utility-science-pack": ["military-4", "physical-projectile-damage-6", "weapon-shooting-speed-6", "stronger-explosives-4"]}
-LIKE = ["steel-plate-productivity", "braking-force-4", "mining-productivity-3", "research-speed-6", "worker-robots-speed-5", "laser-weapons-damage-4", "laser-shooting-speed-4", "military-4", "physical-projectile-damage-6", "stronger-explosives-4", "weapon-shooting-speed-6",
+LIKE = ['quality-module-2','efficiency-module-2',"steel-plate-productivity", "braking-force-4", "mining-productivity-3", "research-speed-6", "worker-robots-speed-5", "laser-weapons-damage-4", "laser-shooting-speed-4", "military-4", "physical-projectile-damage-6", "stronger-explosives-4", "weapon-shooting-speed-6",
         "mining-productivity-4", "laser-weapons-damage-5", "laser-shooting-speed-5", "quality-module", "efficiency-module", "personal-roboport-equipment"]
 def juggle():
     """red, green and blue are plentiful, the other packs are not: a technology is worth the scarcest pack it needs that lies in the store; the current one stays while that is over 30"""

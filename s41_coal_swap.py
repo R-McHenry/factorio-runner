@@ -14,3 +14,11 @@ def south_row():
     for x in (389.5, 392.5, 395.5, 398.5): p.raw("electric-mining-drill", x, -139.5, 8)
     for x in (390.5, 395.5, 401.5): p.raw("electric-mining-drill", x, -135.5, 0)
     return p
+def fuel_to_belt():
+    """Fe smelter 2: the coal of the first wagon ended in the engines' fuel chest (338.5,75.5); a hand and a short loop bring it onto the coal lane too"""
+    lua("for _,e in pairs(S.find_entities_filtered{type='transport-belt',position={336.5,76.5}}) do e.order_deconstruction(F) end for _,e in pairs(S.find_entities_filtered{type='electric-pole',position={337.5,75.5}}) do e.order_deconstruction(F) end P(1)"); run(600)
+    p = Plan("fuel chest to belt")
+    p.add("fast-transport-belt", 336, 75, N)
+    p.add("fast-transport-belt", 336, 74, W); p.add("fast-transport-belt", 335, 74, S); p.add("fast-transport-belt", 335, 75, S); p.add("fast-transport-belt", 335, 76, S); p.add("fast-transport-belt", 335, 77, E)
+    p.ins(337, 75, W, "fast-inserter"); p.add("medium-electric-pole", 337, 76)
+    return p
