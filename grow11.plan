@@ -513,4 +513,22 @@ on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -
   at +2m
   game --file lua/spider.lua trash unrequested=no
 ]
+[ # a robot highway to the coal, before the spider leaves for good
+  when time >= 1318m
+  recipe @17,53 assembling-machine-2 iron-gear-wheel
+  carry iron-plate 1000 in @14,53 --name iron-chest
+  paste out/way_coal.fkp @0,0 ghosts
+  recipe @17,46 assembling-machine-2 roboport
+  carry steel-plate 400 in @14,45 --name iron-chest
+  game --file lua/asks.lua off -25,96 -22,132
+  game --file lua/cancel.lua 14,46
+  carry iron-gear-wheel 420 in @14,46 --name iron-chest
+  at +10m
+  game --file lua/cargo_less.lua hub=swallow logistic-robot=40 repair-pack=10 iron-plate=890
+  when made roboport >= 50
+  recipe @17,46 assembling-machine-2 repair-pack
+  carry iron-gear-wheel 200 in @14,46 --name iron-chest
+]
+on board2 repeat 2m when time >= 1320m and done foldf and stands spidertron >= 1 do game --file lua/spider.lua board x=6 y=34 ship=swallow aboard=cargo-landing-pad:1,roboport:3,lightning-rod:14,accumulator:48,storage-chest:40,medium-electric-pole:58,construction-robot:50,logistic-robot:40
+on up2 repeat 3m when time >= 1320m and done foldf and stands burner-mining-drill < 1 do game --file lua/spider.lua launch x=6 y=34 platform=swallow with=spidertron
 end +900m

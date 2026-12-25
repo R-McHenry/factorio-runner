@@ -1,0 +1,38 @@
+fkp 3 way_coal
+inst m literal origin 1,-430 rot 0 box 0,0,38,344
+e m/e1 small-electric-pole 1,-88
+e m/e2 medium-electric-pole 2,-88
+e m/e3 roboport 5,-87
+e m/e4 small-electric-pole 1,-130
+e m/e5 medium-electric-pole 4,-130
+e m/e6 roboport 7,-129
+e m/e7 small-electric-pole 1,-172
+e m/e8 medium-electric-pole 4,-172
+e m/e9 roboport 7,-171
+e m/e10 small-electric-pole 1,-214
+e m/e11 medium-electric-pole 4,-214
+e m/e12 roboport 7,-213
+e m/e13 small-electric-pole 1,-256
+e m/e14 medium-electric-pole 4,-256
+e m/e15 roboport 7,-255
+e m/e16 small-electric-pole 1,-298
+e m/e17 medium-electric-pole 4,-298
+e m/e18 roboport 7,-297
+e m/e19 small-electric-pole 1,-353
+e m/e20 medium-electric-pole 4,-353
+e m/e21 roboport 7,-352
+e m/e22 small-electric-pole 39,-386
+e m/e23 medium-electric-pole 36,-388
+e m/e24 roboport 34,-390
+e m/e25 medium-electric-pole 39,-426
+e m/e26 medium-electric-pole 36,-427
+e m/e27 roboport 34,-428
+w 0 copper m/e1 m/e2
+w 0 copper m/e4 m/e5
+w 0 copper m/e7 m/e8
+w 0 copper m/e10 m/e11
+w 0 copper m/e13 m/e14
+w 0 copper m/e16 m/e17
+w 0 copper m/e19 m/e20
+w 0 copper m/e22 m/e23
+w 0 copper m/e25 m/e26
