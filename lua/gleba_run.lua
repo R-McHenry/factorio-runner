@@ -37,7 +37,7 @@ elseif G.k==2 then if near(G.ax or -22,G.ay or 219) or G.n>90 then G.trees=gathe
 elseif G.k==3 then local _,l=gather("yumako-tree",0) if l==0 then G.z=G.z+1 end if G.z>6 or G.n>50 then G.bx,G.by=best("jellystem",6) go(G.bx,G.by) nxt(4) end
 elseif G.k==4 then if near(G.bx or 7,G.by or -190) or G.n>120 then G.stems=gather("jellystem",6) nxt(5) end
 elseif G.k==5 then local _,l=gather("jellystem",0) if l==0 then G.z=G.z+1 end if G.z>6 or G.n>50 then go(12,9) nxt(6) end
-elseif G.k==6 then if near(12,9) or G.n>60 then if G.z==0 then slots(sp,{{"yumako",0,0},{"jellynut",0,0},{"spoilage",0,0},{"yumako-seed",0,0},{"jellynut-seed",0,0}})
+elseif G.k==6 then if near(12,9) or G.n>60 then if G.z==0 then slots(sp,{{"yumako",0,0},{"jellynut",0,0},{"spoilage",0,0},{"yumako-seed",0,0},{"jellynut-seed",0,0},{"iron-ore",0,0},{"stone",0,0}})
    if not chamber(12) then for _,g in pairs(s.find_entities_filtered{name="entity-ghost",ghost_name="biochamber"}) do g.destroy() end cell(12,"nutrients-from-yumako-mash") wire(18,12,6,16) end end G.z=G.z+1
   if (has("yumako")==0 and has("spoilage")==0 and has("jellynut")==0 and G.z>8) or G.z>90 then slots(sp,{}) if G.only then nxt(20) else go(-142,240) nxt(7) end end end
 elseif G.k==7 then local n=G.nest or {-155,247,-142,240} if near(n[3],n[4]) or G.n>60 then G.g1=siege(n[1],n[2]) nxt(8) end
@@ -58,7 +58,7 @@ if G.k==20 and chamber(4) and chamber(20) then nxt(24)
 elseif G.k==24 and G.n>40 and (stock("yumako")<10 or stock("jellynut")<10) and stock("bioflux")<(G.goal or 400) then G.only=true G.trips=(G.trips or 0)+1 slots(sp,{}) G.ax,G.ay=best("yumako-tree",9) go(G.ax,G.ay) nxt(2) end
 -- once all four cells stand: the hub keeps spoilage for a cold start, breeding has eggs first, science gets three every two minutes (all it can take with G.full)
 if chamber(4) and chamber(20) and chamber(28) then
- if G.full and G.lists~="full" or not G.full and G.lists~="slow" then G.lists=G.full and "full" or "slow" chest(20,0,{{"spoilage",200},{"nutrients",10},{"yumako",20},{"jellynut",20}}) chest(25,20,{{"pentapod-egg",1},{"nutrients",35}}) chest(1,20,{{"yumako-mash",45},{"jelly",36},{"nutrients",5}}) chest(9,20,{{"bioflux",10},{"nutrients",5}}) end
+ if G.full and G.lists~="full" or not G.full and not G.lists then G.lists=G.full and "full" or "slow" chest(20,0,{{"spoilage",200},{"nutrients",10},{"yumako",20},{"jellynut",20}}) chest(25,20,{{"pentapod-egg",1},{"nutrients",35}}) chest(1,20,{{"yumako-mash",45},{"jelly",36},{"nutrients",5}}) chest(9,20,{{"bioflux",10},{"nutrients",5}}) end
  G.c=((G.c or 0)+1)%24 local e=stock("pentapod-egg") local n=(e>=4 and (G.full or G.c<2)) and 3 or 0 if n~=G.eg then G.eg=n chest(17,20,{{"pentapod-egg",n},{"bioflux",10},{"nutrients",5}}) end end
 -- what spoils: chests throw out what they do not ask for; a hand left holding spoilage is taken down and built again
 for _,x in pairs{1,9,17,25} do local e=s.find_entities_filtered{type="logistic-container",position={x+.5,20.5},radius=.4}[1] local p=e and e.get_requester_point() if p and not p.trash_not_requested then p.trash_not_requested=true end
