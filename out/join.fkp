@@ -1,0 +1,6 @@
+fkp 3 join
+e join/1 medium-electric-pole 78,33
+e join/2 medium-electric-pole 73,33
+e join/3 medium-electric-pole 83,33
+w 0 copper join/1 join/2
+w 0 copper join/1 join/3

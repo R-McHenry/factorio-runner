@@ -31,6 +31,7 @@ on toss repeat 10m when stands rocket-silo >= 1 do game --file lua/toss.lua keep
 on east1 repeat 6h when free firearm-magazine >= 500 do carry firearm-magazine 200 in @136,-63 --name steel-chest
 on east2 repeat 4h when free gun-turret >= 6 do carry gun-turret 4 in @136,-63 --name steel-chest
 on east3 repeat 4h when free construction-robot >= 6 do carry construction-robot 4 in @136,-63 --name steel-chest
+on sp repeat 30m when have speed-module >= 6 do game --file lua/modules.lua in=pumpjack item=speed-module n=2
 on q1 repeat 1h when have quality-module >= 50 do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=72,20,84,32
 on q2 repeat 1h when have quality-module >= 55 do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=62,34,74,46
 on board repeat 10m when done ship do game --file lua/spider.lua board x=50 y=12
@@ -38,14 +39,7 @@ on up repeat 10m when done ship do game --file lua/spider.lua launch x=50 y=12 p
 on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=fulgora aboard={{AB}} x=-34 y=-110 {{CAMP}}
 on land repeat 3m when done sail do game --file spider.lua deploy surface=fulgora x=-34 y=-110 radius=6 label=scout
 on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=recycling entity=fulgoran-ruin-vault x=-41 y=-100 r=9
-[ when research space-platform-thruster
-  {{mk('solar-panel',10)}}
-  {{mk('thruster',1)}}
-  {{mk('asteroid-collector',2)}}
-  {{mk('crusher',3)}}
-  {{mk('chemical-plant',6)}}
-  {{mk('electric-furnace',2)}}
-  {{mk('long-handed-inserter',4)}}
+[
   # the big pole at 190,-66 was lost and with it the iron mine's power: the middle port stands again till home's builders have set a new one
   {{mk('big-electric-pole',8)}}
   paste out/depoteast2.fkp @0,0 ghosts force
@@ -53,6 +47,14 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   carry big-electric-pole 4 in @136,-63 --name steel-chest
   at +8m
   decon 152,-68,155,-65
+  when research space-platform-thruster
+  {{mk('solar-panel',10)}}
+  {{mk('thruster',1)}}
+  {{mk('asteroid-collector',2)}}
+  {{mk('crusher',3)}}
+  {{mk('chemical-plant',6)}}
+  {{mk('electric-furnace',2)}}
+  {{mk('long-handed-inserter',4)}}
   {{mk('space-platform-starter-pack',1)}}
   {{mk('space-platform-foundation',265)}}
   game --file platform.lua create name=swift
@@ -64,6 +66,7 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   game --file spider.lua go 50,4
 ]
 [ when stands rocket-silo >= 1
+  paste out/join.fkp @0,0 ghosts
   paste out/taps2.fkp @0,0 ghosts force
   paste out/spent.fkp @0,0 ghosts force
 ]
