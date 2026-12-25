@@ -9,6 +9,9 @@ for l in open(f"{HERE}/occ-{SAVE}.txt"):
     y, r = l.strip().split("=")
     for p in r.split(","): a, b = map(int, p.split(":")); T |= {(x, int(y)) for x in range(a, b + 1)}
 T |= HARD; T |= set(map(tuple, GROUND.cliffs))
+for n in ("coalway", "steel2"):          # drawn, and not standing yet
+    l = read_layout(f"{OUT}/{n}.fkp")
+    for e in l.entities.values(): T |= {tuple(c) for c in l.cells(CAT, e)}
 PIPE = set()          # foreign pipes: no plain pipe of ours may touch them
 for n in ("blue", "plant", "op_frame"):
     l = read_layout(f"{OUT}/{n}.fkp")
@@ -84,5 +87,5 @@ def chain(src, sport, wishes, touch):
 if __name__ == "__main__":
     chain((34, -6), (33, -6), [(91, 6, "E"), (91, 20, "E"), (91, 40, "E"), (64, 66, "S"), (30, 80, "S"), (4, 82, "S")], {(33, -6)})
     chain((18, -12), (17, -12), [(20, -66, "N"), (52, -56, "N"), (76, -42, "E")], {(17, -12)})
-    chain((6, -12), (7, -12), [(-42, -16, "W"), (-43, 4, "W"), (-66, 30, "W"), (-30, 100, "S"), (-6, 96, "S")], {(7, -12)})
+    chain((6, -12), (7, -12), [(-42, -16, "W"), (-43, 4, "W"), (-66, 30, "W"), (-62, 60, "W"), (-42, 82, "W"), (-30, 100, "S"), (-18, 100, "S"), (-6, 96, "S")], {(7, -12)})
     L.save()

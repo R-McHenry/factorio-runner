@@ -10,7 +10,7 @@ from h245
   recipe @16,24 assembling-machine-2 flamethrower-turret
   request @16,27 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=40 transport-belt=20 firearm-magazine=40 copper-plate=40 pipe=30 engine-unit=10 assembling-machine-1=4
   paste out/mall1_fl.fkp @0,0 ghosts
-  when have pipe-to-ground >= 114 and have pipe >= 40
+  when have pipe-to-ground >= 118 and have pipe >= 42
   paste out/ring.fkp @0,0 ghosts
   save ring_laid
 ]
@@ -20,6 +20,25 @@ from h245
   at +8s
   paste out/coalway.fkp @0,0 ghosts
   save coalway
+]
+[ at +60s                                # more guns to the south west, where the great raids of the fourth hour come from
+  when have gun-turret >= 10 and have firearm-magazine >= 200
+  game --file lua/stand.lua at=-40,76 n=10 rounds=15
+  when have gun-turret >= 10 and have firearm-magazine >= 200
+  game --file lua/stand.lua at=-24,97 n=10 rounds=15
+  when have gun-turret >= 8 and have firearm-magazine >= 200
+  game --file lua/stand.lua at=-6,95 n=8 rounds=15
+  when have gun-turret >= 8 and have firearm-magazine >= 200
+  game --file lua/stand.lua at=-44,88 n=8 rounds=15
+  when have gun-turret >= 8 and have firearm-magazine >= 200
+  game --file lua/stand.lua at=-60,62 n=8 rounds=15
+  when have gun-turret >= 6 and have firearm-magazine >= 200
+  game --file lua/stand.lua at=-66,40 n=6 rounds=15
+  when have gun-turret >= 6 and have firearm-magazine >= 200
+  game --file lua/stand.lua at=12,-64 n=6 rounds=15
+  when have gun-turret >= 6 and have firearm-magazine >= 200
+  game --file lua/stand.lua at=-20,-44 n=6 rounds=15
+  save guards
 ]
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=advanced-material-processing,military-science-pack,sulfur-processing,plastics,flammables,flamethrower,advanced-circuit,chemical-science-pack,military-science-pack,physical-projectile-damage-2,weapon-shooting-speed-2,physical-projectile-damage-3,research-speed-1,research-speed-2,weapon-shooting-speed-3,advanced-oil-processing,lubricant,electric-engine,robotics,logistic-robotics,worker-robots-speed-2,battery,refined-flammables-1,low-density-structure,concrete,processing-unit,rocket-fuel,advanced-material-processing-2,rocket-silo
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
