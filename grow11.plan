@@ -465,7 +465,9 @@ on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -
 [ # gears for the engines first; then a robot highway and more guns for the coal mine, which carries the power now. The spider works till that stands, then boards
   when time >= 1209m
   game --file lua/asks.lua off -11,123 -22,132 -9,57
-  game --file lua/duty.lua on
+  at +3m
+  game --file lua/duty.lua off
+  game --file lua/walkon.lua on
   paste out/guard_coal.fkp @0,0 ghosts
   recipe @17,53 assembling-machine-2 iron-gear-wheel
   carry iron-plate 1000 in @14,53 --name iron-chest
@@ -484,7 +486,7 @@ on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -
   game --file lua/asks.lua on -11,123 -22,132 -9,57
   when built coalway
   at +4m
-  game --file lua/duty.lua off
+  game --file lua/walkon.lua off
   game --file lua/spider.lua requests clear
   game --file lua/spider.lua go 14,4 14,28
   at +5m
@@ -494,4 +496,5 @@ on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -
 ]
 on board2 repeat 2m when done ready and stands spidertron >= 1 do game --file lua/spider.lua board x=6 y=34 ship=swallow aboard=cargo-landing-pad:1,roboport:3,lightning-rod:14,accumulator:48,storage-chest:40,medium-electric-pole:58,construction-robot:50,logistic-robot:40
 on up2 repeat 3m when done ready and stands burner-mining-drill < 1 do game --file lua/spider.lua launch x=6 y=34 platform=swallow with=spidertron
+on walk repeat 10s when time >= 1212m do game --file lua/walk.lua
 end +900m
