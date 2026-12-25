@@ -22,7 +22,7 @@ class Auto:
             s.c=c; s.t=now+10; g.say('loading',c)
         else:
             a=si.cargo()
-            if all(a.get(i,0)>=m for i,m in s.c.items()) or now-s.t>240:
+            if all(a.get(i,0)>=m for i,m in s.c.items()) or (now-s.t>240 and sum(a.get(i,0)*WT[i] for i in s.c)>5e5) or now-s.t>600:
                 r=si.lua(f"local h for _,p in pairs(f.platforms) do if p.valid and p.name=='{SH}' then h=p.hub end end for _,q in pairs(s.find_entities_filtered{{type='item-request-proxy',position=si.position}}) do q.destroy() end rcon.print(tostring(si.launch_rocket({{type=defines.cargo_destination.station,station=h}})))")
                 g.say('launch',r,a); s.k+=1
                 for i,m in a.items():
