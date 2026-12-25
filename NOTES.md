@@ -18,17 +18,17 @@ Added at one each: assembler 2, steel furnace (9h), pumpjack, refinery, chemical
 **Raised:** pumps to 11 between 27h and 29h12. The stall was seen on the bench first, not waited for in the real run: with one plant and one assembler 2, the refinery jams on whichever oil is not used, and a second fluid cannot reach a port that holds the first. Three valves and a one-way door at the plant, four and a door at assembler 2, two at the plant's outlets.
 From the kit, standing at the start: six solar panels, two accumulators (to come down to one each).
 
-### Standing at 314h, per surface
+### Standing at 319h, per surface
 | Surface | One each of | More than one (raised after a stall, dates in the log) |
 |---|---|---|
-| Vulcanus (alive) | foundry, assemblers 1, 2, 3, chemical plant, refinery, stone furnace, lab, roboport, rocket silo, steam turbine, offshore pump, pumpjack, big mining drill, spidertron (the only one of the run) | 2 electric drills (calcite), 13 solar panels at the base and 6 at the mines |
+| Vulcanus (alive) | foundry, assemblers 1, 2, 3, chemical plant, refinery, stone furnace, lab, roboport, rocket silo, beacon, steam turbine, offshore pump, pumpjack, big mining drill, spidertron (the only one of the run) | 2 electric drills (calcite), 13 solar panels at the base and 6 at the mines |
 | Nauvis (stands still since about 230h: no copper ore, no spidertron) | assemblers 1, 2, 3, stone, steel and electric furnace, plant, refinery, lab, roboport, silo | 15 to 17 electric drills, 2 pumpjacks, 50 solar panels, 6 boilers and steam turbines |
 | Orbit over Nauvis | assembler 1, crusher, collector | 4 solar panels |
 
 Science made in the real game: red, green, blue, purple, military, space, metallurgic, yellow. On Vulcanus alone, out of lava, coal, calcite and acid: red, green, blue, purple, yellow (299h on, one list, no swapping).
 
 ### What comes next
-1. Let step 81 run: research-speed-5 (500 purple), then mining-productivity-3 or steel-plate-productivity.
+1. Let step 81 run (`python challenge/81_on.py main` from the toolkit's folder; the spidertron must be at home first): research-speed-5 (500 purple), then mining-productivity-3 or steel-plate-productivity.
 2. A second rocket (50 of 50 parts) stands ready. A platform over Vulcanus must have a gun and rounds in its first load; the science station (about 750 kg) might fit one mixed load, which the game's own requests do not make: not tried.
 3. 1,100 space packs lie at Nauvis' pad and 2,800 in Orbit's hub. A ship back to Nauvis would open every study that needs space science, and bring copper home.
 4. Watch the calcite (29,000 under each drill) and the coal (131,000 in reach): nothing reports a dry drill.
@@ -110,6 +110,8 @@ The log above is the first game's. The second replays its steps with what they t
 - 312h08-313h20 no coal: I stopped the loop (step 81) in the middle of a trip and the spidertron stood at the coal with 2,400 aboard. Look where it stands before the loop is started again.
 - About 312h30 worker-robots-storage-2 studied (300 purple packs, all made on Vulcanus). Then logistics-3 (31 % at 314h24), research-speed-5 waits behind it.
 - 313h30 red circuits 2 -> 218 in an hour with assembler 3: green, red, plastic and packs all flow at once for the first time.
+- 318h30 (step 94) Vulcanus' beacon (the only one there) with two speed modules, between assembler 2 (1.05 -> 1.5) and the foundry (-> 4).
+- By 319h30 logistics-3 studied (300 purple packs); research-speed-5 at 13 % by 319h35.
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
@@ -128,7 +130,7 @@ The spidertron stays one: the base's own flies to Vulcanus.
 
 ## Rebuild
 `fk sim start --kickoff --folder .game/main`, then `python challenge/NN_*.py main` in this order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 11 ...
-(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77 78 79 80 82 83 84 85 86 88 87 (`all` at once) 89 90 91 92 93 (81 runs in between). To step 9 it takes about fifteen minutes.
+(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77 78 79 80 82 83 84 85 86 88 87 (`all` at once) 89 90 91 92 93 94 (81 runs in between). To step 9 it takes about fifteen minutes.
 
 ## Learned
 - **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.
