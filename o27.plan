@@ -1,0 +1,18 @@
+# O27: as o26; the ship drops the engines at Fulgora and turns at once, and fetches packs on a second trip when a rocket stands ready.
+from o26go
+[ at +20m
+  at +10h
+  save o27h1
+  at +10h
+  save o27h2
+  at +10h
+  save o27h3
+  at +10h
+  save o27h4
+]
+on again repeat 15m when time > 10m do paste out/full1.fkp @0,0 ghosts
+on guard repeat 15m when time > 10m do paste out/guard2.fkp @0,0 ghosts
+on box repeat 15m when time > 10m do game --file lua/only.lua -122,-60,150,120
+on saver repeat 20m when time > 5m do save o27now
+on tour repeat 5m when time > 5m do game --file lua/arm.lua x firearm-magazine=10 below=5
+end +2400m

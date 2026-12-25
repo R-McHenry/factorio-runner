@@ -89,6 +89,7 @@ w 0 copper yard.acc/medium-electric-pole@20,67 yard.sun/medium-electric-pole@15,
 w 0 copper far.line/medium-electric-pole@58,76 far.line/medium-electric-pole@54,68
 w 0 copper yard.acc/medium-electric-pole@2,67 yard.acc/medium-electric-pole@11,67
 w 0 copper yard.acc/medium-electric-pole@2,73 yard.acc/medium-electric-pole@11,73
+w 0 red spark.frame/medium-electric-pole@38,81 spark.frame/medium-electric-pole@32,83
 w 0 red gold.frame/medium-electric-pole@38,89 gold.frame/medium-electric-pole@36,87
 w 0 red gold.frame/medium-electric-pole@36,87 gold.frame/medium-electric-pole@33,86
 w 0 red gold.frame/medium-electric-pole@42,95 gold.frame/medium-electric-pole@45,94
@@ -120,7 +121,6 @@ w 0 red gold.frame/medium-electric-pole@7,91 gold.frame/medium-electric-pole@14,
 w 0 red gold.frame/medium-electric-pole@-1,83 gold.frame/medium-electric-pole@7,83
 w 0 red gold.frame/medium-electric-pole@-1,99 gold.frame/medium-electric-pole@7,99
 w 0 red gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@15,83
-w 0 red spark.frame/medium-electric-pole@38,81 spark.frame/medium-electric-pole@32,83
 w 0 red gold.belt/transport-belt@44,91 gold.guard/decider-combinator@37,91.in
 w 0 red gold.guard/constant-combinator@37,92 gold.guard/decider-combinator@37,91.in
 w 0 red gold.guard/decider-combinator@37,91.out gold.frame/medium-electric-pole@35,91
@@ -130,12 +130,6 @@ w 0 green gold.belt/transport-belt@-7,88 gold.belt/transport-belt@-6,88
 w 0 green gold.belt/transport-belt@-6,88 gold.belt/transport-belt@-5,88
 w 0 green gold.belt/transport-belt@-5,88 gold.belt/transport-belt@-4,88
 w 0 green gold.belt/transport-belt@-4,88 gold.belt/transport-belt@-3,88
-w 0 green gold.belt/transport-belt@-2,88 gold.belt/transport-belt@-1,88
-w 0 green gold.belt/transport-belt@-1,88 gold.belt/transport-belt@0,88
-w 0 green gold.belt/transport-belt@0,88 gold.belt/transport-belt@1,88
-w 0 green gold.belt/transport-belt@1,88 gold.belt/transport-belt@2,88
-w 0 green gold.belt/transport-belt@2,88 gold.belt/transport-belt@3,88
-w 0 green gold.belt/transport-belt@3,88 gold.belt/transport-belt@4,88
 w 0 green gold.belt/transport-belt@12,88 gold.belt/transport-belt@13,88
 w 0 green gold.belt/transport-belt@13,88 gold.belt/transport-belt@14,88
 w 0 green gold.belt/transport-belt@14,88 gold.belt/transport-belt@15,88
@@ -159,18 +153,6 @@ w 0 green gold.belt/transport-belt@24,94 gold.belt/transport-belt@23,94
 w 0 green gold.belt/transport-belt@23,94 gold.belt/transport-belt@22,94
 w 0 green gold.belt/transport-belt@22,94 gold.belt/transport-belt@21,94
 w 0 green gold.belt/transport-belt@21,94 gold.belt/transport-belt@20,94
-w 0 green gold.belt/transport-belt@12,94 gold.belt/transport-belt@11,94
-w 0 green gold.belt/transport-belt@11,94 gold.belt/transport-belt@10,94
-w 0 green gold.belt/transport-belt@10,94 gold.belt/transport-belt@9,94
-w 0 green gold.belt/transport-belt@9,94 gold.belt/transport-belt@8,94
-w 0 green gold.belt/transport-belt@8,94 gold.belt/transport-belt@7,94
-w 0 green gold.belt/transport-belt@7,94 gold.belt/transport-belt@6,94
-w 0 green gold.belt/transport-belt@5,94 gold.belt/transport-belt@4,94
-w 0 green gold.belt/transport-belt@4,94 gold.belt/transport-belt@3,94
-w 0 green gold.belt/transport-belt@3,94 gold.belt/transport-belt@2,94
-w 0 green gold.belt/transport-belt@2,94 gold.belt/transport-belt@1,94
-w 0 green gold.belt/transport-belt@1,94 gold.belt/transport-belt@0,94
-w 0 green gold.belt/transport-belt@0,94 gold.belt/transport-belt@-1,94
 w 0 green gold.belt/transport-belt@-9,94 gold.belt/transport-belt@-10,94
 w 0 green gold.belt/transport-belt@-10,94 gold.belt/transport-belt@-11,94
 w 0 green gold.belt/transport-belt@-11,94 gold.belt/transport-belt@-12,94
@@ -191,8 +173,8 @@ e far.line/medium-electric-pole@61,74 medium-electric-pole 61,74
 e far.line/medium-electric-pole@64,52 medium-electric-pole 64,52
 e far.line/medium-electric-pole@64,60 medium-electric-pole 64,60
 e far.line/medium-electric-pole@64,68 medium-electric-pole 64,68
-e gold.belt/transport-belt@-1,88 transport-belt -1,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e gold.belt/transport-belt@-1,94 transport-belt -1,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@-1,88 transport-belt -1,88 E
+e gold.belt/transport-belt@-1,94 transport-belt -1,94 W
 e gold.belt/transport-belt@-10,88 transport-belt -10,88 E
 e gold.belt/transport-belt@-10,94 transport-belt -10,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e gold.belt/transport-belt@-11,88 transport-belt -11,88 E
@@ -212,7 +194,7 @@ e gold.belt/transport-belt@-16,91 transport-belt -16,91
 e gold.belt/transport-belt@-16,92 transport-belt -16,92
 e gold.belt/transport-belt@-16,93 transport-belt -16,93
 e gold.belt/transport-belt@-16,94 transport-belt -16,94
-e gold.belt/transport-belt@-2,88 transport-belt -2,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@-2,88 transport-belt -2,88 E
 e gold.belt/transport-belt@-2,94 transport-belt -2,94 W
 e gold.belt/transport-belt@-3,88 transport-belt -3,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
 e gold.belt/transport-belt@-3,94 transport-belt -3,94 W
@@ -228,16 +210,16 @@ e gold.belt/transport-belt@-8,88 transport-belt -8,88 E circuit_read_hand_conten
 e gold.belt/transport-belt@-8,94 transport-belt -8,94 W
 e gold.belt/transport-belt@-9,88 transport-belt -9,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
 e gold.belt/transport-belt@-9,94 transport-belt -9,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e gold.belt/transport-belt@0,88 transport-belt 0,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e gold.belt/transport-belt@0,94 transport-belt 0,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e gold.belt/transport-belt@1,88 transport-belt 1,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e gold.belt/transport-belt@1,94 transport-belt 1,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@0,88 transport-belt 0,88 E
+e gold.belt/transport-belt@0,94 transport-belt 0,94 W
+e gold.belt/transport-belt@1,88 transport-belt 1,88 E
+e gold.belt/transport-belt@1,94 transport-belt 1,94 W
 e gold.belt/transport-belt@10,88 transport-belt 10,88 E
-e gold.belt/transport-belt@10,94 transport-belt 10,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@10,94 transport-belt 10,94 W
 e gold.belt/transport-belt@11,88 transport-belt 11,88 E
-e gold.belt/transport-belt@11,94 transport-belt 11,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@11,94 transport-belt 11,94 W
 e gold.belt/transport-belt@12,88 transport-belt 12,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e gold.belt/transport-belt@12,94 transport-belt 12,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@12,94 transport-belt 12,94 W
 e gold.belt/transport-belt@13,88 transport-belt 13,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
 e gold.belt/transport-belt@13,94 transport-belt 13,94 W
 e gold.belt/transport-belt@14,88 transport-belt 14,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
@@ -252,8 +234,8 @@ e gold.belt/transport-belt@18,88 transport-belt 18,88 E circuit_read_hand_conten
 e gold.belt/transport-belt@18,94 transport-belt 18,94 W
 e gold.belt/transport-belt@19,88 transport-belt 19,88 E
 e gold.belt/transport-belt@19,94 transport-belt 19,94 W
-e gold.belt/transport-belt@2,88 transport-belt 2,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e gold.belt/transport-belt@2,94 transport-belt 2,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@2,88 transport-belt 2,88 E
+e gold.belt/transport-belt@2,94 transport-belt 2,94 W
 e gold.belt/transport-belt@20,88 transport-belt 20,88 E
 e gold.belt/transport-belt@20,94 transport-belt 20,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e gold.belt/transport-belt@21,88 transport-belt 21,88 E
@@ -274,8 +256,8 @@ e gold.belt/transport-belt@28,88 transport-belt 28,88 E
 e gold.belt/transport-belt@28,94 transport-belt 28,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e gold.belt/transport-belt@29,88 transport-belt 29,88 E
 e gold.belt/transport-belt@29,94 transport-belt 29,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
-e gold.belt/transport-belt@3,88 transport-belt 3,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e gold.belt/transport-belt@3,94 transport-belt 3,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@3,88 transport-belt 3,88 E
+e gold.belt/transport-belt@3,94 transport-belt 3,94 W
 e gold.belt/transport-belt@30,88 transport-belt 30,88 E
 e gold.belt/transport-belt@30,94 transport-belt 30,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e gold.belt/transport-belt@31,88 transport-belt 31,88 E
@@ -296,8 +278,8 @@ e gold.belt/transport-belt@38,88 transport-belt 38,88 E
 e gold.belt/transport-belt@38,94 transport-belt 38,94 W
 e gold.belt/transport-belt@39,88 transport-belt 39,88 E
 e gold.belt/transport-belt@39,94 transport-belt 39,94 W
-e gold.belt/transport-belt@4,88 transport-belt 4,88 E circuit_read_hand_contents=true circuit_contents_read_mode=1
-e gold.belt/transport-belt@4,94 transport-belt 4,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@4,88 transport-belt 4,88 E
+e gold.belt/transport-belt@4,94 transport-belt 4,94 W
 e gold.belt/transport-belt@40,88 transport-belt 40,88 E
 e gold.belt/transport-belt@40,94 transport-belt 40,94 W
 e gold.belt/transport-belt@41,88 transport-belt 41,88 E
@@ -314,15 +296,15 @@ e gold.belt/transport-belt@44,92 transport-belt 44,92 S circuit_read_hand_conten
 e gold.belt/transport-belt@44,93 transport-belt 44,93 S circuit_read_hand_contents=true circuit_contents_read_mode=1
 e gold.belt/transport-belt@44,94 transport-belt 44,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
 e gold.belt/transport-belt@5,88 transport-belt 5,88 E
-e gold.belt/transport-belt@5,94 transport-belt 5,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@5,94 transport-belt 5,94 W
 e gold.belt/transport-belt@6,88 transport-belt 6,88 E
-e gold.belt/transport-belt@6,94 transport-belt 6,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@6,94 transport-belt 6,94 W
 e gold.belt/transport-belt@7,88 transport-belt 7,88 E
-e gold.belt/transport-belt@7,94 transport-belt 7,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@7,94 transport-belt 7,94 W
 e gold.belt/transport-belt@8,88 transport-belt 8,88 E
-e gold.belt/transport-belt@8,94 transport-belt 8,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@8,94 transport-belt 8,94 W
 e gold.belt/transport-belt@9,88 transport-belt 9,88 E
-e gold.belt/transport-belt@9,94 transport-belt 9,94 W circuit_read_hand_contents=true circuit_contents_read_mode=1
+e gold.belt/transport-belt@9,94 transport-belt 9,94 W
 e gold.frame/medium-electric-pole@-1,83 medium-electric-pole -1,83
 e gold.frame/medium-electric-pole@-1,99 medium-electric-pole -1,99
 e gold.frame/medium-electric-pole@-12,87 medium-electric-pole -12,87
@@ -357,7 +339,7 @@ e gold.frame/medium-electric-pole@7,91 medium-electric-pole 7,91
 e gold.frame/medium-electric-pole@7,99 medium-electric-pole 7,99
 e gold.guard/arithmetic-combinator@39,91 arithmetic-combinator 39,91 arithmetic_conditions='{"first_signal":{"type":"virtual","name":"signal-each"},"second_constant":-1,"operation":"*","output_signal":{"type":"virtual","name":"signal-each"}}'
 e gold.guard/arithmetic-combinator@40,91 arithmetic-combinator 40,91 arithmetic_conditions='{"first_signal":{"type":"virtual","name":"signal-each"},"second_constant":0,"operation":"+","output_signal":{"type":"virtual","name":"signal-T"}}'
-e gold.guard/constant-combinator@37,92 constant-combinator 37,92 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"accumulator","quality":"normal","comparator":"=","type":"item","count":-10},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","type":"item","count":-12},{"index":3,"name":"battery","quality":"normal","comparator":"=","type":"item","count":-40},{"index":4,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-4},{"index":5,"name":"concrete","quality":"normal","comparator":"=","type":"item","count":-60},{"index":6,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-30},{"index":7,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-4},{"index":8,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-16},{"index":9,"name":"electric-engine-unit","quality":"normal","comparator":"=","type":"item","count":-10},{"index":10,"name":"electromagnetic-plant","quality":"normal","comparator":"=","type":"item","count":-1},{"index":11,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","type":"item","count":-20},{"index":12,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-40},{"index":13,"name":"firearm-magazine","quality":"normal","comparator":"=","type":"item","count":-60},{"index":14,"name":"holmium-ore","quality":"normal","comparator":"=","type":"item","count":-60},{"index":15,"name":"holmium-plate","quality":"normal","comparator":"=","type":"item","count":-24},{"index":16,"name":"ice","quality":"normal","comparator":"=","type":"item","count":-40},{"index":17,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-24},{"index":18,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-6},{"index":19,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-56},{"index":20,"name":"iron-stick","quality":"normal","comparator":"=","type":"item","count":-8},{"index":21,"name":"lightning-rod","quality":"normal","comparator":"=","type":"item","count":-6},{"index":22,"name":"low-density-structure","quality":"normal","comparator":"=","type":"item","count":-40},{"index":23,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":-24},{"index":24,"name":"plastic-bar","quality":"normal","comparator":"=","type":"item","count":-16},{"index":25,"name":"processing-unit","quality":"normal","comparator":"=","type":"item","count":-40},{"index":26,"name":"recycler","quality":"normal","comparator":"=","type":"item","count":-3},{"index":27,"name":"refined-concrete","quality":"normal","comparator":"=","type":"item","count":-24},{"index":28,"name":"rocket-fuel","quality":"normal","comparator":"=","type":"item","count":-16},{"index":29,"name":"rocket-silo","quality":"normal","comparator":"=","type":"item","count":-1},{"index":30,"name":"solid-fuel","quality":"normal","comparator":"=","type":"item","count":-40},{"index":31,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-60},{"index":32,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-24},{"index":33,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-8},{"index":34,"name":"supercapacitor","quality":"normal","comparator":"=","type":"item","count":-6},{"index":35,"name":"superconductor","quality":"normal","comparator":"=","type":"item","count":-14}]}]}'
+e gold.guard/constant-combinator@37,92 constant-combinator 37,92 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"accumulator","quality":"normal","comparator":"=","type":"item","count":-50},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","type":"item","count":-12},{"index":3,"name":"battery","quality":"normal","comparator":"=","type":"item","count":-40},{"index":4,"name":"coal","quality":"normal","comparator":"=","type":"item","count":-4},{"index":5,"name":"concrete","quality":"normal","comparator":"=","type":"item","count":-60},{"index":6,"name":"copper-cable","quality":"normal","comparator":"=","type":"item","count":-30},{"index":7,"name":"copper-ore","quality":"normal","comparator":"=","type":"item","count":-4},{"index":8,"name":"copper-plate","quality":"normal","comparator":"=","type":"item","count":-16},{"index":9,"name":"electric-engine-unit","quality":"normal","comparator":"=","type":"item","count":-10},{"index":10,"name":"electromagnetic-science-pack","quality":"normal","comparator":"=","type":"item","count":-60},{"index":11,"name":"electronic-circuit","quality":"normal","comparator":"=","type":"item","count":-40},{"index":12,"name":"firearm-magazine","quality":"normal","comparator":"=","type":"item","count":-100},{"index":13,"name":"holmium-ore","quality":"normal","comparator":"=","type":"item","count":-100},{"index":14,"name":"holmium-plate","quality":"normal","comparator":"=","type":"item","count":-64},{"index":15,"name":"ice","quality":"normal","comparator":"=","type":"item","count":-40},{"index":16,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":-24},{"index":17,"name":"iron-ore","quality":"normal","comparator":"=","type":"item","count":-6},{"index":18,"name":"iron-plate","quality":"normal","comparator":"=","type":"item","count":-56},{"index":19,"name":"low-density-structure","quality":"normal","comparator":"=","type":"item","count":-40},{"index":20,"name":"pipe","quality":"normal","comparator":"=","type":"item","count":-24},{"index":21,"name":"plastic-bar","quality":"normal","comparator":"=","type":"item","count":-16},{"index":22,"name":"processing-unit","quality":"normal","comparator":"=","type":"item","count":-40},{"index":23,"name":"recycler","quality":"normal","comparator":"=","type":"item","count":-3},{"index":24,"name":"refined-concrete","quality":"normal","comparator":"=","type":"item","count":-64},{"index":25,"name":"rocket-fuel","quality":"normal","comparator":"=","type":"item","count":-56},{"index":26,"name":"solid-fuel","quality":"normal","comparator":"=","type":"item","count":-40},{"index":27,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":-60},{"index":28,"name":"stone","quality":"normal","comparator":"=","type":"item","count":-24},{"index":29,"name":"stone-brick","quality":"normal","comparator":"=","type":"item","count":-8},{"index":30,"name":"supercapacitor","quality":"normal","comparator":"=","type":"item","count":-46},{"index":31,"name":"superconductor","quality":"normal","comparator":"=","type":"item","count":-54}]}]}'
 e gold.guard/decider-combinator@37,91 decider-combinator 37,91 decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-each"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"virtual","name":"signal-each"},"copy_count_from_input":true}]}'
 e gold.line/medium-electric-pole@-10,101 medium-electric-pole -10,101
 e gold.seed/constant-combinator@26,86 constant-combinator 26,86 sections='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","type":"item","count":40},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"=","type":"item","count":30},{"index":3,"name":"processing-unit","quality":"normal","comparator":"=","type":"item","count":8},{"index":4,"name":"concrete","quality":"normal","comparator":"=","type":"item","count":30}]}]}'
@@ -461,7 +443,6 @@ e yard.rod/lightning-rod@-16,84 lightning-rod -16,84
 e yard.rod/lightning-rod@-3,102 lightning-rod -3,102
 e yard.rod/lightning-rod@-3,84 lightning-rod -3,84
 e yard.rod/lightning-rod@-3,93 lightning-rod -3,93
-e yard.rod/lightning-rod@10,96 lightning-rod 10,96
 e yard.rod/lightning-rod@11,64 lightning-rod 11,64
 e yard.rod/lightning-rod@19,84 lightning-rod 19,84
 e yard.rod/lightning-rod@2,64 lightning-rod 2,64
@@ -482,6 +463,7 @@ e yard.rod/lightning-rod@51,63 lightning-rod 51,63
 e yard.rod/lightning-rod@7,82 lightning-rod 7,82
 e yard.rod/lightning-rod@9,102 lightning-rod 9,102
 e yard.rod/lightning-rod@9,76 lightning-rod 9,76
+e yard.rod/lightning-rod@9,93 lightning-rod 9,93
 e yard.silo/rocket-silo@50,91 rocket-silo 50,91 recipe=rocket-part use_transitional_requests=true
 e yard.sun/medium-electric-pole@0,108 medium-electric-pole 0,108
 e yard.sun/medium-electric-pole@12,110 medium-electric-pole 12,110

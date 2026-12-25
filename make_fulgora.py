@@ -64,10 +64,9 @@ L.pole(-10, 101, tag="gold.line")
 # inside: the dry makers
 def dry(side, u, rec, lim, **k): G.asm(side, u, rec, limit=lim, machine=AM2, second=True, kind="fast-inserter", tag="in." + rec, **k)
 for p in range(-14, 43, 7): G.pole(p, 91)
-dry(ni, -12, "iron-stick", 8); dry(ni, -9, "accumulator", 10);
-G.asm(ni, -5, "accumulator", limit=10, machine=AM2, second=True, kind="fast-inserter", tag="in.acc2")
-dry(ni, -2, "lightning-rod", 6)
-dry(si, 2, "electromagnetic-plant", 1); dry(si, 5, "recycler", 2); dry(si, 9, "rocket-silo", 1); dry(ni, 12, "firearm-magazine", 60)        # rounds for a ship's way home: iron plate is what this ring throws away
+# until hour 58 there also stood makers of iron sticks, lightning rods, EM plants, recyclers and the silo: all of it is made now, and they went on making for the voiders
+dry(ni, -9, "accumulator", 10);
+dry(ni, 12, "firearm-magazine", 60)        # rounds for a ship's way home: iron plate is what this ring throws away
 
 # the way home for the packs: a silo at the east end, three hands lay in what a rocket is made of
 L.put("rocket-silo", 50, 91, tag="yard.silo", recipe="rocket-part", use_transitional_requests=True)
@@ -78,7 +77,7 @@ total = L.put("arithmetic-combinator", 40, 91, tag="gold.guard", arithmetic_cond
 G.pole(38, 89)
 # out of the ring, into the robots' stock
 k0 = 0
-for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "recycler", 4), (35, "firearm-magazine", 1500), (37, "lightning-rod", 30), (38, "rocket-silo", 1), (39, "holmium-plate", 100)): G.tap(no, u, it, n)
+for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "processing-unit", 400), (35, "firearm-magazine", 1500), (37, "lightning-rod", 30), (38, "rocket-silo", 1), (39, "holmium-plate", 100)): G.tap(no, u, it, n)
 G.pole(36, YT - 1); G.pole(42, YT - 1)
 # the yard north of the ring: accumulators, twelve to a pole; ports, the landing pad
 for i, x in enumerate((2, 11, 20)):
@@ -157,6 +156,10 @@ if __name__ == "__main__":
     L.put("pipe-to-ground", -5, 110, "S", tag="gfluid"); L.put("pipe-to-ground", -5, 102, "N", tag="gfluid")
     print(rods(), "rods"); L.wire_up(); L.even(G); L.even(Z); L.powered()
     rd = next(L.at[c] for c, _ in G.path if L.e[L.at[c]]["wired"])
+    # a maker puts a piece down wherever its own stretch has none, so of what the ring makes there lies more than its limit, and the voiders ate it:
+    # 889 supercapacitors and their holmium. What the ring makes, and holmium ore, counts as over only far above that
+    for f in L.e[G.con]["a"]["sections"]["sections"][0]["filters"]:
+        if f["name"] in ("accumulator", "superconductor", "supercapacitor", "holmium-plate", "refined-concrete", "rocket-fuel", "electromagnetic-science-pack", "firearm-magazine", "holmium-ore"): f["count"] -= 40
     L.w += [f"w 0 red {rd} {total}#in", f"w 0 green {rd} {neg}#in", f"w 0 red {total}#out {L.at[38, 89]}"]
     from fk.api import read_terrain
     L.check(read_terrain(HERE + "/fulgora_ground.txt").blocking())

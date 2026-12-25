@@ -1,0 +1,2 @@
+-- packs in all labs, and how many labs lack each. ARGS x
+local t,z={}, {} local L=game.surfaces.nauvis.find_entities_filtered{type="lab"} local P={"automation","logistic","chemical","military","production","utility","space","electromagnetic"} for _,e in pairs(L) do local i=e.get_inventory(defines.inventory.lab_input) for _,p in pairs(P) do local n=i.get_item_count(p.."-science-pack") t[p]=(t[p] or 0)+n if n==0 then z[p]=(z[p] or 0)+1 end end end rcon.print("labs "..#L.." hold "..serpent.line(t).." none "..serpent.line(z))
