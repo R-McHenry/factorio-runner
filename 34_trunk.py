@@ -14,9 +14,10 @@ def trunk():
 def out(g, *what): g.lua("for _,z in pairs{"+",".join(what)+"} do for _,e in pairs(S.find_entities_filtered{area=z,force=F}) do if e.type~='electric-pole' or e.position.x>18 or e.position.x<-18 then e.order_deconstruction(F) end end end")
 if __name__ == "__main__":
     g = Game(sys.argv[1]); h = Hand(g); learn(g); b = s9.whole(); n = s9.s7.count(b); print(n)
-    targets(g, 5, transport_belt=70, decider_combinator=8, constant_combinator=5, arithmetic_combinator=5); print(bring(g, {"transport-belt": 60, "constant-combinator": 4, "arithmetic-combinator": 4, "decider-combinator": 3}, 10800), g.clock(), flush=True)
-    # the furnace in the east, its block and the ends of the two ore lines come up
-    out(g, "{{12.9,-5.1},{33,1.2}}", "{{-24.9,30.1},{-15.1,31.9}}", "{{-14.9,31.1},{-13.1,38.9}}"); g.until("S.count_entities_filtered{to_be_deconstructed=true}==0", 900, 5, "old lines up"); g.run(30)
-    g.paste(trunk()); relay(g, b, r5={"transport-belt": 30, "decider-combinator": 2, "constant-combinator": 1, "arithmetic-combinator": 1}, r30=s14.TE); g.paste(b.part(lambda x, y, name: x < 0 and y > 17)); built(g, 1800, "trunk")
+    if len(sys.argv) < 3:
+      targets(g, 5, transport_belt=70, decider_combinator=8, constant_combinator=5, arithmetic_combinator=5); print(bring(g, {"transport-belt": 60, "constant-combinator": 4, "arithmetic-combinator": 4, "decider-combinator": 3}, 10800), g.clock(), flush=True)
+      # the furnace in the east, its block and the ends of the two ore lines come up
+      out(g, "{{12.9,-5.1},{33,1.2}}", "{{-24.9,30.1},{-15.1,31.9}}", "{{-14.9,31.1},{-13.1,38.9}}"); g.until("S.count_entities_filtered{to_be_deconstructed=true}==0", 900, 5, "old lines up"); g.run(30)
+    g.paste(trunk()); relay(g, b, r5={"transport-belt": 30, "decider-combinator": 2, "constant-combinator": 1, "arithmetic-combinator": 1}); g.paste(b.part(lambda x, y, name: x < 0 and y > 17)); built(g, 1800, "trunk")
     targets(g, 5, transport_belt=30, decider_combinator=2, constant_combinator=1, arithmetic_combinator=1); g.run(30)
     print("modules", bring(g, {"speed-module": 2}, 3600)); s11.modules(g, "electric-furnace", -9.5, 30.5, {"speed-module": [0, 1]}, 4); g.run(60); print(h.status()[:900]); g.save("s34")
