@@ -485,11 +485,11 @@ on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -
   game --file lua/cargo_less.lua hub=swallow logistic-robot=40 repair-pack=10 iron-plate=890
   game --file lua/asks.lua on -11,123 -22,132 -9,57
   when built coalway
-  at +4m
-  game --file lua/walkon.lua off
+  at +1m
+  game --file lua/walkon2.lua off
   game --file lua/spider.lua requests clear
   game --file lua/spider.lua go 14,4 14,28
-  at +5m
+  at +2m
   game --file lua/spider.lua trash unrequested=yes
   at +2m
   ready: game --file lua/spider.lua trash unrequested=no
@@ -497,4 +497,14 @@ on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -
 on board2 repeat 2m when done ready and stands spidertron >= 1 do game --file lua/spider.lua board x=6 y=34 ship=swallow aboard=cargo-landing-pad:1,roboport:3,lightning-rod:14,accumulator:48,storage-chest:40,medium-electric-pole:58,construction-robot:50,logistic-robot:40
 on up2 repeat 3m when done ready and stands burner-mining-drill < 1 do game --file lua/spider.lua launch x=6 y=34 platform=swallow with=spidertron
 on walk repeat 30s when time >= 1212m do game --file lua/walk.lua
+[ # repair packs at once; the roboport bench had no advanced circuits; the spider's rule mended
+  when time >= 1263m
+  game --file lua/walkon2.lua on
+  recipe @17,46 assembling-machine-2 repair-pack
+  carry advanced-circuit 225 in @20,46 --name iron-chest
+  carry steel-plate 200 in @14,45 --name iron-chest
+  at +1m
+  recipe @17,46 assembling-machine-2 roboport
+]
+on walk2 repeat 30s when time >= 1264m do game --file lua/walk2.lua
 end +900m
