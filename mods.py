@@ -27,6 +27,7 @@ SETS["fast13"] = every("red2", "assembling-machine-2") + every("eng2", "assembli
 SETS["fast14"] = [("oil", "chemical-plant 9,60"), ("qchip", "assembling-machine-2 8,80")]      # the west plastic plant and the carbide
 SETS["fast15"] = [("metal2", "foundry -36,-40")]
 SETS["fast16"] = [("metal2", "foundry -58,-46"), ("metal2", "foundry -58,-40")]
+SETS["fast17"] = every("advs", "assembling-machine-2")
 for n, L in SETS.items():
     R = []
     for l, k in L:

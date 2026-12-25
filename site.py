@@ -797,3 +797,6 @@ q.write()
 site.free(-60, -37, -57, -37); q = site.layer("cabletap")      # a copper foundry that stood against a full belt casts cable for the robots (its recipe is set by hand)
 for x in (-60, -59, -58): q.add("long-handed-inserter", x, -37, "N", **below("copper-cable", 9000)); q.add("passive-provider-chest", x, -35)
 q.write()
+q = site.layer("redtap")      # three red-circuit benches that stood against a full belt
+for h, c, d in (((-60, -3), (-60, -2), "N"), ((-62, -10), (-63, -10), "E"), ((-60, -17), (-60, -18), "S")): q.add("inserter", *h, d, **below("advanced-circuit", 3000)); q.add("passive-provider-chest", *c)
+q.write()
