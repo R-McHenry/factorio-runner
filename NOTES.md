@@ -57,6 +57,7 @@ What was changed from the standard start: nothing. No item was made by script in
 | 58:35 | the Kite, mended by 15 rockets, flies out again with 1,000 magazines, no loss |
 | 58:50 | **first rockets off Fulgora**: 594 EM packs, 1,200 blue chips, 474 structures, 528 red circuits aboard |
 | 59:13 | **the Kite home unharmed; EM packs in the labs on Nauvis** (lightning collectors, 54 labs, a gated hand from the pad to ring 3) |
+| 60:15 | third blackout, five game minutes; relit by tying station and base for one minute of daylight (`lua/tie.lua on`, then `off`). 64 more panels and 88 accumulators stand since |
 
 47 rockets launched by 50 h, 57 by 56 h, 70 by 59 h, and 9 from Fulgora. Science made: red 22.9k, green 22.4k, blue 14.9k, plus black, white, purple, yellow in smaller lots.
 
@@ -105,3 +106,7 @@ Do not paste `far_belt` again: it is the old, slower belt, and marks the standin
 - The silo on Fulgora sent nothing until `use_transitional_requests` was on (the same fault as at home, a second time).
 - Nests: what works at evolution 0.68 is 20-27 guns in one paste within 18 of the worm, at speed 1, with an open depot within 50 cells; the first wave dies and takes the biters with it, the second, pasted at once, stands. Then leap 9-12 cells. Six nests cost about 60 guns and 800 magazines.
 - Fulgora's surface is full of my own accumulators; there is no 8x8 left for a pad. Packs go home instead, to 54 labs.
+- **60:15, blackout three, of my own making**: 88 empty accumulators went onto the grid at night. An empty accumulator is a load of 300 kW; together 26 MW, more than the base has after dark. The station was pulled under its latch before its boilers caught, and dead hands feed no boiler.
+  Accumulators are to be placed in the morning. The way back: `lua/tie.lua on` by day (a wire past the switch), wait for 400/400, `off`.
+- What purple packs lacked was one thing after another, none on a board: rails (the ring's maker got crumbs; `rails.py`, a bench on the robots), bricks (setpoint 12, a furnace takes 10), plastic (no coal for the northern plant though it had 15,000 gas; `coaltap.py`). `lua/port2.lua` lays rails and bricks straight onto ring 2.
+- `lua/audit.lua` counts the gates in the live game: 635 of 642 machines read a wire or the robots' network, themselves or through every hand that feeds them. The seven others: three sea pumps at home, outside the robots' reach, and the dead reactor's four exchangers.

@@ -1,0 +1,3 @@
+-- boardset X Y ITEM N ...: the setpoint board (constant combinator) at X,Y holds N of ITEM from now on; pairs may follow
+local w=ARGS.words local s=game.surfaces.nauvis local k=s.find_entities_filtered{name="constant-combinator",position={tonumber(w[1]),tonumber(w[2])},radius=.6}[1] local x=k.get_control_behavior().sections[1] local o=""
+for j=3,#w,2 do local it,n,free=w[j],tonumber(w[j+1]),nil for i=1,60 do local f=x.get_slot(i) if f and f.value and f.value.name==it then free=i break elseif not (f and f.value) then free=free or i end end x.set_slot(free,{value={type="item",name=it,quality="normal",comparator="="},min=n}) o=o.." "..it.."="..n end rcon.print("board"..o)

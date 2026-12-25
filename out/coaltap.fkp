@@ -1,0 +1,6 @@
+fkp 3 coaltap
+e w/coaltap0 fast-inserter 106,-15 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":500}'
+e w/coaltap1 storage-chest 106,-16
+e w/coaltap2 medium-electric-pole 105,-16
+e w/coaltap3 big-electric-pole 106,-17
+w 5 copper w/coaltap2 w/coaltap3
