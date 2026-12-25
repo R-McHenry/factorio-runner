@@ -90,6 +90,8 @@ The log above is the first game's. The second replays its steps with what they t
 - 303h44 (step 89) Vulcanus' assembler 1 (first of its tier there) makes nothing but green circuits: 0 -> 670 in stock in half an hour. Its out hand stood half a tile outside the pole's reach for two hours.
 - **Raised:** solar panels at Vulcanus' base 3 -> 13 at 305h03 (step 90). Real stall: plastic at 80 and falling, the one chemical plant spent two turns of five on steam (1.5 MW from the turbine).
 - **307h10 (step 91) the plant's turns were three quarters empty.** The acid valve stood open for 28 ticks of a turn of 1,800 (I had taken the clock for coarser), so a steam turn made two runs of 1,000 and idled; gas and light oil came as a trickle out of nearly empty tanks. Valve open for 900 ticks, plastic and cracking only from 1,500 in the tank: plastic 0 -> 524 in an hour, with production science drawing on it. This had braked everything since 249h.
+- 309h11 (step 92) Vulcanus' assembler 3 (first of its tier there, its four speed modules made there) makes only red circuits.
+- 309h14-310h50 the calcite at the two small drills was mined out and nobody looked: no steam, no iron, blackout at night. Step 93 moved the site 13 tiles south to the field's middle (29,000 under each drill); no drill added. Step 81 fetches from 500 down now.
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
@@ -108,7 +110,7 @@ The spidertron stays one: the base's own flies to Vulcanus.
 
 ## Rebuild
 `fk sim start --kickoff --folder .game/main`, then `python challenge/NN_*.py main` in this order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 11 ...
-(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77 78 79 80 82 83 84 85 86 88 87 (`all` at once) 89 90 91 92 (81 runs in between). To step 9 it takes about fifteen minutes.
+(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77 78 79 80 82 83 84 85 86 88 87 (`all` at once) 89 90 91 92 93 (81 runs in between). To step 9 it takes about fifteen minutes.
 
 ## Learned
 - **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.

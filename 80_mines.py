@@ -1,7 +1,7 @@
 """Step 80 (249h): the big mining drill goes to the calcite, two of the base's solar panels beside it; its chest and the coal chest are fetched by the spider. 80_mines.py GAME [set] [calcite] [coal]"""
 import sys, importlib; sys.path[:0] = ["challenge/lib", "challenge"]
 O = importlib.import_module("79_oil"); M = O.M; from vulcan import *; V, SP, L, S9, P7 = O.V, O.SP, O.L, O.S9, O.P7
-X, Y = 157, 70      # the 5x5 drill's corner
+X, Y = 157, 83      # the 5x5 drill's corner; 70 until 310h, when the ground there was mined out (step 93)
 CH = f"{V}.find_entity('steel-chest',{{{X+5.5},{Y+2.5}}})"
 def aboard(g, **k): L.walk(g, *S9.HOME); P7.ask(g, **k); return g.until("(function() local i="+SP+".get_inventory(defines.inventory.spider_trunk) return "+" and ".join(f"i.get_item_count('{n.replace('_', '-')}')>={v}" for n, v in k.items())+" end)()", 300, 5, "aboard")
 def fetch(g, least=300, limit=1200):

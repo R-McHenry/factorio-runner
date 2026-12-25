@@ -1,4 +1,4 @@
-"""Step 81 (251h): the Vulcanus base goes on by itself. Every ten minutes a look at the stock: calcite under 150 or coal under 500 sends the spider to the far chests. 81_on.py GAME [lab] [hours]"""
+"""Step 81 (251h): the Vulcanus base goes on by itself. Every ten minutes a look at the stock: calcite under 500 or coal under 500 sends the spider to the far chests. 81_on.py GAME [lab] [hours]"""
 import sys, importlib; sys.path[:0] = ["challenge/lib", "challenge"]
 N = importlib.import_module("80_mines"); O, M = N.O, N.M; from vulcan import *; V, SP, L, S9, P7 = O.V, O.SP, O.L, O.S9, O.P7
 KEYS = ("automation-science-pack", "logistic-science-pack", "chemical-science-pack", "electronic-circuit", "advanced-circuit", "plastic-bar", "sulfur", "engine-unit", "processing-unit", "electric-engine-unit", "low-density-structure", "rocket-fuel", "concrete", "steel-plate", "copper-cable", "calcite", "coal", "stone", "landfill")
@@ -14,7 +14,7 @@ def unbar(g):
 def care(g):
     unbar(g)
     n = line(g); far = lambda c: int(g.lua(f"local c={c} rcon.print(c and c.get_item_count() or 0)"))
-    if n["calcite"] < 150 and far(N.CH) >= 200: N.fetch(g, 200, 1500); L.walk(g, *S9.HOME); P7.ask(g, trash="yes")      # one trip a round: with the trunk still full of calcite the coal chest could not come up (260h)
+    if n["calcite"] < 500 and far(N.CH) >= 200: N.fetch(g, 200, 1500); L.walk(g, *S9.HOME); P7.ask(g, trash="yes")      # one trip a round: with the trunk still full of calcite the coal chest could not come up (260h)
     elif n["coal"] < 700 and far(P7.CH) >= 200: P7.coal(g, 200); L.walk(g, *S9.HOME); P7.ask(g, trash="yes")
 if __name__ == "__main__":
     g = Game(sys.argv[1]); know(g); g.studies = False
