@@ -3,8 +3,8 @@ Limit raised: electric drills 3 -> 4, the fourth on stone (the kit's stone is go
 import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s7 = importlib.import_module("07_second"); s9 = importlib.import_module("09_fluids"); s10 = importlib.import_module("10_iron2")
 from brain import *
-PU, EEU, RF, CON = [x for x in s9.AM2 if isinstance(x, tuple)]
-AM2 = ["speed-module", "productivity-module", "beacon", "assembling-machine-3", "rocket-silo", "advanced-circuit", "engine-unit", "pump", "storage-tank", "electric-furnace", PU, EEU, RF, CON, "low-density-structure", ("rail", 12, None), "inserter", "fast-inserter",
+PU, RF, CON, EEU = [x for x in s9.AM2 if isinstance(x, tuple)]
+AM2 = ["speed-module", "productivity-module", "beacon", "assembling-machine-3", "rocket-silo", "advanced-circuit", "engine-unit", "pump", "storage-tank", "electric-furnace", PU, RF, CON, EEU, "low-density-structure", ("rail", 12, None), "inserter", "fast-inserter",
        "production-science-pack", "chemical-science-pack", "logistic-science-pack", "automation-science-pack"]
 T2 = {**s9.T2, "advanced-circuit": 40, "rail": 0, "production-science-pack": 0, "electric-furnace": 0, "productivity-module": 0}
 s9.AM2, s9.T2 = AM2, T2; s7.T1.update({"engine-unit": 12, "iron-stick": 60})

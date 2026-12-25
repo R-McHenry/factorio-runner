@@ -47,7 +47,14 @@ planet-discovery-vulcanus planet-discovery-fulgora robotics utility-science-pack
     def run(s, sec):
         if s.studies: s.study()
         s.since = getattr(s, "since", 0)+sec
-        if s.since >= 3600: s.since = 0; print(s.tell(), flush=True)
+        if s.since >= 3600:
+            s.since = 0; print(s.tell(), flush=True)
+            if os.environ.get("KEEP") and not getattr(s, "keeping", False):      # a long wait looks after the mines too: step 40, once an hour
+                s.keeping = True
+                try:
+                    import importlib; k = importlib.import_module("40_drills")
+                    for f in k.FIELDS: k.move(s, f)
+                finally: s.keeping = False
         n = int(sec*60); s.lua(f"game.speed=1000 game.tick_paused=true game.ticks_to_run={n}")
         while True:
             left = int(s.lua("rcon.print(game.ticks_to_run)"))
