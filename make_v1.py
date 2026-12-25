@@ -41,6 +41,7 @@ if __name__ == "__main__":
     N.ins(169, 38, "W"); N.add(PASS, 170, 38); N.pole((162, 40), (155, 41), (169, 41)); N.write(); N.wires = []; N.name = "v1d_labs"
     D = Lay("v2_drill"); D.add(FO, 158, 38, recipe="big-mining-drill"); D.add(REQ, 162, 38, **reqs(tungsten_carbide=20, advanced_circuit=10, electric_engine_unit=10, electric_mining_drill=1)); D.write()  # one big drill in the plate foundry opens the plate itself; then v2_plate gives it back its work
     D = Lay("v2_plate"); D.add(FO, 158, 38, recipe="tungsten-plate"); D.add(REQ, 162, 38, **reqs(tungsten_ore=40)); D.write()
+    D = Lay("v2_steel"); D.add(FO, 158, 38, recipe="casting-steel"); D.add(PASS, 162, 37); D.write()  # the last steel for the silo, cast on the spot; then v2_plate again
     D = Lay("v3_maker"); D.add(A2, 146, 45, recipe="rocket-silo"); D.add(REQ, 149, 45, **reqs(steel_plate=1000, processing_unit=200, electric_engine_unit=200, pipe=100, concrete=1000)); D.write()  # the foundry maker makes one rocket silo
     D = Lay("v3_silo"); D.add("rocket-silo", 142, 58, recipe="rocket-part", use_transitional_requests="true"); D.ins(147, 55, "E"); D.add(REQ, 148, 55, **reqs(low_density_structure=50, processing_unit=50, rocket_fuel=50)); D.pole((147, 53)); D.write()
     rows(N, [(x, 38, "lab", None, {p + "-science-pack": 12 for p in ("automation", "logistic", "chemical", "space", "metallurgic", "utility", "production", "electromagnetic")}, 0) for x in (127, 131, 135, 139, 143)])

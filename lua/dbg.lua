@@ -1,0 +1,3 @@
+local s=game.planets.gleba.surface for _,x in pairs(s.find_entities_filtered{name={'item-request-proxy','gun-turret'}}) do rcon.print(x.name..' '..x.position.x..','..x.position.y..' '..(x.name=='gun-turret' and x.get_inventory(1).get_item_count()..' hp '..x.health or serpent.line(x.insert_plan))) end
+local e=s.find_entities_filtered{name='spidertron'}[1] local c=e.logistic_cell rcon.print(tostring(c and c.construction_radius)..' bots '..(c and c.logistic_network and c.logistic_network.available_construction_robots or '?'))
+local n=s.find_entities_filtered{name='gleba-spawner-small'} for _,q in pairs(n) do if q.position.x>80 and q.position.x<90 then rcon.print(q.position.x..','..q.position.y..' hp '..q.health) end end

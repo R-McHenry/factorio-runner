@@ -1,0 +1,2 @@
+-- BENCH ONLY: eggs and fruit into the pad's network, the spider home again
+local s=game.planets.gleba.surface local net=s.find_logistic_network_by_position({112,2},'player') for i,n in pairs(ARGS.kv) do if prototypes.item[i] then rcon.print(i..' '..net.insert{name=i,count=tonumber(n)}) end end local e=s.find_entities_filtered{name='spidertron'}[1] if e then e.autopilot_destination=nil e.teleport{112,2} end storage.gw=nil
