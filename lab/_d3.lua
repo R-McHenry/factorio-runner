@@ -1,0 +1,5 @@
+local s=game.surfaces.nauvis local o={} local N={} for k,v in pairs(defines.entity_status) do N[v]=k end
+for _,e in pairs(s.find_entities_filtered{type='furnace',area={{-60,20},{8,58}}}) do o[#o+1]=math.floor(e.position.x)..','..math.floor(e.position.y)..' '..N[e.status]..' '..e.get_item_count('copper-ore')..'/'..e.get_item_count('coal')..'/'..e.get_item_count('solid-fuel')..'/'..e.get_item_count('copper-plate')..'/'..e.get_item_count('iron-ore') end
+o[#o+1]='CU drills' local c={} for _,e in pairs(s.find_entities_filtered{type='mining-drill',area={{-80,-60},{60,110}}}) do local t=e.mining_target if t and t.name=='copper-ore' then local k=N[e.status] c[k]=(c[k] or 0)+1 end end o[#o+1]=serpent.line(c)
+local a=0 local b={999,-999,999,-999} for _,e in pairs(s.find_entities_filtered{name='copper-ore',area={{-120,-60},{100,140}}}) do a=a+e.amount b[1]=math.min(b[1],e.position.x) b[2]=math.max(b[2],e.position.x) b[3]=math.min(b[3],e.position.y) b[4]=math.max(b[4],e.position.y) end o[#o+1]='ore '..a..' '..table.concat(b,',')
+rcon.print(table.concat(o,'\n'))
