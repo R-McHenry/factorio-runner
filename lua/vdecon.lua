@@ -1,0 +1,2 @@
+-- what stands at x,y x,y ... on Vulcanus ordered up
+local n=0 for _,w in ipairs(ARGS.words) do local x,y=w:match('(-?[%d.]+),(-?[%d.]+)') for _,e in pairs(game.surfaces.vulcanus.find_entities_filtered{position={tonumber(x),tonumber(y)},radius=0.3,force='player'}) do if e.type~='construction-robot' and e.type~='spider-vehicle' and e.type~='spider-leg' and e.order_deconstruction(game.forces.player) then n=n+1 end end end rcon.print(n..' ordered up')
