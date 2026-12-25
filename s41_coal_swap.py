@@ -124,3 +124,9 @@ def oil_first():
     print(calls("Coal 3", [("Coal mine", "full", 120), ("Steel works", "empty", 45), ("Fe smelter", "empty", 45)]))
     print(calls("Coal 4", [("Coal mine", "full", 120), ("Oil works", "empty", 40), ("Home steam", "empty", 60)]))
     print(calls("Crude", [("Crude oil", "full", 90), ("Oil works", "empty", 60)]))
+def more_stone():
+    """one drill dug all the stone (38 a minute), and rails for purple science wait for it: two pairs of drills with a storage chest between them"""
+    p = Plan("more stone")
+    for x, y in ((61, -17), (64, -8)):
+        p.add("storage-chest", x, y); p.raw("electric-mining-drill", x-1.5, y+.5, E); p.raw("electric-mining-drill", x+2.5, y+.5, W)
+    p.add("medium-electric-pole", 61, -15); return p
