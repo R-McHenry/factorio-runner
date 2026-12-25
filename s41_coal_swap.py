@@ -172,3 +172,13 @@ def home_goods_stop():
     if jl("R=0 for _,s in pairs(game.train_manager.get_train_stops{surface=S}) do if s.backer_name=='Home goods' then R=1 end end"): return "stands"
     p = Plan("home goods stop"); p.raw("train-stop", 267, 9, 0, station="Home goods", manual_trains_limit=1); p.place(poles=False)
     if stock("train-stop")["train-stop"] < 1: lua("for _,e in pairs(S.find_entities_filtered{type='train-stop'}) do if e.backer_name=='Old Cu mine' then e.order_deconstruction(F) end end P(1)")
+def west_crude():
+    """the west refineries had no crude since the raids: one of the two crude trains calls there first"""
+    return calls("Crude", [("Crude oil", "full", 90), ("West oil", "empty", 40), ("Oil works", "empty", 60)])
+def train_here(group, item, load, unload, c=143, side="n", end=8):
+    """a new train on a free stop inside the robots' reach; its engines ask for coal"""
+    from s28_more_trains import train
+    p = Plan("train "+group); train(p, dict(c=c, side=side, end=end), item, load, unload, group=group)
+    for e in p.ents:
+        for i in e.get("items", []): i["items"]["in_inventory"] = [{"inventory": 1, "stack": 0, "count": 50}, {"inventory": 1, "stack": 1, "count": 50}]
+    return p
