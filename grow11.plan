@@ -290,4 +290,10 @@ on landf repeat 1m when done latef and stands burner-mining-drill < 1 do game --
   when time >= 974m
   game --file lua/asks.lua on -22,114
 ]
+[ # the mall's pole maker took every cable out of the store as it came
+  when time >= 985m
+  game --file lua/asks.lua off 4,-5
+  when made substation >= 1
+  game --file lua/asks.lua on 4,-5
+]
 end +900m
