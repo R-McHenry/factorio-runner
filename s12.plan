@@ -286,4 +286,4 @@ on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
   save s12
   stop
 ]
-end +600m
+end +6000m
