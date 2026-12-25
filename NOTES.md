@@ -83,6 +83,7 @@ off, so the count of biochambers is fixed.
   A medium rock takes about 60 ordinary rounds. What helped, in order: a reserve before the forward guns go up (they fire at
   everything), a slow crossing (`cruise=25`: rocks do no harm at 10 km/s), plates laid straight into the magazine makers,
   the science machine making magazines during the voyage.
+  The last run (`arm=700`, 1,500 plates kept, slow crossing) **arrived whole: 14 guns, 241 magazines loaded, 400 in the hub**.
 
 ## Next
 - `s13.plan` from s13: goods for a new platform with its engine and 14 guns, then a bank of rocket parts; `supply.lua` founds
