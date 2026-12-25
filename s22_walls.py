@@ -93,8 +93,10 @@ def forts(r, sp, w, g):
     def hook(): look(); let_go2(r)
     home = lambda *k: {i: n for i, n in bill_of_ghosts(r, -75, -90, BORDER, 95).items() if any(q in i for q in k)}
     if len(bill_of_ghosts(r, -75, -90, 120, 95)) and not r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name={'laser-turret'},area={{52,75},{66,90}}}+game.surfaces.nauvis.count_entities_filtered{ghost_name='laser-turret',area={{52,75},{66,90}}})") != '0': [laser_post(r, x, y) for x, y in EASTWALL + FORT]
-    def ok(): w.first = {**home("pipe", "flame", "pole", "wall"), "laser-turret": min(16, home("laser").get("laser-turret", 0)), "medium-electric-pole": 20, "advanced-circuit": 60}
+    def ok():
+        w.first = {**home("pipe", "flame", "pole", "wall", "belt", "splitter"), "laser-turret": min(16, home("laser").get("laser-turret", 0)), "medium-electric-pole": 20, "advanced-circuit": 60}
         if crew22(r) < 45: w.first = {"construction-robot": 20}                # nothing is built without builders: while they are few they come before everything
+        elif r.tick % (4 * MIN) < 160 * SEC and int(r.lua("rcon.print(game.surfaces.nauvis.find_entities_filtered{name='roboport',position={8,8},radius=3}[1].logistic_network.all_logistic_robots)")) < 130: w.first = {"logistic-robot": 24}      # 53 carriers for 32 machines: every bench waited for parts
         return not {k: v for k, v in home("laser", "wall", "flame").items() if v > 4}
     w.until(ok, "walls and lasers", limit=90 * MIN, hook=hook); w.first = {}; w.only = False; r.save("s22b")
 if __name__ == "__main__":
