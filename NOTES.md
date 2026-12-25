@@ -3,13 +3,13 @@
 **The point of the run: every process is measured and every process is gated.** No machine that makes, digs, melts or pumps runs without a condition
 read from a wire or from the robots' network. Every builder script ends with an audit line (`audit: N of N machines gated`).
 
-## Where it stands (last reading 01:06 UTC: 145 techs, 66.3 h, logistics-3 false 0.85 logistics-3; all of it in the real game)
+## Where it stands (last reading 01:07 UTC: 145 techs, 66.4 h, logistics-3 researched: false; studying logistics-3 0.98; all of it in the real game)
 - **145 technologies** at 66.2 h, of which in the last five hours of game: lightning-collector (1,000 EM packs made on Fulgora), landing-pad-unloading-bay, quality-module-2, explosive-rocketry, stronger-explosives-2, braking-force-3, military-4, refined-flammables-2, elevated-rail, laser-weapons-damage-2, inserter-capacity-bonus-4, two levels of mining-productivity. Logistics-3 was at 65 % at 66.2 h; the last reading above says how it ended.
 - **Packs made**: red 32.1k, green 31.2k, blue 22.9k, white 9.0k, black 6.0k, purple 4.8k, yellow 2.8k, EM 1.8k (Fulgora). Rockets: 91.
 - **Every one of 639 machines is gated** (`lua/audit.lua show=9`), on Nauvis, Fulgora and both platforms. What the labs study is gated too, by the packs on their own loop (`lua/turn.lua`, called every six seconds from a shell loop: it is not in the play).
 - Nauvis: four loops, 52 labs, 443 solar panels, some 700 batteries and a 16-boiler coal station as reserve; iron from the east (one fast belt, full: the base's real ceiling), copper from the west (1.47M under 16 drills), oil at home and in the south (7 jacks when whole). Ledger (white packs) and Kite in orbit, both hubs at 5000.
 - Fulgora: scrap, EM packs, a rocket silo of its own, six lightning collectors; in store 540 EM packs, 5,000 steel, 3,200 blue chips, 1,400 structures.
-- **What was put in by script in the real run**: one floor cell of the Kite (paid for from its hub); machines' recipes, gates and setpoints; ghosts, orders to take up and orders for rounds, all of which robots carried out. No items were made by script. Benches with free items were in another folder.
+- **What was put in by script in the real run**: one floor cell of the Kite (paid for from its hub); machines' recipes, gates and setpoints; ghosts, orders to take up and orders for rounds, all of which robots carried out. When a bench got another recipe, what lay in it was moved to its new slots or the nearest chest by script (`lua/swap.lua`, `lua/fbx.lua`). No items were made by script. Benches with free items were in another folder.
 - **Only drawn, not standing**: `fcirc` (Fulgora circuits), the first western copper try, a pad on Fulgora (no ground).
 
 ### What comes next
