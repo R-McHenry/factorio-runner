@@ -959,3 +959,16 @@ q = site.layer("cable4")      # a fourth cable foundry, on the west end of the c
 q.add("foundry", -70, -40, "S", recipe="casting-copper-cable"); q.line("pipe", -71, -43, -66, -43); q.pole(-67, -37); q.pole(-73, -40)
 for y in (-42, -41, -39, -38): q.add("fast-inserter", -73, y, "E", **below("copper-cable", 9000)); q.add("passive-provider-chest", -74, y)
 q.write()
+t = site.layer("eng6th"); n = 0      # the two plants of eng5th could feed two hundred engines and had forty: more to the west on the same steam
+bad = ground(); free_ = lambda c: c not in bad and c not in site.cells
+def engfits(x, y): return all(free_((x + i, y + j)) for i in (-1, 0, 1) for j in range(-2, 3))
+t.line("pipe", -58, 122, -38, 122)
+for c_ in (-42, -49, -56):
+    for x in (c_ - 2, c_ + 2):
+        for ys in ((119, 114, 109, 104), (125, 130, 135)):
+            for y in ys:
+                if not engfits(x, y): break
+                t.add("steam-engine", x, y); n += 1
+    for y in (117, 127, 107, 135):
+        if free_((c_, y)): t.pole(c_, y)
+print("   engines 6th", n); t.write()

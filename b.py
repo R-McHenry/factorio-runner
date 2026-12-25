@@ -334,3 +334,16 @@ def pipehop(L, a, b, **k):
         if ug: L.add("pipe-to-ground", x, y, F[d] if ug == "in" else d)
         else: L.add("pipe", x, y)
     return len(R)
+
+# path searches are most of site.py's half minute: an answer is kept under everything it depends on (arguments, taken cells, ground, lava, the search's own text)
+def _kept(f):
+    import hashlib, inspect, pickle, tempfile
+    here = os.path.dirname(os.path.abspath(__file__)); box = os.path.join(tempfile.gettempdir(), "hopways"); os.makedirs(box, exist_ok=True)
+    maps = "".join(open(os.path.join(here, n)).read() for n in sorted(os.listdir(here)) if n.endswith(".txt")) + inspect.getsource(f)
+    def g(site, a, b, keep=(), **kw):
+        keep = set(keep); key = repr((a, b, sorted(keep), sorted(kw.items()), sorted(site.cells), sorted(ground()))) + maps
+        p = os.path.join(box, hashlib.sha256(key.encode()).hexdigest())
+        if os.path.exists(p): return pickle.load(open(p, "rb"))
+        r = f(site, a, b, keep=keep, **kw); pickle.dump(r, open(p + ".new", "wb")); os.replace(p + ".new", p); return r
+    return g
+hopway = _kept(hopway)

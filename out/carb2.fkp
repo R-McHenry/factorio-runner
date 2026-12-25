@@ -1,15 +1,15 @@
 fkp 3 carb2
-e carb21 foundry 26,98 recipe=tungsten-carbide
-e carb22 pipe 25,101
-e carb23 pipe 27,101
-e carb24 fast-inserter 29,97 E
-e carb25 requester-chest 30,97 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"tungsten-ore","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"carbon","quality":"normal"}],"index":1}]}'
-e carb26 fast-inserter 29,98 E
-e carb27 requester-chest 30,98 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"tungsten-ore","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"carbon","quality":"normal"}],"index":1}]}'
-e carb28 fast-inserter 26,95 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"tungsten-carbide","type":"item"}}'
-e carb29 passive-provider-chest 26,94
-e carb210 medium-electric-pole 29,101
-e carb211 medium-electric-pole 29,95
-e plast248 medium-electric-pole 28,109
-w 0 copper carb211 carb210
-w 0 copper carb210 plast248
+e carb21 fast-inserter 65,-51
+e carb22 transport-belt 65,-50 S
+e carb23 transport-belt 65,-49 W
+e carb24 underground-belt 64,-49 W ug=in
+e carb25 underground-belt 59,-49 W ug=out
+e carb26 fast-inserter 59,-48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"tungsten-carbide","type":"item"}}'
+e carb27 storage-chest 59,-47 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"tungsten-carbide","quality":"normal"}],"index":1}]}'
+e carb28 medium-electric-pole 59,-45
+e acid80 medium-electric-pole 56,-43
+e acid81 medium-electric-pole 64,-46
+e acid82 medium-electric-pole 60,-52
+w 0 copper carb28 acid80
+w 0 copper carb28 acid81
+w 0 copper carb28 acid82
