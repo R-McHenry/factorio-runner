@@ -1,0 +1,3 @@
+local s=game.surfaces.nauvis local o={} local D={[0]='^',[4]='>',[8]='v',[12]='<'} for _,e in pairs(s.find_entities_filtered{type={'transport-belt','underground-belt','splitter'},area={{94,-37},{128,-18}}}) do local h=0 for q=1,2 do for _,i in pairs(e.get_transport_line(q).get_contents()) do if i.name=='electronic-circuit' then h=h+i.count end end end if h>0 then o[#o+1]=e.position.x..','..e.position.y..D[e.direction]..h end end
+for _,e in pairs(s.find_entities_filtered{type='inserter',area={{100,-28},{120,-18}}}) do o[#o+1]='H'..e.position.x..','..e.position.y..' d'..e.direction..' st'..e.status..(e.held_stack.valid_for_read and e.held_stack.name or '') end
+rcon.print(table.concat(o,' '))

@@ -93,6 +93,10 @@ def more_benches(w):
     if os.path.exists(QF): w.B.Q.plots = YARD + [tuple(q) for q in json.load(open(QF))]; w.benches = [0] + [100 + i for i in range(len(w.B.Q.plots))]
 LEARN22 = ["effect-transmission", "laser-weapons-damage-1", "worker-robots-speed-3", "refined-flammables-3", "laser-shooting-speed-3", "productivity-module-2", "laser-weapons-damage-2", "braking-force-2", "worker-robots-storage-2", "military-3", "laser-weapons-damage-3",
     "space-platform-thruster", "inserter-capacity-bonus-4", "physical-projectile-damage-4", "weapon-shooting-speed-4", "mining-productivity-3", "speed-module-2", "refined-flammables-4", "laser-weapons-damage-4", "worker-robots-speed-4", "automation-3", "research-speed-5", "logistics-3", "elevated-rail"]
+def cells_by_stock(r):
+    """The circuit cells rest while there are more than 6,000 circuits: they took the copper from everything else."""
+    n = r.stock("electronic-circuit"); on = "false" if n > 6000 else "true" if n < 3000 else None; C = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cells.json")))
+    if on: r.lua("for _,q in pairs{" + ",".join(f"{{{x},{y}}}" for x, y in C) + f"}} do for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{name='requester-chest',area={{{{q[1],q[2]}},{{q[1]+15,q[2]+5}}}}}}) do local c=e.get_logistic_sections().sections[1] if c then c.active={on} end end end rcon.print(1)")
 def choose(r, low=50):
     """The first subject of the list whose packs are all there. A queue in fixed order left eighteen labs idle for hours before one that wanted a pack nobody had."""
     out = r.lua("""local f=game.forces.player local s=game.surfaces.nauvis local lab=s.find_entities_filtered{name='requester-chest',position={181.5,-49.5},radius=.6}[1] local n=s.find_logistic_network_by_position({97,12},'player')
@@ -106,7 +110,7 @@ def all_seven(r):
     """The labs' chest asks for every pack Nauvis and its orbit can give."""
     return r.lua("""local lab=game.surfaces.nauvis.find_entities_filtered{name='requester-chest',position={181.5,-49.5},radius=.6}[1] local S=lab.get_logistic_sections().sections[1]
 for i,n in pairs{'automation-science-pack','logistic-science-pack','chemical-science-pack','military-science-pack','space-science-pack','production-science-pack','utility-science-pack'} do S.set_slot(i,{value={type='item',name=n,quality='normal'},min=60}) end rcon.print(#S.filters)""")
-SHELF22 = {"requester-chest": 5, "utility-science-pack": 90, "production-science-pack": 60, "piercing-rounds-magazine": 100}
+SHELF22 = {"requester-chest": 5, "chemical-science-pack": 150, "utility-science-pack": 60, "production-science-pack": 45, "piercing-rounds-magazine": 100, "military-science-pack": 60}
 def energy(r):
     """The blackout of 61:40 had no enemy in it: the wells ran down, solid fuel ended, thirteen boilers went cold with every wall standing. Coal from the last corner of the home field for the smelters,
     so that all solid fuel goes to the boilers; sixty panels; small trainloads, so that what waits in the far stations still comes home."""
@@ -114,6 +118,7 @@ def energy(r):
     r.say("boilers first", r.lua("local e=game.surfaces.nauvis.find_entities_filtered{name='splitter',position={35,39.5},radius=.6}[1] e.splitter_output_priority='right' rcon.print(e.splitter_output_priority)"))
     S = Sheet2(); ps = mine(S, 43, 46, 2, sides="a"); S.wire(ps[0], S.put(MP, 40.5, 47.5)); no = power.taken(r, 30, 35, 70, 60); r.say("in the way", [k for k in S.e if set(tiles(*k)) & no]); r.lay(S, "the last corner of the home coal")
     r.decon(35, 46, 56, 46, ["transport-belt"]); r.wait(lambda: r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name='transport-belt',force='player',area={{35,46.1},{57,46.9}}})") == "0", "the belt lifted", every=2 * SEC, limit=5 * MIN)
+    K = Sheet2(); K.tile("fast-inserter", 39, 45, 8); K.tile("passive-provider-chest", 39, 44, bar=20); r.lay(K, "coal for the robots too: plastic, grenades")
     T = Sheet2(); T.belt((56, 46), (34, 46)); T._one("transport-belt", 34, 46, 12); r.lay(T, "home coal and all solid fuel to the boilers")
     r.say("small loads", r.lua("local n=0 for _,c in pairs(game.surfaces.nauvis.find_entities_filtered{name='arithmetic-combinator',force='player'}) do local b=c.get_control_behavior() local p=b.parameters if p.second_constant==4000 or p.second_constant==-4000 then p.second_constant=p.second_constant/2 b.parameters=p n=n+1 end end rcon.print(n)"))
     F, n = sun.field(r, [(96, 65, 212, 74), (20, 78, 130, 89)], 10); r.lay(F, f"{6 * n} panels"); C, _ = cu_home.draw(r); r.lay(C, "new drills on the home copper"); return S
@@ -123,7 +128,7 @@ def forts(r, sp, w, g):
     w.farx = BORDER
     r.agenda = []
     def hook():
-        look(); let_go2(r); choose(r); n = r.tick // (30 * MIN)
+        look(); iron_in(r); let_go2(r); choose(r); cells_by_stock(r); n = r.tick // (30 * MIN)
         if n != getattr(w, "saved", n): r.save(f"s22k{n % 6}")
         w.saved = n
         if r.tick % (4 * MIN) < 50 * SEC: rounds(r, low=6, n=10, area=(165, 220, 205, 262))              # the guns at the wells, since roboports reach them
