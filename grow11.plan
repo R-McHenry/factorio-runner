@@ -481,4 +481,17 @@ on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -
   recipe @17,46 assembling-machine-2 roboport
   carry iron-gear-wheel 140 in @14,46 --name iron-chest
 ]
+[ # the coal mine was overrun while the spider stood waiting to board: it mends it, with more guns, and comes back
+  when time >= 1245m
+  paste out/guard_coal.fkp @0,0 ghosts
+  game --file lua/duty.lua on
+  at +17m
+  game --file lua/duty.lua off
+  game --file lua/spider.lua requests clear
+  game --file lua/spider.lua go 14,4 14,28
+  at +5m
+  game --file lua/spider.lua trash unrequested=yes
+  at +3m
+  game --file lua/spider.lua trash unrequested=no
+]
 end +900m

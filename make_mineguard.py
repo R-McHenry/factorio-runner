@@ -15,3 +15,7 @@ L.save(pole="medium-electric-pole", stand=[("medium-electric-pole", 410, -17)], 
 L = Lay("guard_se")
 for x, y in ((28, 44), (31, 44), (28, 47), (31, 47), (28, 54), (31, 54), (31, 57), (50, 62), (53, 62), (50, 75), (53, 75), (36, 85), (39, 85), (36, 88), (39, 88)): L.put("gun-turret", x, y)
 L.save()
+# the coal mine, overrun at 20h30: ten more round it
+L = Lay("guard_coal")
+for x, y in ((30, -434), (33, -434), (30, -416), (33, -416), (30, -398), (33, -398), (47, -417), (50, -417), (38, -447), (42, -447)): L.put("gun-turret", x, y)
+L.save()
