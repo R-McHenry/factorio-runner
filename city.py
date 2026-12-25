@@ -119,6 +119,8 @@ def stops(c, b):
             kw['control_behavior'] = dict(circuit_enabled=True, circuit_condition=dict(first_signal=dict(name=it, type='item'), constant=n, comparator='<'))
         if k == 'U' and '+'.join(clean(q) for q in items) in ENOUGH:
             it, n = ENOUGH['+'.join(clean(q) for q in items)]; kw['control_behavior'] = dict(circuit_enabled=True, circuit_condition=dict(first_signal=dict(name=it, type='item'), constant=n, comparator='<'))
+        
+        if k == 'U' and PLAN[c][0].startswith('steam') and 'coal' in its: kw['manual_trains_limit'] = 2      # one at a time brought 1,600 coal a minute, 107 MW burns more
         t = b.L.add('train-stop', x, y, g.d, 2, 2, **kw)
         if 'control_behavior' in kw:
             ch.sort(key=lambda e: (e['position']['x'], e['position']['y']))

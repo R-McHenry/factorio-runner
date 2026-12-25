@@ -48,6 +48,7 @@ Research done: 70+ technologies, among them laser turrets, automation 3, logisti
 8. 52.05 h -> 51.13 h: forts out of magazines and overrun, power falling.
 9. 55.2 h -> 54.93 h: blackout again from trains waiting on each other. The guard had printed its coal warning; my own output filter hid it.
 10. 65.43 h -> 65.27 h: blackout. New coal trains were set down on other items' platforms, were loaded with circuits there and unloaded them on the steam plant's belts.
+11. 71.1 h -> 70.9 h: blackout. The steam plant's stop let one coal train come at a time, 1,600 coal a minute, and 107 MW burns more. Now two may come.
 
 ## What went wrong and what answered it
 - The kit's spidertron was lost in a raid at (507,103): `raid.py` has no rule for turning back.

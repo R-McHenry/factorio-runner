@@ -13,3 +13,6 @@ if sys.argv[1]=='electric':      # electric engines only (crushers and collector
 if sys.argv[1]=='yellow':      # all frames to the yellow packs: no more robots are built
     mall.request(g,(17,-40),{'iron-plate':20,'copper-plate':20,'electronic-circuit':20,'engine-unit':10,'steel-plate':10,'battery':30,'electric-engine-unit':10,'advanced-circuit':10})
     mall.request(g,(31,-48),{'steel-plate':20,'battery':60,'electronic-circuit':40,'engine-unit':20,'electric-engine-unit':10})
+if sys.argv[1]=='cargo':      # cargo robots from the spare frames, and a hundred frames asked for at a time by the yellow block
+    mall.request(g,(17,-40),{'iron-plate':20,'copper-plate':20,'electronic-circuit':40,'engine-unit':10,'steel-plate':10,'battery':30,'electric-engine-unit':10,'advanced-circuit':40,'flying-robot-frame':20})
+    mall.request(g,(165,-271),{'flying-robot-frame':100}); print(recipe(g,17,-43,'logistic-robot',50))
