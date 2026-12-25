@@ -30,6 +30,8 @@
 | s15a | 50h41m | second platform `lantern` founded out of a bank of 1,000 light structures, 1,000 processors, 1,300 rocket fuel, 9,000 plates |
 | s15 | 52h23m | **the ship is in Nauvis' orbit**: engine running 32 minutes after the founding, left Gleba at 84 min with 486 magazines and 1,400 plates, 6.5 minutes on the way, 14 of 14 guns and the hub unharmed, 880 space packs aboard |
 | (void) | 53h to 59h | a first round trip and the Vulcanus research. **Does not count:** `supply.lua` launched six rockets from Gleba to the hub while the ship lay at Nauvis, which the scripted launch accepts and the game itself does not. The crossing of s15 is clean (no launch on the way). Replayed from 51h41m with the script mended |
+| s16 | 55h18m | clean replay: ship at Nauvis again by 52h30m, 14 guns; it stocked itself to 1,787 magazines from its own ore (9 a minute, no rocket). **planet-discovery-vulcanus researched**, 1,000 of each pack; its 880 space packs had come down before the ship left Gleba |
+| s17 | 55h37m | **the ship is over Vulcanus**, 14 of 14 guns, hub unharmed, 983 magazines on arrival. No rocket was launched while it was away (checked in the play's record) |
 
 The flight was replayed five times from q3; what each lacked is under "learned". The last one waited until 750 processing
 units and light structures and 600 rocket fuel lay in store, and carried spare collectors and assemblers.
@@ -96,6 +98,6 @@ off, so the count of biochambers is fixed.
   The last run (`arm=700`, 1,500 plates kept, slow crossing) **arrived whole: 14 guns, 241 magazines loaded, 400 in the hub**.
 
 ## Next
-- `s16.plan`, third voyage: Nauvis to Vulcanus once 1,600 magazines are aboard.
+- `s18.plan` from s16: Vulcanus and straight back (its orbit costs 100 magazines in two minutes), 740 space packs made at Nauvis, to Gleba, Fulgora's discovery, the voyage there.
 - Three guns, spare parts and packs up by rocket at the next call at Gleba; then a landing (a pad and robots dropped from the hub).
 - To replay from nothing: `start.sh`, then the plans in the order of the table; `B13= B15= B16=` name the save each starts from.
