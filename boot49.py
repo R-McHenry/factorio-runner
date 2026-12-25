@@ -34,7 +34,7 @@ def fix():
     '''puts up again what storage holds; returns what it lacks'''
     if int(g.power().split()[-1])<40: g.say('POWER LOST',g.power()); raise SystemExit
     m=missing(); S=g.stock(); now=[]; lack=Counter()
-    for e in sorted(m,key=lambda e:(e['n'] not in FIRST,e['n']=='gun-turret')):
+    for e in sorted(m,key=lambda e:(e['n'] not in FIRST,e['n']=='gun-turret',(e['x']-226)**2+(e['y']-12)**2 if e['n']=='gun-turret' else 0)):
         i=SIZE[e['n']][3]
         if S.get(i,0)>0: S[i]-=1; now.append(e)
         else: lack[i]+=1
