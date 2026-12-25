@@ -252,6 +252,11 @@ from rg
   upgrade @27,-40 stone-furnace steel-furnace
   upgrade @29,-46 stone-furnace steel-furnace
   upgrade @29,-40 stone-furnace steel-furnace
+  recipe @58,-1 assembling-machine-2 chemical-plant      # two plants short, once the first ten are placed
+  remove 57,-3,57,-3
+  at +15s
+  paste out/t58.fkp @0,0 force
+  when made chemical-plant >= 12
   recipe @58,-1 assembling-machine-2 wooden-chest
   when research logistic-robotics
   recipe @58,-1 assembling-machine-2 steel-chest
