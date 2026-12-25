@@ -1,0 +1,3 @@
+-- small poles that broke and that no store can replace (no wood): their ghosts become medium pole ghosts, as a player lays them over. No item is made.
+local s,f=game.surfaces.nauvis,game.forces.player local net=s.find_logistic_network_by_position({14,4},'player') if not net or net.get_item_count('small-electric-pole')>0 or net.get_item_count('medium-electric-pole')<5 then rcon.print('no need') return end local n=0
+for _,g in pairs(s.find_entities_filtered{ghost_name='small-electric-pole'}) do local p=g.position g.destroy() local e=s.create_entity{name='entity-ghost',inner_name='medium-electric-pole',position=p,force=f} if e then n=n+1 end end rcon.print(n..' poles medium now')
