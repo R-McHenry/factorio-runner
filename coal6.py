@@ -4,4 +4,5 @@ c = S("coal6"); K = "connect_to_logistic_network=true logistic_condition='" + '{
 for x in range(59, 53, -1): c.e("transport-belt", x, 52, "W")
 c.e("electric-mining-drill", 58, 50, "S " + K)
 for x in (55, 58): c.e("electric-mining-drill", x, 54, "N " + K)
+a = c.e("medium-electric-pole", 57, 48); b = c.e("medium-electric-pole", 60, 47); d = c.e("medium-electric-pole", 56, 56); e = c.e("medium-electric-pole", 60, 57); c.w(a, b); c.w(d, e)
 c.write()

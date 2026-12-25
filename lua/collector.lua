@@ -1,0 +1,7 @@
+-- collector [back]: Fulgora's EM-pack plant (-22,-112) lent to lightning collectors, gated at 6 in store; `back` gives it back to packs (gate 1500).
+local s=game.surfaces.fulgora local back=ARGS.words[1]=="back" local it,n="lightning-collector",6 if back then it,n="electromagnetic-science-pack",1500 end
+local m=s.find_entities_filtered{name="electromagnetic-plant",position={-22,-112},radius=1}[1] local ch=s.find_entities_filtered{name="passive-provider-chest",position={-20.5,-115.5},radius=.6}[1]
+local lost=0 for _,i in pairs(m.set_recipe(it) or {}) do local k=m.insert{name=i.name,count=i.count} if k<i.count then k=k+ch.insert{name=i.name,count=i.count-k} end lost=lost+i.count-k end
+local g=0 for _,e in pairs(s.find_entities_filtered{type={"inserter","assembling-machine"},area={{-25,-116},{-19,-109}}}) do local b=e.get_control_behavior() local c=b and b.connect_to_logistic_network and b.logistic_condition if c and c.first_signal then rcon.print(e.name.." "..c.first_signal.name..c.comparator..c.constant) c.first_signal={type="item",name=it} c.constant=n b.logistic_condition=c g=g+1 end end
+local r=s.find_entities_filtered{name="requester-chest",position={-23.5,-115.5},radius=.6}[1] local L=r.get_logistic_sections().sections[1] for i=1,6 do L.clear_slot(i) end
+for i,q in ipairs(back and {{"supercapacitor",5},{"accumulator",5}} or {{"supercapacitor",16},{"accumulator",4},{"lightning-rod",4}}) do L.set_slot(i,{value={type="item",name=q[1],quality="normal",comparator="="},min=q[2]}) end rcon.print("gates "..g.." lost "..lost)

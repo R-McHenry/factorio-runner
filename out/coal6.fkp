@@ -8,3 +8,9 @@ e w/coal65 transport-belt 54,52 W
 e w/coal66 electric-mining-drill 58,50 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":3000}'
 e w/coal67 electric-mining-drill 55,54 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":3000}'
 e w/coal68 electric-mining-drill 58,54 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":3000}'
+e w/coal69 medium-electric-pole 57,48
+e w/coal610 medium-electric-pole 60,47
+e w/coal611 medium-electric-pole 56,56
+e w/coal612 medium-electric-pole 60,57
+w 14 copper w/coal69 w/coal610
+w 15 copper w/coal611 w/coal612
