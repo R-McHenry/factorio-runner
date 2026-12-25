@@ -1,0 +1,192 @@
+fkp 3 eng5th
+e eng5th1 chemical-plant -18,108 recipe=acid-neutralisation
+e eng5th2 chemical-plant -12,108 recipe=acid-neutralisation
+e eng5th3 requester-chest -15,108 request_filters='{"sections":[{"filters":[{"comparator":"=","count":300,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
+e eng5th4 fast-inserter -16,108 E
+e eng5th5 fast-inserter -14,108 W
+e eng5th6 pipe -19,106
+e eng5th7 pipe -18,106
+e eng5th8 pipe -17,106
+e eng5th9 pipe -16,106
+e eng5th10 pipe -15,106
+e eng5th11 pipe -14,106
+e eng5th12 pipe -13,106
+e eng5th13 pipe -12,106
+e eng5th14 pipe -11,106
+e eng5th15 pipe -19,110
+e eng5th16 pipe -18,110
+e eng5th17 pipe -17,110
+e eng5th18 pipe -16,110
+e eng5th19 pipe -15,110
+e eng5th20 pipe -14,110
+e eng5th21 pipe -13,110
+e eng5th22 pipe -12,110
+e eng5th23 pipe -11,110
+e eng5th24 pipe -17,111
+e eng5th25 pipe -17,112
+e eng5th26 pipe -17,113
+e eng5th27 pipe -17,114
+e eng5th28 pipe -17,115
+e eng5th29 pipe -17,116
+e eng5th30 pipe -17,117
+e eng5th31 pipe -17,118
+e eng5th32 pipe -17,119
+e eng5th33 pipe -17,120
+e eng5th34 pipe -17,121
+e eng5th35 pipe -37,122
+e eng5th36 pipe -36,122
+e eng5th37 pipe -35,122
+e eng5th38 pipe -34,122
+e eng5th39 pipe -33,122
+e eng5th40 pipe -32,122
+e eng5th41 pipe -31,122
+e eng5th42 pipe -30,122
+e eng5th43 pipe -29,122
+e eng5th44 pipe -28,122
+e eng5th45 pipe -27,122
+e eng5th46 pipe -26,122
+e eng5th47 pipe -25,122
+e eng5th48 pipe -24,122
+e eng5th49 pipe -23,122
+e eng5th50 pipe -22,122
+e eng5th51 pipe -21,122
+e eng5th52 pipe -20,122
+e eng5th53 pipe -19,122
+e eng5th54 pipe -18,122
+e eng5th55 pipe -17,122
+e eng5th56 pipe -16,122
+e eng5th57 pipe -15,122
+e eng5th58 pipe -14,122
+e eng5th59 pipe -13,122
+e eng5th60 pipe -12,122
+e eng5th61 pipe -11,122
+e eng5th62 pipe -10,122
+e eng5th63 pipe -9,122
+e eng5th64 pipe -8,122
+e eng5th65 pipe -7,122
+e eng5th66 pipe -6,122
+e eng5th67 pipe -5,122
+e eng5th68 pipe -4,122
+e eng5th69 steam-engine -37,114
+e eng5th70 steam-engine -37,119
+e eng5th71 steam-engine -37,125
+e eng5th72 steam-engine -37,130
+e eng5th73 steam-engine -33,114
+e eng5th74 steam-engine -33,119
+e eng5th75 steam-engine -33,125
+e eng5th76 steam-engine -33,130
+e eng5th77 steam-engine -30,114
+e eng5th78 steam-engine -30,119
+e eng5th79 steam-engine -30,125
+e eng5th80 steam-engine -30,130
+e eng5th81 steam-engine -26,114
+e eng5th82 steam-engine -26,119
+e eng5th83 steam-engine -26,125
+e eng5th84 steam-engine -26,130
+e eng5th85 steam-engine -23,114
+e eng5th86 steam-engine -23,119
+e eng5th87 steam-engine -23,125
+e eng5th88 steam-engine -23,130
+e eng5th89 steam-engine -19,114
+e eng5th90 steam-engine -19,119
+e eng5th91 steam-engine -19,125
+e eng5th92 steam-engine -19,130
+e eng5th93 steam-engine -15,114
+e eng5th94 steam-engine -15,119
+e eng5th95 steam-engine -15,125
+e eng5th96 steam-engine -15,130
+e eng5th97 steam-engine -11,114
+e eng5th98 steam-engine -11,119
+e eng5th99 steam-engine -11,125
+e eng5th100 steam-engine -11,130
+e eng5th101 steam-engine -8,114
+e eng5th102 steam-engine -8,119
+e eng5th103 steam-engine -8,125
+e eng5th104 steam-engine -8,130
+e eng5th105 steam-engine -4,114
+e eng5th106 steam-engine -4,119
+e eng5th107 steam-engine -4,125
+e eng5th108 steam-engine -4,130
+e eng5th109 medium-electric-pole -6,117
+e eng5th110 medium-electric-pole -6,126
+e eng5th111 medium-electric-pole -6,127
+e eng5th112 medium-electric-pole -13,123
+e eng5th113 medium-electric-pole -13,117
+e eng5th114 medium-electric-pole -13,126
+e eng5th115 medium-electric-pole -13,127
+e eng5th116 medium-electric-pole -21,123
+e eng5th117 medium-electric-pole -21,117
+e eng5th118 medium-electric-pole -21,126
+e eng5th119 medium-electric-pole -21,127
+e eng5th120 medium-electric-pole -28,123
+e eng5th121 medium-electric-pole -28,117
+e eng5th122 medium-electric-pole -28,126
+e eng5th123 medium-electric-pole -28,127
+e eng5th124 medium-electric-pole -35,123
+e eng5th125 medium-electric-pole -35,117
+e eng5th126 medium-electric-pole -35,126
+e eng5th127 medium-electric-pole -35,127
+e eng5th128 medium-electric-pole -15,109
+e eng5th129 pipe 10,97
+e eng5th130 pipe 9,97
+e eng5th131 pipe 8,97
+e eng5th132 pipe 7,97
+e eng5th133 pipe 6,97
+e eng5th134 pipe 5,97
+e eng5th135 pipe 4,97
+e eng5th136 pipe 3,97
+e eng5th137 pipe 2,97
+e eng5th138 pipe 1,97
+e eng5th139 pipe 0,97
+e eng5th140 pipe -1,97
+e eng5th141 pipe -2,97
+e eng5th142 pipe -3,97
+e eng5th143 pipe -4,97
+e eng5th144 pipe -5,97
+e eng5th145 pipe -6,97
+e eng5th146 pipe -7,97
+e eng5th147 pipe -8,97
+e eng5th148 pipe -9,97
+e eng5th149 pipe -10,97
+e eng5th150 pipe -10,98
+e eng5th151 pipe -10,99
+e eng5th152 pipe -10,100
+e eng5th153 pipe -10,101
+e eng5th154 pipe -10,102
+e eng5th155 pipe -10,103
+e eng5th156 pipe -10,104
+e eng5th157 pipe -10,105
+e eng5th158 pipe -10,106
+e coal390 medium-electric-pole -19,103
+w 0 copper eng5th111 eng5th110
+w 0 copper eng5th115 eng5th114
+w 0 copper eng5th119 eng5th118
+w 0 copper eng5th123 eng5th122
+w 0 copper eng5th127 eng5th126
+w 0 copper eng5th114 eng5th112
+w 0 copper eng5th118 eng5th116
+w 0 copper eng5th122 eng5th120
+w 0 copper eng5th126 eng5th124
+w 0 copper eng5th115 eng5th112
+w 0 copper eng5th119 eng5th116
+w 0 copper eng5th123 eng5th120
+w 0 copper eng5th127 eng5th124
+w 0 copper eng5th113 eng5th112
+w 0 copper eng5th117 eng5th116
+w 0 copper eng5th121 eng5th120
+w 0 copper eng5th125 eng5th124
+w 0 copper eng5th113 eng5th109
+w 0 copper eng5th114 eng5th110
+w 0 copper eng5th115 eng5th111
+w 0 copper eng5th120 eng5th116
+w 0 copper eng5th121 eng5th117
+w 0 copper eng5th122 eng5th118
+w 0 copper eng5th123 eng5th119
+w 0 copper eng5th124 eng5th120
+w 0 copper eng5th125 eng5th121
+w 0 copper eng5th128 coal390
+w 0 copper eng5th116 eng5th112
+w 0 copper eng5th117 eng5th113
+w 0 copper eng5th128 eng5th113
+w 0 copper eng5th110 eng5th109
+w 0 copper eng5th126 eng5th125

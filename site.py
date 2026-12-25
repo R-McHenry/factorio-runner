@@ -866,7 +866,7 @@ for (x, y), d in W11:
         if c in site.cells: print("    ", c, site.cells[c])
         else: q.add("pipe", *c)
 q.write()
-q = site.layer("carb2")      # carbide in a foundry: four times an assembler's pace and half as much again from the ore
+q = site.layer("carb2")      # NOT USED: a foundry does not take the carbide recipe; it stood here and was taken up (its hands and pipes still stand)
 q.add("foundry", 26, 98, "N", recipe="tungsten-carbide"); q.add("pipe", 25, 101); q.add("pipe", 27, 101)
 for y in (97, 98): q.add("fast-inserter", 29, y, "E"); q.add("requester-chest", 30, y, **requests({"tungsten-ore": 200, "carbon": 100}))
 q.add("fast-inserter", 26, 95, "S", **below("tungsten-carbide", 2000)); q.add("passive-provider-chest", 26, 94); print("    carb2", polechain(q, (28, 109), (29, 95))); q.pole(29, 95); q.write()
@@ -929,3 +929,17 @@ for c_ in (22, 30, 37, 44):
         if math.dist(last_, p) > 9: polechain(t, last_, p)
         t.pole(*p); last_ = p
 print("   engines 4th", n); t.write()
+t = site.layer("eng5th"); n = 0      # forty more on the plain to the west, with two steam plants of their own
+for x in (-18, -12): t.add("chemical-plant", x, 108, recipe="acid-neutralisation")
+t.add("requester-chest", -15, 108, **requests({"calcite": 300})); t.add("fast-inserter", -16, 108, "E"); t.add("fast-inserter", -14, 108, "W")
+t.line("pipe", -19, 106, -11, 106); t.line("pipe", -19, 110, -11, 110); t.line("pipe", -17, 111, -17, 121); t.line("pipe", -37, 122, -4, 122)
+for c_ in (-35, -28, -21, -13, -6):
+    for x in (c_ - 2, c_ + 2):
+        for y in (114, 119, 125, 130): t.add("steam-engine", x, y); n += 1
+last_ = None
+for c_ in (-6, -13, -21, -28, -35):
+    for y in (117, 127):
+        if last_ and math.dist(last_, (c_, y)) > 9: polechain(t, last_, (c_, y))
+        t.pole(c_, y); last_ = (c_, y)
+polechain(t, (-13, 117), (-15, 109)); t.pole(-15, 109)
+print("   eng5 power", polechain(t, (3, 127), (-6, 127))); print("   eng5 acid", pipehop(t, (10, 97), (-10, 106), box=(-40, 80, 30, 135))); print("   engines 5th", n); t.write()
