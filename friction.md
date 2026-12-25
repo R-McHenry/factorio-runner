@@ -6,3 +6,5 @@
 - No built-in view of "which recipe did this machine run, second by second"; a recorder on `script.on_nth_tick` over rcon filled the gap and found most faults.
 - `spider.lua deploy` puts the spidertron down with `trash_unrequested` on; within a second its ten robots are in the trash slots and nothing it is told to do happens. It should come down with it off, or ask for its robots itself.
 - `spider.lua drop` says nothing of what a rocket or a hub refuses; a request with a minimum delivery above one rocket's load (rounds: 50) waits for ever without a word.
+- A blueprint pasted over a standing combinator adds its wires and keeps the old ones too; nothing says so. Moved combinators have to be taken up first. A paste mode that replaces the wires would have saved five game hours.
+- A ghost pasted on ground that is still under a deconstruction order is refused in silence.

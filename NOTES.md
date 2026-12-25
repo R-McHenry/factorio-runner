@@ -77,6 +77,11 @@ The log above is the first game's. The second replays its steps with what they t
 - 266h20 twelve more robots made there (22 now). 267h blackout for an hour: gas in the plant's door barred the acid. `unbar` in step 81 looks at the three doors every two minutes and uses the flush button (about 1 to 3 times an hour at first).
 - 268h30 all chests full of stone and calcite: landfill back on the list.
 - **275h07 a rocket silo stands on Vulcanus** (step 85): 206 processing units, 202 electric engines, 1,040 concrete, 1,211 steel, all made there by one foundry, one assembler 2, one chemical plant, one refinery and one stone furnace.
+- 277h46 both small coal drills on Vulcanus had dug their ground empty (a real stall): step 86 moved the big mining drill to the middle of the coal field and the two small ones to the calcite; no drill added. **Raised:** solar panels at the mines to 6 for them.
+- 278h50 five speed modules made there, 3 in the chemical plant (speed 1.6), 2 in assembler 2 (1.05). 281h45 a beacon was ordered and given up (red circuits at 0; 50 game minutes lost).
+- **284h36 the first rocket launched from Vulcanus** (step 88, about nine hours after the silo stood): 60 floor pieces, 20 processing units and 20 steel as a starter pack; the platform "Forge" is in orbit there. It is only the kit: hub and floor, no machines.
+- 285h26 (step 87) assembler 2's list swapped for production science: rails, electric furnaces, productivity modules. The two new combinators for cast iron sticks were never made (circuits at 48, half an hour lost waiting); assembler 2 cut 400 sticks by hand order instead.
+- 287h21 production packs of Vulcanus in the lab: elevated-rail (needs 100 of them).
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
@@ -95,7 +100,7 @@ The spidertron stays one: the base's own flies to Vulcanus.
 
 ## Rebuild
 `fk sim start --kickoff --folder .game/main`, then `python challenge/NN_*.py main` in this order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 11 ...
-(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77 78 79 80 82 83 84 85 (81 runs in between). To step 9 it takes about fifteen minutes.
+(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77 78 79 80 82 83 84 85 86 88 87 (81 runs in between). To step 9 it takes about fifteen minutes.
 
 ## Learned
 - **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.
