@@ -16,6 +16,7 @@ def phase(a, b, dwell=1200):
     """only in turns a..b-1 of every six: a recipe whose fluid may not come must not hold its machine for ever"""
     return [cond("signal-G", ">", a*dwell, G), cond("signal-G", "<=", b*dwell, G)]
 class Brain:
+    TRUNK = False      # step 34: both ores come up one belt past the furnaces
     def __init__(s, b): s.b, s.rows = b, {}
     def dec(s, x, y, conds, outs): return s.b.add("decider-combinator", x+.5, y+1, 0, control_behavior=decider(conds, outs))
     def ari(s, x, y, a, op, c, o): return s.b.add("arithmetic-combinator", x+.5, y+1, 0, control_behavior=dict(arithmetic_conditions=dict(first_signal=sig(a), operation=op, second_constant=c, output_signal=sig(o))))
@@ -90,7 +91,7 @@ class Brain:
         """signal-T counts 1..every on the red output: the valves' beat"""
         k = E(s.b, "constant-combinator", kx, ky, control_behavior=constant([("signal-T", 1)])); t = s.dec(x, y, [cond("signal-T", "<", every, G)], [out("signal-T")])
         s.b.wire(k, 2, t, 2); s.b.wire(t, 4, t, 2); return t
-    def furnace(s, c, recipes, speed, targets, name, size=2, fuel=True, ox=0, dwell_s=20):
+    def furnace(s, c, recipes, speed, targets, name, size=2, fuel=True, ox=0, dwell_s=20, trunk=False):
         """a furnace: its hand's filter and its requests follow the choice. A run left half fed (steel takes 5 plates, brick 2 stone) is fed up first."""
         b = s.b; m = s.row(c, recipes, speed, targets, smelt=True, ox=ox, dwell_s=dwell_s); o = ox-9 if size == 2 else ox-8
         f = E(b, name, ox-11, c-1, w=size, h=size, control_behavior=dict(read_contents=True, include_in_crafting=False))
@@ -103,6 +104,9 @@ class Brain:
         b.wire(z1, 3, a4, 3); b.wire(i, 1, q, 1)
         if fuel: k = E(b, "constant-combinator", x, c, control_behavior=constant([(FUEL[0], 5)])); b.wire(k, 1, a4, 3)
         p = E(b, "medium-electric-pole", x+2, c); j = E(b, "medium-electric-pole", ox-9, c+2); b.wire(a4, 3, j, 1); b.wire(j, 1, i, 1); b.wire(m["K"], 4, m["pole"], 2); b.wire(m["pole"], 2, j, 2); b.wire(j, 2, p, 2); b.wire(p, 2, z1, 2); b.wire(j, 5, p, 5); b.wire(m["pole"], 5, j, 5)
+        if trunk or Brain.TRUNK:      # ore comes by belt at x -14: a long hand beside the other shares its filter; the chest asks for all else (ore is taken off its wire)
+            b.wires.remove([i, 1, q, 1]); lh = E(b, "long-handed-inserter", ox+INS_X, c-1, 12, use_filters=True, control_behavior=dict(circuit_set_filters=True)); b.wire(lh, 1, i, 1)
+            no = E(b, "constant-combinator", ox+INS_X, c+2, control_behavior=constant([("iron-ore", -BIG), ("copper-ore", -BIG)])); pas = s.ari(ox+REQ_X, c+2, "signal-each", "+", 0, "signal-each"); b.wire(i, 1, pas, 1); b.wire(no, 2, pas, 2); b.wire(pas, 4, q, 2)
         m["fpole"] = p; return m
 RECIPES = {}
 FUEL = ["coal"]      # step 15 turns the furnaces to solid fuel
@@ -115,7 +119,7 @@ o[n]={ing=i,fl=f,t=r.energy,out=(r.main_product and r.main_product.name) or (r.p
     RECIPES.update(d)
 def targets(g, c, **t):
     """edit the target combinator of row c, as its window lets a player do. Names with _ for -"""
-    x = {0: -18.5, -3: 23.5}.get(c, -16.5)       # the plant's block stands two tiles further west, the electric furnace's in the east
+    x = {0: -18.5}.get(c, -16.5)       # the plant's block stands two tiles further west
     for n, v in t.items():
         n = n.replace("_", "-")
         r = g.lua(f"local k=S.find_entity('constant-combinator',{{{x},{c+.5}}}) local s=k.get_or_create_control_behavior().get_section(1) local free for i=1,60 do local f=s.get_slot(i) if f.value and f.value.name=='{n}' then free=i break elseif not f.value and not free then free=i end end s.set_slot(free,{{value={{type='{sig(n).get('type','item')}',name='{n}',quality='normal'}},min={v}}}) rcon.print(free)")
@@ -127,7 +131,7 @@ def bring(g, want, limit=14400):
     """wait till the network holds all of want"""
     c = " and ".join(f"n.get_item_count('{k}')>={v}" for k, v in want.items())
     return g.until(f"(function() local n=S.find_logistic_network_by_position({{8,8}},F) return {c} end)()", limit, 20, str(want))
-def tidy(g, b, x0=-60, x1=-14, y0=2, y1=33):
+def tidy(g, b, x0=-60, x1=-14, y0=-3, y1=33):
     """order out combinators and poles of an earlier drawing that this one no longer holds: a stale column still votes"""
     keep = " ".join(f"['{e['name']} {e['position']['x']:g} {e['position']['y']:g}']=1," for e in b.ents if x0 <= e["position"]["x"] <= x1)
     r = g.lua(f"local K={{{keep}}} local n=0 for _,e in pairs(S.find_entities_filtered{{area={{{{{x0},{y0}}},{{{x1},{y1}}}}},force=F,type={{'decider-combinator','arithmetic-combinator','constant-combinator'}}}}) do if not K[string.format('%s %g %g',e.name,e.position.x,e.position.y)] then e.order_deconstruction(F) n=n+1 end end rcon.print(n)")
@@ -138,9 +142,9 @@ def strip(g, b, area, kinds=("pipe", "pipe-to-ground", "pump", "inserter", "logi
     K = ",".join(f"'{k}'" for k in kinds)
     code = f"local K={{{keep}}} local n=0 for _,e in pairs(S.find_entities_filtered{{area={area},force=F,type={{{K}}}}}) do if e.name~='storage-chest' and not K[string.format('%s %g %g %d',e.name,e.position.x,e.position.y,e.direction)] and not K[string.format('%s %g %g 0',e.name,e.position.x,e.position.y)] then e.order_deconstruction(F) n=n+1 end end "
     n = g.lua(code+"rcon.print(n)"); ok = g.until("(function() "+code.replace("e.order_deconstruction(F) ", "")+"return n==0 end)()", 600, 5, "stripped"); print("stripped", n, ok, flush=True)
-def relay(g, b, rows=(-3, 0, 5, 10, 20, 25), everything=False, **new):
+def relay(g, b, rows=(0, 5, 10, 15, 20, 25, 30), everything=False, **new):
     """paste a changed drawing over what stands and keep the orders the target combinators hold now. new: rN={item: count} on top"""
-    at = lambda c: f"S.find_entity('constant-combinator',{{{ {0: -18.5, -3: 23.5}.get(c, -16.5)},{c+.5}}})"
+    at = lambda c: f"S.find_entity('constant-combinator',{{{ {0: -18.5}.get(c, -16.5)},{c+.5}}})"
     old = {c: g.lua(f"local o={{}} local k={at(c)} if k then for _,f in pairs(k.get_or_create_control_behavior().get_section(1).filters) do if f.value then o[f.value.name]=f.min end end end rcon.print(helpers.table_to_json(o))", js=True) for c in rows}
     # only the control blocks: a paste over a live valve opens its pump for a moment and floods the shared pipe (it did at 33h32 and 40h24)
     n = g.paste(b if everything else b.part(lambda x, y, name: x < -13.9 or x > 18)); tidy(g, b)

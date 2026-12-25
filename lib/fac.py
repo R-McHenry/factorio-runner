@@ -55,7 +55,7 @@ planet-discovery-vulcanus planet-discovery-fulgora robotics utility-science-pack
             time.sleep(min(0.5, max(0.01, left/9000/2)))
     def tell(s):
         """one line: the hour, what lies in stock, the study, what the machines do, and what is wrong with drills, power and fuel"""
-        return s.clock()+" "+s.lua("""local n=S.find_logistic_network_by_position({8,8},F) local o='' for _,k in pairs{'iron-ore','copper-ore','stone','iron-plate','copper-plate','steel-plate','stone-brick','electronic-circuit','advanced-circuit','processing-unit','plastic-bar','sulfur','solid-fuel','low-density-structure','rocket-fuel','electric-engine-unit','concrete','automation-science-pack','logistic-science-pack','chemical-science-pack','production-science-pack','space-science-pack'} do local c=n.get_item_count(k) if c~=0 or k:find('plate') then o=o..k:gsub('%-science%-pack','_p'):gsub('electronic%-circuit','ec'):gsub('advanced%-circuit','ac'):gsub('processing%-unit','pu'):gsub('low%-density%-structure','lds')..'='..c..' ' end end
+        return s.clock()+" "+s.lua("""local n=S.find_logistic_network_by_position({8,8},F) local o='' for _,k in pairs{'iron-ore','copper-ore','coal','stone','iron-plate','copper-plate','steel-plate','stone-brick','electronic-circuit','advanced-circuit','processing-unit','plastic-bar','sulfur','solid-fuel','low-density-structure','rocket-fuel','electric-engine-unit','concrete','automation-science-pack','logistic-science-pack','chemical-science-pack','production-science-pack','space-science-pack'} do local c=n.get_item_count(k) if c~=0 or k:find('plate') then o=o..k:gsub('%-science%-pack','_p'):gsub('electronic%-circuit','ec'):gsub('advanced%-circuit','ac'):gsub('processing%-unit','pu'):gsub('low%-density%-structure','lds')..'='..c..' ' end end
 local st={} for k,v in pairs(defines.entity_status) do st[v]=k end local w='' for _,e in pairs(S.find_entities_filtered{force=F,type={'mining-drill','assembling-machine','furnace','lab','reactor','generator','offshore-pump','rocket-silo','beacon'}}) do local k=st[e.status] or '?' local m=e.type=='assembling-machine' or e.type=='furnace' if m or k=='no_minable_resources' or k=='no_power' or k=='low_power' or (k=='no_fuel' and e.type~='reactor') then local r='' if m then local q=e.get_recipe() r=q and ':'..q.name or ':-' end w=w..' ['..e.name:gsub('assembling%-machine','am')..r..' '..(k=='working' and 'ok' or k)..']' end end
 local a,c=0,0 for _,x in pairs(S.find_entities_filtered{name='storage-chest'}) do a=a+x.get_inventory(1).count_empty_stacks() end local hit=F.get_entity_build_count_statistics(S).get_output_count('medium-electric-pole')
 rcon.print(o..'| '..(F.current_research and F.current_research.name..string.format(' %.2f',F.research_progress) or 'NO RESEARCH')..' |'..w..' | free '..a..' ghosts '..S.count_entities_filtered{name='entity-ghost'}..' cells '..n.get_item_count('uranium-fuel-cell')..' foe '..S.count_entities_filtered{force='enemy'})""")
@@ -86,7 +86,7 @@ class BP:
     """entities by their centre; wires by (entity, connector). Connectors: 1 red 2 green (combinator in), 3 red 4 green (out), 5 copper"""
     def __init__(s): s.ents, s.wires, s.tiles = [], [], []
     def add(s, name, x, y, d=0, **kw):
-        e = dict(entity_number=len(s.ents)+1, name=name, position=dict(x=x, y=y), **kw)
+        e = dict(entity_number=max([x["entity_number"] for x in s.ents[-3:]] or [0])+1, name=name, position=dict(x=x, y=y), **kw)
         if d: e["direction"] = d
         s.ents.append(e); return e["entity_number"]
     def wire(s, a, ca, b, cb): s.wires.append([a, ca, b, cb])
@@ -112,7 +112,7 @@ def sig(name, type=None, quality=None):
     d = dict(name=name)
     if t != "item": d["type"] = t
     return d
-FLUIDS = {"water","steam","crude-oil","petroleum-gas","light-oil","heavy-oil","sulfuric-acid","lubricant"}
+FLUIDS = {"thruster-fuel","thruster-oxidizer","electrolyte","holmium-solution","molten-iron","molten-copper","lava","ammonia","fluorine","lithium-brine","fusion-plasma","water","steam","crude-oil","petroleum-gas","light-oil","heavy-oil","sulfuric-acid","lubricant"}
 R, G = dict(red=True, green=False), dict(red=False, green=True)
 def cond(a, op, b, first=None, second=None, kind="and"):
     """one decider condition; b a number or a signal; first/second pick the wire colour"""

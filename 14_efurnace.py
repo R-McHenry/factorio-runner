@@ -6,8 +6,12 @@ EL = [lack("copper-plate", 90), lack("iron-plate", 60), ("steel-plate", 20, 7), 
 s9.s7.STEEL[0:0] = [lack("copper-plate", 40)]
 old = s9.whole
 def whole():
-    b = old(); B = Brain(b); m = B.furnace(-3, EL, 4, TE, "electric-furnace", dwell_s=40, size=3, fuel=False, ox=40)
-    at = lambda x, y: next(e["entity_number"] for e in b.ents if e["position"] == dict(x=x+.5, y=y+.5)); p = E(b, "medium-electric-pole", 19, -2)
+    b = old(); B = Brain(b); at = lambda x, y: next(e["entity_number"] for e in b.ents if e["position"] == dict(x=x+.5, y=y+.5))
+    if Brain.TRUNK:      # step 34: row 30 of the same column
+        m = B.furnace(30, EL, 4, TE, "electric-furnace", dwell_s=40, size=3, fuel=False)
+        for k in (1, 5): b.wire(at(-15, 25), k, m["pole"], k)
+        return b
+    m = B.furnace(-3, EL, 4, TE, "electric-furnace", dwell_s=40, size=3, fuel=False, ox=40); p = E(b, "medium-electric-pole", 19, -2)
     for k in (1, 5): b.wire(at(13, -1), k, p, k); b.wire(p, k, m["pole"], k)
     return b
 s9.whole = whole
