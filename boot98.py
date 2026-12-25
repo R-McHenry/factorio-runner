@@ -6,7 +6,7 @@ clear(); old=shop.p; n9=lambda n:int(g.lua(f"rcon.print(s.count_entities_filtere
 for x,y in NEW: w.put('assembling-machine-1',x,y); w.ins(x+1,y+3,S_); w.put('passive-provider-chest',x+1,y+4)
 for y in (33,38,43):
     for x in (34,38): w.put('small-electric-pole',x,y)
-Q=['fluid-wagon','automated-rail-transportation','quality-module']; g.lua('f.research_queue={}'); queue(); DROP=near
+Q=['fluid-wagon','automated-rail-transportation','quality-module','solar-panel-equipment','inserter-capacity-bonus-2']; g.lua('f.research_queue={}'); queue(); DROP=near
 new=Shop(g,NEW); new.pull=shop.pull; new.raws=shop.raws
 
 def spots(cx,cy,n,R=16):

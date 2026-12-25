@@ -95,6 +95,7 @@ Evolution is 0.62 and the guns fire plain magazines. No landing was made on any 
 | 47:42-47:48 | thirty guns in the west, from the new benches (`boot90`; `boot89` tried the same from 47:58 and was too late) |
 | 47:50-48:00 | **four roboports rebuilt and the eastern iron field back** (first in `boot84`, kept in `boot91`): iron plates in store from 660 to 7,700 by 48:22 |
 | 48:03-49:01 | stronger explosives 1, modular armour, inserter capacity bonus 1, advanced combinators (`boot91` to `boot93`) |
+| 49:28-49:55 | fluid wagon, automated rail, quality module: 91 technologies (`boot96` to `boot98`, `on.py`) |
 
 The run goes back to a save whenever a play fails (about a dozen times by now, mostly around the copper field and its nests): the clock is that of the line that was kept.
 
