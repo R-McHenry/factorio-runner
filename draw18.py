@@ -103,3 +103,7 @@ sa = Layer(W, "satask")                 # the satellite bench's asking chest: la
 for k, (n, x, y, d, a) in W.layers["silobench"].e.items():
     if n == "requester-chest" and (x, y) == (287, 41): sa.put(n, x, y, d, force=True, **a)
 sa.write()
+ls = Layer(W, "ldssteel")               # steel for the structure makers by robot: the shelves had it all and the belt none
+for x in (196, 197):
+    ls.put("fast-inserter", x, 61, "S"); ls.put("requester-chest", x, 62, **want(steel_plate=200))
+ls.write()

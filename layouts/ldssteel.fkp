@@ -1,0 +1,6 @@
+fkp 3 ldssteel
+inst b literal origin 0,0 rot 0
+e b/1 fast-inserter 196,61 S
+e b/2 requester-chest 196,62 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":200}]}]}'
+e b/3 fast-inserter 197,61 S
+e b/4 requester-chest 197,62 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":200}]}]}'
