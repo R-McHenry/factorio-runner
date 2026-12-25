@@ -1,0 +1,15 @@
+fkp 3 eport6
+e eport61 roboport 172,-132
+e eport62 medium-electric-pole 174,-170
+e eport63 medium-electric-pole 174,-161
+e eport64 medium-electric-pole 174,-152
+e eport65 medium-electric-pole 170,-144
+e eport66 medium-electric-pole 174,-136
+e eport67 medium-electric-pole 174,-132
+e eports24 medium-electric-pole 174,-179
+w 0 copper eport67 eport66
+w 0 copper eport65 eport64
+w 0 copper eport66 eport65
+w 0 copper eport62 eports24
+w 0 copper eport63 eport62
+w 0 copper eport64 eport63

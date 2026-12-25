@@ -747,3 +747,4 @@ v.pole(60, 98); v.pole(60, 100); v.write()
 site.free(60, 55, 60, 55); v = site.layer("splice")      # the old calcite road is dry: the new one's calcite goes over to it, coal goes on
 v.add("splitter", 60, 55, "S", filter="calcite", output_priority="left"); v.belt([(61, 56), (61, 57)]); v.add("underground-belt", 61, 58, "S", ug="in"); v.add("underground-belt", 61, 61, "S", ug="out"); v.write()
 q = site.layer("eport5"); a, b_ = spot(145, -8); print("  port", a, b_); q.add("roboport", a, b_); print("   poles", polechain(q, (139, -54), (a + 2, b_))); q.pole(a + 2, b_); q.write()
+q = site.layer("eport6"); a, b_ = spot(172, -132); print("  port6", a, b_); q.add("roboport", a, b_); print("   poles", polechain(q, (174, -179), (a + 2, b_))); q.pole(a + 2, b_); q.write()
