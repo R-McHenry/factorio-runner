@@ -14,3 +14,7 @@ L = Lay("pressfeed")
 for x in (-32, -24): L.ask(x, 38, {"steel-plate": 200}); L.ins(x, 39, "N", kind="fast-inserter")
 L.ask(-53, 78, {"copper-plate": 200}); L.ins(-53, 77, "S", kind="fast-inserter")
 L.save()
+# processing units: their belt ran short of circuits while nine hundred lay in store
+L = Lay("pufeed")
+for x in (-28, -22, -16): L.ins(x, 18, "E", kind="fast-inserter"); L.ask(x + 1, 18, {"electronic-circuit": 80, "advanced-circuit": 8})
+L.save()

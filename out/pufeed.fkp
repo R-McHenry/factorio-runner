@@ -1,0 +1,8 @@
+fkp 3 pufeed
+inst m literal origin -28,18 rot 0 box 0,0,13,0
+e m/e1 fast-inserter -28,18 E
+e m/e2 requester-chest -27,18 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":80},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":8}]}]}'
+e m/e3 fast-inserter -22,18 E
+e m/e4 requester-chest -21,18 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":80},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":8}]}]}'
+e m/e5 fast-inserter -16,18 E
+e m/e6 requester-chest -15,18 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":80},{"index":2,"name":"advanced-circuit","quality":"normal","comparator":"=","count":8}]}]}'

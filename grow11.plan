@@ -415,4 +415,17 @@ on calm repeat 1m when time >= 1138m do game --file lua/cancel.lua 8,8 4,49     
   when made repair-pack >= 240
   recipe @17,46 assembling-machine-2 gun-turret
 ]
+[ # processing units bound the launches: circuits by robot, modules, and the furnaces of the northwest copper smelter
+  when time >= 1179m
+  paste out/pufeed.fkp @0,0 ghosts
+  recipe @17,46 assembling-machine-2 stone-furnace
+  carry stone 240 in @14,47 --name iron-chest
+  carry speed-module 2 in @-30,17 --name assembling-machine-2
+  carry speed-module 2 in @-24,17 --name assembling-machine-2
+  carry speed-module 2 in @-18,17 --name assembling-machine-2
+  carry productivity-module 3 in @6,34 --name rocket-silo
+  when made stone-furnace >= 326
+  recipe @17,46 assembling-machine-2 gun-turret
+  carry iron-gear-wheel 200 in @14,46 --name iron-chest
+]
 end +900m
