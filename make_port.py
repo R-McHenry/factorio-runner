@@ -5,7 +5,7 @@ import make_ride
 SI = (-48, -76); d = Draw("po_")
 d.put("s", "rocket-silo", *SI, attrs="recipe=rocket-part use_transitional_requests=false")
 for y, (i, n) in zip((-76, -75, -74), {"low-density-structure": 60, "processing-unit": 60, "rocket-fuel": 40}.items()): d.put("s", "requester-chest", -42, y, attrs=asks_attr({i: n})); d.put("s", "inserter", -43, y, "E")
-d.put("s", "substation", -41, -72)
+d.put("s", "substation", -42, -72)
 D = {"electric-engine-unit": 200, "low-density-structure": 150, "rocket-fuel": 100}
 old = make_ride.legs; R = make_ride.R; gt = make_ride.gt
 def ferry(n, k): return f" nauvis:{R},&electromagnetic-science-pack>{n},&rocket-silo-ready>0:fulgora fulgora:electromagnetic-science-pack>{k}:nauvis nauvis:{R}:vulcanus vulcanus:!electromagnetic-science-pack:nauvis"
@@ -22,5 +22,5 @@ if __name__ == "__main__":
       "port: paste out/port.fkp @0,0 ghosts force on fulgora", f"{T} x=-42 y=-84 recipe=rocket-silo limit=1",
       "request @-42,-81 requester-chest iron-plate=60 battery=40 steel-plate=1000 concrete=1000 pipe=100 processing-unit=250 electric-engine-unit=200 refined-concrete=50 holmium-plate=150 on fulgora",
       "request @-60,-88 cargo-landing-pad electric-engine-unit=200 low-density-structure=300 rocket-fuel=200 refined-concrete=40 on fulgora",
-      "[ when built port", "  game --file lua/silo_quiet.lua on=fulgora x=%d y=%d" % SI, "  save port_stands", "]", "[ at +200h", "  stop", "]", "end 20000m", ""]
+      "[ when built port", "  game --file lua/silo_quiet.lua on=fulgora x=%d y=%d" % SI, "  game --file lua/wire.lua on=fulgora a=-42,-72 b=-35,-86      # a pole pasted alone comes without wire", "  save port_stands", "]", "[ at +200h", "  stop", "]", "end 20000m", ""]
     open(os.path.join(HERE, "port.plan"), "w").write("\n".join(plan))
