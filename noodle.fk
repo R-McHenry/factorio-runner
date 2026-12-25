@@ -15,7 +15,7 @@ import North from "north.fk"
 import Coalway from "coalway.fk"
 import Provider from "machines.fk"
 import ESteel from "lib.fk"
-import Chest from "machines.fk"
+import Requester from "machines.fk"
 
 # --- day 1: the kit
 plant = StarterPlant @(-12, -14)
@@ -417,9 +417,9 @@ gun16_18 = GunTurret @(28, -120)
 boom = ChemPlant<recipe=explosives> @(12, -100)
 # the tenth iron row has plates to spare: to the gears of the red packs, and into a chest beside the workshop
 ironbox2 = Provider @(66, 12)
-# --- day 18: the near ore is gone; plates of the far east's rows go into the old rows' strands
-tie1 = Chest<entity=steel-chest> @(86, 5)
-tie2 = Chest<entity=steel-chest> @(69, -30)
+# --- day 18: the near ore is gone; robots carry plates from chests beside the far east's rows (taps.txt) to a chest that feeds the old rows' strand
+tie1 = Requester<item=iron-plate, count=400> @(86, 5)
+tie2 = Requester<item=iron-plate, count=400> @(69, -30)
 
 # the long nets
 net water: pump.out -> plant.water
@@ -483,7 +483,7 @@ net blue2: labs[-1].o4 -> labs2[0].i4
 net mil2: labs[-1].o3 -> labs2[0].i3
 net feore7: fe_k0.out, fe_k1.out, fe_l0.out, fe_l1.out, fe_m0.out, fe_m1.out, fe_n0.out, fe_n1.out -> fs5[0].ore_in
 net coal7: co_r0.out, co_r1.out -> fs5[0].fuel_in
-net feplate7: fs5[-1].p_out, fs8[-1].p_out, tie2.take rate=2.4/s -> ec3_1.feed, ec3_2.feed, gear7_1.feed, ec1.feed, acid.feed
+net feplate7: fs5[-1].p_out, fs8[-1].p_out, tie2.take rate=1.5/s -> ec3_1.feed, ec3_2.feed, gear7_1.feed, ec1.feed, acid.feed
 net cable8: cab7_1.take, cab7_2.take, cab7_3.take -> ec3_1.feed, ec3_2.feed
 net circuit7: ec3_1.take, ec3_2.take -> gi.feed, rc1.feed, rc2.feed, rc3.feed, ee1.feed, ee2.feed, pu1.feed, pu2.feed
 net gear7: gear7_1.take -> gi.feed, gb.feed
@@ -507,12 +507,12 @@ net white: pad.take -> labs2[0].i7
 net metal: pad.take2 -> labs2[0].i8
 net feore11: fe_wa0.out, fe_wa1.out, fe_wa2.out, fe_wa3.out, fe_wa4.out, fe_wa5.out, fe_wa6.out, fe_wa7.out, fe_wb0.out, fe_wb1.out, fe_wb2.out, fe_wb3.out, fe_wb4.out, fe_wb5.out, fe_wb6.out, fe_wb7.out -> fs7[0].ore_in, fs8[0].ore_in
 net coal11: co_u0.out, co_u1.out -> fs7[0].fuel_in, fs8[0].fuel_in
-net feplate11: fs9[-1].p_out -> ec11_1.feed, ec11_2.feed, steel4[0].a_in, tie2.fill rate=2.4/s
+net feplate11: fs9[-1].p_out -> ec11_1.feed, ec11_2.feed, steel4[0].a_in
 net cable11: cab11_1.take, cab11_2.take, cab11_3.take -> ec11_1.feed, ec11_2.feed
 net circuit11: ec11_1.take, ec11_2.take -> pu3.feed rate=1.1/s, pu4.feed rate=1.1/s
 net feore14: east1.z -> fs9[0].ore_in, fs10[0].ore_in
 net feore15: east2.z -> fs11[0].ore_in
 net coal12: coalway.z -> fs9[0].fuel_in, fs10[0].fuel_in, fs11[0].fuel_in, steel3[0].fuel_in
-net feplate13: fs11[-1].p_out -> steel3[0].ore_in, tie1.fill rate=2.4/s
+net feplate13: fs11[-1].p_out -> steel3[0].ore_in
 net cuore13: north.z -> cs5[0].ore_in, cs6[0].ore_in
 net solid2: solid2.take -> rfu3.feed, rfu4.feed, rfu5.feed, rfu6.feed

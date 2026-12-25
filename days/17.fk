@@ -1,10 +1,8 @@
-# --- day 18: the near ore is gone; plates of the far east's rows go into the old rows' strands
-import Chest from "machines.fk"
-tie1 = Chest<entity=steel-chest> @(86, 5)
-more feplate13: -> tie1.fill rate=2.4/s
+# --- day 18: the near ore is gone; robots carry plates from chests beside the far east's rows (taps.txt) to a chest that feeds the old rows' strand
+import Requester from "machines.fk"
+tie1 = Requester<item=iron-plate, count=400> @(86, 5)
 more feplate4: tie1.take rate=2.4/s ->
-tie2 = Chest<entity=steel-chest> @(69, -30)
-more feplate11: -> tie2.fill rate=2.4/s
-more feplate7: tie2.take rate=2.4/s ->
 less feplate4: ironbox.fill
 gone ironbox
+tie2 = Requester<item=iron-plate, count=400> @(69, -30)
+more feplate7: tie2.take rate=1.5/s ->
