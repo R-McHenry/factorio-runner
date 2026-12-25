@@ -10,32 +10,30 @@ A rail city-block megabase, played by robots and build commands alone (no charac
 - Space Age on, Nauvis. The toolkit's starter kit, unchanged.
 - Benches (`lib/bench.py`, surface `flat` of `.game/raillab`) are **free**: ghosts are revived there from nothing. None of that is in the real game.
 
-## What stands (about 60.5 game hours)
-1. **Seed base** (`seed/s01 .. s25`, in order), near spawn: first plates, circuits, oil, robots. Now mostly a robot factory, gears and the military labs.
-2. **City** of 5 x 5 blocks (`city.py` PLAN), one-way streets every 96 tiles from x=137, y=-95. Trains are one locomotive and two wagons.
+## What stands (about 72 game hours; all of this was seen in the real game)
+1. **Seed base** (`seed/s01 .. s25`), near spawn: robots, robot frames, electric engines, solid and rocket fuel, concrete.
+2. **City** of 5 x 5 blocks (`city.py` PLAN), one-way streets every 96 tiles from x=137, y=-95, and a **north column** of two blocks. One locomotive, two wagons; about 69 trains, 40 depots.
    Rows from the north, columns from the west:
    | | 0 | 1 | 2 | 3 | 4 |
    |-|-|-|-|-|-|
-   | 0 | steam (72 boilers), plastic store | oil, plastic, sulfur | iron mine | copper mine 2 | red circuits |
-   | 1 | copper mine, stores, workshops | iron smelter | copper smelter | copper smelter 2 | iron mine 2 |
-   | 2 | steel | circuits | coal mine, fuel stop | red and green packs | blue packs |
+   | -2 | light structures, yellow packs | | | | |
+   | -1 | acid, processing units | | | | |
+   | 0 | steam (84 boilers, 151 MW built), plastic store | oil, plastic, sulfur | iron mine | copper mine 2 | red circuits |
+   | 1 | old copper mine, stores, workshops | iron smelter | copper smelter | copper smelter 2 | iron mine 2 |
+   | 2 | steel | circuits | coal mine (two loading platforms) | red and green packs | blue packs |
    | 3 | steel 2 | 72 labs | circuits 2 | iron smelter 2 | iron smelter 3 |
    | 4 | purple packs | red circuits 2 | red circuits 3 | iron mine 3 | iron smelter 4 |
-3. **Stone** (`seed/s37.py`): drills west of the seed, 24 brick furnaces, a station on the first street's west side.
-4. **Workshops** (`seed/s38.py`, `lib/mall.py`, list in `mall.json`): eight groups of four, beside the rail-fed stores in block (0,1).
-5. **Guards**: about 560 gun turrets (`lib/post.py auto`), refilled by robots (`lib/ammo.py top`).
+3. **Stone** (`seed/s37.py`), **workshops** (`seed/s38.py`, `lib/mall.py`, `mall.json`): two groups by list, one for magazines.
+4. **Defence**: 938 gun turrets on piercing magazines, and a **fire ring** of flamethrower turrets round the city on one crude pipe with three pumps
+   (`s42 .. s45`, `s48`, `lib/repump.py`; forts `s44`; list `defence.json`; `defend.py`). Before it was whole raids took 100 to 500 parts each; since 63 h few get in.
+5. **Rocket silo and platform** (`seed/s51.py`, `lib/rocket.py`, `lib/cargo.py`, `lib/star.py`, `lib/stardo.py`): first launch at 63.7 h. The platform Star over Nauvis catches chunks, crushes them and makes space packs;
+   the landing pad (`seed/s52.py`) got 614 at 66 h, robots gave them to the labs, and **the logistic system** was researched with them.
+6. **Requester chests** (after the logistic system): `lib/balance.py`, `requests.json`. Robots level the two halves of a station, carry red circuits to purple and blue, copper to red circuits, packs to labs.
+7. **North copper field** (`seed/s53.py`): 139 drills on provider chests outside the streets, robots carry the ore 40 tiles to the loading chests of block (3,0).
 
-6. **North column** (streets one and two blocks north of (0,0)): (0,-1) acid and processing units, (0,-2) light structures and yellow packs.
-   Robot frames come by robot from the seed (`s50`), acid water from a pump at (75,-33) (`s47`).
-7. **Fire ring** (`s42 .. s45`, `s48`): flamethrower turrets round the whole city on one crude pipe fed by the city's own wells; forts of guns and fire at the sides the raids use.
-8. **Forward depots** (`s46`): requester chest, hand, provider chest at (500,390) and (604,392), so repair robots fetch guns and magazines near the front.
-9. **Rocket**: silo ordered at the workshop (205,54), electric engines short (68 of 200 when last looked at); solid fuel, rocket fuel and concrete at the seed (`s49`). Nothing launched.
-
-Measured in the real game (ten-minute windows, best seen): red 117 a minute, green 105, blue 69, purple 21 for a while (held by red circuits and coal);
-iron plates 3,960, iron ore 5,208, green circuits about 1,300; power 35 to 67 MW.
-All 72 city labs run on red, green, blue and purple packs brought by train; four seed labs do the military ones.
-Yellow packs are made from processing units, light structures and frames, and labs used them (56.6 h). Power has reached 82 MW.
-Research done: 70+ technologies, among them laser turrets, automation 3, logistics 3, effect transmission, flamethrowers, rocket silo.
+Measured in the real game (ten-minute windows, best seen): red 117 a minute, green 105, blue 104, purple 46, yellow 21, space about 24 on the platform;
+iron plates 5,220, copper plates 3,250 (1,750 before the north field and red belts), coal 2,580, red circuits 588, power 123 MW, 884 building and 840 cargo robots.
+Seven kinds of packs have been made and used, space among them.
 
 ## Times the game was loaded back (each lost work, each is a mark against this run)
 1. 20.33 h -> 19.15 h: biters killed the 1,000 degree reactor and its explosion took the seed base.
@@ -62,11 +60,19 @@ Research done: 70+ technologies, among them laser turrets, automation 3, logisti
 - The parking interrupt is only looked at when a train leaves. A train waiting for a full stop never parks: `lib/park.py` sends it to a depot, each game minute.
 - Yellow magazines hardly hurt big biters. Every gun gets piercing ones.
 - Raids kill trains and nothing puts them back: iron ore fell to two trains and the smelters starved beside full mines. `lib/fleet.py` holds the count per line and sets down what is missing.
+- The ring's pumps stood still after a dry spell with a full pipe before them; taken up and set down again they ran.
+- A half-built train in a siding jammed the main street when another train came to the same platform: `lib/park.py` takes such a train up.
+- Each wagon of a station feeds its own rows. One wagon's chests ran full, the other's empty, and half of every smelter stood still: requester chests on the empty side.
+- A yellow belt's one lane (450 a minute) was the hidden limit in three places: ore for steel furnaces, rails for purple packs (exactly 45 packs a minute), copper for cable. Red belts (`lib/redbelt.py`).
+- Two-item trains waited for the slow item while the other was needed: `MIX` in `step.py` lets them go part loaded.
+- Robots cannot build what they have no parts for, and the city's circuits were only in rail chests: `lib/openitem.py`.
+- Wagons are locked to their item (`lib/lock.py`).
 - Robots finish a short ghost list; `defend.py` lays defence by priority (`defence.json`) a little at a time.
 
 ## Rebuild
-`python challenge/start.py .game/main 1`, `seed/s01 .. s50` in order, then `step.py yard`, `step.py ports`, `step.py block i j` for each block, `step.py go LINE i j SIDE` for each train.
+`python challenge/start.py .game/main 1`, `seed/s01 .. s53` in order, then `step.py yard`, `step.py ports`, `step.py block i j` for each block, `step.py go LINE i j SIDE` for each train.
 Each round: `KEEP=1 ARMS=all bash dl.sh ROUNDS WIDTH` (workshops, defence, magazines, trains, coal, save).
 
 ## Next
-Fleet and iron back, empty guns filled; silo placed and a rocket launched; second coal supply (mined 1,550 a minute, burned up to 1,900); military labs' requester chest given back at (8,50).
+Blue belts for the steam plant's one coal feed (it carries 1,800 a minute, 120 MW). Purple beyond 45 a minute. More batteries for frames (yellow is held at about 20). Cable rows of the circuit blocks on red belts.
+Not started: other planets, thrusters, nuclear power after the first reactor.
