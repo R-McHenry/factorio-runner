@@ -1629,6 +1629,8 @@ inst tank_l module origin 14,-59 rot 0 box -1,-1,1,1
 inst tank_l/m literal origin 14,-59 rot 0
 inst tie1 module origin 86,5 rot 0 box 0,0,0,0
 inst tie1/m literal origin 86,5 rot 0
+inst tie2 module origin 69,-30 rot 0 box 0,0,0,0
+inst tie2/m literal origin 69,-30 rot 0
 net acid
 net am1
 net blue
@@ -5617,6 +5619,7 @@ e tank_g/m/m storage-tank 20,-64
 e tank_h/m/m storage-tank -1,-45
 e tank_l/m/m storage-tank 14,-59
 e tie1/m/m requester-chest 86,5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":400,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e tie2/m/m requester-chest 69,-30 request_filters='{"sections":[{"filters":[{"comparator":"=","count":400,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
 e ~acid/g0 pipe-to-ground 8,-61 E net=acid
 e ~acid/g1 pipe-to-ground -2,-61 W net=acid
 e ~acid/g2 pipe-to-ground -6,-60 net=acid
@@ -10635,109 +10638,216 @@ e ~feplate7/b54 transport-belt -43,22 E net=feplate7
 e ~feplate7/b55 transport-belt -42,22 E net=feplate7
 e ~feplate7/b56 transport-belt -41,22 E net=feplate7
 e ~feplate7/b57 transport-belt -40,22 E net=feplate7
-e ~feplate7/b58 transport-belt -39,22 net=feplate7
-e ~feplate7/b59 transport-belt -39,21 E net=feplate7
-e ~feplate7/b60 transport-belt -32,21 E net=feplate7
-e ~feplate7/b61 transport-belt -31,21 E net=feplate7
-e ~feplate7/b62 transport-belt -30,21 E net=feplate7
-e ~feplate7/b63 transport-belt -28,21 E net=feplate7
-e ~feplate7/b64 transport-belt -28,20 net=feplate7
-e ~feplate7/b65 transport-belt -28,19 E net=feplate7
-e ~feplate7/b66 transport-belt -23,19 S net=feplate7
-e ~feplate7/b67 transport-belt -23,20 S net=feplate7
-e ~feplate7/b68 transport-belt -23,21 S net=feplate7
-e ~feplate7/b69 transport-belt -23,22 S net=feplate7
-e ~feplate7/b70 transport-belt -23,23 S net=feplate7
-e ~feplate7/b71 transport-belt -23,24 S net=feplate7
-e ~feplate7/b72 transport-belt -23,25 S net=feplate7
-e ~feplate7/b73 transport-belt -23,32 S net=feplate7
-e ~feplate7/b74 transport-belt -23,33 S net=feplate7
-e ~feplate7/b75 transport-belt -23,34 S net=feplate7
-e ~feplate7/b76 transport-belt -23,35 S net=feplate7
-e ~feplate7/b77 transport-belt -23,36 S net=feplate7
-e ~feplate7/b78 transport-belt -23,37 E net=feplate7
-e ~feplate7/b79 transport-belt -16,37 E net=feplate7
-e ~feplate7/b80 transport-belt -15,37 E net=feplate7
-e ~feplate7/b81 transport-belt -8,37 E net=feplate7
-e ~feplate7/b82 transport-belt -7,37 E net=feplate7
-e ~feplate7/b83 transport-belt -6,37 E net=feplate7
-e ~feplate7/b84 transport-belt -5,37 net=feplate7
-e ~feplate7/b85 transport-belt -5,25 E net=feplate7
-e ~feplate7/b86 transport-belt -4,25 E net=feplate7
-e ~feplate7/b87 transport-belt -3,25 E net=feplate7
-e ~feplate7/b88 transport-belt -2,25 E net=feplate7
-e ~feplate7/b89 transport-belt -1,25 E net=feplate7
-e ~feplate7/b90 transport-belt 0,25 net=feplate7
-e ~feplate7/b91 transport-belt 0,24 E net=feplate7
-e ~feplate7/b92 transport-belt 8,24 E net=feplate7
-e ~feplate7/b93 transport-belt 9,24 E net=feplate7
-e ~feplate7/b94 transport-belt 10,24 E net=feplate7
-e ~feplate7/b95 transport-belt 11,24 E net=feplate7
-e ~feplate7/b96 transport-belt 12,24 E net=feplate7
-e ~feplate7/b97 transport-belt 13,24 E net=feplate7
-e ~feplate7/b98 transport-belt 14,24 E net=feplate7
-e ~feplate7/b99 transport-belt 15,24 E net=feplate7
-e ~feplate7/b100 transport-belt 16,24 E net=feplate7
-e ~feplate7/b101 transport-belt 17,24 E net=feplate7
-e ~feplate7/b102 transport-belt 18,24 E net=feplate7
-e ~feplate7/b103 transport-belt 19,24 E net=feplate7
-e ~feplate7/b104 transport-belt 20,24 E net=feplate7
-e ~feplate7/b105 transport-belt 21,24 E net=feplate7
-e ~feplate7/b106 transport-belt 23,24 E net=feplate7
-e ~feplate7/b107 transport-belt 24,24 E net=feplate7
-e ~feplate7/b108 transport-belt 25,24 E net=feplate7
-e ~feplate7/b109 transport-belt 26,24 E net=feplate7
-e ~feplate7/b110 transport-belt 27,24 E net=feplate7
-e ~feplate7/b111 transport-belt 47,24 S net=feplate7
-e ~feplate7/b112 transport-belt 47,25 S net=feplate7
-e ~feplate7/b113 transport-belt 40,23 E net=feplate7
-e ~feplate7/b114 transport-belt 47,23 E net=feplate7
-e ~feplate7/b115 transport-belt 48,23 S net=feplate7
-e ~feplate7/b116 transport-belt 48,24 S net=feplate7
-e ~feplate7/b117 transport-belt 48,25 S net=feplate7
-e ~feplate7/b118 transport-belt 48,26 S net=feplate7
-e ~feplate7/b119 transport-belt 23,25 S net=feplate7
-e ~feplate7/b120 transport-belt 23,26 S net=feplate7
-e ~feplate7/b121 transport-belt 23,27 S net=feplate7
-e ~feplate7/b122 transport-belt 23,28 E net=feplate7
-e ~feplate7/b123 transport-belt 24,28 E net=feplate7
-e ~feplate7/b124 transport-belt 25,28 E net=feplate7
-e ~feplate7/b125 transport-belt 26,28 E net=feplate7
-e ~feplate7/b126 transport-belt 39,28 S net=feplate7
-e ~feplate7/b127 transport-belt 39,34 E net=feplate7
-e ~feplate7/b128 transport-belt 8,23 net=feplate7
-e ~feplate7/b129 transport-belt 8,22 net=feplate7
-e ~feplate7/b130 transport-belt 8,21 W net=feplate7
-e ~feplate7/b131 transport-belt 7,21 W net=feplate7
-e ~feplate7/b132 transport-belt 6,21 net=feplate7
-e ~feplate7/b133 transport-belt 6,20 net=feplate7
-e ~feplate7/b134 transport-belt 6,19 net=feplate7
-e ~feplate7/b135 transport-belt 6,18 net=feplate7
-e ~feplate7/b136 transport-belt 6,17 net=feplate7
-e ~feplate7/b137 transport-belt 6,16 net=feplate7
-e ~feplate7/b138 transport-belt 6,15 net=feplate7
-e ~feplate7/b139 transport-belt 6,14 net=feplate7
-e ~feplate7/b140 transport-belt 6,13 net=feplate7
-e ~feplate7/b141 transport-belt 6,12 net=feplate7
-e ~feplate7/b142 transport-belt 6,11 W net=feplate7
-e ~feplate7/b143 transport-belt -1,11 net=feplate7
-e ~feplate7/b144 transport-belt -1,10 net=feplate7
-e ~feplate7/b145 transport-belt -1,9 net=feplate7
-e ~feplate7/b146 transport-belt -1,-10 W net=feplate7
-e ~feplate7/b147 transport-belt -2,-10 net=feplate7
-e ~feplate7/b148 transport-belt -2,-22 net=feplate7
-e ~feplate7/b149 transport-belt -2,-23 net=feplate7
-e ~feplate7/b150 transport-belt -2,-24 net=feplate7
-e ~feplate7/b151 transport-belt -2,-25 net=feplate7
-e ~feplate7/b152 transport-belt -2,-32 W net=feplate7
-e ~feplate7/b153 transport-belt -3,-32 W net=feplate7
-e ~feplate7/b154 transport-belt -4,-32 W net=feplate7
-e ~feplate7/b155 transport-belt -5,-32 net=feplate7
-e ~feplate7/b156 transport-belt -5,-33 net=feplate7
-e ~feplate7/b157 transport-belt -5,-34 net=feplate7
-e ~feplate7/b158 transport-belt -5,-35 net=feplate7
-e ~feplate7/b159 transport-belt -5,-36 net=feplate7
-e ~feplate7/b160 transport-belt -5,-37 net=feplate7
+e ~feplate7/b58 transport-belt -39,22 E net=feplate7
+e ~feplate7/b59 transport-belt -38,22 E net=feplate7
+e ~feplate7/b60 transport-belt -37,22 E net=feplate7
+e ~feplate7/b61 transport-belt -36,22 net=feplate7
+e ~feplate7/b62 transport-belt -36,21 E net=feplate7
+e ~feplate7/b63 transport-belt -35,21 E net=feplate7
+e ~feplate7/b64 transport-belt -34,21 E net=feplate7
+e ~feplate7/b65 transport-belt -33,21 E net=feplate7
+e ~feplate7/b66 transport-belt -32,21 E net=feplate7
+e ~feplate7/b67 transport-belt -31,21 E net=feplate7
+e ~feplate7/b68 transport-belt -30,21 E net=feplate7
+e ~feplate7/b69 transport-belt -28,21 E net=feplate7
+e ~feplate7/b70 transport-belt -28,20 net=feplate7
+e ~feplate7/b71 transport-belt -28,19 E net=feplate7
+e ~feplate7/b72 transport-belt -23,19 S net=feplate7
+e ~feplate7/b73 transport-belt -23,20 S net=feplate7
+e ~feplate7/b74 transport-belt -23,21 S net=feplate7
+e ~feplate7/b75 transport-belt -23,22 S net=feplate7
+e ~feplate7/b76 transport-belt -23,23 S net=feplate7
+e ~feplate7/b77 transport-belt -23,24 S net=feplate7
+e ~feplate7/b78 transport-belt -23,25 S net=feplate7
+e ~feplate7/b79 transport-belt -23,32 S net=feplate7
+e ~feplate7/b80 transport-belt -23,33 S net=feplate7
+e ~feplate7/b81 transport-belt -23,34 S net=feplate7
+e ~feplate7/b82 transport-belt -23,35 S net=feplate7
+e ~feplate7/b83 transport-belt -23,36 S net=feplate7
+e ~feplate7/b84 transport-belt -23,37 E net=feplate7
+e ~feplate7/b85 transport-belt -16,37 E net=feplate7
+e ~feplate7/b86 transport-belt -15,37 E net=feplate7
+e ~feplate7/b87 transport-belt -8,37 E net=feplate7
+e ~feplate7/b88 transport-belt -7,37 E net=feplate7
+e ~feplate7/b89 transport-belt -6,37 E net=feplate7
+e ~feplate7/b90 transport-belt -5,37 net=feplate7
+e ~feplate7/b91 transport-belt -5,25 E net=feplate7
+e ~feplate7/b92 transport-belt -4,25 E net=feplate7
+e ~feplate7/b93 transport-belt -3,25 E net=feplate7
+e ~feplate7/b94 transport-belt -2,25 E net=feplate7
+e ~feplate7/b95 transport-belt -1,25 E net=feplate7
+e ~feplate7/b96 transport-belt 0,25 net=feplate7
+e ~feplate7/b97 transport-belt 0,24 E net=feplate7
+e ~feplate7/b98 transport-belt 8,24 E net=feplate7
+e ~feplate7/b99 transport-belt 9,24 E net=feplate7
+e ~feplate7/b100 transport-belt 10,24 E net=feplate7
+e ~feplate7/b101 transport-belt 11,24 E net=feplate7
+e ~feplate7/b102 transport-belt 12,24 E net=feplate7
+e ~feplate7/b103 transport-belt 13,24 E net=feplate7
+e ~feplate7/b104 transport-belt 14,24 E net=feplate7
+e ~feplate7/b105 transport-belt 15,24 E net=feplate7
+e ~feplate7/b106 transport-belt 16,24 E net=feplate7
+e ~feplate7/b107 transport-belt 17,24 E net=feplate7
+e ~feplate7/b108 transport-belt 18,24 E net=feplate7
+e ~feplate7/b109 transport-belt 19,24 E net=feplate7
+e ~feplate7/b110 transport-belt 20,24 E net=feplate7
+e ~feplate7/b111 transport-belt 21,24 E net=feplate7
+e ~feplate7/b112 transport-belt 22,24 E net=feplate7
+e ~feplate7/b113 transport-belt 23,24 E net=feplate7
+e ~feplate7/b114 transport-belt 24,24 E net=feplate7
+e ~feplate7/b115 transport-belt 25,24 E net=feplate7
+e ~feplate7/b116 transport-belt 26,24 E net=feplate7
+e ~feplate7/b117 transport-belt 27,24 E net=feplate7
+e ~feplate7/b118 transport-belt 47,24 S net=feplate7
+e ~feplate7/b119 transport-belt 47,25 S net=feplate7
+e ~feplate7/b120 transport-belt 40,23 E net=feplate7
+e ~feplate7/b121 transport-belt 48,23 S net=feplate7
+e ~feplate7/b122 transport-belt 48,24 S net=feplate7
+e ~feplate7/b123 transport-belt 48,25 S net=feplate7
+e ~feplate7/b124 transport-belt 48,26 S net=feplate7
+e ~feplate7/b125 transport-belt 48,22 net=feplate7
+e ~feplate7/b126 transport-belt 48,21 W net=feplate7
+e ~feplate7/b127 transport-belt 47,21 W net=feplate7
+e ~feplate7/b128 transport-belt 40,21 S net=feplate7
+e ~feplate7/b129 transport-belt 40,34 E net=feplate7
+e ~feplate7/b130 transport-belt 8,23 net=feplate7
+e ~feplate7/b131 transport-belt 8,22 net=feplate7
+e ~feplate7/b132 transport-belt 8,21 W net=feplate7
+e ~feplate7/b133 transport-belt 7,21 W net=feplate7
+e ~feplate7/b134 transport-belt 6,21 net=feplate7
+e ~feplate7/b135 transport-belt 6,20 net=feplate7
+e ~feplate7/b136 transport-belt 6,19 net=feplate7
+e ~feplate7/b137 transport-belt 6,18 net=feplate7
+e ~feplate7/b138 transport-belt 6,17 net=feplate7
+e ~feplate7/b139 transport-belt 6,16 net=feplate7
+e ~feplate7/b140 transport-belt 6,15 net=feplate7
+e ~feplate7/b141 transport-belt 6,14 net=feplate7
+e ~feplate7/b142 transport-belt 6,13 net=feplate7
+e ~feplate7/b143 transport-belt 6,12 net=feplate7
+e ~feplate7/b144 transport-belt 6,11 W net=feplate7
+e ~feplate7/b145 transport-belt -1,11 net=feplate7
+e ~feplate7/b146 transport-belt -1,10 net=feplate7
+e ~feplate7/b147 transport-belt -1,9 net=feplate7
+e ~feplate7/b148 transport-belt -1,-4 W net=feplate7
+e ~feplate7/b149 transport-belt -2,-4 W net=feplate7
+e ~feplate7/b150 transport-belt -3,-4 net=feplate7
+e ~feplate7/b151 transport-belt -3,-5 net=feplate7
+e ~feplate7/b152 transport-belt -3,-6 net=feplate7
+e ~feplate7/b153 transport-belt -3,-7 net=feplate7
+e ~feplate7/b154 transport-belt -3,-8 net=feplate7
+e ~feplate7/b155 transport-belt -3,-9 net=feplate7
+e ~feplate7/b156 transport-belt -3,-10 net=feplate7
+e ~feplate7/b157 transport-belt -3,-11 net=feplate7
+e ~feplate7/b158 transport-belt -3,-12 net=feplate7
+e ~feplate7/b159 transport-belt -3,-13 net=feplate7
+e ~feplate7/b160 transport-belt -3,-14 net=feplate7
+e ~feplate7/b161 transport-belt -3,-15 net=feplate7
+e ~feplate7/b162 transport-belt -3,-34 net=feplate7
+e ~feplate7/b163 transport-belt -3,-35 W net=feplate7
+e ~feplate7/b164 transport-belt -4,-35 W net=feplate7
+e ~feplate7/b165 transport-belt -5,-35 net=feplate7
+e ~feplate7/b166 transport-belt -5,-36 net=feplate7
+e ~feplate7/b167 transport-belt -5,-37 net=feplate7
+e ~feplate7/b168 transport-belt 69,-27 S net=feplate7
+e ~feplate7/b169 transport-belt 69,-26 S net=feplate7
+e ~feplate7/b170 transport-belt 69,-25 S net=feplate7
+e ~feplate7/b171 transport-belt 69,-24 S net=feplate7
+e ~feplate7/b172 transport-belt 69,-23 S net=feplate7
+e ~feplate7/b173 transport-belt 69,-22 S net=feplate7
+e ~feplate7/b174 transport-belt 69,-21 S net=feplate7
+e ~feplate7/b175 transport-belt 69,-20 S net=feplate7
+e ~feplate7/b176 transport-belt 69,-19 S net=feplate7
+e ~feplate7/b177 transport-belt 69,-18 E net=feplate7
+e ~feplate7/b178 transport-belt 73,-18 S net=feplate7
+e ~feplate7/b179 transport-belt 73,-17 S net=feplate7
+e ~feplate7/b180 transport-belt 73,-16 S net=feplate7
+e ~feplate7/b181 transport-belt 73,-15 S net=feplate7
+e ~feplate7/b182 transport-belt 73,-14 S net=feplate7
+e ~feplate7/b183 transport-belt 73,-13 S net=feplate7
+e ~feplate7/b184 transport-belt 73,-12 S net=feplate7
+e ~feplate7/b185 transport-belt 73,-11 S net=feplate7
+e ~feplate7/b186 transport-belt 73,-4 S net=feplate7
+e ~feplate7/b187 transport-belt 73,-3 S net=feplate7
+e ~feplate7/b188 transport-belt 73,-2 S net=feplate7
+e ~feplate7/b189 transport-belt 73,-1 S net=feplate7
+e ~feplate7/b190 transport-belt 73,0 S net=feplate7
+e ~feplate7/b191 transport-belt 73,1 S net=feplate7
+e ~feplate7/b192 transport-belt 73,2 S net=feplate7
+e ~feplate7/b193 transport-belt 73,3 S net=feplate7
+e ~feplate7/b194 transport-belt 73,4 S net=feplate7
+e ~feplate7/b195 transport-belt 73,5 S net=feplate7
+e ~feplate7/b196 transport-belt 73,6 S net=feplate7
+e ~feplate7/b197 transport-belt 73,7 S net=feplate7
+e ~feplate7/b198 transport-belt 73,8 S net=feplate7
+e ~feplate7/b199 transport-belt 73,9 S net=feplate7
+e ~feplate7/b200 transport-belt 73,10 S net=feplate7
+e ~feplate7/b201 transport-belt 73,11 S net=feplate7
+e ~feplate7/b202 transport-belt 73,12 S net=feplate7
+e ~feplate7/b203 transport-belt 73,13 S net=feplate7
+e ~feplate7/b204 transport-belt 73,14 S net=feplate7
+e ~feplate7/b205 transport-belt 73,15 S net=feplate7
+e ~feplate7/b206 transport-belt 73,16 S net=feplate7
+e ~feplate7/b207 transport-belt 73,23 S net=feplate7
+e ~feplate7/b208 transport-belt 73,24 S net=feplate7
+e ~feplate7/b209 transport-belt 73,25 S net=feplate7
+e ~feplate7/b210 transport-belt 73,26 S net=feplate7
+e ~feplate7/b211 transport-belt 73,27 S net=feplate7
+e ~feplate7/b212 transport-belt 73,28 S net=feplate7
+e ~feplate7/b213 transport-belt 73,29 W net=feplate7
+e ~feplate7/b214 transport-belt 72,29 W net=feplate7
+e ~feplate7/b215 transport-belt 71,29 W net=feplate7
+e ~feplate7/b216 transport-belt 70,29 W net=feplate7
+e ~feplate7/b217 transport-belt 69,29 W net=feplate7
+e ~feplate7/b218 transport-belt 68,29 W net=feplate7
+e ~feplate7/b219 transport-belt 67,29 W net=feplate7
+e ~feplate7/b220 transport-belt 66,29 W net=feplate7
+e ~feplate7/b221 transport-belt 65,29 W net=feplate7
+e ~feplate7/b222 transport-belt 48,29 W net=feplate7
+e ~feplate7/b223 transport-belt 47,29 W net=feplate7
+e ~feplate7/b224 transport-belt 46,29 W net=feplate7
+e ~feplate7/b225 transport-belt 39,29 net=feplate7
+e ~feplate7/b226 transport-belt 39,28 W net=feplate7
+e ~feplate7/b227 transport-belt 26,28 W net=feplate7
+e ~feplate7/b228 transport-belt 25,28 W net=feplate7
+e ~feplate7/b229 transport-belt 24,28 W net=feplate7
+e ~feplate7/b230 transport-belt 23,28 W net=feplate7
+e ~feplate7/b231 transport-belt 16,28 W net=feplate7
+e ~feplate7/b232 transport-belt 15,28 W net=feplate7
+e ~feplate7/b233 transport-belt 14,28 W net=feplate7
+e ~feplate7/b234 transport-belt 13,28 W net=feplate7
+e ~feplate7/b235 transport-belt 12,28 net=feplate7
+e ~feplate7/b236 transport-belt 12,27 W net=feplate7
+e ~feplate7/b237 transport-belt -1,27 W net=feplate7
+e ~feplate7/b238 transport-belt -2,27 W net=feplate7
+e ~feplate7/b239 transport-belt -3,27 W net=feplate7
+e ~feplate7/b240 transport-belt -4,27 W net=feplate7
+e ~feplate7/b241 transport-belt -5,27 W net=feplate7
+e ~feplate7/b242 transport-belt -6,27 W net=feplate7
+e ~feplate7/b243 transport-belt -7,27 net=feplate7
+e ~feplate7/b244 transport-belt -7,26 W net=feplate7
+e ~feplate7/b245 transport-belt -8,26 S net=feplate7
+e ~feplate7/b246 transport-belt -8,31 W net=feplate7
+e ~feplate7/b247 transport-belt -9,31 W net=feplate7
+e ~feplate7/b248 transport-belt -10,31 W net=feplate7
+e ~feplate7/b249 transport-belt -11,31 S net=feplate7
+e ~feplate7/b250 transport-belt -11,32 S net=feplate7
+e ~feplate7/b251 transport-belt -11,39 S net=feplate7
+e ~feplate7/b252 transport-belt -11,40 S net=feplate7
+e ~feplate7/b253 transport-belt -11,41 W net=feplate7
+e ~feplate7/b254 transport-belt -12,41 W net=feplate7
+e ~feplate7/b255 transport-belt -13,41 W net=feplate7
+e ~feplate7/b256 transport-belt -14,41 W net=feplate7
+e ~feplate7/b257 transport-belt -15,41 S net=feplate7
+e ~feplate7/b258 transport-belt -15,42 S net=feplate7
+e ~feplate7/b259 transport-belt -15,43 S net=feplate7
+e ~feplate7/b260 transport-belt -15,44 S net=feplate7
+e ~feplate7/b261 transport-belt -15,45 S net=feplate7
+e ~feplate7/b262 transport-belt -15,46 W net=feplate7
+e ~feplate7/b263 transport-belt -16,46 W net=feplate7
+e ~feplate7/b264 transport-belt -17,46 W net=feplate7
+e ~feplate7/b265 transport-belt -18,46 W net=feplate7
+e ~feplate7/b266 transport-belt -42,46 net=feplate7
+e ~feplate7/b267 transport-belt -42,45 W net=feplate7
 e ~feplate7/i0 inserter -49,21 S net=feplate7
 e ~feplate7/i1 inserter -48,21 S net=feplate7
 e ~feplate7/i2 inserter -20,21 W net=feplate7
@@ -10748,12 +10858,14 @@ e ~feplate7/i6 inserter 46,33 net=feplate7
 e ~feplate7/i7 inserter 48,33 net=feplate7
 e ~feplate7/i8 inserter 45,34 W net=feplate7
 e ~feplate7/i9 long-handed-inserter -5,-39 S net=feplate7
+e ~feplate7/i10 inserter 69,-31 S net=feplate7
+e ~feplate7/i11 inserter 69,-29 net=feplate7
 e ~feplate7/s0 splitter -29,21 E net=feplate7
 e ~feplate7/s1 splitter -27,21 E net=feplate7
 e ~feplate7/s2 splitter 7,24 E net=feplate7
-e ~feplate7/s3 splitter 22,25 E net=feplate7
-e ~feplate7/s4 splitter 28,24 E net=feplate7
-e ~feplate7/s5 splitter 46,26 S net=feplate7
+e ~feplate7/s3 splitter 28,24 E net=feplate7
+e ~feplate7/s4 splitter 46,26 S net=feplate7
+e ~feplate7/s5 splitter 47,23 E net=feplate7
 e ~feplate7/u0 underground-belt -49,90 net=feplate7 ug=in
 e ~feplate7/u1 underground-belt -49,85 net=feplate7 ug=out
 e ~feplate7/u2 underground-belt -49,65 net=feplate7 ug=in
@@ -10766,66 +10878,100 @@ e ~feplate7/u8 underground-belt -49,34 net=feplate7 ug=in
 e ~feplate7/u9 underground-belt -49,29 net=feplate7 ug=out
 e ~feplate7/u10 underground-belt -49,28 net=feplate7 ug=in
 e ~feplate7/u11 underground-belt -49,23 net=feplate7 ug=out
-e ~feplate7/u12 underground-belt -38,21 E net=feplate7 ug=in
-e ~feplate7/u13 underground-belt -33,21 E net=feplate7 ug=out
-e ~feplate7/u14 underground-belt -26,21 E net=feplate7 ug=in
-e ~feplate7/u15 underground-belt -21,21 E net=feplate7 ug=out
-e ~feplate7/u16 underground-belt -26,20 E net=feplate7 ug=in
-e ~feplate7/u17 underground-belt -21,20 E net=feplate7 ug=out
-e ~feplate7/u18 underground-belt -27,19 E net=feplate7 ug=in
-e ~feplate7/u19 underground-belt -24,19 E net=feplate7 ug=out
-e ~feplate7/u20 underground-belt -23,26 S net=feplate7 ug=in
-e ~feplate7/u21 underground-belt -23,31 S net=feplate7 ug=out
-e ~feplate7/u22 underground-belt -22,37 E net=feplate7 ug=in
-e ~feplate7/u23 underground-belt -17,37 E net=feplate7 ug=out
-e ~feplate7/u24 underground-belt -14,37 E net=feplate7 ug=in
-e ~feplate7/u25 underground-belt -9,37 E net=feplate7 ug=out
-e ~feplate7/u26 underground-belt -5,36 net=feplate7 ug=in
-e ~feplate7/u27 underground-belt -5,32 net=feplate7 ug=out
-e ~feplate7/u28 underground-belt -5,31 net=feplate7 ug=in
-e ~feplate7/u29 underground-belt -5,26 net=feplate7 ug=out
-e ~feplate7/u30 underground-belt 1,24 E net=feplate7 ug=in
-e ~feplate7/u31 underground-belt 6,24 E net=feplate7 ug=out
-e ~feplate7/u32 underground-belt 29,24 E net=feplate7 ug=in
-e ~feplate7/u33 underground-belt 34,24 E net=feplate7 ug=out
-e ~feplate7/u34 underground-belt 35,24 E net=feplate7 ug=in
-e ~feplate7/u35 underground-belt 40,24 E net=feplate7 ug=out
-e ~feplate7/u36 underground-belt 41,24 E net=feplate7 ug=in
-e ~feplate7/u37 underground-belt 46,24 E net=feplate7 ug=out
-e ~feplate7/u38 underground-belt 47,27 S net=feplate7 ug=in
-e ~feplate7/u39 underground-belt 47,32 S net=feplate7 ug=out
-e ~feplate7/u40 underground-belt 46,27 S net=feplate7 ug=in
-e ~feplate7/u41 underground-belt 46,32 S net=feplate7 ug=out
-e ~feplate7/u42 underground-belt 29,23 E net=feplate7 ug=in
-e ~feplate7/u43 underground-belt 33,23 E net=feplate7 ug=out
-e ~feplate7/u44 underground-belt 34,23 E net=feplate7 ug=in
-e ~feplate7/u45 underground-belt 39,23 E net=feplate7 ug=out
-e ~feplate7/u46 underground-belt 41,23 E net=feplate7 ug=in
-e ~feplate7/u47 underground-belt 46,23 E net=feplate7 ug=out
-e ~feplate7/u48 underground-belt 48,27 S net=feplate7 ug=in
-e ~feplate7/u49 underground-belt 48,32 S net=feplate7 ug=out
-e ~feplate7/u50 underground-belt 27,28 E net=feplate7 ug=in
-e ~feplate7/u51 underground-belt 32,28 E net=feplate7 ug=out
-e ~feplate7/u52 underground-belt 33,28 E net=feplate7 ug=in
-e ~feplate7/u53 underground-belt 38,28 E net=feplate7 ug=out
-e ~feplate7/u54 underground-belt 39,29 S net=feplate7 ug=in
-e ~feplate7/u55 underground-belt 39,33 S net=feplate7 ug=out
-e ~feplate7/u56 underground-belt 40,34 E net=feplate7 ug=in
-e ~feplate7/u57 underground-belt 44,34 E net=feplate7 ug=out
-e ~feplate7/u58 underground-belt 5,11 W net=feplate7 ug=in
-e ~feplate7/u59 underground-belt 0,11 W net=feplate7 ug=out
-e ~feplate7/u60 underground-belt -1,8 net=feplate7 ug=in
-e ~feplate7/u61 underground-belt -1,3 net=feplate7 ug=out
-e ~feplate7/u62 underground-belt -1,2 net=feplate7 ug=in
-e ~feplate7/u63 underground-belt -1,-3 net=feplate7 ug=out
-e ~feplate7/u64 underground-belt -1,-4 net=feplate7 ug=in
-e ~feplate7/u65 underground-belt -1,-9 net=feplate7 ug=out
-e ~feplate7/u66 underground-belt -2,-11 net=feplate7 ug=in
-e ~feplate7/u67 underground-belt -2,-15 net=feplate7 ug=out
-e ~feplate7/u68 underground-belt -2,-16 net=feplate7 ug=in
-e ~feplate7/u69 underground-belt -2,-21 net=feplate7 ug=out
-e ~feplate7/u70 underground-belt -2,-26 net=feplate7 ug=in
-e ~feplate7/u71 underground-belt -2,-31 net=feplate7 ug=out
+e ~feplate7/u12 underground-belt -26,21 E net=feplate7 ug=in
+e ~feplate7/u13 underground-belt -21,21 E net=feplate7 ug=out
+e ~feplate7/u14 underground-belt -26,20 E net=feplate7 ug=in
+e ~feplate7/u15 underground-belt -21,20 E net=feplate7 ug=out
+e ~feplate7/u16 underground-belt -27,19 E net=feplate7 ug=in
+e ~feplate7/u17 underground-belt -24,19 E net=feplate7 ug=out
+e ~feplate7/u18 underground-belt -23,26 S net=feplate7 ug=in
+e ~feplate7/u19 underground-belt -23,31 S net=feplate7 ug=out
+e ~feplate7/u20 underground-belt -22,37 E net=feplate7 ug=in
+e ~feplate7/u21 underground-belt -17,37 E net=feplate7 ug=out
+e ~feplate7/u22 underground-belt -14,37 E net=feplate7 ug=in
+e ~feplate7/u23 underground-belt -9,37 E net=feplate7 ug=out
+e ~feplate7/u24 underground-belt -5,36 net=feplate7 ug=in
+e ~feplate7/u25 underground-belt -5,32 net=feplate7 ug=out
+e ~feplate7/u26 underground-belt -5,31 net=feplate7 ug=in
+e ~feplate7/u27 underground-belt -5,26 net=feplate7 ug=out
+e ~feplate7/u28 underground-belt 1,24 E net=feplate7 ug=in
+e ~feplate7/u29 underground-belt 6,24 E net=feplate7 ug=out
+e ~feplate7/u30 underground-belt 29,24 E net=feplate7 ug=in
+e ~feplate7/u31 underground-belt 34,24 E net=feplate7 ug=out
+e ~feplate7/u32 underground-belt 35,24 E net=feplate7 ug=in
+e ~feplate7/u33 underground-belt 40,24 E net=feplate7 ug=out
+e ~feplate7/u34 underground-belt 41,24 E net=feplate7 ug=in
+e ~feplate7/u35 underground-belt 46,24 E net=feplate7 ug=out
+e ~feplate7/u36 underground-belt 47,27 S net=feplate7 ug=in
+e ~feplate7/u37 underground-belt 47,32 S net=feplate7 ug=out
+e ~feplate7/u38 underground-belt 46,27 S net=feplate7 ug=in
+e ~feplate7/u39 underground-belt 46,32 S net=feplate7 ug=out
+e ~feplate7/u40 underground-belt 29,23 E net=feplate7 ug=in
+e ~feplate7/u41 underground-belt 33,23 E net=feplate7 ug=out
+e ~feplate7/u42 underground-belt 34,23 E net=feplate7 ug=in
+e ~feplate7/u43 underground-belt 39,23 E net=feplate7 ug=out
+e ~feplate7/u44 underground-belt 41,23 E net=feplate7 ug=in
+e ~feplate7/u45 underground-belt 46,23 E net=feplate7 ug=out
+e ~feplate7/u46 underground-belt 48,27 S net=feplate7 ug=in
+e ~feplate7/u47 underground-belt 48,32 S net=feplate7 ug=out
+e ~feplate7/u48 underground-belt 46,21 W net=feplate7 ug=in
+e ~feplate7/u49 underground-belt 41,21 W net=feplate7 ug=out
+e ~feplate7/u50 underground-belt 40,22 S net=feplate7 ug=in
+e ~feplate7/u51 underground-belt 40,27 S net=feplate7 ug=out
+e ~feplate7/u52 underground-belt 40,28 S net=feplate7 ug=in
+e ~feplate7/u53 underground-belt 40,33 S net=feplate7 ug=out
+e ~feplate7/u54 underground-belt 41,34 E net=feplate7 ug=in
+e ~feplate7/u55 underground-belt 44,34 E net=feplate7 ug=out
+e ~feplate7/u56 underground-belt 5,11 W net=feplate7 ug=in
+e ~feplate7/u57 underground-belt 0,11 W net=feplate7 ug=out
+e ~feplate7/u58 underground-belt -1,8 net=feplate7 ug=in
+e ~feplate7/u59 underground-belt -1,3 net=feplate7 ug=out
+e ~feplate7/u60 underground-belt -1,2 net=feplate7 ug=in
+e ~feplate7/u61 underground-belt -1,-3 net=feplate7 ug=out
+e ~feplate7/u62 underground-belt -3,-16 net=feplate7 ug=in
+e ~feplate7/u63 underground-belt -3,-21 net=feplate7 ug=out
+e ~feplate7/u64 underground-belt -3,-22 net=feplate7 ug=in
+e ~feplate7/u65 underground-belt -3,-27 net=feplate7 ug=out
+e ~feplate7/u66 underground-belt -3,-28 net=feplate7 ug=in
+e ~feplate7/u67 underground-belt -3,-33 net=feplate7 ug=out
+e ~feplate7/u68 underground-belt 69,-32 S net=feplate7 ug=in
+e ~feplate7/u69 underground-belt 69,-28 S net=feplate7 ug=out
+e ~feplate7/u70 underground-belt 70,-18 E net=feplate7 ug=in
+e ~feplate7/u71 underground-belt 72,-18 E net=feplate7 ug=out
+e ~feplate7/u72 underground-belt 73,-10 S net=feplate7 ug=in
+e ~feplate7/u73 underground-belt 73,-5 S net=feplate7 ug=out
+e ~feplate7/u74 underground-belt 73,17 S net=feplate7 ug=in
+e ~feplate7/u75 underground-belt 73,22 S net=feplate7 ug=out
+e ~feplate7/u76 underground-belt 64,29 W net=feplate7 ug=in
+e ~feplate7/u77 underground-belt 59,29 W net=feplate7 ug=out
+e ~feplate7/u78 underground-belt 58,29 W net=feplate7 ug=in
+e ~feplate7/u79 underground-belt 55,29 W net=feplate7 ug=out
+e ~feplate7/u80 underground-belt 54,29 W net=feplate7 ug=in
+e ~feplate7/u81 underground-belt 49,29 W net=feplate7 ug=out
+e ~feplate7/u82 underground-belt 45,29 W net=feplate7 ug=in
+e ~feplate7/u83 underground-belt 40,29 W net=feplate7 ug=out
+e ~feplate7/u84 underground-belt 38,28 W net=feplate7 ug=in
+e ~feplate7/u85 underground-belt 33,28 W net=feplate7 ug=out
+e ~feplate7/u86 underground-belt 32,28 W net=feplate7 ug=in
+e ~feplate7/u87 underground-belt 27,28 W net=feplate7 ug=out
+e ~feplate7/u88 underground-belt 22,28 W net=feplate7 ug=in
+e ~feplate7/u89 underground-belt 17,28 W net=feplate7 ug=out
+e ~feplate7/u90 underground-belt 11,27 W net=feplate7 ug=in
+e ~feplate7/u91 underground-belt 6,27 W net=feplate7 ug=out
+e ~feplate7/u92 underground-belt 5,27 W net=feplate7 ug=in
+e ~feplate7/u93 underground-belt 0,27 W net=feplate7 ug=out
+e ~feplate7/u94 underground-belt -8,27 S net=feplate7 ug=in
+e ~feplate7/u95 underground-belt -8,30 S net=feplate7 ug=out
+e ~feplate7/u96 underground-belt -11,33 S net=feplate7 ug=in
+e ~feplate7/u97 underground-belt -11,38 S net=feplate7 ug=out
+e ~feplate7/u98 underground-belt -19,46 W net=feplate7 ug=in
+e ~feplate7/u99 underground-belt -24,46 W net=feplate7 ug=out
+e ~feplate7/u100 underground-belt -25,46 W net=feplate7 ug=in
+e ~feplate7/u101 underground-belt -30,46 W net=feplate7 ug=out
+e ~feplate7/u102 underground-belt -31,46 W net=feplate7 ug=in
+e ~feplate7/u103 underground-belt -35,46 W net=feplate7 ug=out
+e ~feplate7/u104 underground-belt -36,46 W net=feplate7 ug=in
+e ~feplate7/u105 underground-belt -41,46 W net=feplate7 ug=out
 e ~feplate11/b0 transport-belt 95,-42 net=feplate11
 e ~feplate11/b1 transport-belt 95,-43 net=feplate11
 e ~feplate11/b2 transport-belt 95,-44 E net=feplate11
