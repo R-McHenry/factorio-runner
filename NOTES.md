@@ -54,7 +54,8 @@ From then on nothing was created by script: robots built the pad, silos lifted t
 - **REAL attempt 18** (`.game/real18`, `log/real18.txt`): **ARRIVED**, see the result above.
 - **REAL attempt 19** (`.game/real19`, `log/real19.txt`): the same load, slower (290 from 30 %, 250 from 55 %, 235 from 80 %). **Lost at 92.4 %**: spare stack hands used up, the works lost their arms one by one.
 - **REAL attempts 20 to 23**: never left the pad. My edit of the spares also changed the "how many fit one rocket" number of the stack hands to 120, and a silo waits for ever for a load that does not fit. About ten minutes of the job lost.
-- **REAL attempts 24 and 25** (`log/real24.txt`, `log/real25.txt`): 120 spare stack hands, last leg from tick ~176,000 (49 min). 24 flies full throttle to 60 %, 320 to 80 %, 300 to the end; 25 full throttle all the way. Flying.
+- **REAL attempts 24 and 25** (`log/real24.txt`, `log/real25.txt`): 120 spare stack hands, last leg from tick ~176,000 (49 min). 24 flies full throttle to 60 %, 320 to 80 %, 300 to the end; 25 full throttle all the way. The same game to the tick until 60 %, and it never got there: **both lost at 58.9 %** at 331 km/s (between 46 % and 53 % alone 1400 floor and 300 walls went).
+- **REAL attempt 26** (`log/real26.txt`): full throttle to 40 %, 300 to 75 %, 280 to 85 %, 270 to the end. Flying.
 - Speed of both is steered by hand (by script, every 30 s of game time) through the pumps' circuit limit, `real.py fly`.
 
 ## The plan
@@ -123,3 +124,4 @@ From then on nothing was created by script: robots built the pad, silos lifted t
 - BENCH with research 25 at 300 km/s: 95 % **arrived** at the shattered planet with 3312 of 3500 floor left; 50 % sound after 1400 s; 80 % lost all front rails at once after 800 s, with full stores.
 - Inner legs: rocket making must be switched off entirely, not only limited; with an empty store even a limit of 100 eats all the carbon and the engines starve (REAL attempts 12 and 13).
 - **The spare that ran out was the asteroid collector.** Attempts 12 for certain (the log names the missing parts), and by the same signs (carbon and iron to 0 together, a few parts that never came back) 9 and 11. About 24 are gone by 46 % at 200 km/s.
+- REAL, spare floor used per 1 % of the last leg: 331 km/s before 30 %: 5; 331 between 46 % and 53 %: about 220; 300 between 54 % and 67 %: 26; 250 to 270 after 70 %: 25. Full throttle pays only in the first 40 to 45 %.
