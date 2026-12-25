@@ -23,3 +23,9 @@ def mend_trains():
         stockup({"locomotive": 1, "rocket-fuel": 12, "explosive-rocket": 600, "repair-pack": 50, "construction-robot": 20}, maxmin=.6); build((x+4, y), stay=6)
     lua("for _,t in pairs(game.train_manager.get_trains{surface=S}) do if t.manual_mode and #t.carriages==4 then t.manual_mode=false end end P(1)")
     return out
+def coal_room():
+    """every chest that holds coal at the smelters, steel and oil works takes a full load, and the hands that take coal out of wagons there are fast"""
+    return lua("""local n,m=0,0 for _,st in pairs(game.train_manager.get_train_stops{surface=S}) do local b=st.backer_name if b=='Steel works' or b:find('smelter') then
+      for _,e in pairs(S.find_entities_filtered{type='container',area={{st.position.x-10,st.position.y-26},{st.position.x+8,st.position.y}}}) do if e.get_inventory(1).get_item_count('coal')>0 then e.get_inventory(1).set_bar() n=n+1 end end
+      for _,e in pairs(S.find_entities_filtered{name='inserter',area={{st.position.x-10,st.position.y-26},{st.position.x+8,st.position.y}}}) do local f=e.get_filter(1) if f and (f.name.name or f.name)=='coal' then e.order_upgrade{target='fast-inserter',force=F} m=m+1 end end end end P(n,m)""")
+def coal_two(): return calls("Coal 2", [("Coal mine", {"coal": 3000}, 120), ("Steel works", "empty", 80), ("Oil works", "empty", 60)], "Steel works")
