@@ -1,0 +1,18 @@
+fkp 3 flat
+cover w
+e +w/bb_c_0 requester-chest 9,20 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"=","count":40},{"index":2,"name":"nutrients","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/bb_c_1 inserter 10,20 W
+e +w/bb_c_2 biochamber 12,20 recipe=nutrients-from-yumako-mash
+e +w/bb_c_3 inserter 14,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"nutrients"},"comparator":"<","constant":200}'
+e +w/bb_c_4 passive-provider-chest 15,20
+e +w/bb_c_5 requester-chest 17,20 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"pentapod-egg","quality":"normal","comparator":"=","count":4},{"index":2,"name":"bioflux","quality":"normal","comparator":"=","count":20},{"index":3,"name":"nutrients","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/bb_c_6 inserter 18,20 W
+e +w/bb_c_7 biochamber 20,20 recipe=agricultural-science-pack
+e +w/bb_c_8 inserter 22,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"agricultural-science-pack"},"comparator":"<","constant":4000}'
+e +w/bb_c_9 passive-provider-chest 23,20
+e +w/bb_c_10 requester-chest 1,20 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"yumako-mash","quality":"normal","comparator":"=","count":60},{"index":2,"name":"jelly","quality":"normal","comparator":"=","count":48},{"index":3,"name":"nutrients","quality":"normal","comparator":"=","count":10}]}]}'
+e +w/bb_c_11 inserter 2,20 W
+e +w/bb_c_12 biochamber 4,20 recipe=bioflux
+e +w/bb_c_13 inserter 6,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"bioflux"},"comparator":"<","constant":200}'
+e +w/bb_c_14 passive-provider-chest 7,20
+e +w/bb_c_15 substation -3,23

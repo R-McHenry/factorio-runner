@@ -1,0 +1,1 @@
+for i,f in pairs(prototypes.entity[ARGS.kv.name].fluidbox_prototypes) do local o={} for _,c in pairs(f.pipe_connections) do o[#o+1]=serpent.line(c.positions).." "..tostring(c.flow_direction) end rcon.print(i.." "..tostring(f.production_type).." "..table.concat(o," ; ")) end

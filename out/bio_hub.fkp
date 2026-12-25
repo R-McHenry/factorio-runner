@@ -1,0 +1,8 @@
+fkp 3 flat
+cover w
+e +w/bc_g_0 inserter 19,0 E
+e +w/bc_g_1 assembling-machine-2 17,0 recipe=yumako-processing
+e +w/bc_g_2 inserter 17,-2 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"yumako-mash"},"comparator":"<","constant":300}'
+e +w/bc_g_3 inserter 20,1
+e +w/bc_g_4 assembling-machine-2 20,3 recipe=biochamber
+e +w/bc_g_5 inserter 22,3 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"biochamber"},"comparator":"<","constant":2}'

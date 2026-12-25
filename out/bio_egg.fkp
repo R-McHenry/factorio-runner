@@ -1,0 +1,38 @@
+fkp 3 flat
+cover w
+e +w/ba_c_0 requester-chest 25,20 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"pentapod-egg","quality":"normal","comparator":"=","count":1},{"index":2,"name":"nutrients","quality":"normal","comparator":"=","count":60}]}]}'
+e +w/ba_c_1 inserter 26,20 W
+e +w/ba_c_2 biochamber 28,20 S recipe=pentapod-egg
+e +w/ba_c_3 inserter 30,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pentapod-egg"},"comparator":"<","constant":12}'
+e +w/ba_c_4 passive-provider-chest 31,20
+e +w/ba_c_5 substation 32,19
+e +w/ba_w_0 pipe 29,22
+e +w/ba_w_1 pipe 29,23
+e +w/ba_w_2 pipe 29,24
+e +w/ba_w_3 pipe 29,25
+e +w/ba_w_4 pipe 29,26
+e +w/ba_w_5 pipe 29,27
+e +w/ba_w_6 pipe 29,28
+e +w/ba_w_7 pipe 29,29
+e +w/ba_w_8 pipe 29,30
+e +w/ba_w_9 pipe 29,31
+e +w/ba_w_10 pipe 29,32
+e +w/ba_w_11 pipe 29,33
+e +w/ba_w_12 pipe 29,34
+e +w/ba_w_13 pipe 29,35
+e +w/ba_w_14 pipe 29,36
+e +w/ba_w_15 pipe 29,37
+e +w/ba_w_16 pipe 29,38
+e +w/ba_w_17 pipe 29,39
+e +w/ba_w_18 pipe 29,40
+e +w/ba_w_19 pipe 30,40
+e +w/ba_w_20 pipe 31,40
+e +w/ba_w_21 pipe 32,40
+e +w/ba_w_22 pipe 33,40
+e +w/ba_w_23 pipe 34,40
+e +w/ba_w_24 pipe 35,40
+e +w/ba_w_25 pipe 36,40
+e +w/ba_w_26 pipe 37,40
+e +w/ba_w_27 pipe 38,40
+e +w/ba_w_28 pipe 39,40
+e +w/ba_w_29 offshore-pump 39,41 S

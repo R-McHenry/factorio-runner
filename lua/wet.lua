@@ -1,0 +1,3 @@
+-- the nearest tiles a pump can drink from: on= x= y= r=
+local s=game.surfaces[ARGS.kv.on] local X,Y=tonumber(ARGS.kv.x),tonumber(ARGS.kv.y) local b,q for _,t in pairs(s.find_tiles_filtered{position={X,Y},radius=tonumber(ARGS.kv.r)}) do if t.prototype.fluid then local d=(t.position.x-X)^2+(t.position.y-Y)^2 if not b or d<b then b=d q=t end end end rcon.print(q and (q.name.." "..q.position.x..","..q.position.y.." "..q.prototype.fluid.name.." d "..math.floor(b^.5)) or "none")
+for _,d in pairs{0,4,8,12} do local n=0 for y=Y-60,Y+60 do for x=X-60,X+60 do if n<3 and s.can_place_entity{name="offshore-pump",position={x+.5,y+.5},direction=d,force="player",build_check_type=defines.build_check_type.manual} then n=n+1 rcon.print("pump "..d.." at "..x..","..y) end end end end
