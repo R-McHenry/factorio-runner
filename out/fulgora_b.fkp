@@ -3,15 +3,14 @@ w 0 copper gold.frame/medium-electric-pole@15,83 yard.line/medium-electric-pole@
 w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@34,62
 w 0 copper yard.sun/medium-electric-pole@30,68 yard.sun/medium-electric-pole@34,68
 w 0 copper yard.line/medium-electric-pole@26,77 yard.line/medium-electric-pole@22,78
-w 0 copper gold.frame/medium-electric-pole@-1,99 gold.frame/medium-electric-pole@-3,95
-w 0 copper gold.frame/medium-electric-pole@-3,95 gold.frame/medium-electric-pole@0,91
+w 0 copper gold.frame/medium-electric-pole@5,95 gold.frame/medium-electric-pole@7,91
+w 0 copper gold.frame/medium-electric-pole@7,99 gold.frame/medium-electric-pole@5,95
 w 0 copper yard.sun/medium-electric-pole@5,110 yard.sun/medium-electric-pole@0,108
 w 0 copper yard.sun/medium-electric-pole@34,68 yard.sun/medium-electric-pole@38,72
 w 0 copper yard.line/medium-electric-pole@-5,105 yard.sun/medium-electric-pole@0,108
 w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@30,68
 w 0 copper yard.sun/medium-electric-pole@34,62 yard.sun/medium-electric-pole@34,68
 w 0 copper spark.frame/medium-electric-pole@38,81 spark.frame/medium-electric-pole@32,83
-w 0 copper gold.frame/medium-electric-pole@0,91 gold.frame/medium-electric-pole@7,91
 w 0 copper yard.sun/medium-electric-pole@15,60 yard.sun/medium-electric-pole@22,60
 w 0 copper yard.sun/medium-electric-pole@20,110 yard.sun/medium-electric-pole@27,110
 w 0 copper yard.sun/medium-electric-pole@27,110 yard.sun/medium-electric-pole@34,110
@@ -19,18 +18,18 @@ w 0 copper yard.sun/medium-electric-pole@5,110 yard.sun/medium-electric-pole@12,
 w 0 copper gold.frame/medium-electric-pole@-1,99 yard.line/medium-electric-pole@-5,105
 w 0 copper yard.sun/medium-electric-pole@30,68 yard.sun/medium-electric-pole@34,62
 w 0 copper yard.line/medium-electric-pole@22,78 yard.line/medium-electric-pole@16,83
+w 0 copper gold.frame/medium-electric-pole@-1,99 gold.frame/medium-electric-pole@7,99
 w 0 copper gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@15,83
 w 0 copper gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@7,91
 w 0 copper yard.sun/medium-electric-pole@12,110 yard.sun/medium-electric-pole@20,110
 w 0 copper yard.sun/medium-electric-pole@30,62 yard.sun/medium-electric-pole@22,60
+w 0 red gold.frame/medium-electric-pole@5,95 gold.frame/medium-electric-pole@7,91
+w 0 red gold.frame/medium-electric-pole@7,99 gold.frame/medium-electric-pole@5,95
+w 0 red gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@15,83
 w 0 red spark.frame/medium-electric-pole@38,81 spark.frame/medium-electric-pole@32,83
 w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,80
 w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,81
 w 0 red spark.frame/medium-electric-pole@32,83 spark.in/fast-inserter@32,82
-w 0 red gold.frame/medium-electric-pole@-1,99 gold.frame/medium-electric-pole@-3,95
-w 0 red gold.frame/medium-electric-pole@-3,95 gold.frame/medium-electric-pole@0,91
-w 0 red gold.frame/medium-electric-pole@0,91 gold.frame/medium-electric-pole@7,91
-w 0 red gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@15,83
 w 0 green spark.in/fast-inserter@32,80 spark.belt/transport-belt@33,79
 w 0 green spark.in/fast-inserter@32,81 spark.belt/transport-belt@33,79
 w 0 green spark.in/fast-inserter@32,82 spark.belt/transport-belt@33,82
@@ -49,11 +48,11 @@ w 0 green spark.belt/transport-belt@33,82 spark.belt/transport-belt@33,81
 w 0 green spark.belt/transport-belt@33,81 spark.belt/transport-belt@33,80
 w 0 copper yard.sun/medium-electric-pole@38,72 spark.frame/medium-electric-pole@38,81
 e gold.frame/medium-electric-pole@-1,99 medium-electric-pole -1,99
-e gold.frame/medium-electric-pole@-3,95 medium-electric-pole -3,95
-e gold.frame/medium-electric-pole@0,91 medium-electric-pole 0,91
 e gold.frame/medium-electric-pole@15,83 medium-electric-pole 15,83
+e gold.frame/medium-electric-pole@5,95 medium-electric-pole 5,95
 e gold.frame/medium-electric-pole@7,83 medium-electric-pole 7,83
 e gold.frame/medium-electric-pole@7,91 medium-electric-pole 7,91
+e gold.frame/medium-electric-pole@7,99 medium-electric-pole 7,99
 e spark.belt/transport-belt@33,79 transport-belt 33,79 E circuit_read_hand_contents=true circuit_contents_read_mode=1
 e spark.belt/transport-belt@33,80 transport-belt 33,80 circuit_read_hand_contents=true circuit_contents_read_mode=1
 e spark.belt/transport-belt@33,81 transport-belt 33,81 circuit_read_hand_contents=true circuit_contents_read_mode=1

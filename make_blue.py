@@ -21,7 +21,7 @@ for a in (-34, -27, -20, -13):
         if x in TURN: continue
         B.drill(buo, x, "iron-ore", OF)
         if x < -9: B.drill(bui, x, "iron-ore", OF)
-for u in (26, 30, 33, 37, 40): B.drill(beo, u, "copper-ore", OC)
+for u in () if "--late" in sys.argv else (26, 30, 33, 37, 40): B.drill(beo, u, "copper-ore", OC)
 for u in (26, 30, 33, 37, 40): B.drill(bei, u, "copper-ore", OC)
 def f3(side, p, ore, out, lim, n=3):
     over = 500 if ore == "iron-plate" else None

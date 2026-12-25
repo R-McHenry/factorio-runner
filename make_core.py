@@ -15,7 +15,9 @@ R.pole(-43, 75)
 for x in (-34, -27, -20, -13, -6): R.pole(x, 75); R.pole(x, YU - 2) if x > -34 else None; R.pole(x, YL + 2)
 R.pole(-37, 19); R.pole(-37,14)
 # drills
-for y in (28, 31, 35, 38): R.drill(wo, y, "copper-ore", 80)
+for y in () if "--late" in sys.argv else (28, 31, 35, 38): R.drill(wo, y, "copper-ore", 80)
+if "--late" in sys.argv:        # hour 64: those are dug out; a strip of 5k between this ring and the blue one, out of their reach, goes straight onto the blue ring
+    for y in (25, 30, 33): L.put("electric-mining-drill", -55, y, "W", tag="core.strip")
 for a in (-27, -20, -13):
     for x in (a + 2, a + 5): R.drill(uo, x, "iron-ore", 70 if "--late" in sys.argv else 180, tag="drills" if a > -27 else "drills0"); R.drill(lo, x, "iron-ore", 70 if "--late" in sys.argv else 180, tag="drills2")
 R.drill(uo, -29, "iron-ore", 70 if "--late" in sys.argv else 180, tag="drills0"); R.drill(lo, -29, "iron-ore", 70 if "--late" in sys.argv else 180, tag="drills2"); R.drill(lo, -32, "iron-ore", 70 if "--late" in sys.argv else 180, tag="drills2")

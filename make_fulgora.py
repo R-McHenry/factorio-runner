@@ -9,7 +9,7 @@ L = Lay(); G = Ring(L, "gold"); AM2 = "assembling-machine-2"
 X0, X1, YT, YL = -16, 44, 88, 94
 G.run([(X0, YT), (X1, YT), (X1, YL), (X0, YL)], reader=(X1, 91))
 no = ((0, YT), (1, 0), (0, -1)); so = ((0, YL), (1, 0), (0, 1)); ni = ((0, YT), (1, 0), (0, 1)); si = ((0, YL), (1, 0), (0, -1))
-G.limits.update({"iron-gear-wheel": 24, "solid-fuel": 40, "concrete": 24, "ice": 40, "steel-plate": 30, "battery": 40, "stone": 24, "advanced-circuit": 12, "copper-cable": 30, "processing-unit": 90, "low-density-structure": 90, "holmium-ore": 60,
+G.limits.update({"iron-gear-wheel": 24, "solid-fuel": 34, "concrete": 20, "ice": 20, "steel-plate": 30, "battery": 24, "stone": 24, "advanced-circuit": 12, "copper-cable": 30, "processing-unit": 70, "low-density-structure": 70, "holmium-ore": 60,
     "electronic-circuit": 40, "plastic-bar": 16, "copper-plate": 16, "iron-plate": 40, "stone-brick": 8, "iron-ore": 6, "copper-ore": 4, "coal": 4, "recycler": 3, "pipe": 4, "electric-engine-unit": 1})
 FULL = 430
 SPENT = {(-2, 85), (-2, 97), (1, 82), (3, 85), (3, 97), (6, 97), (9, 100), (11, 97), (14, 85), (17, 82), (19, 85), (6, 85), (9, 82), (11, 85)}      # dug out by hour 52, their drills taken to the far field
@@ -81,7 +81,13 @@ def void(side, u):
         L.put("fast-inserter", *G.place(side, u + k, 1), G.dirs(side)[1], tag="gold.void", ring="gold", wired=True, circuit_set_filters=True, use_filters=True)
     x0, y0 = G.place(side, u, 3); L.put("recycler", x0 + 1, y0 + 1, "E", tag="gold.void")
     for v in (3, 2, 1): L.put("transport-belt", *G.place(side, u + 4, v), G.dirs(side)[1], tag="gold.void")
-for u in (22, 29): void(si, u)      # inside the ring: what they give back lies on the inner lane, what the scrap gives on the outer
+for u in (22, 29): void(si, u)
+def void_out(u):
+    """The same outside the ring, on its south side."""
+    for k in range(3): L.put("fast-inserter", *G.place(so, u + k, 1), G.dirs(so)[1], tag="gold.void", ring="gold", wired=True, circuit_set_filters=True, use_filters=True)
+    L.put("recycler", u + 1, YL + 3, "E", tag="gold.void")
+    for v in (3, 2, 1): L.put("transport-belt", *G.place(so, u + 4, v), G.dirs(so)[1], tag="gold.void")
+void_out(2); G.pole(5, YL + 1)
 # hands of what stands in fulgora.fk
 def wet(side, u, rec, lim=0, item=None, n=1, dx=1, kind="fast-inserter", tag=None):
     out, inn = G.dirs(side)
@@ -196,10 +202,11 @@ if __name__ == "__main__":
     # two thresholds: a maker stops at the limit, a voider takes only what lies five above it. With one for both, each maker kept laying one more and the
     # voiders kept eating it: 889 supercapacitors and their holmium. And no new scrap once 840 pieces lie on the ring (signal-T is what lies there less all limits)
     V = [k for k in L.e if k.startswith("gold.void/fast")]; V.sort(key=lambda k: -L.e[k]["x"]); L.w = [w for w in L.w if not any(v in w for v in V)]
-    L.w += [f"w 0 red {G.dec}#in {VOID}#in"] + [f"w 0 green {a} {b}" for a, b in zip([VOID + "#out"] + V, V)]
+    P1, P2 = L.at[14, 91], L.at[7, 91]; chain = V[:6] + [L.at[21, 91], P1, P2] + V[6:]
+    L.w += [f"w 0 red {G.dec}#in {VOID}#in"] + [f"w 0 green {a} {b}" for a, b in zip([VOID + "#out"] + chain, chain)]
     for e in L.e.values():
         c = e["a"].get("circuit_condition")
-        if c and c["first_signal"].get("name") == "signal-T": c["constant"] = 840 - sum(G.limits.values())
+        if c and c["first_signal"].get("name") == "signal-T": c["constant"] = 800 - sum(G.limits.values())
     L.w += [f"w 0 red {rd} {total}#in", f"w 0 green {rd} {neg}#in", f"w 0 red {total}#out {L.at[38, 89]}"]
     from fk.api import read_terrain
     L.check(read_terrain(HERE + "/fulgora_ground.txt").blocking())
