@@ -1,0 +1,16 @@
+fkp 3 st1
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+e s/m0 steel-furnace 67,-7
+e s/m1 inserter 68,-5 S
+e s/m2 inserter 68,-8 S
+e s/m3 passive-provider-chest 68,-9
+e s/m4 steel-furnace 69,-7
+e s/m5 inserter 69,-5 S
+e s/m6 inserter 69,-8 S
+e s/m7 passive-provider-chest 69,-9
+e s/m8 steel-furnace 71,-7
+e s/m9 inserter 71,-5 S
+e s/m10 inserter 71,-8 S
+e s/m11 passive-provider-chest 71,-9
+e s/m12 small-electric-pole 70,-8
+e s/m13 small-electric-pole 70,-5

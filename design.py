@@ -208,6 +208,10 @@ if __name__ == "__main__":
     _t = next(l for l in open(os.path.join(HERE, "out", "taps0.fkp")) if "inserter 45,-42" in l).split(" ", 2)[2]; assert '"constant":400' in _t
     open(os.path.join(HERE, "out", "taps0b.fkp"), "w").write("fkp 3 taps0b\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 " + _t.replace('"constant":400', '"constant":1800'))      # the silo and the floor want 2,200 of steel: laid by while the furnaces would stand
     open(os.path.join(HERE, "out", "cushare2.fkp"), "w").write("fkp 3 cushare2\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 fast-inserter -1,14\ne s/m1 fast-inserter -2,14\ne s/m2 transport-belt -1,15 E\ne s/m3 transport-belt -2,15 E\n")      # two hands more from the home copper line, which stands, to the north, which waits
+    _e = []
+    for x, h in ((67, 68), (69, 69), (71, 71)): _e += [f"steel-furnace {x},-7", f"inserter {h},-5 S", f"inserter {h},-8 S", f"passive-provider-chest {h},-9"]
+    _e += ["small-electric-pole 70,-8", "small-electric-pole 70,-5"]
+    open(os.path.join(HERE, "out", "st1.fkp"), "w").write("fkp 3 st1\ninst s module origin 0,0 rot 0 box -300,-300,300,300\n" + "".join(f"e s/m{i} {l}\n" for i, l in enumerate(_e)))      # three steel furnaces across the mall's standing iron belt, their steel straight into the network
     open(os.path.join(HERE, "out", "gearnorth.fkp"), "w").write("fkp 3 gearnorth\ninst s module origin 0,0 rot 0 box -300,-300,300,300\n" + "".join(f"e s/m{i} long-handed-inserter {x},32\n" for i, x in enumerate((24, 25, 27, 29, 30, 31))))      # the three gear benches of the science line eat from the standing iron belt north of them, not from the one lane green lives on
     ta = next(l for l in open(os.path.join(HERE, "out", "rctap.fkp")) if "inserter 45,-52 S" in l).split("45,-52 S")[1]
     open(os.path.join(HERE, "out", "rctap2.fkp"), "w").write("fkp 3 rctap2\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 inserter 42,-50" + ta + "e s/m1 passive-provider-chest 42,-49\n")      # the circuits' tap on the belt's other side: the tenth bench wants its place
