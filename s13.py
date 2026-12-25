@@ -38,6 +38,7 @@ on auto repeat 30m when stands rocket-silo >= 1 do game --file lua/autosilo.lua
 on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on supply repeat 15m when stands rocket-silo >= 1 do game --file lua/supply.lua robots=14
 on dry repeat 3h when stands rocket-silo >= 1 do game --file lua/dry.lua
+on bots repeat 20m when stands rocket-silo >= 1 do game --file lua/botfeed.lua n=80
 on wire repeat 10m when stands rocket-silo >= 1 do game --file lua/hubwire.lua
 on toss repeat 10m when stands rocket-silo >= 1 do game --file lua/toss.lua keep=16
 on f1 repeat 1m when done rs do game --file lua/flag.lua on=gleba need=rocket-silo:1 from=g-chambers label=g-silo

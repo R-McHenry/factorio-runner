@@ -114,6 +114,7 @@ on keep repeat 10m when alert no-research do research {{KEEP}}
 on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on supply repeat 15m when stands rocket-silo >= 1 do game --file lua/supply.lua robots=14
 on dry repeat 3h when stands rocket-silo >= 1 do game --file lua/dry.lua
+on bots repeat 20m when stands rocket-silo >= 1 do game --file lua/botfeed.lua n=80
 on wire repeat 10m when stands rocket-silo >= 1 do game --file lua/hubwire.lua
 on toss repeat 10m when stands rocket-silo >= 1 do game --file lua/toss.lua keep=16
 on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=gleba aboard={{AB}} x=-36 y=-310 {{CAMP}}

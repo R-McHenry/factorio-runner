@@ -6,6 +6,7 @@ on auto repeat 30m when stands rocket-silo >= 1 do game --file lua/autosilo.lua
 on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
 on supply repeat 15m when stands rocket-silo >= 1 do game --file lua/supply.lua robots=14
 on dry repeat 3h when stands rocket-silo >= 1 do game --file lua/dry.lua
+on bots repeat 20m when stands rocket-silo >= 1 do game --file lua/botfeed.lua n=80
 on wire repeat 10m when stands rocket-silo >= 1 do game --file lua/hubwire.lua
 on toss repeat 10m when stands rocket-silo >= 1 do game --file lua/toss.lua keep=16
 on mq repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=recycler item=quality-module n=4 box=-54,-108,-28,-96
