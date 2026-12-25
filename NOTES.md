@@ -24,8 +24,8 @@ A rail city-block megabase, played by robots and build commands alone (no charac
    | 3 | steel 2 | 72 labs | circuits 2 | iron smelter 2 | iron smelter 3 |
    | 4 | purple packs | red circuits 2 | red circuits 3 | iron mine 3 | iron smelter 4 |
 3. **Stone** (`seed/s37.py`), **workshops** (`seed/s38.py`, `lib/mall.py`, `mall.json`): two groups by list, one for magazines.
-4. **Defence**: 938 gun turrets on piercing magazines, and a **fire ring** of flamethrower turrets round the city on one crude pipe with three pumps
-   (`s42 .. s45`, `s48`, `lib/repump.py`; forts `s44`; list `defence.json`; `defend.py`). Before it was whole raids took 100 to 500 parts each; since 63 h few get in.
+4. **Defence**: 830 to 940 gun turrets on piercing magazines, about 240 lasers since 76 h, and a **fire ring** of flamethrower turrets round the city on one crude pipe with three pumps
+   (`s42 .. s45`, `s48`, `lib/repump.py`; forts `s44`; list `defence.json`; `defend.py`). Before it was whole raids took 100 to 500 parts each; from 63 h to 75 h few got in; see the raids at 75 to 77 h below.
 5. **Rocket silo and platform** (`seed/s51.py`, `lib/rocket.py`, `lib/cargo.py`, `lib/star.py`, `lib/stardo.py`): first launch at 63.7 h. The platform Star over Nauvis catches chunks, crushes them and makes space packs;
    the landing pad (`seed/s52.py`) got 614 at 66 h, robots gave them to the labs, and **the logistic system** was researched with them.
 6. **Requester chests** (after the logistic system): `lib/balance.py`, `requests.json`. Robots level the two halves of a station, carry red circuits to purple and blue, copper to red circuits, packs to labs.
@@ -41,7 +41,7 @@ A rail city-block megabase, played by robots and build commands alone (no charac
 13. **More coal** (`seed/s64.py`: 38 single drills) and a fourth stack of boilers (`seed/s66.py go 216`): 128 boilers, 230 MW built.
 14. **Platform Star** works again: its hub had filled with carbon and ore, so packs had nowhere to go. The landing pad now asks for the surplus too (`s52.py ... ask`).
 
-Measured in the real game (ten-minute windows of the game's own statistics, best seen, not all at once): red 117 a minute, green 105, blue 147, purple 136, yellow 87, space about 24 on the platform.
+Measured in the real game (ten-minute windows of the game's own statistics, best seen, not all at once): red 117 a minute, green 105, blue 147, purple 136, yellow 87. Space: 614 packs landed by 66 h and about a hundred at 81 h, after the hub was cleared; no rate was measured (24 a minute is the free bench's figure, not the real game's).
 Labs used 222 a minute of each of four colours for one window and 182 in another, both out of stock; the lasting pace is set by purple, 32 to 108 a minute in the last hours (rails, electric furnaces, bricks and modules take turns at being short).
 Iron plates 5,300, copper plates 3,250, coal 5,350, stone 1,640, plastic 1,094, red circuits 669, engines 176, power 225 MW, about 1,110 building and 2,160 cargo robots.
 Research done since 74 h: physical damage 6, refined flammables 4, weapon speed 6, laser damage 5, braking force 7, mining productivity levels to 10 (11 a quarter done), steel productivity to 6 (7 begun).
