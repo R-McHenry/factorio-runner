@@ -11,11 +11,7 @@ def doors(am2=AM23, chem=CHEM3):
     one = lambda x, y: at_(x, y)[0]["entity_number"]; B = Brain(b); pump = lambda x, y, d, **k: b.add("pump", x, y, d, **k)
     zh = at_(-9, -15)[0]; zh["position"]["x"] = -10.5      # room for the lubricant's tank
     # heavy and light oil each serve a big recipe and a small one: how full the box may be follows what the row asks for (a run of 10 takes 40 at most, and the rest barred the door at 259h)
-    for (x, y), f, qs in (((-11, -15), "heavy-oil", (40, 10)), ((-16, -15), "light-oil", (30, 10))):
-        cs = []
-        for q in qs:
-            for last in (cond("signal-C", "<", 110, G), cond(f, ">", f, R, G), cond("signal-W", ">", 0, R)): cs += [cond(f, "=", q, G, kind="or" if cs else "and"), cond(f, "<", 2*q+1, R), cond("signal-S", "=", 0, G), cond("signal-T", "=", 1, R), last]
-        next(e for e in b.ents if e["entity_number"] == one(x, y))["control_behavior"] = decider(cs, [out("signal-V", 1)])
+    for (x, y), f, qs in (((-11, -15), "heavy-oil", (40, 10)), ((-16, -15), "light-oil", (30, 10))): M.measured(b, one(x, y), f, qs, cond("signal-S", "=", 0, G))
     pump(-9.5, 3, 8); pipes(b, [(-11, 1), (-7, 1)])
     v = [B.valve((-12, 1.5), 4, "sulfuric-acid", (-12, -1), 6), B.valve((-10.5, 0), 8, "water", (-10, -1), 250), B.valve((-8.5, 0), 8, "lubricant", (-8, -1), 30), B.valve((-6.5, 0), 8, "light-oil", (-6, -1), 20)]; t = B.pulse(-5, -1, -4, -1)
     m = one(-10, 5); next(e for e in b.ents if e["entity_number"] == m)["control_behavior"].update(read_contents=True, include_in_crafting=False, read_ingredients=True)
