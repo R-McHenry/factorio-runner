@@ -19,7 +19,15 @@ def cut(r):
     trains and mines there work on as long as they stand."""
     r.lua(f"local s=game.surfaces.nauvis for _,p in pairs(s.find_entities_filtered{{name='roboport',force='player'}}) do if p.position.x>{BORDER - 35} then p.order_deconstruction('player') end end rcon.print(1)")
 def crew22(r): return int(r.lua("rcon.print(game.surfaces.nauvis.find_entities_filtered{name='roboport',position={8,8},radius=3}[1].logistic_network.all_construction_robots)"))
-def let_go2(r): return r.lua(f"local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='entity-ghost'}}) do if e.position.x>{BORDER} or e.position.y>120 then e.destroy() n=n+1 end end rcon.print(n)")
+def wake(r, n=60):
+    """No builder in the air and hundreds in store: an order to a port needs a builder to carry it. A requester asks for robots and is told to forget it: what it holds then goes to the store that takes only them, and the hangar's hand puts them into the port."""
+    chest = "game.surfaces.nauvis.find_entities_filtered{name='requester-chest',position={78.5,-8.5},radius=.4}[1]"
+    r.lua(f"local e={chest} local p=e.get_requester_point() p.trash_not_requested=true p.sections[1].set_slot(9,{{value={{type='item',name='construction-robot',quality='normal',comparator='='}},min={n}}}) rcon.print(1)")
+    r.wait(lambda: int(r.lua(f"rcon.print({chest}.get_item_count('construction-robot'))")) >= n * .8, "robots at the requester", every=10 * SEC, limit=5 * MIN)
+    r.lua(f"local e={chest} e.get_requester_point().sections[1].clear_slot(9) rcon.print(1)"); r.wait(lambda: crew22(r) >= n * .7, "builders in the air again", every=10 * SEC, limit=6 * MIN); r.say("crew", crew22(r))
+def let_go2(r):
+    if crew22(r) < 5 and r.stock("construction-robot") > 20: wake(r)
+    return r.lua(f"local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='entity-ghost'}}) do if e.ghost_name=='stone-wall' or e.position.x>{BORDER} or e.position.y>120 then e.destroy() n=n+1 end end rcon.print(n)")
 EASTWALL = [(214, 30), (214, 52), (216, 8), (218, -14), (214, 70)]
 def border(r, sp, w, g):
     """Iron, copper and steel come in for half an hour more by train; then the border is drawn and the benches grow behind it."""
@@ -87,7 +95,7 @@ def all_seven(r):
     """The labs' chest asks for every pack Nauvis and its orbit can give."""
     return r.lua("""local lab=game.surfaces.nauvis.find_entities_filtered{name='requester-chest',position={181.5,-49.5},radius=.6}[1] local S=lab.get_logistic_sections().sections[1]
 for i,n in pairs{'automation-science-pack','logistic-science-pack','chemical-science-pack','military-science-pack','space-science-pack','production-science-pack','utility-science-pack'} do S.set_slot(i,{value={type='item',name=n,quality='normal'},min=60}) end rcon.print(#S.filters)""")
-SHELF22 = {"repair-pack": 60, "utility-science-pack": 60, "production-science-pack": 45, "military-science-pack": 60, "piercing-rounds-magazine": 200, "construction-robot": 10, "logistic-robot": 20}
+SHELF22 = {"utility-science-pack": 60, "production-science-pack": 45, "military-science-pack": 60, "piercing-rounds-magazine": 200, "construction-robot": 10, "logistic-robot": 20}
 def forts(r, sp, w, g):
     look = post(r, sp, w, g); cut(r); let_go2(r); r.say("labs ask for", all_seven(r)); w.want = SHELF22; w.later = (); w.farx = BORDER
     def hook(): look(); let_go2(r)
@@ -95,7 +103,7 @@ def forts(r, sp, w, g):
     if len(bill_of_ghosts(r, -75, -90, 120, 95)) and not r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name={'laser-turret'},area={{52,75},{66,90}}}+game.surfaces.nauvis.count_entities_filtered{ghost_name='laser-turret',area={{52,75},{66,90}}})") != '0': [laser_post(r, x, y) for x, y in EASTWALL + FORT]
     def ok():
         w.first = {**home("pipe", "flame", "pole", "wall", "belt", "splitter", "solar"), "laser-turret": min(16, home("laser").get("laser-turret", 0)), "medium-electric-pole": 20, "advanced-circuit": 60}
-        if crew22(r) < 45: w.first = {"construction-robot": 20}                # nothing is built without builders: while they are few they come before everything
+        if crew22(r) + r.stock("construction-robot") < 45: w.first = {"construction-robot": 20}                # nothing is built without builders: while they are few they come before everything
         elif r.tick % (4 * MIN) < 160 * SEC and int(r.lua("rcon.print(game.surfaces.nauvis.find_entities_filtered{name='roboport',position={8,8},radius=3}[1].logistic_network.all_logistic_robots)")) < 130: w.first = {"logistic-robot": 24}      # 53 carriers for 32 machines: every bench waited for parts
         return not {k: v for k, v in home("laser", "wall", "flame").items() if v > 4}
     w.until(ok, "walls and lasers", limit=90 * MIN, hook=hook); w.first = {}; w.only = False; r.save("s22b")
