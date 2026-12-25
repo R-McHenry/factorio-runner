@@ -1,3 +1,3 @@
 from s22_walls import *
-r=Run(log=False)
-print(r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type={'locomotive','cargo-wagon'},area={{200,-100},{255,20}}}) do e.order_deconstruction('player') n=n+1 end rcon.print(n)"))
+from run import Quads
+r=Run(log=False); Q=Quads(r, YARD+[tuple(q) for q in json.load(open(QF))]); Q.set(2,"iron-gear-wheel",80); Q.set(3,"iron-gear-wheel",80)

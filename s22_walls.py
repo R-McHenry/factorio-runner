@@ -135,7 +135,7 @@ def forts(r, sp, w, g):
         if r.tick % (4 * MIN) < 50 * SEC: rounds(r, low=6, n=10, area=(165, 220, 205, 262))              # the guns at the wells, since roboports reach them
    
     home = lambda *k: {i: n for i, n in bill_of_ghosts(r, -75, -90, BORDER, 262).items() if any(q in i for q in k)}
-    if len(bill_of_ghosts(r, -75, -90, 120, 95)) and not r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name={'laser-turret'},area={{52,75},{66,90}}}+game.surfaces.nauvis.count_entities_filtered{ghost_name='laser-turret',area={{52,75},{66,90}}})") != '0': [laser_post(r, x, y) for x, y in EASTWALL + FORT]
+    if False and not r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name={'laser-turret'},area={{52,75},{66,90}}}+game.surfaces.nauvis.count_entities_filtered{ghost_name='laser-turret',area={{52,75},{66,90}}})") != '0': [laser_post(r, x, y) for x, y in EASTWALL + FORT]
     def ok():
         w.first = {**home("pipe", "flame", "pole", "wall", "belt", "splitter", "drill", "requester", "provider", "assembling", "inserter", "chemical", "engine"), "medium-electric-pole": 20, "big-electric-pole": 4, "pumpjack": 1, "advanced-circuit": 60}
         if crew22(r) + r.stock("construction-robot") < 45: w.first = {"construction-robot": 20}                # nothing is built without builders: while they are few they come before everything
@@ -144,8 +144,20 @@ def forts(r, sp, w, g):
         elif home("requester", "assembling"): w.first = {**home("requester", "assembling", "inserter", "provider", "pole")}                # the circuit cells before all else
         W_ = {k: v for k, v in bill_of_ghosts(r, 150, 55, 215, 262).items() if k in ("roboport", "medium-electric-pole", "big-electric-pole", "pipe", "pipe-to-ground", "flamethrower-turret", "pumpjack")}
         if W_: w.first = {**W_, "big-electric-pole": 3, "medium-electric-pole": 12}                # the line to the wells before all else: without it the house is dark in an hour
-        return not {k: v for k, v in home("laser", "wall", "flame").items() if v > 4}
+        return False and not {k: v for k, v in home("laser", "wall", "flame").items() if v > 4}
     w.until(ok, "walls and lasers", limit=90 * MIN, hook=hook); w.first = {}; w.only = False; r.save("s22b")
+def west_train(r, sp, w, g):
+    """Two wagons before anything else is made of iron, then the western train, then no more ore by air: two hundred carriers in the night drew more than the lasers and the house went dark (71:50)."""
+    import west, bay_air
+    r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='radar',force='player'}) do if e.position.x<255 then e.order_deconstruction('player') n=n+1 end end rcon.print(n)")      # they carried the wires of the eastern railway
+    r.decon(39, 45, 39, 45, ["fast-inserter"]); r.go(40 * SEC); S = Sheet2(); S.tile("inserter", 39, 45, 8); r.lay(S, "a slower hand at the coal tap: the boilers come first")
+    for n, b in enumerate(w.benches[1:]): w.B.set(b, "cargo-wagon" if n < 1 else "iron-gear-wheel" if n < 3 else "copper-cable", 2 if n < 1 else 80 if n < 3 else 1, cap=2 if n < 1 else 100)
+    cars = lambda: r.stock("cargo-wagon"); up = lambda: int(r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type={'locomotive','cargo-wagon'},area={{-160,70},{-30,85}}}) do n=n+1 end rcon.print(n)"))
+    r.wait(lambda: cars() >= 2 or up() == 4, "two wagons", limit=40 * MIN)
+    if up() == 0: r.lay(west.rolling(), "the western train")
+    r.wait(lambda: up() == 4, "four cars on the track", limit=15 * MIN); r.go(5 * SEC)
+    r.say("train", r.lua("local t=game.surfaces.nauvis.find_entities_filtered{type='locomotive',area={{-160,70},{-30,85}}}[1].train t.manual_mode=false rcon.print(#t.carriages..' '..(t.schedule and #t.schedule.records or 0))"))
+    bay_air.ask(r, west.D_AIR + west.D_AIR2, "iron-ore", 0); w.B.job.clear(); w.B.Q.job.clear(); r.save("s22t")
 if __name__ == "__main__":
     r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]; r.agenda = []
     if a == "home": home22(r, sp, w, g); a = "grow"
@@ -156,6 +168,7 @@ if __name__ == "__main__":
         import cells; energy(r); C, got = cells.cells(r, 3); json.dump(got, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cells.json"), "w")); r.lay(C, "circuit cells"); a = "forts"
     if a == "grow": grow(r, sp, w, g); a = "forts"
     if sys.argv[2] not in ("all", "home", "border", "grow"): more_benches(w)
+    if a == "west": west_train(r, sp, w, g); a = "forts"
     if a == "forts": forts(r, sp, w, g); a = "iron"
     if a == "se": southeast(r, sp, w, g); a = "iron"
     if a == "bridge":
