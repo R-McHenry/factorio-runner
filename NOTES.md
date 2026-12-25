@@ -13,8 +13,9 @@ python map/start.py ../.game/main
 for m in opening base north iron3 rocket raft vulcan iron4 iron5 voyage town town growth packs hunt metal; do python make_$m.py; done     # town twice: the first writes the bill the second's pad asks for
 for p in opening base north blue_run rocket raft sails voyage camp town packs hunt metal; do ./play.sh $p; done
 ```
-From `growth` on the order was: hunt2 hunt3 hunt4 hunt5 hunt6 metal grow vita vita2 vita3 work ride guns isle isle_b port ferry. Between them saves were copied by hand from the running game under these names, and the next plan starts `from` them: grow_half, vita_early, vita_late, vita_ends, discovered, loading, overhead, guns_done, landed_fulgora, plants_stand, silo_fulgora.
-Mended live between plants and port, to be pasted after `isle3b`: isle3_fix, isle3_stone, store, store2, isle_rf, ring_c, ring_deep, sheds, ring_belts (Fulgora), jacks, wellport, panels (Vulcanus).
+From `growth` on the order was: hunt2 hunt3 hunt4 hunt5 hunt6 metal grow vita vita2 vita3 work ride guns isle isle_b port ferry gleba gleba2 gleba3. Between them saves were copied by hand from the running game under these names, and the next plan starts `from` them: grow_half, vita_early, vita_late, vita_ends, discovered, loading, overhead, guns_done, landed_fulgora, plants_stand, silo_fulgora.
+Mended live between plants and port, to be pasted after `isle3b`: isle3_fix, isle3_stone, store, store2, isle_rf, ring_c, ring_deep, sheds, ring_belts (Fulgora), jacks, wellport, panels, prod, coal3 (Vulcanus); bio_hub, bio_egg, bio_rest (Gleba, `make_bio.py`).
+Saves kept by hand with `keep.sh` in this stretch: silo_fulgora, ferry_18, ferry_19, ferry_19b, ferry_21, ferry_22, ferry_23 (gleba starts here), gleba_29 (gleba2), gleba_32 (gleba3).
 Each play ends in the save the next starts from (`opening`, `base_runs`, `blue_runs`, `silo_known`, `pack_made`, `thrust_known`, `sails_up`, `landed`, `metal`, `town_stands`, `packs_stand`, `hunted`).
 What was really played from `metal` on, because plans were mended as they ran: `town` to the save `aboard`, `land` (town.plan's second half) to `town_stands`, `packs`, `hunt` to `armed`, `hunt2` to `block_stands`, `hunt3` to `hunted`, `hunt4`. The real game's folder from `metal` on was `.game/replay`; `.game/main` holds the scout game in which the raft was lost.
 `FRESH=" " ./play.sh PLAN` goes on from the last checkpoint whose lines did not change. `run_rg.plan` was a rehearsal and is not needed.
@@ -45,7 +46,10 @@ Looking in: `python -m fk game --sim --folder .game/main --file challenge/lua/X.
 | work (+ coal2) | ~66 h | twelve new coal drills on the coal belt's west end; the raft's press as a pack maker |
 | isle, isle_b | ~76:45 to 91:42 | **landed on Fulgora, on a second tiny island** (48 by 60 tiles, a vault in the middle, 47 M scrap). Three big drills, scrap recyclers and a belt ring; steam from the scrap's ice and solid fuel; accumulators charged by lightning; the vault mined and recycling known; holmium plate; `electromagnetic-plant` known; **four electromagnetic plants made there**; the first supercapacitors |
 | port | ~101:25 | **electromagnetic science** (586 packs by 101:30); two rich geysers, a port and 18 panels on Vulcanus; the raft brings electric engines, and a **third rocket silo is made and stands on Fulgora**; the first technologies with production in sight |
-| ferry | running | the raft as a ferry: white packs pressed over Nauvis, electromagnetic packs from Fulgora's own silo, both to the labs on Vulcanus |
+| ferry | ~117 h | the raft as a ferry: white packs pressed over Nauvis, electromagnetic packs from Fulgora's own silo, both to the labs on Vulcanus; `lightning-collector` (the first technology with electromagnetic packs, ~113 h), **Gleba discovered** (~117 h); production packs on Vulcanus (`out/prod.fkp`, ~104 h), a third coal row (`out/coal3.fkp`) |
+| gleba | ~119 h | **landed on Gleba, the fourth planet** (00:38 UTC): port, pad, one hub, 33 panels, the spider; jellynut, yumako, agriculture, heating tower and biochamber known by gathering |
+| gleba2 | given up at 124:50 | the raft brought robots, chests and guns; the spider was lost at the nest (see Failed). Played again from its checkpoint at 121.1 h (save `gleba_32`) as **gleba3** |
+| gleba3 | running | the same, with the spider's round (turrets, fruit, nest, home) stepped every five game seconds by `lua/gleba_run.lua` |
 
 The final files were edited after some of these plays; no fresh run of the whole chain has been made with them.
 Moved by script, not by hand: a platform's hold into its first pod, a rocket's launch with cargo (`lua/spider.lua`, `lua/unload.lua`). Nothing is created.
@@ -56,7 +60,7 @@ Moved by script, not by hand: a platform's hold into its first pod, a rocket's l
 - Drawn: `metal.plan` (an outpost of three big drills on the tungsten, the spider as a cart, tungsten plate, metallurgic packs); `silo.plan` (a silo on Vulcanus), not adapted to the way rockets are loaded now.
 
 ## Next
-`lightning-collector` (1,000 packs of red, green, blue, white and electromagnetic) at the labs on Vulcanus; utility packs there for faster robots; then production packs, scrap productivity, and white packs for Gleba.
+Gleba: eggs from the one small nest at (85,-127), biochambers, bioflux, agricultural science. Then Vulcanus: scrap-recycling-productivity (needs production packs, which need iron sticks), module technologies.
 Fulgora's bound is holmium ore, one in a hundred pieces of scrap; the ring's bound is what its four eaters can clear.
 
 ## Failed, and mended
@@ -83,6 +87,7 @@ Fulgora's bound is holmium ore, one in a hundred pieces of scrap; the ring's bou
 - `can_place_entity` for a chest says yes on top of another chest (it would be swapped). 134 accumulators went down over six chests before that was seen; `chart.lua` now looks for chests first.
 - The electrolyte plant's stone chest lay a tile and a half past the robots' reach and stayed empty without a word (`out/isle3_stone.fkp`).
 - The pad on Vulcanus asked for twenty electric engines itself and pulled them out of the raft's hold as fast as the silo sent them up: ten hours lost over Vulcanus, and the thruster with them. Never let the pad below ask for what the ship is waiting for.
+- The spider was lost on Gleba (~123.6 h): it was walked by hand to a small nest, the guns' ghosts did not fit on the wet ground, and in the 40 seconds spent looking, 40 game minutes, one small wriggler ate it. The game was taken back to the checkpoint at 121.1 h and played again. What fights must be stepped by a rule in the plan, not by hand.
 - One machine without a cap (processing units: 2,100 in stock) ate every circuit of the town.
 
 ## Learned
