@@ -34,7 +34,7 @@ def clear(g, b):
     return g.lua(f"local s={V} local n=0 for _,p in pairs{{{t}}} do for _,e in pairs(s.find_entities_filtered{{position=p,radius=2.5,type={{'simple-entity','tree'}}}}) do if not e.to_be_deconstructed() then e.order_deconstruction(F) n=n+1 end end end rcon.print(n)")
 def rocks(g, x, y, r=20):
     """the red planner over the volcanic rocks round the spider"""
-    n = int(g.lua(f"local s={V} local n=0 for _,e in pairs(s.find_entities_filtered{{position={{{x},{y}}},radius={r},type='simple-entity'}}) do if e.name:find('volcanic') and not s.get_territory_for_chunk({{math.floor(e.position.x/32),math.floor(e.position.y/32)}}) then e.order_deconstruction(F) n=n+1 end end rcon.print(n)"))
+    n = int(g.lua(f"local s={V} local n=0 for _,e in pairs(s.find_entities_filtered{{position={{{x},{y}}},radius={r},type='simple-entity'}}) do if e.name:find('volcanic') then e.order_deconstruction(F) n=n+1 end end rcon.print(n)"))
     if n: g.until(f"(function() for _,e in pairs({V}.find_entities_filtered{{position={{{x},{y}}},radius={r},type='simple-entity'}}) do if e.to_be_deconstructed() then return false end end return true end)()", 400, 5, f"rocks at {x},{y}"); calm(g, 60)
     return n
 def trunk(g): return g.lua(f"local e={SP} local o='' for _,c in pairs(e.get_inventory(defines.inventory.spider_trunk).get_contents()) do o=o..c.name..'='..c.count..' ' end rcon.print(math.floor(e.position.x)..','..math.floor(e.position.y)..' '..o)")
