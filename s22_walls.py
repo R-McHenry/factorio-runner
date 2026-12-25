@@ -27,7 +27,7 @@ def wake(r, n=60):
     r.lua(f"local e={chest} e.get_requester_point().sections[1].clear_slot(9) rcon.print(1)"); r.wait(lambda: crew22(r) >= n * .7, "builders in the air again", every=10 * SEC, limit=6 * MIN); r.say("crew", crew22(r))
 def let_go2(r):
     if crew22(r) < 5 and r.stock("construction-robot") > 20: wake(r)
-    return r.lua(f"local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='entity-ghost'}}) do if e.ghost_name=='stone-wall' or e.position.x>{BORDER} or e.position.y>120 then e.destroy() n=n+1 end end rcon.print(n)")
+    return r.lua(f"local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='entity-ghost'}}) do if e.ghost_name=='stone-wall' or e.position.x>{BORDER} or (e.position.y>120 and (e.position.x<150 or e.position.x>215)) then e.destroy() n=n+1 end end rcon.print(n)")
 EASTWALL = [(214, 30), (214, 52), (216, 8), (218, -14), (214, 70)]
 def border(r, sp, w, g):
     """Iron, copper and steel come in for half an hour more by train; then the border is drawn and the benches grow behind it."""
@@ -120,7 +120,10 @@ def forts(r, sp, w, g):
     look = post(r, sp, w, g); cut(r); let_go2(r); r.say("labs ask for", all_seven(r)); w.want = SHELF22; w.later = ("laser-turret", "gun-turret");        # no more lasers: 160 draw ten megawatts and the wells run down
     w.farx = BORDER
     r.agenda = []
-    def hook(): look(); let_go2(r); choose(r)
+    def hook():
+        look(); let_go2(r); choose(r)
+        if r.tick % (4 * MIN) < 50 * SEC: rounds(r, low=6, n=10, area=(165, 220, 205, 262))              # the guns at the wells, since roboports reach them
+   
     home = lambda *k: {i: n for i, n in bill_of_ghosts(r, -75, -90, BORDER, 95).items() if any(q in i for q in k)}
     if len(bill_of_ghosts(r, -75, -90, 120, 95)) and not r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name={'laser-turret'},area={{52,75},{66,90}}}+game.surfaces.nauvis.count_entities_filtered{ghost_name='laser-turret',area={{52,75},{66,90}}})") != '0': [laser_post(r, x, y) for x, y in EASTWALL + FORT]
     def ok():
@@ -142,5 +145,7 @@ if __name__ == "__main__":
     if sys.argv[2] not in ("all", "home", "border", "grow"): more_benches(w)
     if a == "forts": forts(r, sp, w, g); a = "iron"
     if a == "se": southeast(r, sp, w, g); a = "iron"
-    if a == "iron": choose(r); s16_space.send(r, {"iron-plate": 1000}); r.save("s22c"); a = "forts"; forts(r, sp, w, g)
+    if a == "wells":
+        import wells, sun; W_, _ = wells.draw(r); r.lay(W_, "roboports to the wells"); F, n = sun.field(r, [(96, 65, 212, 74), (20, 78, 130, 89), (60, -75, 160, -52), (-40, -30, 0, -20)], 10); r.lay(F, f"{6 * n} more panels"); a = "iron"
+    if a == "iron": choose(r); s16_space.send(r, {"iron-plate": 1000}); r.save("s22c"); forts(r, sp, w, g)
     if a[:4] == "keep": keep21(r, sp, w, g, float(a[4:] or 1), "s22d")

@@ -12307,3 +12307,86 @@ requester-chest asks {min = 60, value = {comparator = "=", name = "space-science
 61:26:38  after Fuel to a Depot 0
 61:26:38  learning braking-force-2 (200)
 61:26:38  ok: a rocket
+61:30:18  ok: 1000 iron-plate aboard
+61:30:18  launch {'_': 0, 'iron-plate': 1000} true
+61:30:18  saved s22c
+61:30:18  labs ask for 7
+61:30:18  quad 0: 4 machines -> solar-panel, up to 11
+61:30:18  quad 1: 4 machines -> solar-panel, up to 11
+61:30:18  quad 2: 4 machines -> solar-panel, up to 11
+61:30:18  quad 3: 4 machines -> solar-panel, up to 11
+61:30:18  quad 4: 4 machines -> military-science-pack, up to 203
+61:30:18  quad 5: 4 machines -> grenade, up to 102
+61:30:18  quad 6: 4 machines -> utility-science-pack, up to 202
+61:30:18  bench 0: military-science-pack -> advanced-circuit, up to 223
+61:30:18  learning worker-robots-storage-2 (300)
+61:30:58  bench 0: advanced-circuit -> electric-furnace, up to 27
+61:31:38  quad 5: 4 machines -> copper-cable, up to 8916
+61:31:38  quad 6: 4 machines -> iron-stick, up to 1039
+61:32:18  quad 6: 4 machines -> flying-robot-frame, up to 113
+61:34:58  quad 6: 4 machines -> iron-stick, up to 1099
+61:36:18  quad 0: 4 machines -> flying-robot-frame, up to 113
+61:36:18  quad 1: 4 machines -> copper-cable, up to 9655
+61:36:18  quad 2: 4 machines -> copper-cable, up to 9655
+61:36:18  quad 3: 4 machines -> copper-cable, up to 9655
+61:36:18  quad 4: 4 machines -> copper-cable, up to 9655
+61:36:18  quad 6: 4 machines -> copper-cable, up to 9655
+61:36:58  bench 0: electric-furnace -> flying-robot-frame, up to 113
+61:42:18  quad 0: 4 machines -> advanced-circuit, up to 757
+61:42:18  quad 1: 4 machines -> electronic-circuit, up to 2244
+61:42:18  quad 3: 4 machines -> flying-robot-frame, up to 113
+61:42:58  bench 0: flying-robot-frame -> iron-stick, up to 1099
+60:11:07  after Fuel to a Depot 0
+60:11:07  lay roboports to the wells import 0 entities 22 ghosts 19 revived 0 bad 0
+60:11:07  CLASH in 60 more panels [((92, -73), ('medium-electric-pole', 92.5, -72.5, 0), ('solar-panel', 92.5, -73.5, 0))]
+60:11:07  lay 60 more panels import 0 entities 75 ghosts 53 revived 0 bad 0
+60:11:08    REFUSED by the ground: 17 [('solar-panel', 92.5, -73.5, 0), ('solar-panel', 95.5, -73.5, 0), ('solar-panel', 98.5, -73.5, 0), ('solar-panel', 101.5, -73.5, 0), ('solar-panel', 104.5, -73.5, 0), ('solar-panel', 107.5, -73.5, 0), ('solar-panel', 110.5, -73.5, 0), ('solar-panel', 110.5, -69.5, 0)]
+60:11:08  learning effect-transmission (75)
+60:11:08  ok: a rocket
+60:15:08  GAVE UP waiting: 1000 iron-plate aboard
+60:15:53  ok: 1000 iron-plate aboard
+60:15:53  launch {'_': 0, 'iron-plate': 1000} true
+60:15:53  saved s22c
+60:15:53  labs ask for 7
+60:15:53  quad 0: 4 machines -> copper-cable, up to 6243
+60:15:53  quad 1: 4 machines -> copper-cable, up to 6243
+60:15:53  quad 2: 4 machines -> copper-cable, up to 6243
+60:15:53  quad 3: 4 machines -> copper-cable, up to 6243
+60:15:53  quad 4: 4 machines -> copper-cable, up to 6243
+60:15:53  quad 5: 4 machines -> copper-cable, up to 6243
+60:15:53  quad 6: 4 machines -> copper-cable, up to 6243
+60:15:53  bench 0: electronic-circuit -> copper-cable, up to 6243
+60:15:53  learning worker-robots-speed-3 (150)
+60:16:33  quad 5: 4 machines -> medium-electric-pole, up to 27
+60:16:33  quad 6: 4 machines -> advanced-circuit, up to 578
+60:17:13  quad 5: 4 machines -> production-science-pack, up to 203
+60:19:13  learning braking-force-2 (200)
+60:21:53  quad 1: 4 machines -> flying-robot-frame, up to 69
+60:21:53  quad 2: 4 machines -> productivity-module, up to 69
+60:21:53  quad 3: 4 machines -> electronic-circuit, up to 1490
+60:21:53  quad 4: 4 machines -> rail, up to 2003
+60:21:53  bench 0: copper-cable -> electric-furnace, up to 68
+60:23:13  quad 5: 4 machines -> utility-science-pack, up to 203
+60:23:13  learning productivity-module-2 (200)
+60:23:53  quad 5: 4 machines -> electronic-circuit, up to 1438
+60:27:53  quad 1: 4 machines -> copper-cable, up to 4126
+60:27:53  quad 2: 4 machines -> copper-cable, up to 4126
+60:27:53  quad 3: 4 machines -> copper-cable, up to 4126
+60:27:53  quad 4: 4 machines -> copper-cable, up to 4126
+60:27:53  bench 0: electric-furnace -> copper-cable, up to 4126
+60:28:33  quad 5: 4 machines -> copper-cable, up to 3483
+60:28:33  quad 6: 4 machines -> copper-cable, up to 3483
+60:31:13  quad 5: 4 machines -> advanced-circuit, up to 338
+60:31:13  quad 6: 4 machines -> electronic-circuit, up to 1515
+60:32:33  quad 5: 4 machines -> solar-panel, up to 49
+60:33:53  quad 1: 4 machines -> engine-unit, up to 13
+60:35:53  quad 1: 4 machines -> flamethrower-turret, up to 5
+60:35:53  quad 6: 4 machines -> solar-panel, up to 37
+60:37:53  quad 1: 4 machines -> electronic-circuit, up to 1087
+60:37:53  learning space-platform-thruster (500)
+60:38:33  quad 5: 4 machines -> electronic-circuit, up to 997
+60:39:13  quad 5: 4 machines -> solar-panel, up to 14
+60:39:53  quad 0: 4 machines -> utility-science-pack, up to 203
+60:39:53  quad 2: 4 machines -> production-science-pack, up to 203
+60:39:53  quad 4: 4 machines -> rail, up to 2002
+60:39:53  bench 0: copper-cable -> iron-stick, up to 824

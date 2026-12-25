@@ -1,0 +1,4 @@
+local s=game.surfaces.nauvis local o={} for _,e in pairs(s.find_entities_filtered{force='player',area={{150,58},{215,262}}}) do local n=e.type=='entity-ghost' and 'G'..e.ghost_name or e.name if n:find('pipe') or n:find('pole') or n:find('pumpjack') then o[#o+1]=n:sub(1,9)..math.floor(e.position.x)..','..math.floor(e.position.y)..(e.type:find('pipe') and '='..math.floor(e.get_fluid_count()) or '') end end
+o[#o+1]='\nENEMY' local c={} for _,e in pairs(s.find_entities_filtered{force='enemy',area={{120,90},{260,280}}}) do local k=e.type..math.floor(e.position.x/20)*20 ..','..math.floor(e.position.y/20)*20 c[k]=(c[k] or 0)+1 end for k,v in pairs(c) do o[#o+1]=k..':'..v end
+local g={} for _,e in pairs(s.find_entities_filtered{name='gun-turret',area={{150,95},{215,262}}}) do g[#g+1]=math.floor(e.position.x)..','..math.floor(e.position.y)..'='..e.get_inventory(1).get_item_count() end o[#o+1]='\nGUNS '..table.concat(g,' ')
+rcon.print(table.concat(o,' '))
