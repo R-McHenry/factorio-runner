@@ -43,5 +43,5 @@ local N={} for _,n in pairs(s.find_entities_filtered{type={'unit-spawner','turre
 local function dummy() end
 local function safe(a,b) local dx,dy=b.x-a.x,b.y-a.y local l=dx*dx+dy*dy local st=math.floor(math.sqrt(l)/4) local run=0 for i=1,st-1 do local t=s.get_tile(a.x+dx*i/st,a.y+dy*i/st) if t.valid and t.name=='gleba-deep-lake' then run=run+1 if run>6 then return false end else run=0 end end for _,n in pairs(N) do local u=l>0 and math.max(0,math.min(1,((n.x-a.x)*dx+(n.y-a.y)*dy)/l)) or 0 if (a.x+u*dx-n.x)^2+(a.y+u*dy-n.y)^2<75*75 then return false end end return true end
 local b,bd local H={x=hx,y=hy} for _,t in pairs(s.find_entities_filtered{name=want}) do local q=t.position local d=math.sqrt((q.x-P.x)^2+(q.y-P.y)^2)+1.2*math.sqrt((q.x-hx)^2+(q.y-hy)^2)
- if (q.x-hx)^2+(q.y-hy)^2<390^2 and (not bd or d-160<bd) and safe(P,q) and safe(q,H) then d=d-32*math.min(5,s.count_entities_filtered{name=want,position=q,radius=16}) if not bd or d<bd then b,bd=t,d end end end
+ if (q.x-hx)^2+(q.y-hy)^2<475^2 and (not bd or d-160<bd) and safe(P,q) and safe(q,H) then d=d-32*math.min(5,s.count_entities_filtered{name=want,position=q,radius=16}) if not bd or d<bd then b,bd=t,d end end end
 if b then go(b.position.x,b.position.y,'to '..want) else table.remove(G.goals,1) say('no safe '..want..' from here') end
