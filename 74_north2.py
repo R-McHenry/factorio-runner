@@ -1,0 +1,13 @@
+"""Step 74 (213h): the northern drill has eaten 50,000 ore in 23 hours and goes to the last 9,000 a spider west of x 0 can reach, with three speed modules (2,160 -> 3,450 ore an hour). 380,000 more lie from x 20 on: standing at x 0.6 woke a nest (tried, set back two hours). The spider stays west of x -1.9; the old drill (19,-211) stands out of its reach, the belt goes round it; rows -10 to -8 west of x 64 are free of nests (seen in the wreck save). No limit raised."""
+import sys; sys.path[:0] = ["challenge/lib", "challenge"]
+from brain import *
+def drill():
+    b = BP(); E(b, "electric-mining-drill", 17, -218, 8, w=3, h=3); belt(b, [(18, -215), (17, -215), (17, -211), (16, -211), (16, -209), (18, -209)]); b.ents.pop(); poles(b, [(16, -214)]); return b
+if __name__ == "__main__":
+    g = Game(sys.argv[1]); g.studies = False; learn(g); D = (18.5, -216.5)
+    spid(g, "go", "14,8"); g.run(8); print(fetch(g, {"electric-mining-drill": 1, "transport-belt": 10, "medium-electric-pole": 3, "speed-module": 3}, 120))
+    spid(g, "go", "-3,-14", "-3,-40", "-3,-160", "-3,-200", "-2,-203"); g.until("S.find_entities_filtered{name='spidertron'}[1].position.y<-199", 200, 3, "north")
+    g.lua("for _,e in pairs(S.find_entities_filtered{name='electric-mining-drill',area={{10,-230},{30,-200}}}) do e.order_deconstruction(F) end"); g.run(25); print(g.paste(drill())); print(g.until("S.count_entities_filtered{name='entity-ghost'}==0", 60, 3, "drill"))
+    g.lua(f"local e=S.find_entity('electric-mining-drill',{{{D[0]},{D[1]}}}) S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='speed-module'}},items={{in_inventory={{{{inventory=defines.inventory.mining_drill_modules,stack=0,count=1}},{{inventory=defines.inventory.mining_drill_modules,stack=1,count=1}},{{inventory=defines.inventory.mining_drill_modules,stack=2,count=1}}}}}}}}}}}}"); g.run(20)
+    print(g.lua(f"local e=S.find_entity('electric-mining-drill',{{{D[0]},{D[1]}}}) local a=0 for _,k in pairs(S.find_entities_filtered{{name='copper-ore',area={{{{{D[0]}-2.4,{D[1]}-2.4}},{{{D[0]}+2.4,{D[1]}+2.4}}}}}}) do a=a+k.amount end rcon.print(e.status..' '..serpent.line(e.get_module_inventory().get_contents())..' ore '..a) for _,k in pairs(S.find_entities_filtered{{name='entity-ghost'}}) do rcon.print(k.ghost_name..k.position.x..','..k.position.y) end local n,y0=0,0 for c in S.get_chunks() do if S.is_chunk_generated(c) then n=n+1 y0=math.min(y0,c.y) end end rcon.print('chunks '..n..' north to '..y0..' nests '..S.count_entities_filtered{{force='enemy'}})"))
+    spid(g, "requests", "clear", "construction-robot=10:10"); spid(g, "go", "-3,-160", "-3,-40", "14,4"); g.until("S.find_entities_filtered{name='spidertron'}[1].position.y>0", 200, 3, "home")
