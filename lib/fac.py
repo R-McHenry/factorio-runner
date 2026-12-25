@@ -63,7 +63,7 @@ class Game:
 
 class BP:
     """entities by their centre; wires by (entity, connector). Connectors: 1 red 2 green (combinator in), 3 red 4 green (out), 5 copper"""
-    def __init__(s): s.ents, s.wires = [], []
+    def __init__(s): s.ents, s.wires, s.tiles = [], [], []
     def add(s, name, x, y, d=0, **kw):
         e = dict(entity_number=len(s.ents)+1, name=name, position=dict(x=x, y=y), **kw)
         if d: e["direction"] = d
@@ -83,7 +83,7 @@ class BP:
         s.check()
         # absolute snapping with an even grid keeps every entity on its written tile
         o = dict(blueprint=dict(item="blueprint", version=562954248388608, icons=[dict(signal=dict(name="pipe"), index=1)],
-             entities=s.ents, wires=s.wires, **{"snap-to-grid": dict(x=2, y=2), "absolute-snapping": True}))
+             entities=s.ents, wires=s.wires, **{"snap-to-grid": dict(x=2, y=2), "absolute-snapping": True}, **(dict(tiles=s.tiles) if s.tiles else {})))
         return "0"+base64.b64encode(zlib.compress(json.dumps(o).encode(), 9)).decode()
 
 def sig(name, type=None, quality=None):
