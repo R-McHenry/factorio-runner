@@ -75,9 +75,9 @@ from rg
   wire @65,-6 small-electric-pole @70,-5 small-electric-pole copper
   wire @70,-5 small-electric-pole @70,-8 small-electric-pole copper
   when have coal >= 160
-  carry coal 40 in @67,-7
-  carry coal 40 in @69,-7
-  carry coal 40 in @71,-7
+  carry coal 40 in @68,-6
+  carry coal 40 in @70,-6
+  carry coal 40 in @72,-6
   at +20m
   when have coal >= 150
   carry coal 25 in @61,0
@@ -88,9 +88,9 @@ from rg
   carry coal 25 in @71,0
   at +60s
   when have coal >= 120
-  carry coal 30 in @67,-7
-  carry coal 30 in @69,-7
-  carry coal 30 in @71,-7
+  carry coal 30 in @68,-6
+  carry coal 30 in @70,-6
+  carry coal 30 in @72,-6
 ]
 [ when research advanced-oil-processing
   paste out/taps0b.fkp @0,0 force
