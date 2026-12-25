@@ -90,12 +90,22 @@ def grow(r, sp, w, g):
 QF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "yard22.json")
 def more_benches(w):
     if os.path.exists(QF): w.B.Q.plots = YARD + [tuple(q) for q in json.load(open(QF))]; w.benches = [0] + [100 + i for i in range(len(w.B.Q.plots))]
-LEARN22 = ["laser-weapons-damage-1", "effect-transmission", "worker-robots-speed-3", "refined-flammables-3", "laser-shooting-speed-3", "laser-weapons-damage-2", "braking-force-2", "military-3", "worker-robots-storage-2", "laser-weapons-damage-3", "physical-projectile-damage-4", "weapon-shooting-speed-4", "productivity-module-2"]
+LEARN22 = ["effect-transmission", "laser-weapons-damage-1", "worker-robots-speed-3", "refined-flammables-3", "laser-shooting-speed-3", "productivity-module-2", "laser-weapons-damage-2", "braking-force-2", "worker-robots-storage-2", "military-3", "laser-weapons-damage-3",
+    "space-platform-thruster", "inserter-capacity-bonus-4", "physical-projectile-damage-4", "weapon-shooting-speed-4", "mining-productivity-3", "speed-module-2", "refined-flammables-4", "laser-weapons-damage-4", "worker-robots-speed-4", "automation-3", "research-speed-5", "logistics-3", "elevated-rail"]
+def choose(r, low=50):
+    """The first subject of the list whose packs are all there. A queue in fixed order left eighteen labs idle for hours before one that wanted a pack nobody had."""
+    out = r.lua("""local f=game.forces.player local s=game.surfaces.nauvis local lab=s.find_entities_filtered{name='requester-chest',position={181.5,-49.5},radius=.6}[1] local n=s.find_logistic_network_by_position({97,12},'player')
+local function have(i) return lab.get_item_count(i)+(n and n.get_item_count(i) or 0) end local c=f.current_research
+local function can(t) if not t or t.researched or not t.enabled then return false end for _,p in pairs(t.prerequisites) do if not p.researched then return false end end if #t.research_unit_ingredients==0 then return false end for _,x in pairs(t.research_unit_ingredients) do if have(x.name)<LOW then return false end end return true end
+local function dry(t) for _,x in pairs(t.research_unit_ingredients) do if lab.get_item_count(x.name)==0 then return true end end return false end
+if c and not dry(c) then rcon.print('') return end
+for _,k in ipairs{LIST} do local t=f.technologies[k] if can(t) then if c and c.name==k then rcon.print('') return end while #f.research_queue>0 do f.cancel_current_research() end f.add_research(k) rcon.print('learning '..k..' ('..t.research_unit_count..')') return end end rcon.print('')""".replace("LOW", str(low)).replace("LIST", ",".join(repr(x) for x in LEARN22)))
+    if out.strip(): r.say(out)
 def all_seven(r):
     """The labs' chest asks for every pack Nauvis and its orbit can give."""
     return r.lua("""local lab=game.surfaces.nauvis.find_entities_filtered{name='requester-chest',position={181.5,-49.5},radius=.6}[1] local S=lab.get_logistic_sections().sections[1]
 for i,n in pairs{'automation-science-pack','logistic-science-pack','chemical-science-pack','military-science-pack','space-science-pack','production-science-pack','utility-science-pack'} do S.set_slot(i,{value={type='item',name=n,quality='normal'},min=60}) end rcon.print(#S.filters)""")
-SHELF22 = {"solar-panel": 0, "utility-science-pack": 60, "production-science-pack": 45, "military-science-pack": 60, "piercing-rounds-magazine": 200, "construction-robot": 10, "logistic-robot": 20}
+SHELF22 = {"utility-science-pack": 200, "production-science-pack": 200, "military-science-pack": 200, "piercing-rounds-magazine": 200, "logistic-robot": 20, "steel-furnace": 0}
 def energy(r):
     """The blackout of 61:40 had no enemy in it: the wells ran down, solid fuel ended, thirteen boilers went cold with every wall standing. Coal from the last corner of the home field for the smelters,
     so that all solid fuel goes to the boilers; sixty panels; small trainloads, so that what waits in the far stations still comes home."""
@@ -109,7 +119,8 @@ def energy(r):
 def forts(r, sp, w, g):
     look = post(r, sp, w, g); cut(r); let_go2(r); r.say("labs ask for", all_seven(r)); w.want = SHELF22; w.later = ("laser-turret", "gun-turret");        # no more lasers: 160 draw ten megawatts and the wells run down
     w.farx = BORDER
-    def hook(): look(); let_go2(r)
+    r.agenda = []
+    def hook(): look(); let_go2(r); choose(r)
     home = lambda *k: {i: n for i, n in bill_of_ghosts(r, -75, -90, BORDER, 95).items() if any(q in i for q in k)}
     if len(bill_of_ghosts(r, -75, -90, 120, 95)) and not r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name={'laser-turret'},area={{52,75},{66,90}}}+game.surfaces.nauvis.count_entities_filtered{ghost_name='laser-turret',area={{52,75},{66,90}}})") != '0': [laser_post(r, x, y) for x, y in EASTWALL + FORT]
     def ok():
@@ -120,7 +131,7 @@ def forts(r, sp, w, g):
         return not {k: v for k, v in home("laser", "wall", "flame").items() if v > 4}
     w.until(ok, "walls and lasers", limit=90 * MIN, hook=hook); w.first = {}; w.only = False; r.save("s22b")
 if __name__ == "__main__":
-    r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]; r.agenda = list(LEARN22); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study()
+    r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]; r.agenda = []
     if a == "home": home22(r, sp, w, g); a = "grow"
     if a == "all": anew(r, sp, w, g); a = "border"
     if a == "east": east22(r, sp, w, g); a = "grow"
@@ -131,5 +142,5 @@ if __name__ == "__main__":
     if sys.argv[2] not in ("all", "home", "border", "grow"): more_benches(w)
     if a == "forts": forts(r, sp, w, g); a = "iron"
     if a == "se": southeast(r, sp, w, g); a = "iron"
-    if a == "iron": s16_space.send(r, {"iron-plate": 500}); r.save("s22c"); a = "keep2"
+    if a == "iron": choose(r); s16_space.send(r, {"iron-plate": 1000}); r.save("s22c"); a = "forts"; forts(r, sp, w, g)
     if a[:4] == "keep": keep21(r, sp, w, g, float(a[4:] or 1), "s22d")
