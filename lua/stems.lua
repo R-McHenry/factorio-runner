@@ -1,0 +1,2 @@
+-- the thickest places of a plant: name=
+local L=game.surfaces.gleba.find_entities_filtered{name=ARGS.kv.name} local g={} for _,e in pairs(L) do local k=math.floor(e.position.x/16)..","..math.floor(e.position.y/16) g[k]=(g[k] or 0)+1 end local o={} for k,n in pairs(g) do o[#o+1]={k,n} end table.sort(o,function(a,b) return a[2]>b[2] end) local t={} for i=1,math.min(16,#o) do local x,y=o[i][1]:match("([^,]+),([^,]+)") t[#t+1]=(x*16+8)..","..(y*16+8).."="..o[i][2] end rcon.print(#L.." "..table.concat(t," "))

@@ -13,6 +13,8 @@ local function gather(name,n) local x,y=sp.position.x,sp.position.y local L=s.fi
  local o,left=0,0 for _,e in ipairs(L) do if e.to_be_deconstructed() then left=left+1 elseif o<n and e.minable and e.order_deconstruction("player") then o=o+1 end end return o,left end
 local function proxy(e,item,inv,n) if #s.find_entities_filtered{position=e.position,radius=0.5,name="item-request-proxy"}==0 then s.create_entity{name="item-request-proxy",position=e.position,force="player",target=e,modules={{id={name=item,quality="normal"},items={in_inventory={{inventory=inv,stack=0,count=n}}}}}} end end
 local function arm(x,y,r) local a,all=0,0 for _,e in pairs(s.find_entities_filtered{position={x,y},radius=r,name="gun-turret"}) do all=all+1 if e.get_inventory(INV.turret_ammo).get_item_count()>2 then a=a+1 else proxy(e,"piercing-rounds-magazine",INV.turret_ammo,10) end end return a,all end
+-- where to stand for N plants: the nearest place with at least N within the robots' reach
+local function best(name,want) local L=s.find_entities_filtered{name=name} local bx,by,bs=0,0,-1e9 for _,p in ipairs(L) do local c=0 for _,q in ipairs(L) do if d2(p.position,q.position.x,q.position.y)<256 then c=c+1 end end local r=math.min(c,want)*60-(p.position.x^2+p.position.y^2)^.5 if r>bs then bs=r bx,by=math.floor(p.position.x),math.floor(p.position.y) end end return bx,by end
 local function ghost(n,x,y) if s.can_place_entity{name=n,position={x,y},force="player"} then s.create_entity{name="entity-ghost",inner_name=n,position={x,y},force="player"} return true end end
 local function siege(nx,ny) local C={} for dx=-14,14 do for dy=-14,14 do local a=dx*dx+dy*dy local x,y=nx+dx,ny+dy if a>=72 and a<=200 and d2(sp.position,x,y)<300 and s.can_place_entity{name="gun-turret",position={x,y},force="player"} then C[#C+1]={x,y,d2(sp.position,x,y)} end end end table.sort(C,function(a,b) return a[3]<b[3] end)
  local P={} for _,c in ipairs(C) do local ok=#P<8 for _,p in ipairs(P) do if math.abs(p[1]-c[1])<2 and math.abs(p[2]-c[2])<2 then ok=false end end if ok and ghost("gun-turret",c[1],c[2]) then P[#P+1]=c end end return #P end
@@ -30,10 +32,10 @@ if G.k==1 then
   local id=defines.wire_connector_id.pole_copper local function pole(x,y) return s.find_entities_filtered{type="electric-pole",position={x,y},radius=1}[1] end local a,b=pole(18,12),pole(32,19) if a and b then G.wire=a.get_wire_connector(id,true).connect_to(b.get_wire_connector(id,true)) end end
  G.guards=arm(22,18,18) local f=s.find_entities_filtered{name="electric-furnace",position={13.5,4.5},radius=1.5}[1]
  if f then local out=f.get_inventory(INV.crafter_output).get_item_count() G.plates=out if out>=80 then f.order_deconstruction("player") G.smelted=true elseif not G.smelted and f.get_inventory(INV.crafter_input).is_empty() and not f.is_crafting() and stock("iron-ore")>=30 then if #s.find_entities_filtered{position=f.position,radius=0.5,name="item-request-proxy"}==0 then local M={{id={name="iron-ore",quality="normal"},items={in_inventory={{inventory=INV.crafter_input,stack=0,count=50}}}}} if f.get_fuel_inventory() and f.get_fuel_inventory().get_item_count()<5 then M[2]={id={name="wood",quality="normal"},items={in_inventory={{inventory=INV.fuel,stack=0,count=20}}}} end s.create_entity{name="item-request-proxy",position=f.position,force="player",target=f,modules=M} end end end
- G.iron=stock("iron-plate") local day=s.daytime if (G.smelted and day>0.28 and day<0.36) and G.guards>=3 and has("gun-turret")>=16 and has("piercing-rounds-magazine")>=120 then slots(sp,{}) go(-22,219) nxt(2) end
-elseif G.k==2 then if near(-22,219) or G.n>90 then G.trees=gather("yumako-tree",9) nxt(3) end
-elseif G.k==3 then local _,l=gather("yumako-tree",0) if l==0 then G.z=G.z+1 end if G.z>6 or G.n>50 then go(7,-190) nxt(4) end
-elseif G.k==4 then if near(7,-190) or G.n>120 then G.stems=gather("jellystem",5) nxt(5) end
+ G.iron=stock("iron-plate") local day=s.daytime if (G.smelted and day>0.28 and day<0.36) and G.guards>=3 and has("gun-turret")>=16 and has("piercing-rounds-magazine")>=120 then slots(sp,{}) G.ax,G.ay=best("yumako-tree",9) go(G.ax,G.ay) nxt(2) end
+elseif G.k==2 then if near(G.ax or -22,G.ay or 219) or G.n>90 then G.trees=gather("yumako-tree",9) nxt(3) end
+elseif G.k==3 then local _,l=gather("yumako-tree",0) if l==0 then G.z=G.z+1 end if G.z>6 or G.n>50 then G.bx,G.by=best("jellystem",6) go(G.bx,G.by) nxt(4) end
+elseif G.k==4 then if near(G.bx or 7,G.by or -190) or G.n>120 then G.stems=gather("jellystem",6) nxt(5) end
 elseif G.k==5 then local _,l=gather("jellystem",0) if l==0 then G.z=G.z+1 end if G.z>6 or G.n>50 then go(12,9) nxt(6) end
 elseif G.k==6 then if near(12,9) or G.n>60 then if G.z==0 then slots(sp,{{"yumako",0,0},{"jellynut",0,0},{"spoilage",0,0},{"yumako-seed",0,0},{"jellynut-seed",0,0}})
    if not chamber(12) then for _,g in pairs(s.find_entities_filtered{name="entity-ghost",ghost_name="biochamber"}) do g.destroy() end cell(12,"nutrients-from-yumako-mash") wire(18,12,6,16) end end G.z=G.z+1
@@ -53,7 +55,7 @@ elseif G.k==22 and stock("pentapod-egg")>=3 and G.n>12 then chest(25,20,{{"penta
  if game.forces.player.recipes["agricultural-science-pack"].enabled then cell(20,"agricultural-science-pack") chest(17,20,{{"pentapod-egg",3},{"bioflux",20},{"nutrients",10}}) end nxt(23)
 elseif G.k==23 and chamber(20) and not chamber(4) and G.n>12 then cell(4,"bioflux") chest(1,20,{{"yumako-mash",60},{"jelly",48},{"nutrients",10}}) nxt(24) end
 if G.k==20 and chamber(4) and chamber(20) then nxt(24)
-elseif G.k==24 and G.n>40 and stock("yumako")<10 and stock("bioflux")<(G.goal or 400) then G.only=true G.trips=(G.trips or 0)+1 slots(sp,{}) go(-22,219) nxt(2) end
+elseif G.k==24 and G.n>40 and (stock("yumako")<10 or stock("jellynut")<10) and stock("bioflux")<(G.goal or 400) then G.only=true G.trips=(G.trips or 0)+1 slots(sp,{}) G.ax,G.ay=best("yumako-tree",9) go(G.ax,G.ay) nxt(2) end
 -- once all four cells stand: the hub keeps spoilage for a cold start, breeding has eggs first, science gets three every two minutes (all it can take with G.full)
 if chamber(4) and chamber(20) and chamber(28) then
  if G.full and G.lists~="full" or not G.full and G.lists~="slow" then G.lists=G.full and "full" or "slow" chest(20,0,{{"spoilage",200},{"nutrients",10},{"yumako",20},{"jellynut",20}}) chest(25,20,{{"pentapod-egg",1},{"nutrients",35}}) chest(1,20,{{"yumako-mash",45},{"jelly",36},{"nutrients",5}}) chest(9,20,{{"bioflux",10},{"nutrients",5}}) end
