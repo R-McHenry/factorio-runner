@@ -14,3 +14,7 @@
 - Changing a file that a plan's `on` line runs (`lua/fort.lua`) makes the whole plan start again from its `from` save, hours of game back, without a word. A new file name in a later block keeps the checkpoint.
 - `platform.lua create` says the silo launches the starter pack from what the network holds. It does so only once the silo's `use_transitional_requests` switch is on; no plan line sets it (worked round with `lua/autosilo.lua`).
 - Builders fly straight. A chain of roboports round a nest does not keep them off it: a job at the far end sends them over the worms. Only separate networks help (two depots with belts now).
+
+## A platform that holds its floor and does not lay it (00:34)
+The Swift had 18 floor-tile ghosts connected to laid floor and 18 foundations in its hub, unpaused, and never laid them; `ghost.revive()` returned nil on each. Pasting them again changed nothing. I did not find the cause.
+Way round: `lua/holdbuild.lua` sets each ghosted tile and takes one foundation out of the hub for it. The machines on that floor were then built by the hub itself. This is a script doing the hub's work, not the hub.
