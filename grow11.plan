@@ -356,4 +356,16 @@ on mend repeat 2m when time >= 1059m do game --file lua/polefix.lua
   carry iron-gear-wheel 400 in @14,46 --name iron-chest
   carry copper-plate 600 in @14,47 --name iron-chest
 ]
+on crewb repeat 3m when time >= 1069m and have construction-robot >= 7 do carry construction-robot 7 in @4,49 --name roboport
+on crewl repeat 3m when time >= 1069m and have logistic-robot >= 10 do carry logistic-robot 10 in @8,8 --name roboport
+[ # twelve labs again, and the hands between them told what to pass
+  when time >= 1075m
+  game --file lua/labhands.lua
+  recipe @17,53 assembling-machine-2 lab
+  carry electronic-circuit 130 in @20,52 --name iron-chest
+  when made lab >= 51
+  recipe @17,53 assembling-machine-2 firearm-magazine
+  carry iron-plate 800 in @14,53 --name iron-chest
+]
+on hands repeat 10m when time >= 1080m do game --file lua/labhands.lua
 end +900m
