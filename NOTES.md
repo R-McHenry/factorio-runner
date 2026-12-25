@@ -59,7 +59,7 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
 | `solar.py` | power that follows the need: a territory cell full of panels and accumulators that copies itself only while its own batteries stand under 30 % | load raised by hand from 1.9 to 9.6 to 28.8 MW: it stood still when there was enough, and answered each rise within 2 to 4 minutes, 1 to 4 to 9 cells. For one or two minutes after each rise the load was starved (a fifth of its power). It grows too far, 51 MW for 28.8; with less patient sides 75 (`out/solar.svg`) |
 | `nomad.py` | a mine that moves: the ore tile has a fifth brain that looks at its own ground, and when the ore is gone it orders the tile taken down, all but the pole; the parts pay for the next tile | thin ore, parts for 2 more tiles: 24.4 thousand ore dug against 8.6 thousand when the tiles stay; with parts for 8: 32.7 against 23.7, after which every tile had taken itself away (`out/nomad.svg`) |
 | `seeker.py` | a belt that finds its own way east: each piece has two eyes, turns its last tile and lays the next piece where it is free, hand on the wall round water and buildings; then it sleeps for ever, only the tip thinks. Four pages, 1905 characters | from (-110,-48) south round the lake, 210 tiles, in about 4 min, and plates put on at the start arrived at the tip (`out/map_seek.svg`); from (-110,-80) the same book went north round it (`out/map_seek2.svg`). Script-laid roboports with parts stood along the way |
-| `outpost.py` | the seeker with its belts turned home: when the ground ahead holds rich ore the tip plants six drills and the road ends there. Eight pages, 2989 characters | 28 pieces out, a mine on stone 200 tiles away, and the ore rode home round the lake into the chest at the start until it was full, 2400 pieces by minute 16 (`out/map_outp.svg`). Worked the first time it ran |
+| `outpost.py` | the seeker with its belts turned home: when the ground ahead holds rich ore the tip plants six drills and the road ends there. Eight pages, 2989 characters | 28 pieces out, a mine on stone 200 tiles away, and the ore rode home round the lake into the chest at the start until it was full, 2400 pieces by minute 16 (`out/map_outp.svg`). Script-laid roboports with parts stood along the way here too |
 | `tissue.py MIN SEED` | the same tissue genome on other maps, started where one of its own eyes sees iron | seeds 3, 7 and 11 beside the standard map: 44 to 73 cells and 490 to 760 machines after 100 min, with labs and the ten technologies on all four (`out/worlds.svg`). Two seeds stood still at first: see the lessons on ghosts and on the start |
 | `upgrade.py` | the second generation: a page laid *over* a cell with steel furnaces, red belts, fast arms, that then lays itself on the next cell | six smelter cells rebuilt in 45 s from one page on the first |
 | `regrow.py` | a block of nine territory cells destroyed whole, no ghosts left | the neighbours lay them again: 9 of 9 back after 7.5 min, while the edge went on growing |
@@ -94,9 +94,9 @@ Everything else is the game, Space Age on. `carpet.py` shows how far vanilla goe
 4. **The second generation** (`organs.second`): the page "packs II" is laid over the first pack cell (signal-U: over what stands, better
    machines become upgrade orders). Its brain says *if a cell stands behind me, lay my page on it*, so assemblers 2 run through the organ.
 5. **The lap** (`program.LAP`): when the tape has run out the meristem goes round. One bench makes chests, turrets, roboports, frames and robots
-   in turn, each page waiting for the last one's goods, and stands still until something runs short.
+   in turn, each page waiting for the last one's goods, and stands still until something runs short. One page of it draws the home guard again.
 6. **The territory** (`territory.py`): a roboport cell with nine brains: four for its neighbours, four that plant a mine where they see ore,
-   one that puts up four turrets where a nest is near. Each new cell brings ten robots.
+   one that puts up four turrets where a nest is near. Each new cell brings five carriers and two builders.
 
 ## Lessons
 
@@ -124,10 +124,12 @@ What stops growth, in the order it was met
 | lattice, flood | the stock, then construction robots | grows along its edge only |
 | replicator | logistic robots, all in the air | each cell brings 50: twice as fast |
 | main lap | pages laid 15 ticks apart when their goals were met already: the counter runs on over the change of pages; a bench kept the order of its rest page and `m9` stood still at 460 | the deployer itself keeps the patience from the last page it laid |
-| copper smelter | never grew past six furnaces, in every run: the probe tile that says "long enough" lay under a solar panel of the kit | the probe looks further; one to remember, a brain that sees *something* does not know what |
+| copper and steel smelters | never grew past six furnaces, in every run: the probe tile that says "long enough" lay under a solar panel of the kit, and on a belt of the home | the probe looks further; one to remember, a brain that sees *something* does not know what |
 | tissue | other worlds: a few ghosts that cannot be paid for kept the signal "somebody builds" up for ever; mining tiles spent the same four drills several times | up only from a dozen ghosts; tiles are shy too |
 | tissue | circuits held by too many malls; robots; cable; stone | malls only when circuits are short |
 | main run | poles, then packs, then the kit's 50 robots | robot works |
+| main run, at 380 | copper cable, all of it through one slow arm; then circuits, for want of copper | two fast arms: 25 to 34 roboports in 18 minutes |
+| main run, at 400 | nothing at all, every stock full: the lap bench's output chest had no slot left for a new kind of thing | twenty slots in place of eight |
 | main run, later | red circuits; then the first iron row was dug out | two benches for red circuits; a third row |
 
 Order
@@ -155,12 +157,13 @@ Traps
 
 `python` 3.12 in the toolkit folder, `cd challenge/tools`:
 
+    ./bg.sh m14 1500                    # the last tape
     ./bg.sh m8 900                      # the main run from the kit; lines in /tmp/m8.log, a row a minute in out/m8.jsonl
     ./bg.sh m8 900 resume p24 25        # from the save at page 24, page 25 next
     python program.py                   # the pages, their bills
     python map.py m8 -60 -30 120 95     # what stands, as text;  python ports.py m8   the territory, coarse
     python draw.py m8 "title"           # what stands, drawn: out/map_m8.svg
-    python chart.py m8                  # out/m8.svg
+    python chart.py m8                  # out/m8.svg;  chart_runs.py  all one-piece runs;  chart_{rep,sol,nomad,worlds}.py  the benches
     ./job.sh rep replicator.py 120      # a bench in the background, lines in /tmp/rep.log
 
 `mod/` is packed by `g.py`; `designs/plant.fk` + `tools/make_plant.py` give the reactor (`out/plant.fkp`).
