@@ -1,0 +1,1 @@
+a=$(grep -o "tick *[0-9]*" /home/runner/factorio-toolkit/.game/main/plays/${1:-grow11}.log|tail -1|grep -o "[0-9]*$"); s=$(date +%s%N); sleep ${2:-12}; b=$(grep -o "tick *[0-9]*" /home/runner/factorio-toolkit/.game/main/plays/${1:-grow11}.log|tail -1|grep -o "[0-9]*$"); e=$(date +%s%N); echo "at $((b/3600))m, $(( (b-a)*1000000000/(e-s) )) UPS"
