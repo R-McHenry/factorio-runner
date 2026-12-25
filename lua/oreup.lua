@@ -1,0 +1,2 @@
+-- oreup ITEM X0 Y0 X1 Y1: every yellow belt and splitter in the box that carries ITEM is marked for the fast kind
+local w=ARGS.words local U={["transport-belt"]="fast-transport-belt",splitter="fast-splitter"} local c={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name={"transport-belt","splitter"},force="player",area={{tonumber(w[2]),tonumber(w[3])},{tonumber(w[4]),tonumber(w[5])}}}) do if e.get_item_count(w[1])>0 and e.order_upgrade{target=U[e.name],force="player"} then c[e.name]=(c[e.name] or 0)+1 end end rcon.print(serpent.line(c))
