@@ -4,7 +4,7 @@ One ship, *Quarry*, over Nauvis. Nothing ever stands on a planet, nothing comes 
 start holds a fixed 10,000 stone-equivalent and the run is about spending it well.
 
 ## In short
-| | game `main` (steered by hand) | game `whole` (played by `play.sh`, my hand on it four times) |
+| | game `main` (steered by hand) | game `whole` (played by the scripts, with my hand on it where they stood still) |
 |---|---|---|
 | **stone used up, of 10,000** | **9,710** | **9,860** |
 | what is left of it | 220 standing in ten furnaces and the refinery, 50 on belts, 20 a spare refinery | 120 standing in five furnaces and the refinery, 20 a spare refinery |
@@ -47,7 +47,7 @@ Start: 2,700 stone + 3,550 bricks + 10 electric furnaces = 10,000. `python chall
 - Chunks: collectors and their hands are told by a decider which kinds the ring is short of, so no kind clogs the others.
 
 ## Rebuild
-`challenge/play.sh FOLDER` plays the whole run from nothing, hands off (about two hours of real time, some 130 game hours). It is these, in order: `play_all.sh` (to every oil and module improvement), `play_stone.sh` (spends the stone), the rest of the technologies, `play_fly.sh FOLDER gleba` (engines, rounds, there and home; also `vulcanus|fulgora`).
+`challenge/play.sh FOLDER` is meant to play the whole run from nothing without a hand on it (about two hours of real time, some 110 game hours). All its parts have run with their last corrections except the first join from one to the next, so watch it: a standstill shows as blue packs that stop growing. It is these, in order: `play_all.sh` (to every oil and module improvement), `play_stone.sh` (spends the stone), the rest of the technologies, `play_fly.sh FOLDER gleba` (engines, rounds, there and home; also `vulcanus|fulgora`).
 `drive.py` runs a game on and keeps the research queue (`research_play.txt` for the script, `research.txt` for `main`); `sync.py FOLDER STAGE` brings a ship to a drawing.
 `saves/main_h128.zip` and `saves/whole_h116.zip` are the two ships as they stand at the end. To go on with one: start a game with the line under "The start", copy the file into its `planner/write/saves/`, then `python -m fk sim load main_h128 --folder ...` (tried, it runs).
 Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to `out/`.
@@ -77,11 +77,11 @@ Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to 
 `play_all.sh` ran from an empty start at 21:21. I put right four things by hand while it ran, and each is now in the script: the last assemblers were never ordered, poles and pipes ran out twice, and floor ghosts were forgotten. It stood at stage `s12` at game hour 34 (first run: 25) with the better modules in by about hour 43 (first run: 50).
 `play_stone.sh` then smelted too much stone, because it looked only every ten game minutes; it now looks every minute. From there the replay was steered by hand to hour 75 (66 technologies, 780 military packs, 1,310 bricks unspent). **There I stopped its server to free the processor, and stopping does not save: the game is lost.** `fk sim save NAME --folder .game/X` comes first.
 
-**Second replay (game `whole`): `play.sh` from nothing, no hand on it.** Two false starts first, both cured in the script:
+**Second replay (game `whole`): `play.sh` from nothing, meant to run with no hand on it.** Two false starts first, both cured in the script:
 - the builder of better assemblers ran out of plain ones, so nine machines were never built and the ship stood still from hour 6;
 - the first productivity modules ate the 285 red circuits of the starting kit before advanced oil was studied. **That is a deadlock**: no cracking, so no plastic, so no red circuits, so no blue packs to study it with. Advanced oil must come first.
 
-The third start (23:03 UTC) ran untouched to hour 39. After that it needed me four times, so **it is not a hands-off run**. Every cure is now in the script. The corrected `play_stone.sh` was then played on a copy (game `test`), from the save before any stone is touched, **with no hand on it**: hour 28 to 38.8, all stone spent, 916 military and 159 purple packs. The whole of `play.sh` has not been played in one piece. What went wrong:
+The third start (23:03 UTC) ran untouched to hour 39. After that it stood still four times and I mended it each time (one of those by going back to its own save), ended a loop that would have waited for ever at hour 51, and put the stone technologies first in the queue at hour 94 to be sure of them. So **it is not a hands-off run**. Every cure is now in the script. The corrected `play_stone.sh` was then played on a copy (game `test`), from the save before any stone is touched, **with no hand on it**: hour 28 to 38.8, all stone spent, 916 military and 159 purple packs. The whole of `play.sh` has not been played in one piece. What went wrong:
 - hour 36: the last steel furnace stood still. **One odd piece of stone left in a furnace that has smelted bricks blocks it for good** (a brick wants two). `lua/unjam.lua` asks the hub to take it out. (I first blamed the five furnaces that go into the purple packs, all three for steel among them, and went back to the game's own save at hour 29; the ten lost hours are not in the clock.)
 - hour 45: the hold filled up with 4,449 iron ore, because five furnaces fewer smelt less than the crushers make and two hands cannot throw that much overboard. Higher limit for plates, and 1,500 rounds ordered to use them.
 - hour 45: military packs had stopped at 520 for want of plain rounds, which had dropped out of the builder's order.
