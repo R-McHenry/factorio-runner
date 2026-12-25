@@ -16,13 +16,13 @@ on way repeat 1m when time < 400h do game --file lua/where.lua
   save p25a
 ]
 on rs repeat 1m when time < 400h do game --file lua/shuttle.lua name=robin a=nauvis b=fulgora full=2100 low=1000 unless=processing-unit carbon=60 ice=100
-on ws repeat 1m when time < 400h do game --file lua/shuttle.lua name=wren a=nauvis b=fulgora full=2100 low=1000 unless=concrete carbon=60 ice=100
+on ws repeat 1m when time < 400h do game --file lua/shuttle.lua name=wren a=nauvis b=fulgora full=3000 low=1000 unless=concrete carbon=60 ice=100
 on hopr repeat 1m when time < 400h do game --file lua/hop.lua name=robin from=nauvis to=vulcanus processing-unit=200 firearm-magazine=2000 carbon=60 ice=80 open=1
 on hopw repeat 1m when time < 400h do game --file lua/hop.lua name=wren from=nauvis to=vulcanus concrete=600 firearm-magazine=2000 carbon=60 ice=80 open=1
 on backr repeat 1m when time < 400h do game --file lua/away.lua name=robin from=vulcanus to=nauvis low=1000
 on backw repeat 1m when time < 400h do game --file lua/away.lua name=wren from=vulcanus to=nauvis low=1000
 on coal repeat 1m when time < 400h do game --file lua/carbon.lua surface=vulcanus keep=150 most=1500
-on walk repeat 1m when time < 400h do game --file lua/vwalk.lua surface=vulcanus x=150 y=52 load=400
+on walk repeat 1m when time < 400h do game --file lua/vwalk.lua surface=vulcanus x=150 y=52 load=150
 on down repeat 1m when time < 400h do game --file lua/unload.lua surface=vulcanus x=150 y=52
 on rocks repeat 20m when time < 400h do game --file lua/vrocks.lua surface=vulcanus
 end +3000m

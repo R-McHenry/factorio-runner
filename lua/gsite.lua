@@ -1,0 +1,4 @@
+-- the ground of Gleba, C tiles a letter: ~ water, Y yumako ground/trees, J jellystem, S iron, C copper stromatolite, N nests, . land. ARGS words x0 y0 x1 y1 c
+local s=game.planets.gleba.surface local w=ARGS.words local x0,y0,x1,y1,c=w[1]+0,w[2]+0,w[3]+0,w[4]+0,w[5]+0
+for y=y0,y1,c do local r='' for x=x0,x1,c do local a={{x,y},{x+c,y+c}} local ch='.' if s.count_tiles_filtered{area=a,collision_mask='water_tile'}>c*c/2 then ch='~' end
+ local function n(t) return s.count_entities_filtered{area=a,name=t} end if s.count_entities_filtered{area=a,type={'unit-spawner','turret'}}>0 then ch='N' elseif n('yumako-tree')>0 then ch='Y' elseif n('jellystem')>0 then ch='J' elseif n('iron-stromatolite')>0 then ch='I' elseif n('copper-stromatolite')>0 then ch='C' elseif s.count_entities_filtered{area=a,type='resource'}>0 then ch='s' end r=r..ch end rcon.print(string.format('%5d ',y)..r) end

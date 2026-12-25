@@ -1,0 +1,2 @@
+-- what lies about in too great a heap goes into the lava, as a hand would throw it: ARGS surface=S ITEM=KEEP ... (nothing is made)
+local k=ARGS.kv local s=game.surfaces[k.surface] local o={} for i,n in pairs(k) do if prototypes.item[i] then for _,c in pairs(s.find_entities_filtered{type={'logistic-container','container'},force='player'}) do local e=c.get_item_count(i)-tonumber(n) if e>0 then c.remove_item{name=i,count=e} o[i]=(o[i] or 0)+e end end end end if next(o) then rcon.print('into the lava '..serpent.line(o)) end
