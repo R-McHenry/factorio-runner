@@ -1,0 +1,6 @@
+local s=game.surfaces[1] local g={} local b={}
+for _,e in pairs(s.find_entities_filtered{area={{-165,60},{-33,96}},force="player"}) do if e.type=="entity-ghost" then g[e.ghost_name]=(g[e.ghost_name] or 0)+1 elseif e.position.x<-64 or e.type=="straight-rail" then local st="" for k,v in pairs(defines.entity_status) do if v==e.status then st=k end end if e.type~="straight-rail" and e.type~="transport-belt" and e.type~="electric-pole" then b[e.name.." "..st]=(b[e.name.." "..st] or 0)+1 else b[e.name]=(b[e.name] or 0)+1 end end end
+rcon.print("ghosts "..serpent.line(g)) rcon.print("stand "..serpent.line(b))
+for _,e in pairs(s.find_entities_filtered{type="roboport",force="player",area={{-160,60},{-40,95}}}) do rcon.print("port "..e.position.x..","..e.position.y.." net "..tostring(e.logistic_network and e.logistic_network.all_construction_robots).." energy "..e.energy) end
+for _,e in pairs(s.find_entities_filtered{type={"locomotive","cargo-wagon"},area={{-160,60},{-30,95}}}) do rcon.print(e.name.." "..e.position.x.." "..serpent.line(e.train.get_contents()).." state "..e.train.state.." fuel "..(e.type=="locomotive" and e.get_fuel_inventory().get_item_count() or "")) end
+rcon.print("near foes "..#s.find_units{area={{-200,40},{-60,130}},force="player",condition="enemy"})

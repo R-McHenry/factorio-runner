@@ -1,0 +1,2 @@
+local s=game.surfaces[1] local net=s.find_entities_filtered{type="roboport",force="player",position={8,8},radius=3}[1].logistic_network
+local t={} for _,c in pairs(s.find_entities_filtered{type="logistic-container",force="player"}) do local n=c.get_item_count("iron-plate") local m=c.get_item_count("steel-plate") if n+m>60 then rcon.print(c.name.." "..c.position.x..","..c.position.y.." iron "..n.." steel "..m) end end
