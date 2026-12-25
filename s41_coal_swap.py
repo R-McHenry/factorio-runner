@@ -62,3 +62,12 @@ def heal_trains():
     if jl("R=0 for _,t in pairs(game.train_manager.get_trains{surface=S}) do if #t.carriages==3 then R=R+1 end end"):
         print("  mend trains", mend_trains()); print("  fuel", rocket_cart(10, 12))
     return jl("local n=0 for _,t in pairs(game.train_manager.get_trains{surface=S}) do if t.state==4 or t.state==3 then n=n+1 end end R=n")
+def to_depot(group):
+    """a train leaves the stop it blocks and waits in a depot"""
+    return lua(f"for _,t in pairs(game.train_manager.get_trains{{surface=S}}) do local s=t.get_schedule() if s.group=='{group}' then local i=s.add_record{{station='Depot',temporary=true,index={{schedule_index=1}},wait_conditions={{{{type='time',ticks=300}}}}}} s.go_to_station(1) P(serpent.line(i),t.state) break end end")
+def fuel_rule():
+    """trains go for fuel only while the fuel stop is free (else the interrupt holds them where they stand, on a stop others need), and the depot rule works inside the fuel rule too"""
+    return lua("""local n=0 for _,t in pairs(game.train_manager.get_trains{surface=S}) do local s=t.get_schedule() local I=s.get_interrupts() local ch=false
+      for _,i in pairs(I) do if i.name=='fuel' then local has=false for _,c in pairs(i.conditions) do if c.type=='specific_destination_not_full' then has=true end end
+        if not has then i.conditions[#i.conditions+1]={type='specific_destination_not_full',compare_type='and',station=i.targets[1].station} ch=true end elseif i.name=='wait' and not i.inside_interrupt then i.inside_interrupt=true ch=true end end
+      if ch then s.set_interrupts(I) n=n+1 end end P(n)""")
