@@ -823,4 +823,35 @@ bench("pipe2", {"N": ("pipe", 1500), "S": ("pipe", 1500), "E": ("iron-gear-wheel
 q = site.layer("oil4calc")      # the steam plant's chest stands four cells out of every port's reach: a chest inside it and a long hand
 q.add("requester-chest", 35, 116, **requests({"calcite": 100})); q.add("long-handed-inserter", 35, 118, "N"); q.add("steel-chest", 35, 120); q.add("inserter", 34, 120, "E"); q.pole(34, 118); q.write()
 q = site.layer("oil4heavy"); q.add("pipe", 32, 87); q.write()      # the line began beside a pipe's buried end: joined to the open pipe next to it
-q = site.layer("acid5"); q.add("pumpjack", 114, -45, "N"); q.pole(116, -45); q.write()      # one more fresh geyser, 351 percent
+site.free(111, -46, 115, -41); q = site.layer("acid5"); q.add("pumpjack", 114, -45, "N"); q.pole(116, -45); q.write()      # one more fresh geyser, 351 percent
+site.free(-51, -235, -30, -231); q = site.layer("tung2")      # the first row of drills stands on nothing: it goes north and west onto what they did not reach
+for x in (-48, -43, -38, -33): q.add("big-mining-drill", x, -240, "S"); q.belt([(x, -237), (x, -231)])
+q.add("big-mining-drill", -58, -230, "E"); q.add("big-mining-drill", -58, -235, "E"); q.belt([(-55, -235), (-55, -230), (-51, -230)]); q.pole(-54, -232); q.write()
+# the second acid field: eleven fresh geysers of 300 to 380 percent round 300,-10, a main of 180 cells home with a pump in its middle
+BX = dict(box=(110, -90, 319, 40)); last = (139, -54)
+for i, at in enumerate(((186, -60), (235, -55), (283, -30))):
+    q = site.layer(f"aport{i + 1}"); a, b_ = spot(*at); q.add("roboport", a, b_); n = polechain(q, last, (a + 2, b_)); q.pole(a + 2, b_); last = (a + 2, b_); print("   aport", a, b_, n); q.write()
+v = site.layer("acid6"); W11 = [((300, 9), "W"), ((302, -19), "W"), ((294, -19), "E"), ((305, -14), "W"), ((306, 8), "W"), ((306, -7), "W"), ((306, -28), "W"), ((286, -3), "E"), ((301, -29), "W"), ((304, -34), "W"), ((312, -5), "W")]
+bad = ground(); ok11 = []
+for (x, y), d in W11:
+    if all((x + i, y + j) not in bad and (x + i, y + j) not in site.cells for i in (-1, 0, 1) for j in (-1, 0, 1)): v.add("pumpjack", x, y, d); ok11.append((x, y, (x - 2, y + 1) if d == "W" else (x + 2, y - 1)))
+    else: print("    no room", x, y)
+print("   wells", len(ok11), ok11); print("   298 blocked at", [y for y in range(-36, 12) if (298, y) in bad or (298, y) in site.cells])
+v.line("pipe", 298, -36, 298, 2)
+for x, y, o_ in ok11:
+    if abs(o_[0] - 298) == 1: v.add("pipe", *o_); continue
+    side = 299 if o_[0] > 298 else 297
+    if o_ == (298, 10): side = 299
+    for yy in sorted(range(-35, 2), key=lambda yy: abs(yy - o_[1])):
+        if (side, yy) in site.cells or (side, yy) in bad: continue
+        try: n = pipehop(v, o_, (side, yy), **BX); print("     well", x, y, "->", side, yy, n); break
+        except SystemExit as e: print("      ", e)
+v.add("pump", 200, -52, "W")
+print("   main", pipehop(v, (297, -36), (201, -52), **BX), pipehop(v, (198, -52), (117, -47), **BX))
+for (x, y), d in W11:
+    P = [(x + i, y + j) for i in range(-4, 5) for j in range(-4, 5) if max(abs(i), abs(j)) >= 2 and (x + i, y + j) not in bad and (x + i, y + j) not in site.cells]
+    P.sort(key=lambda c: math.dist(c, last)); c = P[0]; near_ = min([p for p in site.poles if p[1] > 270], key=lambda p: math.dist(p[1:3], c))
+    if math.dist(near_[1:3], c) > 9: polechain(v, tuple(near_[1:3]), c)
+    v.pole(*c)
+P = (200, -54); c = min([p for p in site.poles if 150 < p[1] < 250], key=lambda p: math.dist(p[1:3], P)); polechain(v, tuple(c[1:3]), P); v.pole(*P)
+v.write()

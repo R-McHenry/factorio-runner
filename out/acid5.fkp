@@ -1,0 +1,9 @@
+fkp 3 acid5
+e acid51 pumpjack 114,-45
+e acid52 medium-electric-pole 116,-45
+e acid349 medium-electric-pole 110,-41
+e acid350 medium-electric-pole 110,-48
+e acid46 medium-electric-pole 114,-51
+w 0 copper acid52 acid46
+w 0 copper acid52 acid350
+w 0 copper acid52 acid349

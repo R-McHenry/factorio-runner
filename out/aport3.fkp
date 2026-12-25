@@ -1,0 +1,17 @@
+fkp 3 aport3
+e aport31 roboport 285,-34
+e aport32 medium-electric-pole 246,-55
+e aport33 medium-electric-pole 254,-51
+e aport34 medium-electric-pole 263,-51
+e aport35 medium-electric-pole 269,-45
+e aport36 medium-electric-pole 277,-41
+e aport37 medium-electric-pole 285,-37
+e aport38 medium-electric-pole 287,-34
+e aport27 medium-electric-pole 237,-55
+w 0 copper aport38 aport37
+w 0 copper aport35 aport34
+w 0 copper aport33 aport32
+w 0 copper aport36 aport35
+w 0 copper aport37 aport36
+w 0 copper aport32 aport27
+w 0 copper aport34 aport33

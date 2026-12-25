@@ -139,6 +139,9 @@ _G = None
 def east():
     """the ground north-east, from 60,-330 (240 wide, 280 deep), asked of the untouched map: ~ lava, # cliff"""
     return [(x, y, c) for y, r in enumerate(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "east.txt")).read().split("\n")) for x, c in enumerate(r) if c in "~#"]
+def east2():
+    """the ground east, from 110,-90 (211 wide, 131 deep), asked of the real map: ~ lava, # cliff"""
+    return [(x, y, c) for y, r in enumerate(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "east2.txt")).read().split("\n")) for x, c in enumerate(r) if c in "~#"]
 def ground():
     """cells nothing stands on (lava, cliffs of every kind): asked of the game cell by cell on the map without rocks, from -130,-90"""
     global _G
@@ -152,6 +155,8 @@ def ground():
         # cliffs of the real game the survey copy no longer had (benches had blown them away)
         _G |= {tuple(map(int, l.split(","))) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "north2.txt")).read().split("\n") if l}
         _G |= {(x + 60, y - 330) for x, y, c in east() if y < 270 or c == "~"}
+        # east of 110, for the second acid field: a fourth map, from 110,-90
+        _G |= {(x + 110, y - 90) for x, y, c in east2()}
         # north-east of -330, for the great coal field: a third map, from 180,-450
         _G |= {(x + 180, y - 450) for y, r in enumerate(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "north3.txt")).read().split("\n")) for x, c in enumerate(r) if c in "~#"}
     return _G
@@ -283,7 +288,7 @@ def hopway(site, a, b, keep=(), bend=6, box=(-129, -249, 199, 129), first=None, 
     """like way(), but it may dive under what is in the way: a list of (entity, x, y, direction, ug) from a to b.
     A dive starts from a cell entered straight and its exit is followed by a straight step"""
     bad = ground(); keep = set(keep); D = [(1, 0), (0, 1), (-1, 0), (0, -1)]; W4 = "ESWN"
-    lava = {tuple(map(int, l.split(","))) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lava.txt")).read().split("\n") if l} | {(x + 60, y - 330) for x, y, c in east() if c == "~"}
+    lava = {tuple(map(int, l.split(","))) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lava.txt")).read().split("\n") if l} | {(x + 60, y - 330) for x, y, c in east() if c == "~"} | {(x + 110, y - 90) for x, y, c in east2() if c == "~"}
     ok = lambda c: box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3] and c not in bad and c not in site.cells and c not in keep
     for c in (a, b):
         if not ok(c): raise SystemExit(f"hopway: {c} is taken: {site.cells.get(c, 'ground')}")
