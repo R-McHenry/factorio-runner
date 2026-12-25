@@ -15,3 +15,5 @@ draw B15=s15a; play s15                                               # built, s
 draw; play s16                                                        # from s15k: Nauvis, the harbour, Vulcanus' discovery (s16), Vulcanus (s17)
 draw B18=s16; play s18                                                # Vulcanus and back, 740 packs, Gleba, Fulgora's discovery (s18), Fulgora
 draw B18=s16 B19=s18w; play s19                                        # from an hourly save an hour after s18 (s18w), before the ship leaves for Fulgora: the tower at the reactor, Fulgora and back
+draw; play s21                                                        # from s20, the ship staying at Nauvis: production science (s22, s23)
+draw; play s24                                                        # from s23: batteries, robot frames, utility science

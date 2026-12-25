@@ -4352,7 +4352,6 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
 [ # the research once the ship is off
   at +5s
   request @75,119 requester-chest iron-plate=30 engine-unit=12 advanced-circuit=18 sulfur=8
-  request @64,55 requester-chest stone=1
 ]
 on sup repeat 30s when time >= 10s do game --file lua/supply.lua
 on wir repeat 1m when time >= 1m do game --file lua/wireup.lua surface=platform-1
