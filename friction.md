@@ -16,3 +16,9 @@
 - The bench's planet and the played one share a map but not where the demolishers walk: they stand still until the land round them is charted and used.
 - The game's own silo loading (`ask`) will not send less than a full tonne of one item.
 - `decon` over a box that holds the spider orders the spider itself down: its robots stop and it stands still, and nothing says why.
+- `request @x,y` writes into the first section of a chest whose section is switched off; the answer is "1 changed" and nothing ever comes. `lua/dead.lua` lists such chests, `lua/sect.lua` makes a new section.
+- A pole or substation pasted alone gets no copper wire to its neighbours, and nothing says that it stands in a grid of its own. `lua/grid.lua` shows the grids, `lua/wire.lua` joins two poles.
+- A paste may set an accumulator on the place of a chest that is already ordered or standing when the drawing was made from `can_place_entity`; the chest goes, with what it holds.
+- `spider.lua requests` on a second planet keeps old wishes for ever: the spider sat on 24 belts the ring was waiting for.
+- `decon` takes everything its box touches, also half an entity: twice a substation went that only reached into the box.
+- `fk alerts` with `no-power` still counts the abandoned island; there is no way to say "not that planet".

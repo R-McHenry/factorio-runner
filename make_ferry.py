@@ -3,7 +3,7 @@ from make_port import *
 import make_port
 WORDS = make_port.legs.split(" ")
 HEAD = [k for k, w in enumerate(WORDS) if w.startswith("nauvis:")][0]; old14 = WORDS[HEAD:HEAD + 14]; EM, WH = "electromagnetic-science-pack", "space-science-pack"
-BACK = {"advanced-circuit": 1500, "stone": 250, "low-density-structure": 200}      # what Fulgora has too much of and Vulcanus too little
+BACK = {"advanced-circuit": 1500, "low-density-structure": 200}      # what Fulgora has too much of and Vulcanus too little
 LOADS = {22: {"logistic-robot": 20}}      # what goes back to Fulgora
 back = lambda leg: "" if leg == 15 else "".join(f",{k}>{v}" for k, v in BACK.items())
 def trip(leg, em, white):
