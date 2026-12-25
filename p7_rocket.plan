@@ -9,7 +9,7 @@ from h400
   decon 60,-28,60,-28                    # a stone furnace for the bricks: no steel ones are left
   at +5s
   paste out/brick2.fkp @0,0 ghosts
-  when research construction-robotics
+  when research construction-robotics and made repair-pack >= 140
   recipe @22,1 assembling-machine-2 construction-robot
   request @22,4 requester-chest iron-plate=80 iron-gear-wheel=40 copper-plate=30 copper-cable=20 steel-plate=30 iron-stick=20 electronic-circuit=30 flying-robot-frame=6
   decon 22,3,22,3
@@ -101,8 +101,10 @@ from h400
   when have space-platform-starter-pack >= 1
   save pack_made
 ]
+on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1500
+on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
 on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
-on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=construction-robotics,rocket-fuel,concrete,processing-unit,rocket-silo,physical-projectile-damage-3,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4
+on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=stronger-explosives-1,construction-robotics,rocket-fuel,concrete,processing-unit,rocket-silo,physical-projectile-damage-3,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=0,30 keep=40
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
 on up3 repeat 30s when have assembling-machine-2 >= 1 do game --file lua/upg.lua box=-9,-12,30,35 from=assembling-machine-1 to=assembling-machine-2 keep=8

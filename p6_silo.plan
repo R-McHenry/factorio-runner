@@ -106,7 +106,7 @@ from h315
   paste out/h1s_rocket.fkp @0,0 ghosts
   save rockets
 ]
-[ when research repair-pack and have steel-chest >= 14 and made passive-provider-chest >= 12     # repair packs, then the spider's hunt round the nests
+[ when research repair-pack and have steel-chest >= 5 and made passive-provider-chest >= 12     # repair packs, then the spider's hunt round the nests
   decon 22,3,22,3
   decon 24,2,24,2
   recipe @22,1 assembling-machine-1 repair-pack
