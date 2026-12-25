@@ -1,0 +1,2 @@
+-- Both light-oil crackers back in their old places: with rocket fuel in stock the light oil stood full and shut the refineries.   crack.lua a=1
+local s=game.surfaces.nauvis for _,p in pairs{{41.5,-20.5},{45.5,-20.5}} do local e=s.create_entity{name="entity-ghost",inner_name="chemical-plant",position=p,direction=defines.direction.south,force="player"} if e then e.set_recipe("light-oil-cracking") end rcon.print("K "..p[1].." "..tostring(e and e.ghost_name).." "..tostring(e and e.get_recipe() and e.get_recipe().name)) end
