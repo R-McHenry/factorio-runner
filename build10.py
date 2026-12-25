@@ -346,7 +346,7 @@ W.autopole(g); W.connect(g); W.flush(); trim(g); print('mil2', W.unpowered(g))
 g = 'coal6'      # a second row on the eastern coal, joining the belt from the south: boilers and liquefiers had run it dry
 W.belt(g, [(404, -138), (379, -138)]); 
 for bx in (382, 381, 380, 379, 378, 375, 374, 372):      # over the coal belt and down into it: the copper belt lies along its south side
-    try: W.path(g, (378, -138), 'W', (bx, -152), 'S', pad=20); print('joins at', bx); break
+    try: W.path(g, (378, -138), 'W', (bx, -152), 'W', pad=20); W.rm(bx - 1, -151, bx - 1, -151); W.add(g, 'splitter', bx - 1, -152, 'W'); print('joins at', bx); break
     except Clash: pass
 _n = 0
 for k in range(8):

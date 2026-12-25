@@ -115,7 +115,7 @@ for x in range(-70, -26):
         a = sum(1 for i in range(-2, 3) for j in range(-2, 3) if ORE.get((x + i, y + j)) == 'scrap'); best.append((-a, x, y))
 best.sort(); k = 0; F.poles_first = False
 for a, x, y in best:
-    if k >= 12 or a > -4: break
+    if k >= 16 or a > -4: break
     for d in 'SNEW':
         dx, dy = D[d]; c = (x + 2 * dx, y + 2 * dy)
         if c in F.occ or c in F.block: continue
@@ -130,6 +130,14 @@ for y in range(-128, -74):
         cs = [(x + i, y) for i in range(7)] + [(x + i, y + j) for i in (2, 3, 4) for j in (-1, 1)] + [(x, y + 1)]
         if any(c in F.occ or c in F.block for c in cs): continue
         ask(g, x, y, battery=50, iron_plate=20); hand(g, x + 1, y, 'W'); F.add(g, A2, x + 3, y, recipe='accumulator'); hand(g, x + 5, y, 'W', **limit('accumulator', 100)); give(g, x + 6, y); _k += 1; print('accumulator maker', x, y)
+_k = 5
+for y in range(-128, -76):      # three more recyclers of scrap, where one with its chests finds room
+    for x in range(-66, -26):
+        if _k >= 8: break
+        cs = set(F.cells('recycler', x, y, 'N')) | {(x - 1, y + 3), (x - 1, y + 2), (x - 1, y - 3)}
+        cs |= {(x - 2, y + 3), (x - 2, y - 3)}
+        if any(c in F.occ or c in F.block for c in cs) or not any(abs(x - a) < 23 and abs(y - b) < 23 for a, b in ((-53, -109), (-44, -110), (-44, -86))): continue
+        _k += 1; RECS.append(rec(_k, x, y)); print('recycler', x, y)
 GR = ['f_mall', 'f_boot', 'f_base', 'f_pad', 'f_polemaker', 'f_empmaker'] + RECS + ['f_rplas', 'f_rgear'] + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_mall2', 'f_steam', 'f_rf', 'f_port3'] + VOIDS + ['f_silo', 'f_acc', 'f_acc2', 'f_rods', 'f_acm'] + [f'f_drill{i + 1}' for i in range(k)]
 for g in GR: F.autopole(g); 
 for g in GR: F.connect(g)

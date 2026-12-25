@@ -1,49 +1,5 @@
 fkp 3 f_rgear
-w 0 copper f_mall/1 f_mall/446
-w 0 copper f_mall/446 f_polemaker/458
-w 0 copper f_mall/446 f_rec5/461
-w 0 copper f_boot/447 f_rec5/461
-w 0 copper f_boot/447 f_mall/1
-w 0 copper f_boot/447 f_mall/446
-w 0 copper f_boot/447 f_boot/448
-w 0 copper f_boot/448 f_boot/449
-w 0 copper f_boot/449 f_boot/450
-w 0 copper f_boot/449 f_boot/451
-w 0 copper f_boot/449 f_boot/452
-w 0 copper f_boot/450 f_boot/451
-w 0 copper f_boot/451 f_boot/452
-w 0 copper f_base/453 f_rec4/460
-w 0 copper f_base/453 f_base/454
-w 0 copper f_base/453 f_rec3/459
-w 0 copper f_base/453 f_boot/450
-w 0 copper f_base/453 f_boot/451
-w 0 copper f_base/454 f_rec3/459
-w 0 copper f_base/454 f_base/455
-w 0 copper f_base/455 f_base/456
-w 0 copper f_base/456 f_base/457
-w 0 copper f_base/457 f_rplas/462
-w 0 copper f_rec3/459 f_rec4/460
-w 0 copper f_rgear/463 f_rplas/462
-e f_mall/1 medium-electric-pole -26,-120
-e f_mall/446 medium-electric-pole -30,-116
-e f_boot/447 medium-electric-pole -33,-123
-e f_boot/448 medium-electric-pole -33,-132
-e f_boot/449 medium-electric-pole -42,-132
-e f_boot/450 medium-electric-pole -42,-125
-e f_boot/451 medium-electric-pole -45,-125
-e f_boot/452 medium-electric-pole -45,-133
-e f_base/453 medium-electric-pole -46,-117
-e f_base/454 medium-electric-pole -46,-115
-e f_base/455 medium-electric-pole -47,-107
-e f_base/456 medium-electric-pole -47,-99
-e f_base/457 medium-electric-pole -47,-93
-e f_polemaker/458 medium-electric-pole -29,-109
-e f_rec3/459 medium-electric-pole -45,-115
-e f_rec4/460 medium-electric-pole -42,-116
-e f_rec5/461 medium-electric-pole -33,-121
-e f_rplas/462 medium-electric-pole -40,-93
 e f_rgear/77 recycler -32,-96
 e f_rgear/78 requester-chest -33,-93 request_filters='{"sections":[{"filters":[{"comparator":"=","count":300,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"concrete","quality":"normal"}],"index":1}]}'
 e f_rgear/79 fast-inserter -33,-94 S
 e f_rgear/80 active-provider-chest -33,-99
-e f_rgear/463 medium-electric-pole -36,-93
