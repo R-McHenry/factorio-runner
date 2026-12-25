@@ -40,7 +40,7 @@ elseif G.k==3 and storage.farm then local f=storage.farm local C={} for i=0,1 do
  if not C[0] and #s.find_entities_filtered{name="entity-ghost",position={f.x+.5,f.y-2.5},radius=.4}==0 then s.create_entity{name="entity-ghost",inner_name="passive-provider-chest",position={f.x+.5,f.y-2.5},force="player"} end
  if (C[0] and not C[0].to_be_deconstructed() and G.n>5) then G.z=G.z+1 end if G.z>5 or G.n>50 then if stock("jellynut")>300 then go(12,9) nxt(6) else G.bx,G.by=best("jellystem",6) go(G.bx,G.by) nxt(4) end end
 elseif G.k==3 then local _,l=gather("yumako-tree",0) if l==0 then G.z=G.z+1 end if G.z>6 or G.n>50 then G.bx,G.by=best("jellystem",6) go(G.bx,G.by) nxt(4) end
-elseif G.k==4 then if near(G.bx or 7,G.by or -190) or G.n>120 then G.stems=gather("jellystem",6) nxt(5) end
+elseif G.k==4 then if near(G.bx or 7,G.by or -190) or G.n>120 then G.stems=gather("jellystem",8) nxt(5) end
 elseif G.k==5 then local _,l=gather("jellystem",0) if l==0 then G.z=G.z+1 end if G.z>6 or G.n>50 then go(12,9) nxt(6) end
 elseif G.k==6 then if near(12,9) or G.n>60 then if G.z==0 then slots(sp,{{"yumako",0,0},{"jellynut",0,0},{"spoilage",0,0},{"yumako-seed",0,0},{"jellynut-seed",0,0},{"iron-ore",0,0},{"stone",0,0}})
    if not chamber(12) then for _,g in pairs(s.find_entities_filtered{name="entity-ghost",ghost_name="biochamber"}) do g.destroy() end cell(12,"nutrients-from-yumako-mash") wire(18,12,6,16) end end G.z=G.z+1
@@ -61,10 +61,10 @@ elseif G.k==22 and stock("pentapod-egg")>=3 and G.n>12 then chest(25,20,{{"penta
  if game.forces.player.recipes["agricultural-science-pack"].enabled then cell(20,"agricultural-science-pack") chest(17,20,{{"pentapod-egg",3},{"bioflux",20},{"nutrients",10}}) end nxt(23)
 elseif G.k==23 and chamber(20) and not chamber(4) and G.n>12 then cell(4,"bioflux") chest(1,20,{{"yumako-mash",60},{"jelly",48},{"nutrients",10}}) nxt(24) end
 if G.k==20 and chamber(4) and chamber(20) then nxt(24)
-elseif G.k==24 and G.n>40 and (stock("yumako")<10 or stock("jellynut")<10) and stock("yumako")+stock("jellynut")<700 and stock("bioflux")<(G.goal or 400) then G.only=true G.trips=(G.trips or 0)+1 if storage.farm then slots(sp,{{"yumako-seed",48,48},{"passive-provider-chest",1,2}}) nxt(25) else slots(sp,{}) G.ax,G.ay=best("yumako-tree",9) go(G.ax,G.ay) nxt(2) end end
+elseif G.k==24 and G.n>40 and (stock("yumako")<10 or stock("jellynut")<10) and stock("bioflux")<(G.goal or 400) then G.only=true G.trips=(G.trips or 0)+1 if stock("yumako")>600 then slots(sp,{}) G.bx,G.by=best("jellystem",6) go(G.bx,G.by) nxt(4) elseif storage.farm then slots(sp,{{"yumako-seed",48,48},{"passive-provider-chest",1,2}}) nxt(25) else slots(sp,{}) G.ax,G.ay=best("yumako-tree",9) go(G.ax,G.ay) nxt(2) end end
 -- once all four cells stand: the hub keeps spoilage for a cold start, breeding has eggs first, science gets three every two minutes (all it can take with G.full)
 if chamber(4) and chamber(20) and chamber(28) then
- if G.full and G.lists~="full" or not G.full and not G.lists then G.lists=G.full and "full" or "slow" chest(20,0,{{"spoilage",200},{"nutrients",10},{"yumako",20},{"jellynut",20}}) chest(25,20,{{"pentapod-egg",2},{"nutrients",35}}) chest(1,20,{{"yumako-mash",45},{"jelly",36},{"nutrients",5}}) chest(9,20,{{"bioflux",10},{"nutrients",5}}) end
+ if G.full and G.lists~="full" or not G.full and not G.lists then G.lists=G.full and "full" or "slow" chest(20,0,{{"yumako",20},{"jellynut",20},{"spoilage",60}}) chest(25,20,{{"pentapod-egg",2},{"nutrients",35}}) chest(1,20,{{"yumako-mash",45},{"jelly",36},{"nutrients",5}}) chest(9,20,{{"bioflux",10},{"nutrients",5}}) end
  G.c=((G.c or 0)+1)%24 local e=stock("pentapod-egg") local n=(e>=4 and (G.full or G.c<2)) and 3 or 0 if n~=G.eg then G.eg=n chest(17,20,{{"pentapod-egg",n},{"bioflux",10},{"nutrients",5}}) end end
 -- what spoils: chests throw out what they do not ask for; a hand left holding spoilage is taken down and built again
 do local e=s.find_entities_filtered{type="logistic-container",position={20.5,.5},radius=.4}[1] local p=e and e.get_requester_point() if p and not p.trash_not_requested then p.trash_not_requested=true end end
