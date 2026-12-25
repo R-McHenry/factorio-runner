@@ -27,6 +27,7 @@ if hub then local s=p.surface
   if short~="" then say("stage"..k.." lacks"..short) if blk then open=false end end end
  if not held then for _,q in ipairs(SPARE) do want(q[1],q[2]-(left[q[1]] or 0)) end end
 else want("space-platform-starter-pack",1) local miss="" for i,c in pairs{["space-platform-foundation"]=100,["gun-turret"]=14,thruster=1,["chemical-plant"]=3,["solar-panel"]=1,["assembling-machine-2"]=1,["medium-electric-pole"]=5,inserter=6,["fast-inserter"]=1,["processing-unit"]=850,["low-density-structure"]=800,["rocket-fuel"]=900,["iron-plate"]=8500} do local h=net.get_item_count(i) if h<c then miss=miss.." "..i..":"..(c-h) end end if miss~="" and not p then say("not yet: ground lacks"..miss.." parts "..e.rocket_parts) return done() end end
+if p and hub and not (p.space_location and p.space_location.name=="gleba") then say("| the ship is away: no rocket") return done() end -- the scripted launch would reach a hub over any planet; the game's own window does not allow it
 if ARGS and ARGS.kv.hold then say("| flights held") return done() end
 if ARGS and ARGS.kv.bank and not storage.banked then local b=tonumber(ARGS.kv.bank) for _,i in pairs{"processing-unit","low-density-structure","rocket-fuel"} do if net.get_item_count(i)<b then say("| banking parts: "..i.." "..net.get_item_count(i)) return done() end end storage.banked=true end
 if e.rocket_silo_status~=defines.rocket_silo_status.rocket_ready then say("| rocket not ready, parts "..e.rocket_parts) return done() end
