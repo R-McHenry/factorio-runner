@@ -130,3 +130,5 @@ western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home a
 - `pucircuits`: circuits by robot onto the processors' belt. More makers are paused by hand since 28h20: steel-plate, iron-gear-wheel, engine-unit, rail, iron-stick, transport-belt, inserter, pipe, production-science-pack, electric-furnace, flying-robot-frame.
 
 - 28h54 (tick ~6,240,000, 01:17 UTC): **seventh rocket**. The satellite for the eighth is in the silo, the pad stands, 447 lasers, accumulators full. The base runs with much of science and the mall paused.
+
+- 01:18 UTC: science, rail, steel and gears un-paused again (`lua/pause.lua off ...`), coal shared 100 600 200 200, for the eighth rocket and mining-productivity-3 together.
