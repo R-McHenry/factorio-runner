@@ -47,6 +47,7 @@ w 0 copper gold.frame/medium-electric-pole@17,95 gold.frame/medium-electric-pole
 w 0 copper yard.sun/medium-electric-pole@34,68 yard.sun/medium-electric-pole@38,72
 w 0 copper gold.frame/medium-electric-pole@27,86 spark.frame/medium-electric-pole@32,83
 w 0 copper yard.line/medium-electric-pole@-5,105 yard.sun/medium-electric-pole@0,108
+w 0 copper far.line/medium-electric-pole@5,39 far.line/medium-electric-pole@5,45
 w 0 copper gold.frame/medium-electric-pole@27,86 gold.frame/medium-electric-pole@33,86
 w 0 copper yard.acc/medium-electric-pole@11,67 yard.acc/medium-electric-pole@11,73
 w 0 copper yard.acc/medium-electric-pole@2,67 yard.acc/medium-electric-pole@2,73
@@ -67,6 +68,7 @@ w 0 copper yard.sun/medium-electric-pole@15,60 yard.sun/medium-electric-pole@22,
 w 0 copper yard.sun/medium-electric-pole@20,110 yard.sun/medium-electric-pole@27,110
 w 0 copper yard.sun/medium-electric-pole@27,110 yard.sun/medium-electric-pole@34,110
 w 0 copper yard.sun/medium-electric-pole@5,110 yard.sun/medium-electric-pole@12,110
+w 0 copper far.line/medium-electric-pole@1,60 yard.acc/medium-electric-pole@2,67
 w 0 copper gold.frame/medium-electric-pole@-1,99 yard.line/medium-electric-pole@-5,105
 w 0 copper gold.frame/medium-electric-pole@34,95 gold.frame/medium-electric-pole@28,91
 w 0 copper gold.frame/medium-electric-pole@42,87 spark.frame/medium-electric-pole@38,81
@@ -75,6 +77,7 @@ w 0 copper yard.sun/medium-electric-pole@30,68 yard.sun/medium-electric-pole@34,
 w 0 copper far.line/medium-electric-pole@50,86 far.line/medium-electric-pole@57,84
 w 0 copper yard.acc/medium-electric-pole@20,67 yard.sun/medium-electric-pole@22,60
 w 0 copper yard.line/medium-electric-pole@22,78 yard.line/medium-electric-pole@16,83
+w 0 copper far.line/medium-electric-pole@5,45 far.line/medium-electric-pole@5,53
 w 0 copper far.line/medium-electric-pole@54,60 far.line/medium-electric-pole@54,52
 w 0 copper far.line/medium-electric-pole@54,60 far.line/medium-electric-pole@54,68
 w 0 copper far.line/medium-electric-pole@64,60 far.line/medium-electric-pole@64,52
@@ -86,6 +89,7 @@ w 0 copper gold.frame/medium-electric-pole@26,95 gold.frame/medium-electric-pole
 w 0 copper gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@15,83
 w 0 copper gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@7,91
 w 0 copper yard.sun/medium-electric-pole@12,110 yard.sun/medium-electric-pole@20,110
+w 0 copper far.line/medium-electric-pole@5,53 far.line/medium-electric-pole@1,60
 w 0 copper far.line/medium-electric-pole@50,86 gold.frame/medium-electric-pole@42,87
 w 0 copper far.line/medium-electric-pole@57,84 far.line/medium-electric-pole@58,76
 w 0 copper yard.acc/medium-electric-pole@11,67 yard.sun/medium-electric-pole@15,60
@@ -130,10 +134,11 @@ w 0 red gold.frame/medium-electric-pole@7,91 gold.frame/medium-electric-pole@14,
 w 0 red gold.frame/medium-electric-pole@-1,83 gold.frame/medium-electric-pole@7,83
 w 0 red gold.frame/medium-electric-pole@-1,99 gold.frame/medium-electric-pole@7,99
 w 0 red gold.frame/medium-electric-pole@7,83 gold.frame/medium-electric-pole@15,83
-w 0 red gold.frame/medium-electric-pole@7,83 gold.dig/electric-mining-drill@6,85
-w 0 red gold.frame/medium-electric-pole@7,83 gold.dig/electric-mining-drill@11,85
-w 0 red gold.frame/medium-electric-pole@7,83 gold.dig/electric-mining-drill@9,82
 w 0 red gold.frame/medium-electric-pole@-1,99 gold.dig/electric-mining-drill@1,100
+w 0 red gold.frame/medium-electric-pole@-1,83 far.north/long-handed-inserter@0,83
+w 0 red gold.frame/medium-electric-pole@-1,83 far.north/long-handed-inserter@1,83
+w 0 red gold.frame/medium-electric-pole@7,83 far.north/long-handed-inserter@8,83
+w 0 red gold.frame/medium-electric-pole@7,83 far.north/long-handed-inserter@9,83
 w 0 red gold.frame/medium-electric-pole@21,91 gold.void/fast-inserter@22,93
 w 0 red gold.frame/medium-electric-pole@21,91 gold.void/fast-inserter@23,93
 w 0 red gold.frame/medium-electric-pole@26,95 gold.void/fast-inserter@24,93
@@ -264,27 +269,16 @@ e far.belt/transport-belt@59,82 transport-belt 59,82 S
 e far.belt/transport-belt@59,83 transport-belt 59,83 S
 e far.belt/transport-belt@59,84 transport-belt 59,84 S
 e far.belt/transport-belt@59,85 transport-belt 59,85 W
-e far.dig/electric-mining-drill@53,54 electric-mining-drill 53,54 E
-e far.dig/electric-mining-drill@53,62 electric-mining-drill 53,62 E
-e far.dig/electric-mining-drill@56,51 electric-mining-drill 56,51 S
-e far.dig/electric-mining-drill@56,56 electric-mining-drill 56,56
-e far.dig/electric-mining-drill@56,59 electric-mining-drill 56,59 S
-e far.dig/electric-mining-drill@56,64 electric-mining-drill 56,64
-e far.dig/electric-mining-drill@62,51 electric-mining-drill 62,51 S
-e far.dig/electric-mining-drill@62,56 electric-mining-drill 62,56
-e far.dig/electric-mining-drill@62,59 electric-mining-drill 62,59 S
-e far.dig/electric-mining-drill@62,64 electric-mining-drill 62,64
-e far.dig/electric-mining-drill@62,67 electric-mining-drill 62,67 S
-e far.dig/electric-mining-drill@62,72 electric-mining-drill 62,72
-e far.dig/electric-mining-drill@65,54 electric-mining-drill 65,54 W
-e far.dig/electric-mining-drill@65,62 electric-mining-drill 65,62 W
-e far.dig/electric-mining-drill@65,70 electric-mining-drill 65,70 W
 e far.dig/recycler@56,54 recycler 56,54 E
 e far.dig/recycler@56,62 recycler 56,62 E
 e far.dig/recycler@62,53 recycler 62,53 W
 e far.dig/recycler@62,61 recycler 62,61 W
 e far.dig/recycler@62,69 recycler 62,69 W
 e far.gate/transport-belt@43,87 transport-belt 43,87 S circuit_enabled=true circuit_condition='{"first_signal":{"name":"signal-T","type":"virtual"},"comparator":"<","constant":430}'
+e far.line/medium-electric-pole@1,60 medium-electric-pole 1,60
+e far.line/medium-electric-pole@5,39 medium-electric-pole 5,39
+e far.line/medium-electric-pole@5,45 medium-electric-pole 5,45
+e far.line/medium-electric-pole@5,53 medium-electric-pole 5,53
 e far.line/medium-electric-pole@50,86 medium-electric-pole 50,86
 e far.line/medium-electric-pole@54,52 medium-electric-pole 54,52
 e far.line/medium-electric-pole@54,60 medium-electric-pole 54,60
@@ -295,6 +289,86 @@ e far.line/medium-electric-pole@61,74 medium-electric-pole 61,74
 e far.line/medium-electric-pole@64,52 medium-electric-pole 64,52
 e far.line/medium-electric-pole@64,60 medium-electric-pole 64,60
 e far.line/medium-electric-pole@64,68 medium-electric-pole 64,68
+e far.north/electric-mining-drill@2,39 electric-mining-drill 2,39 E
+e far.north/electric-mining-drill@2,45 electric-mining-drill 2,45 E
+e far.north/electric-mining-drill@2,48 electric-mining-drill 2,48 E
+e far.north/electric-mining-drill@2,54 electric-mining-drill 2,54 E
+e far.north/electric-mining-drill@6,36 electric-mining-drill 6,36 W
+e far.north/electric-mining-drill@6,42 electric-mining-drill 6,42 W
+e far.north/electric-mining-drill@6,48 electric-mining-drill 6,48 W
+e far.north/long-handed-inserter@0,83 long-handed-inserter 0,83 circuit_enabled=true circuit_condition='{"first_signal":{"name":"signal-T","type":"virtual"},"comparator":"<","constant":430}'
+e far.north/long-handed-inserter@1,83 long-handed-inserter 1,83 circuit_enabled=true circuit_condition='{"first_signal":{"name":"signal-T","type":"virtual"},"comparator":"<","constant":430}'
+e far.north/long-handed-inserter@8,83 long-handed-inserter 8,83 circuit_enabled=true circuit_condition='{"first_signal":{"name":"signal-T","type":"virtual"},"comparator":"<","constant":430}'
+e far.north/long-handed-inserter@9,83 long-handed-inserter 9,83 circuit_enabled=true circuit_condition='{"first_signal":{"name":"signal-T","type":"virtual"},"comparator":"<","constant":430}'
+e far.north/transport-belt@-1,57 transport-belt -1,57 W
+e far.north/transport-belt@-1,81 transport-belt -1,81 E
+e far.north/transport-belt@-2,57 transport-belt -2,57 W
+e far.north/transport-belt@-2,81 transport-belt -2,81 E
+e far.north/transport-belt@-3,57 transport-belt -3,57 S
+e far.north/transport-belt@-3,58 transport-belt -3,58 S
+e far.north/transport-belt@-3,59 transport-belt -3,59 S
+e far.north/transport-belt@-3,60 transport-belt -3,60 S
+e far.north/transport-belt@-3,61 transport-belt -3,61 S
+e far.north/transport-belt@-3,62 transport-belt -3,62 S
+e far.north/transport-belt@-3,63 transport-belt -3,63 S
+e far.north/transport-belt@-3,64 transport-belt -3,64 S
+e far.north/transport-belt@-3,65 transport-belt -3,65 S
+e far.north/transport-belt@-3,66 transport-belt -3,66 S
+e far.north/transport-belt@-3,67 transport-belt -3,67 S
+e far.north/transport-belt@-3,68 transport-belt -3,68 S
+e far.north/transport-belt@-3,69 transport-belt -3,69 S
+e far.north/transport-belt@-3,70 transport-belt -3,70 S
+e far.north/transport-belt@-3,71 transport-belt -3,71 S
+e far.north/transport-belt@-3,72 transport-belt -3,72 S
+e far.north/transport-belt@-3,73 transport-belt -3,73 S
+e far.north/transport-belt@-3,74 transport-belt -3,74 S
+e far.north/transport-belt@-3,75 transport-belt -3,75 S
+e far.north/transport-belt@-3,76 transport-belt -3,76 S
+e far.north/transport-belt@-3,77 transport-belt -3,77 S
+e far.north/transport-belt@-3,78 transport-belt -3,78 S
+e far.north/transport-belt@-3,79 transport-belt -3,79 S
+e far.north/transport-belt@-3,80 transport-belt -3,80 S
+e far.north/transport-belt@-3,81 transport-belt -3,81 E
+e far.north/transport-belt@0,57 transport-belt 0,57 W
+e far.north/transport-belt@0,81 transport-belt 0,81 E
+e far.north/transport-belt@1,57 transport-belt 1,57 W
+e far.north/transport-belt@1,81 transport-belt 1,81 E
+e far.north/transport-belt@2,57 transport-belt 2,57 W
+e far.north/transport-belt@2,81 transport-belt 2,81 E
+e far.north/transport-belt@3,57 transport-belt 3,57 W
+e far.north/transport-belt@3,81 transport-belt 3,81 E
+e far.north/transport-belt@4,35 transport-belt 4,35 S
+e far.north/transport-belt@4,36 transport-belt 4,36 S
+e far.north/transport-belt@4,37 transport-belt 4,37 S
+e far.north/transport-belt@4,38 transport-belt 4,38 S
+e far.north/transport-belt@4,39 transport-belt 4,39 S
+e far.north/transport-belt@4,40 transport-belt 4,40 S
+e far.north/transport-belt@4,41 transport-belt 4,41 S
+e far.north/transport-belt@4,42 transport-belt 4,42 S
+e far.north/transport-belt@4,43 transport-belt 4,43 S
+e far.north/transport-belt@4,44 transport-belt 4,44 S
+e far.north/transport-belt@4,45 transport-belt 4,45 S
+e far.north/transport-belt@4,46 transport-belt 4,46 S
+e far.north/transport-belt@4,47 transport-belt 4,47 S
+e far.north/transport-belt@4,48 transport-belt 4,48 S
+e far.north/transport-belt@4,49 transport-belt 4,49 S
+e far.north/transport-belt@4,50 transport-belt 4,50 S
+e far.north/transport-belt@4,51 transport-belt 4,51 S
+e far.north/transport-belt@4,52 transport-belt 4,52 S
+e far.north/transport-belt@4,53 transport-belt 4,53 S
+e far.north/transport-belt@4,54 transport-belt 4,54 S
+e far.north/transport-belt@4,55 transport-belt 4,55 S
+e far.north/transport-belt@4,56 transport-belt 4,56 S
+e far.north/transport-belt@4,57 transport-belt 4,57 W
+e far.north/transport-belt@4,81 transport-belt 4,81 E
+e far.north/transport-belt@5,81 transport-belt 5,81 E
+e far.north/transport-belt@6,81 transport-belt 6,81 E
+e far.north/transport-belt@7,81 transport-belt 7,81 E
+e far.north/transport-belt@8,81 transport-belt 8,81 E
+e far.north/transport-belt@9,81 transport-belt 9,81 E
+e far.rod/lightning-rod@-1,52 lightning-rod -1,52
+e far.rod/lightning-rod@-2,40 lightning-rod -2,40
+e far.rod/lightning-rod@-4,68 lightning-rod -4,68
 e far.rod/lightning-rod@52,83 lightning-rod 52,83
 e far.rod/lightning-rod@53,50 lightning-rod 53,50
 e far.rod/lightning-rod@53,58 lightning-rod 53,58
@@ -303,6 +377,8 @@ e far.rod/lightning-rod@60,80 lightning-rod 60,80
 e far.rod/lightning-rod@65,50 lightning-rod 65,50
 e far.rod/lightning-rod@65,58 lightning-rod 65,58
 e far.rod/lightning-rod@65,66 lightning-rod 65,66
+e far.rod/lightning-rod@8,53 lightning-rod 8,53
+e far.rod/lightning-rod@9,46 lightning-rod 9,46
 e gfluid/assembling-machine-2@-10,97 assembling-machine-2 -10,97 S recipe=refined-concrete
 e gfluid/assembling-machine-2@-14,97 assembling-machine-2 -14,97 S recipe=holmium-plate
 e gfluid/assembling-machine-2@-6,85 assembling-machine-2 -6,85 recipe=rocket-fuel
@@ -571,9 +647,6 @@ e gold.belt/transport-belt@8,94 transport-belt 8,94 W
 e gold.belt/transport-belt@9,88 transport-belt 9,88 E
 e gold.belt/transport-belt@9,94 transport-belt 9,94 W
 e gold.dig/electric-mining-drill@1,100 electric-mining-drill 1,100 circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"signal-T","type":"virtual"},"comparator":"<","constant":430}'
-e gold.dig/electric-mining-drill@11,85 electric-mining-drill 11,85 W circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"signal-T","type":"virtual"},"comparator":"<","constant":430}'
-e gold.dig/electric-mining-drill@6,85 electric-mining-drill 6,85 E circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"signal-T","type":"virtual"},"comparator":"<","constant":430}'
-e gold.dig/electric-mining-drill@9,82 electric-mining-drill 9,82 S circuit_enabled=true circuit_read_resources=false circuit_condition='{"first_signal":{"name":"signal-T","type":"virtual"},"comparator":"<","constant":430}'
 e gold.dig/recycler@0,85 recycler 0,85 S
 e gold.dig/recycler@1,97 recycler 1,97
 e gold.dig/recycler@16,85 recycler 16,85 S
@@ -799,12 +872,13 @@ e yard.rod/lightning-rod@-1,76 lightning-rod -1,76
 e yard.rod/lightning-rod@-13,104 lightning-rod -13,104
 e yard.rod/lightning-rod@-15,93 lightning-rod -15,93
 e yard.rod/lightning-rod@-16,84 lightning-rod -16,84
+e yard.rod/lightning-rod@-2,63 lightning-rod -2,63
 e yard.rod/lightning-rod@-3,102 lightning-rod -3,102
 e yard.rod/lightning-rod@-3,84 lightning-rod -3,84
 e yard.rod/lightning-rod@-3,93 lightning-rod -3,93
+e yard.rod/lightning-rod@10,84 lightning-rod 10,84
 e yard.rod/lightning-rod@11,64 lightning-rod 11,64
 e yard.rod/lightning-rod@19,84 lightning-rod 19,84
-e yard.rod/lightning-rod@2,64 lightning-rod 2,64
 e yard.rod/lightning-rod@20,107 lightning-rod 20,107
 e yard.rod/lightning-rod@20,64 lightning-rod 20,64
 e yard.rod/lightning-rod@20,74 lightning-rod 20,74
@@ -819,7 +893,6 @@ e yard.rod/lightning-rod@45,84 lightning-rod 45,84
 e yard.rod/lightning-rod@45,95 lightning-rod 45,95
 e yard.rod/lightning-rod@45,98 lightning-rod 45,98
 e yard.rod/lightning-rod@51,63 lightning-rod 51,63
-e yard.rod/lightning-rod@7,82 lightning-rod 7,82
 e yard.rod/lightning-rod@9,102 lightning-rod 9,102
 e yard.rod/lightning-rod@9,76 lightning-rod 9,76
 e yard.rod/lightning-rod@9,93 lightning-rod 9,93

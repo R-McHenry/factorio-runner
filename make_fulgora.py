@@ -12,7 +12,7 @@ no = ((0, YT), (1, 0), (0, -1)); so = ((0, YL), (1, 0), (0, 1)); ni = ((0, YT), 
 G.limits.update({"iron-gear-wheel": 24, "solid-fuel": 40, "concrete": 60, "ice": 40, "steel-plate": 60, "battery": 40, "stone": 24, "advanced-circuit": 12, "copper-cable": 30, "processing-unit": 40, "low-density-structure": 40, "holmium-ore": 60,
     "electronic-circuit": 40, "plastic-bar": 16, "copper-plate": 16, "iron-plate": 56, "stone-brick": 8, "iron-ore": 6, "copper-ore": 4, "coal": 4, "recycler": 3, "pipe": 24, "electric-engine-unit": 10})
 FULL = 430
-SPENT = {(-2, 85), (-2, 97), (1, 82), (3, 85), (3, 97), (6, 97), (9, 100), (11, 97), (14, 85), (17, 82), (19, 85)}      # dug out by hour 52, their drills taken to the far field
+SPENT = {(-2, 85), (-2, 97), (1, 82), (3, 85), (3, 97), (6, 97), (9, 100), (11, 97), (14, 85), (17, 82), (19, 85), (6, 85), (9, 82), (11, 85)}      # dug out by hour 52, their drills taken to the far field
 def dig(side, r):
     """A recycler on cells r..r+1 with its mouth on the ring, and a drill on each side and one behind it."""
     out, inn = G.dirs(side); up = side[2][1] < 0
@@ -31,7 +31,8 @@ def far():
     for sd, r in ((-1, 61), (1, 61), (1, 69), (1, 53), (-1, 53)):
         if sd < 0: L.put("recycler", B - 3, r + 1, "E", tag="far.dig")
         else: L.put("recycler", B + 3, r, "W", tag="far.dig")
-        for dx, y, d in ((3, r - 2, "S"), (3, r + 3, "N"), (6, r + 1, "E" if sd < 0 else "W")): L.put("electric-mining-drill", B + sd * dx, y, d, tag="far.dig")
+        if "--far" in sys.argv:        # the drills: ninety thousand scrap in five hours, dug out at hour 58
+          for dx, y, d in ((3, r - 2, "S"), (3, r + 3, "N"), (6, r + 1, "E" if sd < 0 else "W")): L.put("electric-mining-drill", B + sd * dx, y, d, tag="far.dig")
         L.pole(B + sd * 5, r - 1, tag="far.line")
     for y in range(53, D): L.put("transport-belt", B, y, "S", tag="far.belt")
     for x in range(B, 43, -1): L.put("transport-belt", x, D, "W", tag="far.belt")
@@ -40,6 +41,18 @@ def far():
     for c in ((50, 86), (57, 84), (58, 76), (61, 74), (54, 68)): L.pole(*c, tag="far.line")
     for c in ((53, 58), (53, 70), (65, 58), (65, 66), (65, 50), (53, 50), (60, 80), (52, 83)): L.put("lightning-rod", *c, tag="far.rod")
 far()
+def north():
+    """Hour 58: 50k scrap thirty tiles north. Seven drills on one belt of scrap, round the west of the accumulators, to two of the ring's recyclers whose own
+    ground is empty; the long hands that lay it in stop while the ring is full. This belt carries scrap alone, to recyclers only: ore on its way, no production."""
+    for x, y, d in ((6, 48, "W"), (6, 42, "W"), (2, 39, "E"), (2, 48, "E"), (2, 54, "E"), (6, 36, "W"), (2, 45, "E")): L.put("electric-mining-drill", x, y, d, tag="far.north")
+    for y in range(35, 57): L.put("transport-belt", 4, y, "S", tag="far.north")
+    for x in range(4, -3, -1): L.put("transport-belt", x, 57, "W", tag="far.north")
+    for y in range(57, 81): L.put("transport-belt", -3, y, "S", tag="far.north")
+    for x in range(-3, 10): L.put("transport-belt", x, 81, "E", tag="far.north")
+    for x in (0, 1, 8, 9): L.put("long-handed-inserter", x, 83, "N", tag="far.north", ring="gold", wired=True, circuit_enabled=True, circuit_condition=cond("signal-T", "<", FULL, "virtual"))
+    for c in ((5, 39), (5, 45), (5, 53), (1, 60)): L.pole(*c, tag="far.line")
+    for c in ((-2, 40), (9, 46), (-1, 52), (-4, 68), (8, 53)): L.put("lightning-rod", *c, tag="far.rod")
+north()
 def void(side, u):
     """Hands on u..u+2, told by the guard's wire what is over; a recycler lying above them; three belts bring what is left back."""
     for k in range(3):
