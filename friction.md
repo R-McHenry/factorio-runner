@@ -9,3 +9,4 @@
 - Poles pasted or built from ghosts next to older ones can come up without a wire between them: `lua/poles.lua` joins them after each paste.
 - `when have X` does not count what lies in the rocket silo, and `used` does not count packs a silo or a hub sent. Both make a wait that never ends; `made X` works.
 - Nothing speaks up when the whole base loses power: a play ran three hours of game time in the dark with every line of its record looking calm. A `power` finding would have stopped it.
+- A script that fails inside an `on` rule leaves its error in the record's lines and the play goes on; hours can pass before anyone sees it. A count of failed rule calls at the end of `sim play` would show it.

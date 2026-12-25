@@ -48,7 +48,10 @@ See the bottom of this file for the latest state.
 | 9:15 | `p10_orbit` | the space station works after three launches: one collector, two crushers, one pack maker, three panels |
 | 9:39 / 9:58 | `p11_space` (h930) | landing pad stands / the first space packs, made in orbit, are in the labs |
 | 12:00 | `p12_beyond` (h1000) | 310 space packs, five launches; physical damage 4 and refined flammables 2 known; 258 turrets, nothing in ruins |
-@@REST@@
+| 12:30 | first try of `p13_ship` | **the whole base dark**: the reactor full of spent cells. Played again from 12:00 with a hand that takes them out |
+| 14:00 | `p13_ship` (h1200) | the second pack maker and the ship's floor (268) stand; about 1,000 space packs an hour |
+| 16:10 | `p16_copper` (h1600) | **space-platform-thruster known; the thruster made at 16:11 and mounted, its fuel full at 16:26**; new copper corner: 88 to 215 ore a minute |
+@@REST2@@
 
 @@DRAWN2@@
 
@@ -75,6 +78,13 @@ West field: `lua/occ.lua` at h400, then `python west.py h400` (roboports, trunk 
 - **Robots were the real brake at 4:30**: none free of 30 builders and 50 carriers, though every shop had goods. Forty more of each and the works moved.
 - A new port far out draws robots from home; if the port between dies, they are cut off there. Guard the middle port first.
 - Ghosts of turrets, belts and drills far out were all built in four minutes once the nests were gone.
+
+### Learned after 14:00: one jam after another (each hid the next)
+- **Light oil shut the refineries.** The crackers were taken out when rocket fuel was short; when its stock was full nothing drank light oil, so no gas, no plastic, no red circuits, no blue
+  packs. Fixed by the crackers in their old places (`lua/crack.lua`): plastic 0 to 1,800 in fifty minutes.
+- **The landing pad kept 3,200 packs.** My script failed on the pad's order section and the packs went no further; an error in an `on` rule is only a line in the record. Read those lines.
+- **Copper ran out at about 15:00**: two drills of ten had ore. The spent drills went to the last thick corner (`lua/cu3.lua`), and the piercing round shop, which ate four fifths of the copper, stopped.
+- What to look at first when a study stands still: which pack the labs lack (`lua/study.lua`), then follow that pack's machines back (`lua/mach.lua`), not the study.
 
 ### Learned after 9:00
 - **A reactor stops for good when 50 spent cells lie in it.** It came 12 and a half hours in: every machine, lab and laser of the base dark at once, seen only as "no power". A hand
