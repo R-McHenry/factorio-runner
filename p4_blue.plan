@@ -165,26 +165,30 @@ from h145
   game --file lua/poles.lua
   save blue_labs
 ]
-[ when made steel-furnace >= 17
+[ when made steel-furnace >= 12
   at +20s                                # the first shop takes up new work: piercing rounds, better machines, labs
   decon 17,27,17,27
   decon 16,28,16,28
-  decon 15,27,15,27
   decon 16,26,16,26
   decon 19,29,19,29
   decon 18,30,18,30
-  decon 13,25,13,25
   decon 14,24,14,24
   recipe @19,27 assembling-machine-1 assembling-machine-2
   recipe @16,24 assembling-machine-1 lab
-  request @16,27 requester-chest iron-plate=60 steel-plate=30 iron-gear-wheel=40 electronic-circuit=40 transport-belt=20 firearm-magazine=40 copper-plate=40 pipe=30 assembling-machine-1=4
+  request @16,27 requester-chest iron-plate=60 steel-plate=40 iron-gear-wheel=40 electronic-circuit=40 stone-brick=20 transport-belt=20 firearm-magazine=40 copper-plate=40 pipe=30 assembling-machine-1=4
   paste out/coal_tap.fkp @0,0 ghosts
   game --file lua/poles.lua
   at +8s
   paste out/mall1_b.fkp @0,0 ghosts
   when research military-2
-  recipe @13,27 assembling-machine-1 pipe-to-ground
   recipe @16,30 assembling-machine-1 piercing-rounds-magazine
+]
+[ when made steel-furnace >= 17
+  decon 15,27,15,27
+  decon 13,25,13,25
+  at +8s
+  recipe @13,27 assembling-machine-1 pipe-to-ground
+  paste out/mall1_ptg.fkp @0,0 ghosts
 ]
 [ when made steel-furnace >= 17        # a second steel works, fed by the new iron works' west row
   at +60s

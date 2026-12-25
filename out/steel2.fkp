@@ -53,7 +53,7 @@ e a50 transport-belt -22,50 S
 e a51 transport-belt -22,51 S
 e a52 transport-belt -22,52 S
 e a53 transport-belt -22,53 S
-e a54 inserter -22,54
+e a54 inserter -22,54 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"steel-plate","type":"item"}}'
 e a55 storage-chest -22,55
 e a56 medium-electric-pole -21,48
 e a57 medium-electric-pole -21,41

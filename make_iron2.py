@@ -23,6 +23,6 @@ s = Lay("steel2", over=["fe2"])
 s.belt((X, 42), (X, 40), (-23, 40), (-23, 51))
 for y in (51, 49, 46, 44, 42):
     s.ins(-18, y + 1, "W"); s.add("steel-furnace", -19, y + 1); s.ins(-21, y, "E", "long-handed-inserter", **filt("coal")); s.ins(-21, y + 1, "W")
-s.belt((-22, 43), (-22, 53)); s.ins(-22, 54, "S"); s.add("storage-chest", -22, 55)
+s.belt((-22, 43), (-22, 53)); s.ins(-22, 54, "S", **upto("steel-plate", 300)); s.add("storage-chest", -22, 55)
 for y in (48, 41, 53): s.pole(-21, y)
 s.link(near=["fe2", "ports1", "fe1", "mine_poles"]); s.save()
