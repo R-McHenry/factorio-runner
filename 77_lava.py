@@ -25,9 +25,10 @@ if __name__ == "__main__":
         print(g.lua(f"for _,e in pairs({V}.find_entities_filtered{{name='entity-ghost'}}) do rcon.print(e.ghost_name..e.position.x..','..e.position.y) end local o={V}.find_entities_filtered{{name='offshore-pump'}}[1] rcon.print(o and o.status or 'no pump')"))
     if "packs" in sys.argv:
         goal = int(sys.argv[-1]); vset(g, 15, molten_iron=0, molten_copper=0, tungsten_plate=0, big_mining_drill=0, metallurgic_science_pack=goal+200); vset(g, 5, tungsten_carbide=150); vset(g, 0, steam=15000, carbon=200)
-        tank = lambda: int(float(g.lua(f"rcon.print({V}.get_total_fluid_count and 0 or 0) local n=0 for _,t in pairs({V}.find_entities_filtered{{name='storage-tank',force=F}}) do n=n+(t.get_fluid_contents()['molten-copper'] or 0) end rcon.print(math.floor(n))").split()[-1]))
+        tank = lambda: int(float(g.lua(f"local n=0 for _,t in pairs({V}.find_entities_filtered{{name='storage-tank',force=F}}) do n=n+(t.get_fluid_contents()['molten-copper'] or 0) end rcon.print(math.floor(n))").split()[-1]))
         for k in range(20):
-            hand(g, F_, "molten-copper-from-lava", FC, calcite=20); print(g.clock(), "copper", g.until(f"(function() local n=0 for _,t in pairs({V}.find_entities_filtered{{name='storage-tank',force=F}}) do n=n+(t.get_fluid_contents()['molten-copper'] or 0) end return n>=14000 end)()", 3600, 10, "molten copper"), tank(), flush=True)
+            if tank() < 2000: hand(g, F_, "molten-copper-from-lava", FC, calcite=20)
+            print(g.clock(), "copper", g.until(f"(function() local n=0 for _,t in pairs({V}.find_entities_filtered{{name='storage-tank',force=F}}) do n=n+(t.get_fluid_contents()['molten-copper'] or 0) end return n>=11000 end)()", 1800, 10, "molten copper"), tank(), flush=True)
             hand(g, F_, None, FC); g.run(20)
             while tank() > 600 and P7.made(g) < goal and S9.net(g, "tungsten-carbide")["tungsten-carbide"] > 4 and S9.net(g, "tungsten-plate")["tungsten-plate"] > 4: g.run(60)
             print(g.clock(), "packs", P7.made(g), S9.net(g, *P7.K), g.lua("rcon.print(F.current_research and F.current_research.name..' '..F.research_progress or '-')"), flush=True)
