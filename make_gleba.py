@@ -28,16 +28,21 @@ if __name__ == "__main__":
     head = W[:H] + [W[H], W[H + 1].replace("!logistic-robot,", ""), W[H + 2], f"vulcanus:!{EM},!{WH}:nauvis",      # 19 to 22
         f"nauvis:{R},{WH}>300:fulgora", f"fulgora:{EM}>800,advanced-circuit>1800,{boxed},spidertron>1:nauvis", f"nauvis:{R}:vulcanus", f"vulcanus:!{EM},!{WH}:nauvis",      # 23 to 26: Vulcanus had no circuits left for blue packs
         f"nauvis:{R}:gleba", "gleba:!spidertron,!solar-panel,!roboport,!inserter:nauvis"]      # 27, 28
-    more = [w for t in ((29, 1000, 1500), (33, 1000, 1500), (37, 1000, 1500)) for w in (f"nauvis:{R},{WH}>{t[2]},&{EM}>{t[1]}:fulgora", f"fulgora:{EM}>{t[1]}" + "".join(f",{k}>{v}" for k, v in BACK.items()) + ":nauvis", f"nauvis:{R}:vulcanus", f"vulcanus:!{EM},!{WH}:nauvis")]
+    ROB = {"logistic-robot": 20, "construction-robot": 25}
+    head += [f"nauvis:{R},{WH}>200:fulgora", f"fulgora:{EM}>1000,advanced-circuit>700,low-density-structure>150,rocket-fuel>150:nauvis", f"nauvis:{R}:vulcanus", f"vulcanus:!{EM},!{WH},logistic-robot>20,construction-robot>25:nauvis",      # 29 to 32
+        f"nauvis:{R}:gleba", "gleba:!logistic-robot,!construction-robot:nauvis"]      # 33, 34
+    more = [w for t in ((35, 1000, 1500), (39, 1000, 1500), (43, 1000, 1500)) for w in (f"nauvis:{R},{WH}>{t[2]},&{EM}>{t[1]}:fulgora", f"fulgora:{EM}>{t[1]}" + "".join(f",{k}>{v}" for k, v in BACK.items()) + ":nauvis", f"nauvis:{R}:vulcanus", f"vulcanus:!{EM},!{WH}:nauvis")]
+    cargo30 = {EM: 1000, "advanced-circuit": 700, "low-density-structure": 150, "rocket-fuel": 150}
     L = " ".join(head + more); run = lambda n, a: f"on {n} repeat 1m when stands lab >= 0 do game --file {a}"; cargo = {EM: 1000, **BACK}; cargo24 = {EM: 800, "advanced-circuit": 1800, **KIT}
     x, y = SPOT; lx, ly = x - 12, y - 2
     plan = ["# Stage 20 (written by make_gleba.py): the spider to Gleba with a small camp; the ferry goes on.", sys.argv[1] if len(sys.argv) > 1 else "from ferry_19b",
       "on cast repeat 2m when stands lab >= 0 do game --file lua/caster.lua on=vulcanus x=131.5 y=23.5 a=copper-plate b=copper-cable ra=casting-copper rb=casting-copper-cable low=1500",
       f"on legs repeat 1m when stands lab >= 0 do {L}",
-      *[run(f"packs{k}", f"lua/topup.lua on=fulgora x={SI[0]} y={SI[1]} platform=raft leg={k} {kv(cargo)}") for k in (20, 30, 34, 38)],
+      *[run(f"packs{k}", f"lua/topup.lua on=fulgora x={SI[0]} y={SI[1]} platform=raft leg={k} {kv(cargo)}") for k in (20, 36, 40, 44)],
+      run("packs30", f"lua/topup.lua on=fulgora x={SI[0]} y={SI[1]} platform=raft leg=30 {kv(cargo30)}"), run("robots32", f"lua/topup.lua on=vulcanus x=108 y=26 platform=raft leg=32 {kv(ROB)}"),
       run("packs24", f"lua/topup.lua on=fulgora x={SI[0]} y={SI[1]} platform=raft leg=24 {kv(cargo24)}"),
       run("boards", f"lua/spider.lua board unit=isle-spider x={SI[0]} y={SI[1]} ship=raft aboard={','.join(f'{k}:{v}' for k, v in cargo24.items())}"), "request @-60,-88 cargo-landing-pad refined-concrete=40 on fulgora",
-      "request @164,24 cargo-landing-pad space-science-pack=2000 plastic-bar=1000 sulfur=300 electromagnetic-science-pack=2000 low-density-structure=400 advanced-circuit=2000 stone=500 on vulcanus",
+      "request @164,24 cargo-landing-pad space-science-pack=2000 plastic-bar=1000 sulfur=300 electromagnetic-science-pack=2000 low-density-structure=400 rocket-fuel=200 advanced-circuit=2000 stone=500 on vulcanus",
       "game --file spider.lua requests clear unit=isle-spider", "game --file spider.lua trash unrequested=yes unit=isle-spider", "game --file spider.lua go unit=isle-spider -50,-85",
       f"game --file lua/first_ground.lua planet=gleba x={x} y={y} r=7",
       run("lands", f"lua/spider.lua drop platform=raft over=gleba x={lx} y={ly} construction-robot=10"), run("steps", f"spider.lua deploy surface=gleba x={lx} y={ly} radius=8 label=gleba-spider"),
@@ -46,3 +51,6 @@ if __name__ == "__main__":
       "  paste out/gleba_pad.fkp @0,0 ghosts force on gleba", "  paste out/gleba_first.fkp @0,0 ghosts force on gleba", P(f"go unit=gleba-spider {x + 10},{y + 1}"), "  at +2m", "  paste out/gleba_rest.fkp @0,0 ghosts force on gleba", "  paste out/gleba_hub.fkp @0,0 ghosts force on gleba", "  save gleba_camp", "]",
       "[ at +200h", "  stop", "]", "end 20000m", ""]
     open(os.path.join(HERE, "gleba.plan"), "w").write("\n".join(plan))
+    k = next(n for n, l in enumerate(plan) if l.startswith("[ when arrived gleba-spider")); keep = [l for l in plan[2:k] if not any(w in l for w in ("isle-spider", "first_ground", "steps", "lands repeat"))]
+    open(os.path.join(HERE, "gleba2.plan"), "w").write("\n".join(["# Stage 21 (written by make_gleba.py): Gleba after the landing; the raft fetches robots for it.", "from gleba_29"] + keep +
+        ["request @0,-4 cargo-landing-pad gun-turret=40 piercing-rounds-magazine=200 logistic-robot=20 construction-robot=25 on gleba", "[ at +200h", "  stop", "]", "end 20000m", ""]))

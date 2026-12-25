@@ -1,0 +1,1 @@
+for _,n in pairs{"gleba-spawner","gleba-spawner-small"} do local p=prototypes.entity[n] rcon.print(n.." health "..p.get_max_health().." loot "..serpent.line(p.loot).." minable "..serpent.line(p.mineable_properties and p.mineable_properties.products).." corpse "..serpent.line(p.corpses and next(p.corpses))) end

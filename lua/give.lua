@@ -1,0 +1,5 @@
+-- asks the construction robots (a player's item request) to put things into a standing chest or machine: on= at=x,y item= n= [inv=chest|crafter_input|fuel]  from the first free slot on
+local kv=ARGS.kv local s=game.surfaces[kv.on] local x,y=kv.at:match("([^,]+),([^,]+)") local e for _,c in pairs(s.find_entities_filtered{position={tonumber(x),tonumber(y)},radius=1,force="player",type={"container","logistic-container","assembling-machine","roboport","ammo-turret","furnace"}}) do e=c end if not e then rcon.print("nothing there") return end
+local inv=defines.inventory[kv.inv or "chest"] local v=e.get_inventory(inv) local st=prototypes.item[kv.item].stack_size local n,sl=tonumber(kv.n),{} local i=1
+while n>0 and i<=#v do if not v[i].valid_for_read then local c=math.min(n,st) sl[#sl+1]={inventory=inv,stack=i-1,count=c} n=n-c end i=i+1 end
+s.create_entity{name="item-request-proxy",position=e.position,force="player",target=e,modules={{id={name=kv.item,quality="normal"},items={in_inventory=sl}}}} rcon.print("asked for "..kv.n.." "..kv.item.." into "..e.name.." slots "..#sl)
