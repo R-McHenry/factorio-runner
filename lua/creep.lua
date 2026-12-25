@@ -1,12 +1,12 @@
--- creep.lua X,Y N: laser creep. Finds the nest or worm of the cluster round X,Y that stands nearest to our lines, and orders N lasers 19 tiles short of it,
--- in two steps: first the chain of poles from our nearest pole and roboports every 44 tiles; robots build it all; then, when a live pole stands there and the stock has N lasers, the guns at once. Said again when the first nests are dead, it goes on to the next.
+-- creep.lua X,Y N [X0,Y0,X1,Y1]: laser creep. Finds the nest or worm of the cluster round X,Y that stands nearest to our lines, and orders N lasers 19 tiles short of it,
+-- in two steps: first the chain of poles from our nearest pole and roboports every 44 tiles; robots build it all; then, when a live pole stands there and the stock has N lasers, the guns at once. Said again when the first nests are dead, it goes on to the next. The box, when given, says which poles it may start from.
 local s=game.surfaces.nauvis local f=game.forces.player local w=ARGS.words local X,Y=w[1]:match("(-?%d+),(-?%d+)") X,Y=tonumber(X),tonumber(Y) local N=tonumber(w[2] or "10")
 local function d(a,b) return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2) end
-local E=s.find_entities_filtered{force="enemy",type={"unit-spawner","turret"},position={X,Y},radius=tonumber(w[3] or "45")} if #E==0 then rcon.print("CLEAR") return end
-local near={position={X,Y},radius=170}
+local E=s.find_entities_filtered{force="enemy",type={"unit-spawner","turret"},position={X,Y},radius=45} if #E==0 then rcon.print("CLEAR") return end
+local B if w[3] then B={} for n in w[3]:gmatch("-?%d+") do B[#B+1]=tonumber(n) end end local near={position={X,Y},radius=170}
 local M=s.find_entities_filtered{type="electric-pole",force=f,position={135,20},radius=30}[1].electric_network_id
 local P=s.find_entities_filtered{type="electric-pole",force=f,position={X,Y},radius=220} local best,pole,foe=1e9
-for _,p in pairs(P) do if p.electric_network_id==M then local dc=math.sqrt((p.position.x-X)^2+(p.position.y-Y)^2) if dc<best then best=dc pole=p end end end
+for _,p in pairs(P) do if p.electric_network_id==M and (not B or (p.position.x>B[1] and p.position.x<B[3] and p.position.y>B[2] and p.position.y<B[4])) then local dc=math.sqrt((p.position.x-X)^2+(p.position.y-Y)^2) if dc<best then best=dc pole=p end end end
 if not pole then rcon.print("no pole near") return end
 best=1e9 for _,e in pairs(E) do local q=d(e.position,pole.position) if q<best then best=q foe=e end end
 local a,b=pole.position,foe.position local L=d(a,b) local ux,uy=(b.x-a.x)/L,(b.y-a.y)/L

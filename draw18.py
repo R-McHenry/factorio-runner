@@ -63,3 +63,12 @@ b3 = W.layer("bat3")                    # three more battery plants on the same 
 for x in range(211, 227): b3.put("pipe", x, 102)
 for x in (218, 222, 226): bench(b3, x, 104, "battery", 2000, dict(iron_plate=60, copper_plate=60), m="chemical-plant", bar=11)
 b3.cover(MP); b3.write()
+br = W.layer("bricks")                  # one stone furnace made all brick: walls, so military packs, so weapon research waited
+BR = []
+for x, y in spots(3, 6, 139, 86, 188, 130):
+    if len(BR) < 3 and all(abs(x - a) > 3 or abs(y - b) > 6 for a, b in BR): BR.append((x, y))
+print("bricks", BR)
+for x, y in BR:
+    br.put("steel-furnace", x + 1, y + 1); br.put("fast-inserter", x, y + 2, "S"); br.put("requester-chest", x, y + 3, **want(stone=100, coal=10))
+    br.put("fast-inserter", x + 1, y + 2, "N", **below("stone-brick", 1000)); br.put("passive-provider-chest", x + 1, y + 3)
+br.cover(MP); br.write()
