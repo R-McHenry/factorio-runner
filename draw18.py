@@ -140,3 +140,6 @@ cc.put("fast-inserter", 38, 51, "N", **below("coal", 600)); cc.put("passive-prov
 wf = Layer(W, "westfuel")              # and solid fuel into the western coal line, whose coal goes east now
 for x in (39, 40, 41): wf.put("fast-inserter", x, 51, "S"); wf.put("requester-chest", x, 52, **want(solid_fuel=150))
 wf.write()
+et = Layer(W, "eastcoal")              # the new field's coal by robot into the eastern trunk's coal lane, below its first splitter
+for y in (-24, -25, -27): et.put("fast-inserter", 239, y, "W"); et.put("requester-chest", 238, y, **want(coal=300))
+et.put("medium-electric-pole", 241, -27); et.put("medium-electric-pole", 238, -26); et.write()
