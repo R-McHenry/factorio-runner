@@ -50,7 +50,7 @@ if storage.raidok and (G.more or game.tick-storage.noegg>60*60*10) and known('bi
    local at={n.x+dx*22,n.y+dy*22} local d=(at[1]-P.x)^2+(at[2]-P.y)^2 if #spots>=4 and (not bc or d<bc) then best,bc,bs=at,d,spots end end
   if best then G.raid={x=n.x,y=n.y,first=G.more,spots=bs} return go(best[1],best[2],'to the nest '..cand.n.name) end end if home then say('no lone nest with ground beside it') else G.more=nil G.back=true e.autopilot_destination=nil for _,w in pairs{{-330,-20},{-330,190},{-120,380},{120,330},{hx,hy}} do e.add_autopilot_destination(w) end return say('home by a long way, to shake them off') end end
 -- the harvest
-local want local Y,J=T.get_item_count('yumako'),T.get_item_count('jellynut') if home then G.enough=nil end local nY,nJ=G.enough or tonumber(kv.yumako),tonumber(kv.jellynut)
+local want local Y,J=T.get_item_count('yumako'),T.get_item_count('jellynut') if home then G.enough=nil end local nY,nJ=G.enough or tonumber(kv.yumako),math.max(600,tonumber(kv.jellynut))
 if home then G.goals=nil if not known('agriculture') then G.goals={'iron-stromatolite'} else local g={} if have('yumako')<math.max(150,tonumber(kv.low)) then g[#g+1]='yumako-tree' end if have('jellynut')<tonumber(kv.low) then g[#g+1]='jellystem' end if #g>0 and not known('heating-tower') then g[#g+1]='copper-stromatolite' end if #g>0 then G.goals=g end end end
 while G.goals and G.goals[1] and (G.goals[1]=='yumako-tree' and Y>=nY or G.goals[1]=='jellystem' and J>=nJ or G.goals[1]=='iron-stromatolite' and known('agriculture') or G.goals[1]=='copper-stromatolite' and known('heating-tower')) do table.remove(G.goals,1) end
 want=G.goals and G.goals[1] if not want then if home then return say('waits at home') end return go(hx,hy,'homeward') end
@@ -61,7 +61,7 @@ if want=='yumako-tree' and tw then nY=1500 local tp=tw.position if math.abs(P.x-
  local seeds,fruit=C[1],C[2] local n=math.min(T.get_item_count('yumako-seed'),120-seeds.get_item_count('yumako-seed')) if n>0 then local p=seeds.insert{name='yumako-seed',count=n} if p>0 then T.remove{name='yumako-seed',count=p} end end
  for _,n in pairs{'yumako','spoilage'} do local h=fruit.get_item_count(n) if h>0 then local p=T.insert{name=n,count=h} if p>0 then fruit.remove_item{name=n,count=p} end end end
  G.fw=(G.fw or 0)+1 if T.get_item_count('yumako')<nY and G.fw<8 then return say('waits at the farm, seeds '..seeds.get_item_count('yumako-seed')) end G.fw=nil table.remove(G.goals,1) return say('has fruit from the farm') end
-local near=s.find_entities_filtered{name=want,position=P,radius=17} local need=want=='yumako-tree' and math.ceil((nY-T.get_item_count('yumako'))/50) or want=='jellystem' and math.ceil((tonumber(kv.jellynut)-T.get_item_count('jellynut'))/50) or 1
+local near=s.find_entities_filtered{name=want,position=P,radius=17} local need=want=='yumako-tree' and math.ceil((nY-T.get_item_count('yumako'))/50) or want=='jellystem' and math.ceil((nJ-T.get_item_count('jellynut'))/50) or 1
 if #near>0 then local m=0 for _,t in pairs(near) do if t.to_be_deconstructed() then m=m+1 end end for _,t in pairs(near) do if m<need and not t.to_be_deconstructed() then t.order_deconstruction(f) m=m+1 end end if m>0 then return say('picks '..m..' '..want) end end
 local N={} for _,n in pairs(s.find_entities_filtered{type={'unit-spawner','turret'}}) do if n.force.name=='enemy' then N[#N+1]=n.position end end
 for _,u in pairs(U) do N[#N+1]={x=u.x,y=u.y,r=48} end

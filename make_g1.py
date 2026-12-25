@@ -52,7 +52,7 @@ if __name__ == "__main__":
     for x, y in ((117, 8), (123, 9), (116, 17), (110, 9)): U.tl("gun-turret", x, y)
     U.write()  # the raid's four turrets, afterwards, against what hatches
     G = Lay("g8_labs")  # three labs in a row, each hands the packs on to the next
-    G.add(REQ, 112, -19, **reqs(automation_science_pack=50, logistic_science_pack=50, chemical_science_pack=50, space_science_pack=50, agricultural_science_pack=50))
+    G.add(REQ, 112, -19, **reqs(automation_science_pack=50, logistic_science_pack=50, chemical_science_pack=50, space_science_pack=50, agricultural_science_pack=50, utility_science_pack=20, military_science_pack=30))
     for x in (113, 117, 121): G.ins(x, -19, "W"); G.tl("lab", x + 1, -20)
     G.write()
     F = Lay("g9_farm")  # a tower on natural yumako soil, its own light, a chest of seeds and one of fruit; the spidertron comes and goes
