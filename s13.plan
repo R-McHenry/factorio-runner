@@ -6534,6 +6534,7 @@ game --file lua/cap.lua at=32,69 item=rocket-fuel n=1000
 request @38,46 cargo-landing-pad space-science-pack=1200
 request @64,55 requester-chest stone=1
 request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20
+request @64,42 requester-chest processing-unit=200 low-density-structure=200 rocket-fuel=400
 [ # goods for the new platform
   when research space-platform-thruster
   save s13
