@@ -1,8 +1,8 @@
 fkp 3 explo
 e a0 inserter -2,-41 E
 e a1 chemical-plant -4,-41 recipe=explosives items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":50,"inventory":2,"stack":0}]}}]'
-e a2 inserter -4,-39 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"explosives","type":"item"}}'
-e a3 passive-provider-chest -4,-38
+e a2 inserter -2,-40 W
+e a3 passive-provider-chest -1,-40
 e a4 pipe -3,-47
 e a5 pipe -4,-47
 e a6 pipe -5,-47
@@ -12,4 +12,4 @@ e a9 pipe -6,-45
 e a10 pipe -6,-44
 e a11 pipe -6,-43
 e a12 pipe -5,-43
-e a13 medium-electric-pole -1,-40
+e a13 medium-electric-pole 0,-40
