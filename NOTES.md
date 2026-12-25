@@ -3,6 +3,19 @@
 One ship, *Quarry*, over Nauvis. Nothing ever stands on a planet, nothing comes up from one. **There is no stone in space**, so the
 start holds a fixed 10,000 stone-equivalent and the run is about spending it well.
 
+## In short
+| | game `main` (steered by hand) | game `whole` (played by `play.sh`, my hand on it four times) |
+|---|---|---|
+| **stone used up, of 10,000** | **9,710** | **9,860** |
+| what is left of it | 220 standing in ten furnaces and the refinery, 50 on belts, 20 a spare refinery | 120 standing in five furnaces and the refinery, 20 a spare refinery |
+| technologies bought with stone | 12 | 13 (explosive rocketry too) |
+| technologies known in all | 123 at hour 125 | **124 at hour 116** |
+| flights, there and home | Gleba, Vulcanus twice, Fulgora | Gleba |
+
+No other technology on the list can be studied without either more stone or packs from the planets. Both are real games: no items by script. What was only tried on a free bench is marked BENCH.
+
+**What comes next**, if someone goes on: play `play.sh` from start to end in one piece (each part has run, the whole never without a stop); try the shuttle for more carbon; order the ship so that a furnace is never the last one of its kind when five go into the purple packs.
+
 ## The start (changed, and why)
 `fk sim start --kickoff --kit challenge/lua/start.lua`. The standard kit cannot begin in space (no rockets, no ground), so the kit is
 replaced by a hub with six cargo bays and what stands in `lua/start.lua`: floor, belts, hands, panels, 18 collectors, 7 crushers, 10 electric
@@ -36,7 +49,7 @@ Start: 2,700 stone + 3,550 bricks + 10 electric furnaces = 10,000. `python chall
 ## Rebuild
 `challenge/play.sh FOLDER` plays the whole run from nothing, hands off (about two hours of real time, some 130 game hours). It is these, in order: `play_all.sh` (to every oil and module improvement), `play_stone.sh` (spends the stone), the rest of the technologies, `play_fly.sh FOLDER gleba` (engines, rounds, there and home; also `vulcanus|fulgora`).
 `drive.py` runs a game on and keeps the research queue (`research_play.txt` for the script, `research.txt` for `main`); `sync.py FOLDER STAGE` brings a ship to a drawing.
-`saves/main_h128.zip` is the real ship at hour 128. To go on with it: start a game with the line under "The start", copy the file into its `planner/write/saves/`, then `python -m fk sim load main_h128 --folder ...` (tried, it runs).
+`saves/main_h128.zip` and `saves/whole_h116.zip` are the two ships as they stand at the end. To go on with one: start a game with the line under "The start", copy the file into its `planner/write/saves/`, then `python -m fk sim load main_h128 --folder ...` (tried, it runs).
 Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to `out/`.
 
 ## What a real game did (game `main`, second start; no items by script, no player)
@@ -74,7 +87,7 @@ The third start (23:03 UTC) ran untouched to hour 39. After that it needed me fo
 - hour 45: military packs had stopped at 520 for want of plain rounds, which had dropped out of the builder's order.
 - hour 89, after the flight: **the north ring overfull again** (1,008 things on it, 242 of them rounds, four hours lost). The script put the full bill back while the rounds were still on the belt. 40 belts taken up and laid again freed it. `play_fly.sh` now leaves the smaller bill in place; on the bench the ship made its 202 blue packs an hour with it.
 
-**Its stone: 9,860 of 10,000 used up** at hour 51, for 924 military and 168 purple packs; 120 stand in five furnaces and the refinery, 20 are the spare refinery. That is enough for 13 stone technologies (911 and 157 packs), one more than `main`, if the rest of the research gets done.
+**Its stone: 9,860 of 10,000 used up** at hour 51, for 924 military and 168 purple packs; 120 stand in five furnaces and the refinery, 20 are the spare refinery. They bought 13 stone technologies, one more than `main`; 13 military and 11 purple packs were left over (`main`: 55 and 13).
 
 It is faster than both games before it:
 | | `main` | `again` | `whole` |
@@ -86,6 +99,7 @@ It is faster than both games before it:
 | all stone spent | h110 | | h51 |
 | engines and guns on (`s13`) | h63 | | h76 |
 | first Gleba and back, nothing lost | h68 | | h82.6–82.9 (`flight5.txt`) |
+| every technology within reach | h125 (123) | | h116 (124) |
 
 ## What was learnt (measured in the game)
 - **A mixed ring hands things out in bunches.** 40 of one thing pass in five seconds, then none for a minute, so an ordinary hand takes a few and the machine starves beside a full hold. Big hands on what comes in bulk doubled the oil chain.
