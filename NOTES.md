@@ -45,6 +45,12 @@ recipes and research. No item is made by script. No bench game has given the run
 | 20:41 | second workshop, sixteen benches off the bus's east end |
 | 22:46 | the south was broken into (24 furnaces, 6 labs, 21 guns, the poles of two ports); mended in five minutes of game |
 | 22:46 | the kit's 50 logistic robots taken out of the first port: none was ever used, none is in a port now |
+| 34:31-35:20 | 128 lasers; coal plant (13 boilers) with an island grid that starts it again after a brownout; several lines from here were lost and reloaded |
+| 36:00-36:19 | the nest beside the coal plant destroyed by 36 lasers massed, then stepping forward (`boot46`, `boot47`) |
+| 36:25 | **planet-discovery-vulcanus** researched (the labs had only wanted white packs) |
+| 37:11 | **the ship Magpie complete**: 444 tiles, nine guns, two thrusters, seven panels, ten rockets, all cargo hand-carried by construction robots (`boot56`) |
+| 37:54 | **planet-discovery-fulgora** researched; the base whole, one loss in half an hour |
+| 38:28-38:33 | **the Magpie flies to Vulcanus and back**: 1,500 rounds at departure, 1,074 over Vulcanus, 413 on return; 28 of 446 floor tiles and a flank with two guns lost (`boot52`, save b52) |
 
 | 27:43 | northern copper field: ore home over 200 cells; for a while the north was a robot network of its own, fed over one long hand |
 | 29:49 | first laser turrets: the nests by the copper, which 200 guns had not dented, gone in one minute by 12 lasers |
@@ -84,3 +90,12 @@ The run goes back to a save whenever a play fails (about a dozen times by now, m
   behind the danger, fed by one inserter across the border, cured it.
 - Robots with felled wood and no storage chest in their network hang in the air for ever.
 - A small pole takes five wires. A line begun at a full pole joins nothing and says nothing.
+
+- **A bench smashed in mid-job stalled the whole workshop** for ten game minutes each time, because the count it waited for began again at zero. Every plan of hours 32 to 36 ran at a third of its speed. Finding it took one look at the benches every 20 seconds.
+- **The silo now loads itself beside the workshop** (`Auto` in `boot49.py`): a rocket every six minutes or so, where one after the other took 25.
+- **One roboport at (92,-14) joined the two halves of the network.** Each time it fell the base fell with it. Lasers before it and three spare ports in the store: from 37:10 to 38:10 hardly a loss.
+- One offshore pump at the lake waters every boiler. It had no turret near it and cost a blackout.
+- Belts of the dead eastern iron field took all robots on trips of 200 tiles. The field is no longer repaired.
+- Tile ghosts of an older, wider ship plan ate the foundation sent for the new one: ghosts of a dropped plan must go first.
+- A plain inserter feeds a round maker 0.8 plates a second, 12 rounds a minute; a fast one nearly three times that. First flight (38:15, another line): 900 rounds, half the ship lost on the way home. A full hub also stops the maker, for want of a free slot.
+- Bench flights (`.game/bench`, free items): the seven-panel ship makes Vulcanus and back whole with 1,500 rounds; the wide ship made Gleba and back; Fulgora and back cost a third of the ship. Ships that wait over Vulcanus are lost.

@@ -8,7 +8,7 @@ o.lua(f"p.schedule={{current=1,records={{{rec}}}}} p.paused=false"); away=0
 for i in range(200):
     g.run(20); a=o.lua(q); print(g.clock(),a,g.power(),flush=True)
     loc=a.split()[0]
-    if loc!='nauvis': away=1
+    if loc!='nauvis' and not away: away=1
     if loc not in('way','nauvis') and away==1: g.save('b52'+loc); away=2
     if away==2 and loc=='nauvis': break
 o.lua("p.paused=true"); print(o.hold(),g.ghosts(o.surf)); g.save('b52')
