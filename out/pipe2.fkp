@@ -1,0 +1,23 @@
+fkp 3 pipe2
+e pipe21 requester-chest 2,-33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e pipe22 assembling-machine-2 2,-36 recipe=pipe
+e pipe23 inserter 2,-34 S
+e pipe24 inserter 0,-36 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"pipe","type":"item"}}'
+e pipe25 assembling-machine-2 2,-30 recipe=pipe
+e pipe26 inserter 2,-32
+e pipe27 inserter 4,-30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"pipe","type":"item"}}'
+e pipe28 assembling-machine-2 5,-33 recipe=iron-gear-wheel
+e pipe29 inserter 3,-33 W
+e pipe210 inserter 5,-31 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e pipe211 assembling-machine-2 -1,-33 recipe=pipe
+e pipe212 inserter 1,-33 E
+e pipe213 inserter -1,-35 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"pipe","type":"item"}}'
+e pipe214 passive-provider-chest 5,-30
+e pipe215 passive-provider-chest -1,-36
+e pipe216 medium-electric-pole 0,-35
+e pipe217 medium-electric-pole 4,-31
+e s115 medium-electric-pole 8,-26
+e eng417 medium-electric-pole -5,-30
+w 0 copper pipe217 pipe216
+w 0 copper pipe217 s115
+w 0 copper pipe216 eng417

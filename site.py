@@ -816,3 +816,7 @@ for y in (-424, -419, -414, -409): m.add("big-mining-drill", 278, y, "E")
 H = hopway(site, (281, -426), (234, -274), first=1, box=(225, -430, 290, -270)); print("   emine4 road", hoproad(m, H), sum(h[0] != "transport-belt" for h in H), H[-1]); m.write()
 bench("circ3", {z: ("electronic-circuit", 4000) for z in "NESW"}, {"iron-plate": 200, "copper-cable": 600}, near=(-45, 0), hand="fast-inserter")
 for n in ("eng3", "eng4"): bench(n, {z: ("engine-unit", 600) for z in "NESW"}, {"steel-plate": 40, "iron-gear-wheel": 40, "pipe": 80}, near=(-30, -10))
+q = site.layer("cabletap2"); q.pole(-55, -42)      # three long hands took half of what it casts
+for y in (-41, -40, -39, -38): q.add("fast-inserter", -55, y, "W", **below("copper-cable", 9000)); q.add("passive-provider-chest", -54, y)
+q.write()
+bench("pipe2", {"N": ("pipe", 1500), "S": ("pipe", 1500), "E": ("iron-gear-wheel", 1500), "W": ("pipe", 1500)}, {"iron-plate": 200}, near=(-25, -10))

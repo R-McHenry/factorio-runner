@@ -1,0 +1,16 @@
+fkp 3 cabletap2
+e cabletap21 medium-electric-pole -55,-42
+e cabletap22 fast-inserter -55,-41 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap23 passive-provider-chest -54,-41
+e cabletap24 fast-inserter -55,-40 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap25 passive-provider-chest -54,-40
+e cabletap26 fast-inserter -55,-39 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap27 passive-provider-chest -54,-39
+e cabletap28 fast-inserter -55,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap29 passive-provider-chest -54,-38
+e metal2154 medium-electric-pole -61,-42
+e metal2155 medium-electric-pole -53,-45
+e metal2252 medium-electric-pole -53,-37
+w 0 copper cabletap21 metal2155
+w 0 copper cabletap21 metal2252
+w 0 copper cabletap21 metal2154
