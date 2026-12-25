@@ -53,8 +53,12 @@ What was changed from the standard start: nothing. No item was made by script in
 | ~54:30 | **a rocket silo built on Fulgora** out of what the scrap yard keeps (lubricant from the heavy-oil sea, 200 electric engines); its first rocket stood ready soon after |
 | 55:45 | the colony at (-245,180) destroyed (5 nests) by rows of 16-22 guns |
 | 56:20 | **the western copper (1.75M under 16 drills, 500 belts) reaches the smelter**, days before the northern copper runs dry |
+| ~58:40 | the nests over the western copper (6, a big worm) and the colony at the western edge (-108,-6; 6 nests, a big worm) destroyed |
+| 58:35 | the Kite, mended by 15 rockets, flies out again with 1,000 magazines, no loss |
+| 58:50 | **first rockets off Fulgora**: 594 EM packs, 1,200 blue chips, 474 structures, 528 red circuits aboard |
+| 59:13 | **the Kite home unharmed; EM packs in the labs on Nauvis** (lightning collectors, 54 labs, a gated hand from the pad to ring 3) |
 
-47 rockets launched by 50 h, 57 by 56 h. Science made: red 22.9k, green 22.4k, blue 14.9k, plus black, white, purple, yellow in smaller lots.
+47 rockets launched by 50 h, 57 by 56 h, 70 by 59 h, and 9 from Fulgora. Science made: red 22.9k, green 22.4k, blue 14.9k, plus black, white, purple, yellow in smaller lots.
 
 ## Order of what was pasted live since 12:48
 Everything is in `out/NAME.fkp`; `python -m fk paste out/NAME.fkp @0,0 ghosts --sim`:
@@ -96,3 +100,8 @@ Do not paste `far_belt` again: it is the old, slower belt, and marks the standin
 - Builders fly straight, not along the road: a new colony under the diagonal took about 40 of them. `lua/peril.lua` says which robots fly near which foe.
 - A port ghost that vanishes each time: a stage pasted with `force` over it. The guns of wcu2_g1 stood on the port's cells.
 - A big pole feeds only the cells at its feet: ports need a medium pole beside them. Pasting a pole again cuts wires its stage does not name.
+- **A hole in the Kite's floor cut its oxidizer** (underground pipes do not join over open space). The hub would not lay that one cell, neither would `revive`; `set_tiles` did, and one foundation was taken out of the hub for it. That is the one piece of the real run
+  set by script; it was paid for from stock.
+- The silo on Fulgora sent nothing until `use_transitional_requests` was on (the same fault as at home, a second time).
+- Nests: what works at evolution 0.68 is 20-27 guns in one paste within 18 of the worm, at speed 1, with an open depot within 50 cells; the first wave dies and takes the biters with it, the second, pasted at once, stands. Then leap 9-12 cells. Six nests cost about 60 guns and 800 magazines.
+- Fulgora's surface is full of my own accumulators; there is no 8x8 left for a pad. Packs go home instead, to 54 labs.
