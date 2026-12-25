@@ -24,6 +24,7 @@ def cycle(minutes=1.2, nests_=True, reach=150, need=400):
     low = int(lua("local n=0 for _,e in pairs(S.find_entities_filtered{name='gun-turret',force=F}) do if e.get_inventory(1).get_item_count()<4 then n=n+1 end end P(n)"))
     if low > 9 and stock("piercing-rounds-magazine")["piercing-rounds-magazine"] > 150: rounds(6, 15)
     if nests_ and arms_left()[1]+max(0, stock("explosive-rocket")["explosive-rocket"]) > need: patrol(1, reach)
+    if arms_left()[1] >= 250: go((394, -174))      # its post between jobs: the steam plant is what raids cut most
     guard(minutes, idle=round34)
     print(f"{tick()/3600:.0f} min, {watts()} MW, guns low {low}", rates(), arms_left()[:2], stock("explosive-rocket", "piercing-rounds-magazine", "utility-science-pack", "production-science-pack", "space-science-pack", "laser-turret", "electric-mining-drill"))
 def kick(n=25, item='coal'):
