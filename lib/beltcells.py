@@ -1,0 +1,1 @@
+"""Three of the module cells of s58/s62 make red belts once modules are plenty (recipe and requests set as at their windows): done by hand with recipe() and mall.request(): iron-gear-wheel 200, transport-belt 60."""
