@@ -18,7 +18,10 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   carry iron-gear-wheel 560 in @14,46 --name iron-chest
   carry advanced-circuit 360 in @20,45 --name iron-chest
   carry electronic-circuit 200 in @20,46 --name iron-chest
+  carry stone 200 in @14,47 --name iron-chest
   when made roboport >= 12
+  recipe @17,46 assembling-machine-2 stone-furnace          # the biters broke thirty of them: steel, and bricks for walls
+  when made stone-furnace >= 278
   recipe @17,46 assembling-machine-2 repair-pack          # nobody mended the mines' guns: the builders of a port do, given packs
   when made repair-pack >= 95
   recipe @17,46 assembling-machine-2 gun-turret          # then guns: the iron mine lost 26 of its 28 between 15h35 and 15h57 with none in store
@@ -48,9 +51,6 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   when made roboport >= 24
   carry wood 20 in @14,47 --name iron-chest
   recipe @17,46 assembling-machine-2 small-electric-pole
-  at +1m
-  carry stone 200 in @14,47 --name iron-chest
-  recipe @17,46 assembling-machine-2 stone-furnace
 ]
 [ # two more refineries: the fuel works take the gas the plastic wants
   decon -6,81,-6,81

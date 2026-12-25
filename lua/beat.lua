@@ -12,6 +12,7 @@ local hx, hy = (kv.home or '14,4'):match('(-?%d+),(-?%d+)') hx, hy = tonumber(hx
 local least = tonumber(kv.least or 60) / 100
 local e for _, u in pairs(s.find_entities_filtered{name = 'spidertron', force = f}) do if u.entity_label == (kv.unit or 'kit-spider') then e = u end end
 if not e then rcon.print('no spider') return end
+do local p = e.get_requester_point() if p then p.enabled = math.abs(e.position.x - hx) < 60 and math.abs(e.position.y - hy) < 60 end end          -- it asks at home only: along the highway half the carriers flew after it
 storage.crawl = storage.crawl or {} local st = storage.crawl[e.unit_number] or {mode = 'load', since = game.tick} storage.crawl[e.unit_number] = st
 local ports = {}
 for _, r in pairs(s.find_entities_filtered{type = 'roboport', force = f}) do if r.energy > 0 and r.logistic_network and r.logistic_network.all_construction_robots > 0 then ports[#ports + 1] = r.position end end
