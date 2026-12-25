@@ -9,13 +9,16 @@ def still(g, limit=300): return g.until(f"(function() local e={SP} return e and 
 def walk(g, x, y): spid(g, "go", f"{x:g},{y:g}"); return still(g)
 def ghosts(g, limit=300): ok = g.until(f"{V}.count_entities_filtered{{type='entity-ghost'}}==0", limit, 10, "ghosts"); return ok
 def calm(g, limit=300): return g.until(f"(function() local e={SP} for _,r in pairs(e.surface.find_entities_filtered{{name='construction-robot',position=e.position,radius=60}}) do return false end return true end)()", limit, 5, "robots in")
+def fromtrash(g):
+    """the player's click in the spider's window: robots from the trash slots back to the trunk (they were unrequested for a moment after the landing and lay there, 199h)"""
+    return g.lua(f"local e={SP} local a,b=e.get_inventory(defines.inventory.spider_trash),e.get_inventory(defines.inventory.spider_trunk) for i=1,#a do if a[i].valid_for_read then a[i].count=a[i].count-b.insert(a[i]) end end rcon.print(b.get_item_count('construction-robot'))")
 def down(g, plat, goods):
     """the hub window's drop: pods of ten stacks. The spider with its robots first, then all goods beside it"""
     h = g.lua(f"for _,p in pairs(F.platforms) do if p.name=='{plat}' then local o={{}} for _,c in pairs(p.hub.get_inventory(1).get_contents()) do o[c.name]=(o[c.name] or 0)+c.count end rcon.print(helpers.table_to_json(o)) end end", js=True)
     stack = g.lua("local o={} for _,n in pairs{"+",".join(f"'{k}'" for k in goods)+"} do o[n]=prototypes.item[n].stack_size end rcon.print(helpers.table_to_json(o))", js=True)
     if h.get("spidertron"):
         print(spid(g, "drop", f"platform={plat}", f"x={SPOT[0]}", f"y={SPOT[1]}", "construction-robot=10")); g.run(30)
-        print(spid(g, "deploy", "surface=vulcanus", f"x={SPOT[0]}", f"y={SPOT[1]}", "radius=8", "label=kit-spider")); g.run(5); spid(g, "equip"); spid(g, "requests", "construction-robot=10:10")
+        print(spid(g, "deploy", "surface=vulcanus", f"x={SPOT[0]}", f"y={SPOT[1]}", "radius=8", "label=kit-spider")); spid(g, "requests", "construction-robot=10:10", "trash=no"); g.run(5); spid(g, "equip"); spid(g, "requests", "construction-robot=10:10", "trash=no"); fromtrash(g)
     lots, cur, room = [], [], 10
     for k, v in goods.items():
         v = min(v, h.get(k, 0)) if k != "construction-robot" else 0; need = -(-v//stack[k])
@@ -39,5 +42,7 @@ def build(g):
     b = works(); print("clear", clear(g, b)); print("paste", paste_on(g, "vulcanus", b))
     for p in [(X+x, Y+y) for x, y in ((-24, -4), (-6, -4), (8, -4), (8, 14), (-8, 14), (-24, 14), (-38, 14), (-38, -2))]+[(24, -38), (44, -34), (62, -34), (78, -34)]+[(X+4, Y+4)]: walk(g, *p); g.run(8); calm(g, 200); print(p, g.clock(), g.lua(f"rcon.print({V}.count_entities_filtered{{type='entity-ghost'}})"), flush=True)
 if __name__ == "__main__":
-    g = Game(sys.argv[1]); know(g); g.studies = g.name == "main"; plat = sys.argv[2] if len(sys.argv) > 2 else "Ship"
-    down(g, plat, cargo(g)); print(trunk(g)); build(g); print(trunk(g), g.clock())
+    g = Game(sys.argv[1]); know(g); g.studies = False; plat = sys.argv[2] if len(sys.argv) > 2 else "Ship"
+    if "build" not in sys.argv: down(g, plat, cargo(g))
+    else: walk(g, *SPOT); spid(g, "requests", "construction-robot=10:10", "trash=no"); print("robots", fromtrash(g), spid(g, "empty", "radius=14")); print("emptied", g.until(f"{V}.count_entities_filtered{{name='cargo-pod-container'}}==0", 300, 5, "pods"))
+    print(trunk(g)); build(g); print(trunk(g), g.clock())

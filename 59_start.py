@@ -32,7 +32,7 @@ def fetchchest(g, x, y, least, limit=3600):
     p = f"{V}.find_entity('steel-chest',{{{x+3.5},{y+1.5}}})"; print("chest", g.until(f"{p} and {p}.get_item_count()>={least}", limit, 20, "chest")); walk(g, x+6, y); spid(g, "requests", "clear", "construction-robot=10:10", "trash=no")
     g.lua(f"{p}.order_deconstruction(F)"); g.until(f"{p}==nil", 200, 5, "chest up"); L.calm(g, 60); b = BP(); E(b, "steel-chest", x+3, y+1); paste_on(g, "vulcanus", b); L.ghosts(g, 60)
 if __name__ == "__main__":
-    g = Game(sys.argv[1]); know(g); g.studies = g.name == "main"
+    g = Game(sys.argv[1]); know(g); g.studies = False
     robots(g); goods = {"electric-mining-drill": 1, "solar-panel": 1, "steel-chest": 1, "medium-electric-pole": 2}
     gather(g, 170); wait(g, "tungsten-carbide", 30)
     mine(g, *CALCITE, "calcite"); wait(g, "calcite-processing", 1200); gather(g, 330); fetchchest(g, *CALCITE, 100); unload(g); print(net(g, "calcite", "tungsten-ore", "carbon", "steel-plate"), flush=True)
