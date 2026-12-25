@@ -46,11 +46,21 @@ The log above is the first game's. The second replays its steps with what they t
   had killed the power station, the roboport and the spidertron. The run was set back to its own save of 150:58 and goes on without the north. Everything after that time belongs to the replay.
 - **Raised:** electric drills 15 -> 17 at 151:10 (copper: three of four dry; coal: four of five dry).
 - 151h: copper is the end of the home ground, 29,000 ore: productivity modules in assemblers 2 and 3, science held back (step 57).
+- 156:48 the ship stands complete. 163:01 copper scraps, six drills on them (step 60; 17 drills in all). Pumpjacks 3 -> 2: one goes to Vulcanus.
+- 167:00 and 167:28 blackouts, coal once more (step 62: a paste does not turn belts that stand; take them up first). Back at 167:41.
+- 168h robots for Vulcanus out of the roboport (step 63). 169h-171h all furnaces stood still: 233 copper ore in storage counted as ore at hand (step 64).
+- 172h the last three copper scraps (step 65). 177:19 **the northern copper after all** (step 66): one drill, 217 belts. The ground a spidertron calls into being reaches two chunks about it, so it stopped at (-1,-187) and no nest came up.
+  Two replays of a few minutes from my own save s65: the first path went 5 tiles too far east and a nest stood there; then four poles out of the robots' reach.
+- 188h that drill moved to 58,000 ore, beacon taken up (half of all power), coal drill moved (step 67). No limit raised since 163h; drills standing now 15.
+- 189:15 the ship flew to Vulcanus with the spidertron: arrived, but gun, collector and half the ship were shot away, and **the hand that feeds the gun threw the spidertron overboard once the gun was gone**. Game set back to save s67 (189:15, before the flight):
+  the hand has a filter now, 440 rounds, and bullet level 4 is studied first.
+- **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
 ### Only drawn or run on a bench so far (free items)
 - `lib/ship.py`, `bench/v3.py`: the ship (one each of thruster, plant, crusher, collector, gun, tank). Oxidizer let through 20 units every 120 ticks, 400 piercing rounds: bullet level 2 reached Vulcanus 2 of 2, battered;
   level 3 2 of 2 and level 4 1 of 1 with nothing lost, in 400 to 460 s, 228 to 260 rounds used. Speed throttles mostly lost the ship.
+- `58_landing.py`, `59_start.py`, `bench/vb2.py`: landing to metallurgic packs in 25 game minutes, all Vulcanus unlocks by deeds, 10 packs before tungsten or carbon ran short.
 - `lib/vulcan.py`, `bench/vb1.py`: the Vulcanus base, one of each, from cold: 55 metallurgic packs in 14 minutes. Ores come out of volcanic rocks (big 5, huge 9 tungsten ore on average; 13,000 within 320 tiles), no lava, no worm.
   Power is acid and calcite made to steam. It also made its own foundry (a flush of assembler 2's door first: `door`).
 - `lib/space.py`, `bench/s1.py`: science platform with one collector, one crusher (recipe by circuit from the hub's stock), one assembler 1, four solar panels: 600 space packs an hour.
@@ -62,7 +72,7 @@ The spidertron stays one: the base's own flies to Vulcanus.
 
 ## Rebuild
 `fk sim start --kickoff --folder .game/main`, then `python challenge/NN_*.py main` in this order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 11 ...
-(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54. To step 9 it takes about fifteen minutes.
+(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 61 67 (board and launch the spidertron: `spider board`, `launch`) 68 58 59. To step 9 it takes about fifteen minutes.
 
 ## Learned
 - **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.
