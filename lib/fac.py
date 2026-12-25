@@ -54,6 +54,7 @@ planet-discovery-vulcanus planet-discovery-fulgora robotics utility-science-pack
                 try:
                     import importlib; k = importlib.import_module("40_drills")
                     for f in k.FIELDS: k.move(s, f)
+                    importlib.import_module("49_chests").chests(s)
                 finally: s.keeping = False
         n = int(sec*60); s.lua(f"game.speed=1000 game.tick_paused=true game.ticks_to_run={n}")
         while True:
