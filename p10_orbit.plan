@@ -1,0 +1,71 @@
+# The platform: starter pack, station, landing pad, the first space packs home and into the labs
+from h800
+[ at +2s
+  when have space-platform-foundation >= 60
+  decon 16,26,16,26
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-2 space-platform-starter-pack
+  request @16,27 requester-chest iron-plate=120 steel-plate=60 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 processing-unit=20 space-platform-foundation=60 plastic-bar=30 low-density-structure=40 electric-engine-unit=20
+  at +8s
+  paste out/m1n_space-platform-starter-pack.fkp @0,0 ghosts
+  when made space-platform-starter-pack >= 1
+  game --file platform.lua create name=Firstlight
+  save pack_made
+  decon 16,26,16,26
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-2 space-platform-foundation
+  request @16,27 requester-chest iron-plate=60 steel-plate=200 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=100 pipe=30 copper-cable=100 plastic-bar=30 low-density-structure=40 electric-engine-unit=20 processing-unit=10
+  at +8s
+  paste out/m1n_space-platform-foundation.fkp @0,0 ghosts
+  when have space-platform-foundation >= 70
+  decon 16,26,16,26
+  when made crusher >= 2                 # the landing pad for the packs' way home
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-2 cargo-landing-pad
+  request @16,27 requester-chest iron-plate=60 steel-plate=60 concrete=200 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 processing-unit=10
+  at +8s
+  paste out/m1n_cargo-landing-pad.fkp @0,0 ghosts
+  save pad_asked
+]
+[ when research space-platform
+  decon 15,27,15,27
+  decon 13,25,13,25
+  decon 8,15,8,15                        # three of the kit's panels go up
+  decon 8,19,8,19
+  decon 12,15,12,15
+  recipe @13,27 assembling-machine-2 asteroid-collector
+  at +8s
+  paste out/m1w_asteroid-collector.fkp @0,0 ghosts
+  when made asteroid-collector >= 1
+  save collector_made
+  decon 15,27,15,27
+  recipe @13,27 assembling-machine-2 crusher
+  decon 13,25,13,25
+  at +8s
+  paste out/m1w_crusher.fkp @0,0 ghosts
+  when made crusher >= 2
+  decon 15,27,15,27
+]
+on station repeat 30s when made crusher >= 2 and have space-platform-foundation >= 47 do game --file lua/station.lua surface=platform-1
+on askhub repeat 60s when made crusher >= 2 do game --file lua/ask_hub.lua name=Firstlight item=iron-plate n=100
+on pack repeat 10s when made space-platform-starter-pack >= 1 do game --file lua/pack.lua n=1
+on fly repeat 10s when made space-platform-starter-pack >= 1 do game --file platform.lua launch name=Firstlight x=54.5 y=-42.5
+on fill repeat 10s when research rocket-silo and made rocket-silo < 1 do game --file lua/fill.lua at=16,24
+on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1300 full=110 fit=1700
+on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
+on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
+on keep repeat 20s when research space-science-pack do game --file lua/queue.lua to=space-platform-thruster
+on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=0,30 keep=40
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
+on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
+on o repeat 1m when made rocket-silo >= 1 do game --file lua/orbit.lua a=1
+on pad repeat 20s when made cargo-landing-pad >= 1 do game --file lua/pad.lua at=30,-20
+[ at 8h30m
+  save h830
+  at 9h
+  save h900
+  at 9h30m
+  save h930
+]
+end 9h30m10s

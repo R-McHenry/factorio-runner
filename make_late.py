@@ -11,3 +11,4 @@ for it, lim in (("asteroid-collector", 2), ("crusher", 2)): v = Lay(f"m1w_{it}",
 v = Lay("m1w_low-density-structure", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto("low-density-structure", 200)); v.save()
 v = Lay("m1w_steel-furnace", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto("steel-furnace", 9)); v.save()
 v = Lay("h1n_engine-unit", over=["plant"]); v.ins(22, 3, "N"); v.ins(24, 2, "E", **upto("engine-unit", 40)); v.save()
+v = Lay("m1n_cargo-landing-pad", over=["mall1", "sc_red"]); v.ins(16, 26, "S"); v.ins(14, 24, "E", **upto("cargo-landing-pad", 1)); v.save()

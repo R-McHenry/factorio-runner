@@ -31,27 +31,7 @@ on upf repeat 10s when made steel-furnace >= 18 and have steel-furnace >= 1 do g
   at +8s
   paste out/m1w_low-density-structure.fkp @0,0 ghosts
   paste out/lds_hand.fkp @0,0 ghosts
-  when made rocket-silo >= 1 and research space-platform
-  decon 15,27,15,27
-  decon 13,25,13,25
-  decon 8,15,8,15                        # three of the kit's panels go up
-  decon 8,19,8,19
-  decon 12,15,12,15
-  recipe @13,27 assembling-machine-2 asteroid-collector
-  at +8s
-  paste out/m1w_asteroid-collector.fkp @0,0 ghosts
-  when made asteroid-collector >= 1
-  save collector_made
-  decon 15,27,15,27
-  recipe @13,27 assembling-machine-2 crusher
-  decon 13,25,13,25
-  at +8s
-  paste out/m1w_crusher.fkp @0,0 ghosts
-  when made crusher >= 2
-  decon 15,27,15,27
 ]
-on station repeat 30s when made crusher >= 2 and have space-platform-foundation >= 47 do game --file lua/station.lua surface=platform-1
-on askhub repeat 60s when made crusher >= 2 do game --file lua/ask_hub.lua name=Firstlight item=iron-plate n=100
 [ at +2s                                 # circuits are plenty now: processing units again beside the engines
   paste out/pu_hand.fkp @0,0 ghosts
   request @53,-34 requester-chest copper-plate=80 steel-plate=20 solid-fuel=30 plastic-bar=40 electronic-circuit=160 advanced-circuit=20 engine-unit=20
@@ -79,27 +59,7 @@ on askhub repeat 60s when made crusher >= 2 do game --file lua/ask_hub.lua name=
   at +20s
   game --file lua/upg.lua box=16,26,16,26 from=inserter to=fast-inserter
   save silo_stands
-  when have space-platform-foundation >= 60
-  decon 16,26,16,26
-  decon 14,24,14,24
-  recipe @16,24 assembling-machine-2 space-platform-starter-pack
-  request @16,27 requester-chest iron-plate=120 steel-plate=60 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 processing-unit=20 space-platform-foundation=60 plastic-bar=30 low-density-structure=40 electric-engine-unit=20
-  at +8s
-  paste out/m1n_space-platform-starter-pack.fkp @0,0 ghosts
-  when have space-platform-starter-pack >= 1
-  game --file platform.lua create name=Firstlight
-  save pack_made
-  decon 16,26,16,26
-  decon 14,24,14,24
-  recipe @16,24 assembling-machine-2 space-platform-foundation
-  request @16,27 requester-chest iron-plate=60 steel-plate=200 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=100 pipe=30 copper-cable=100 plastic-bar=30 low-density-structure=40 electric-engine-unit=20 processing-unit=10
-  at +8s
-  paste out/m1n_space-platform-foundation.fkp @0,0 ghosts
-  when have space-platform-foundation >= 70
-  decon 16,26,16,26
 ]
-on pack repeat 10s when made space-platform-starter-pack >= 1 do game --file lua/pack.lua n=1
-on fly repeat 10s when made space-platform-starter-pack >= 1 do game --file platform.lua launch name=Firstlight x=54.5 y=-42.5
 on fill repeat 10s when research rocket-silo and made rocket-silo < 1 do game --file lua/fill.lua at=16,24
 on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1300 full=110 fit=1700
 on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
@@ -114,9 +74,5 @@ on o repeat 1m when made rocket-silo >= 1 do game --file lua/orbit.lua a=1
   save h730
   at 8h
   save h800
-  at 8h30m
-  save h830
-  at 9h
-  save h900
 ]
-end 9h10s
+end 8h0m10s
