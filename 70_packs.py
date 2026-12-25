@@ -1,6 +1,6 @@
 """Step 70 (200h): metallurgic packs in number. The calcite drill's chest comes in once (enough for all), then drill, panel and chest go to the coal at (-44,64), a second drill beside them; carbon comes from that coal. Ores out of the rocks, trip after trip. 70_packs.py GAME [packs]"""
 import os, sys, importlib; os.environ["KEEP"] = "1"; sys.path[:0] = ["challenge/lib", "challenge"]
-from vulcan import *; L = importlib.import_module("58_landing"); S9 = importlib.import_module("59_start"); V, SP, walk = L.V, L.SP, L.walk; COAL = (-44, 64); CH = f"{V}.find_entity('steel-chest',{{{COAL[0]+3.5},{COAL[1]+1.5}}})"
+from vulcan import *; L = importlib.import_module("58_landing"); S9 = importlib.import_module("59_start"); V, SP, walk = L.V, L.SP, L.walk; COAL = (-40, 81); CH = f"{V}.find_entity('steel-chest',{{{COAL[0]+3.5},{COAL[1]+1.5}}})"
 def ask(g, trash="no", **k): return spid(g, "requests", "clear", "construction-robot=10:10", f"trash={trash}", *[f"{n.replace('_', '-')}={c}:{c}" for n, c in k.items()])
 def move(g):
     x, y = S9.CALCITE; walk(g, x+6, y); ask(g)

@@ -15,4 +15,6 @@ if __name__ == "__main__":
         b = BP(); E(b, "big-mining-drill", X, Y, 4, w=5, h=5); E(b, "steel-chest", X+5, Y+2); E(b, "solar-panel", X, Y-3, w=3, h=3); E(b, "solar-panel", X+3, Y-3, w=3, h=3); E(b, "medium-electric-pole", X+5, Y); L.walk(g, X+9, Y); print(L.clear(g, b), paste_on(g, "vulcanus", b), L.ghosts(g, 100)); print(g.clock(), g.lua(f"for _,e in pairs({V}.find_entities_filtered{{name={{'big-mining-drill','entity-ghost'}}}}) do rcon.print(e.name..e.position.x..','..e.position.y..' '..(e.status or 0)) end"))
     if "calcite" in sys.argv: fetch(g)
     if "coal" in sys.argv: P7.coal(g, 200)
+    if "third" in sys.argv:      # 277h: coal at nothing, plastic and with it processing units stood still for an hour. A third drill below the chest, a second panel
+        M.fit(g, "electric-mining-drill", 1); M.hand(g, M.A_, None, M.AC); print(aboard(g, electric_mining_drill=1, solar_panel=1)); x, y = P7.COAL; b = BP(); E(b, "electric-mining-drill", x+2, y+2, 0, w=3, h=3); E(b, "solar-panel", x+4, y-4, w=3, h=3); L.walk(g, x+3, y-6); print(L.clear(g, b), paste_on(g, "vulcanus", b), L.ghosts(g, 60)); P7.coal(g, 50)
     L.walk(g, *S9.HOME); P7.ask(g, trash="yes")

@@ -15,7 +15,7 @@ def care(g):
     unbar(g)
     n = line(g); far = lambda c: int(g.lua(f"local c={c} rcon.print(c and c.get_item_count() or 0)"))
     if n["calcite"] < 150 and far(N.CH) >= 200: N.fetch(g, 200, 1500); L.walk(g, *S9.HOME); P7.ask(g, trash="yes")      # one trip a round: with the trunk still full of calcite the coal chest could not come up (260h)
-    elif n["coal"] < 700 and far(P7.CH) >= 400: P7.coal(g, 400); L.walk(g, *S9.HOME); P7.ask(g, trash="yes")
+    elif n["coal"] < 700 and far(P7.CH) >= 200: P7.coal(g, 200); L.walk(g, *S9.HOME); P7.ask(g, trash="yes")
 if __name__ == "__main__":
     g = Game(sys.argv[1]); know(g); g.studies = False
     if "lab" in sys.argv:

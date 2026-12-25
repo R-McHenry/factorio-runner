@@ -13,3 +13,10 @@ if __name__ == "__main__":
         if lacks(g, NEED): sys.exit(1)
         if not S9.net(g, "requester-chest")["requester-chest"]: M.fit(g, "steel-chest", 1); M.fit(g, "electronic-circuit", 3); M.fit(g, "advanced-circuit", 1); M.fit(g, "requester-chest", 1)
         M.fit(g, "rocket-silo", 1); M.hand(g, M.A_, None, M.AC); print(D.aboard(g, rocket_silo=1, fast_inserter=1, requester_chest=1, medium_electric_pole=1), L.trunk(g)); L.walk(g, 10, -16); b = silo(); L.clear(g, b); print(paste_on(g, "vulcanus", b), L.ghosts(g, 100), g.clock()); L.walk(g, *S9.HOME); P7.ask(g, trash="yes")
+    if "floor" in sys.argv: M.fit(g, "space-platform-foundation", 60); M.hand(g, M.A_, None, M.AC); print(g.clock(), S9.net(g, "space-platform-foundation", "processing-unit", "rocket-fuel"))
+    if "starter" in sys.argv: M.fit(g, "processing-unit", 20); M.fit(g, "space-platform-starter-pack", 1); M.hand(g, M.A_, None, M.AC); print(g.clock(), S9.net(g, "space-platform-starter-pack"))
+    if "speed" in sys.argv:      # plastic was the ceiling (276h): three speed modules for the plant, two for assembler 2
+        M.fit(g, "speed-module", 5); M.hand(g, M.A_, None, M.AC); print(D.aboard(g, speed_module=5)); L.walk(g, -8, -36)
+        for m, n, inv in (("chemical-plant", 3, "chemical_plant_modules or defines.inventory.crafter_modules"), ("assembling-machine-2", 2, "assembling_machine_modules or defines.inventory.crafter_modules")):
+            g.lua(f"local e={V}.find_entities_filtered{{name='{m}',force=F}}[1] local inv=defines.inventory.{inv} local t={{}} for i=0,{n-1} do t[#t+1]={{inventory=inv,stack=i,count=1}} end {V}.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='speed-module'}},items={{in_inventory=t}}}}}}}}")
+        print(g.until(f"#{V}.find_entities_filtered{{type='item-request-proxy'}}==0", 120, 5, "modules"), g.lua(f"for _,m in pairs{{'chemical-plant','assembling-machine-2'}} do local e={V}.find_entities_filtered{{name=m,force=F}}[1] rcon.print(m..serpent.line(e.get_module_inventory().get_contents())..e.crafting_speed) end")); L.walk(g, *S9.HOME); P7.ask(g, trash="yes")
