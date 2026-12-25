@@ -1,0 +1,15 @@
+fkp 3 eport8
+e eport81 roboport 260,-384
+e eport82 medium-electric-pole 257,-345
+e eport83 medium-electric-pole 257,-354
+e eport84 medium-electric-pole 257,-363
+e eport85 medium-electric-pole 257,-372
+e eport86 medium-electric-pole 261,-380
+e eport87 medium-electric-pole 262,-384
+e eport78 medium-electric-pole 257,-336
+w 0 copper eport87 eport86
+w 0 copper eport86 eport85
+w 0 copper eport82 eport78
+w 0 copper eport83 eport82
+w 0 copper eport84 eport83
+w 0 copper eport85 eport84

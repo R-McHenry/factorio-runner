@@ -1,0 +1,7 @@
+fkp 3 redtap
+e redtap1 inserter -60,-3 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e redtap2 passive-provider-chest -60,-2
+e redtap3 inserter -62,-10 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e redtap4 passive-provider-chest -63,-10
+e redtap5 inserter -60,-17 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e redtap6 passive-provider-chest -60,-18

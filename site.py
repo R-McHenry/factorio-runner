@@ -800,3 +800,14 @@ q.write()
 q = site.layer("redtap")      # three red-circuit benches that stood against a full belt
 for h, c, d in (((-60, -3), (-60, -2), "N"), ((-62, -10), (-63, -10), "E"), ((-60, -17), (-60, -18), "S")): q.add("inserter", *h, d, **below("advanced-circuit", 3000)); q.add("passive-provider-chest", *c)
 q.write()
+for n, at in (("brick3", (-10, 27)), ("brick4", (-10, 27))):
+    x, y = slot(at); b = site.layer(n); b.furnaces(x, y, {z: ("stone", "stone-brick", 2000) for z in "NESW"}, {"stone": 100, "coal": 20}, ("stone-brick", "stone-brick"), chest="passive-provider-chest"); b.write(); print("   ", n, x, y)
+# the great coal field (3.9 million) north of the east mine, on a belt that runs into the head of the second road
+q = site.layer("eport7"); q.add("roboport", 255, -336); print("   port7", polechain(q, (220 + 2, -288), (257, -336))); q.pole(257, -336); q.write()
+q = site.layer("eport8"); q.add("roboport", 260, -384); print("   port8", polechain(q, (257, -336), (262, -384))); q.pole(262, -384); q.write()
+m = site.layer("emine3")
+for y in (-424, -419, -414, -409): m.add("big-mining-drill", 265, y, "E"); m.add("big-mining-drill", 271, y, "W")
+H = hopway(site, (268, -426), (233, -309), first=1, box=(225, -430, 290, -300)); print("   emine3 road", hoproad(m, H), sum(h[0] != "transport-belt" for h in H), H[-1])
+print("   poles", polechain(m, (262, -384), (269, -404))); m.pole(269, -404)
+for y in (-408, -416, -424): m.pole(262, y); m.pole(274, y)
+m.write()

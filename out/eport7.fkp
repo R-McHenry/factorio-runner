@@ -1,0 +1,24 @@
+fkp 3 eport7
+e eport71 roboport 255,-336
+e eport72 medium-electric-pole 228,-294
+e eport73 medium-electric-pole 236,-298
+e eport74 medium-electric-pole 240,-306
+e eport75 medium-electric-pole 244,-314
+e eport76 medium-electric-pole 248,-322
+e eport77 medium-electric-pole 252,-330
+e eport78 medium-electric-pole 257,-336
+e emine217 medium-electric-pole 226,-296
+e emine218 medium-electric-pole 226,-300
+e emine219 medium-electric-pole 234,-298
+e emine220 medium-electric-pole 239,-303
+w 0 copper eport73 emine219
+w 0 copper eport72 emine217
+w 0 copper eport74 emine220
+w 0 copper eport73 emine220
+w 0 copper eport72 emine218
+w 0 copper eport72 emine219
+w 0 copper eport78 eport77
+w 0 copper eport74 eport73
+w 0 copper eport75 eport74
+w 0 copper eport76 eport75
+w 0 copper eport77 eport76

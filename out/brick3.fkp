@@ -1,0 +1,25 @@
+fkp 3 brick3
+e brick31 requester-chest -16,44 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+e brick32 stone-furnace -15,42
+e brick33 inserter -16,43 S filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"stone-brick","type":"item"}}'
+e brick34 inserter -17,42 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"stone-brick","type":"item"}}'
+e brick35 stone-furnace -13,44
+e brick36 inserter -15,44 W filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"stone-brick","type":"item"}}'
+e brick37 inserter -14,45 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"stone-brick","type":"item"}}'
+e brick38 stone-furnace -16,47
+e brick39 inserter -16,45 filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"stone-brick","type":"item"}}'
+e brick310 inserter -15,46 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"stone-brick","type":"item"}}'
+e brick311 stone-furnace -18,45
+e brick312 inserter -17,44 E filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"},{"comparator":"=","index":2,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"stone-brick","type":"item"}}'
+e brick313 inserter -18,43 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"stone-brick","type":"item"}}'
+e brick314 passive-provider-chest -18,42
+e brick315 passive-provider-chest -14,46
+e brick316 medium-electric-pole -15,45
+e brick317 medium-electric-pole -19,41
+e c14 medium-electric-pole -9,41
+e c15 medium-electric-pole -9,50
+e fr217 medium-electric-pole -19,35
+w 0 copper brick317 brick316
+w 0 copper brick317 fr217
+w 0 copper brick316 c14
+w 0 copper brick316 c15

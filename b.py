@@ -152,6 +152,8 @@ def ground():
         # cliffs of the real game the survey copy no longer had (benches had blown them away)
         _G |= {tuple(map(int, l.split(","))) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "north2.txt")).read().split("\n") if l}
         _G |= {(x + 60, y - 330) for x, y, c in east() if y < 270 or c == "~"}
+        # north-east of -330, for the great coal field: a third map, from 180,-450
+        _G |= {(x + 180, y - 450) for y, r in enumerate(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "north3.txt")).read().split("\n")) for x, c in enumerate(r) if c in "~#"}
     return _G
 def way(site, a, b, keep=(), bend=6, box=(-129, -249, 199, 129), first=None, fluid=False):
     """cells from a to b, both free, as corner points. keep: cells to stay off"""
