@@ -230,16 +230,25 @@ def stage18(hours, save, tech="planet-discovery-fulgora", surface="platform-1"):
     o += [voyage(2, "go=vulcanus from=nauvis mags=1500"), voyage(3, "go=nauvis from=vulcanus mags=0"), voyage(4, "go=gleba from=nauvis packs=740 have=space-science-pack:740 mags=1500"), voyage(5, "go=nauvis from=gleba none=space-science-pack mags=300"), voyage(6, "go=fulgora from=nauvis mags=1500", "research " + tech)]
     return o + [end, ""]
 def stage19(hours, save, surface="platform-1"):      # power without uranium; Fulgora and straight back with a full load; rocket parts again
-    o = [l for l in stage18(hours, save, "planet-discovery-fulgora", surface) if not l.startswith("on tr") and "front.lua" not in l]; end = o[-2]; o = o[:-2]
+    o = [l for l in stage18(hours, save, "planet-discovery-fulgora", surface) if not l.startswith("on tr") and "front.lua" not in l and "@64,55 requester-chest stone=1" not in l]; end = o[-2]; o = o[:-2]
     o += block("a heating tower at the reactor", paste("heat", "he"), ["  when built he", G("heatwire.lua T=700"), "  at +10m", G("heatwire.lua T=700"), "  save s20"]) + block("research goes on", ["  at +5s", G("front.lua weapon-shooting-speed-1 weapon-shooting-speed-2 research-speed-1 research-speed-2 mining-productivity-1")])
     fly = "cruise=25 fill=20 rounds=180"
     return o + ["on tr6 repeat 10s when time >= 15s do " + G(f"ship.lua trip=6 go=fulgora from=nauvis mags=1750 {fly}").strip(), "on tr7 repeat 10s when time >= 15s do " + G("ship.lua trip=7 go=nauvis from=fulgora cruise=25 fill=20 rounds=100").strip(), end, ""]
 def stage21(hours, save, surface="platform-1"):      # production science out of the mall, 75 packs; the ship stays in its harbour
-    o = [l for l in stage18(hours, save, "planet-discovery-fulgora", surface) if not l.startswith("on tr") and "front.lua" not in l and "save s18" not in l]; end = o[-2]; o = o[:-2]
+    o = [l for l in stage18(hours, save, "planet-discovery-fulgora", surface) if not l.startswith("on tr") and "front.lua" not in l and "@64,55 requester-chest stone=1" not in l and "save s18" not in l]; end = o[-2]; o = o[:-2]
     o += ["on shp repeat 1m when time >= 15s do " + G("ship.lua cruise=25").strip(), G("cap.lua at=20,98 item=stone-brick n=400").strip(), G("cap.lua at=20,100 item=stone-brick n=400").strip(), "on br1 repeat 3m when have stone >= 200 do carry stone 50 in @19,98", "on br2 repeat 3m when have stone >= 200 do carry stone 50 in @19,100"]
     o += block("the way to production science", ["  at +5s", G("front.lua modules logistics-2 productivity-module railway production-science-pack")])
     o += block("goods for 25 crafts", [], mkx("iron-stick", 188, 2, iron_plate=1), ["  when have iron-stick >= 375", "  when research railway"], mkx("rail", 375, 12, stone=1, steel_plate=1, iron_stick=1), ["  when have rail >= 750"], GEARS(), ["  when have stone-brick >= 260"], mkx("electric-furnace", 25, 8, steel_plate=10, advanced_circuit=5, stone_brick=10), ["  when research productivity-module", "  when have advanced-circuit >= 130"], mkx("productivity-module", 25, 5, electronic_circuit=5, advanced_circuit=5),
         ["  when research production-science-pack"], mkx("production-science-pack", 25, 14, rail=30, electric_furnace=1, productivity_module=1), ["  save s21", "  when have production-science-pack >= 74", "  save s22"], GEARS(), ["  request @58,76 requester-chest automation-science-pack=40 logistic-science-pack=40 chemical-science-pack=40 production-science-pack=40", G("front.lua effect-transmission"), "  when research effect-transmission", "  save s23"])
+    return o + [end, ""]
+def stage24(hours, save, surface="platform-1"):      # batteries, robot frames: a dozen more robots, 150 utility packs, faster robots
+    o = [l for l in stage18(hours, save, "planet-discovery-fulgora", surface) if not l.startswith("on tr") and "front.lua" not in l and "@64,55 requester-chest stone=1" not in l and "save s18" not in l]; end = o[-2]; o = o[:-2]
+    o += ["on shp repeat 1m when time >= 15s do " + G("ship.lua cruise=25").strip()]
+    o += block("utility science", ["  at +5s", G("front.lua utility-science-pack")])
+    o += block("robot frames", [], mkx("chemical-plant", 1, 2, steel_plate=5, iron_gear_wheel=5, electronic_circuit=5, pipe=5), GEARS(), paste("batt", "ba"), ["  when built ba", "  when have battery >= 40", "  save s24"],
+        mkx("flying-robot-frame", 12, 4, steel_plate=1, battery=2, electronic_circuit=3, electric_engine_unit=1), mkx("logistic-robot", 12, 2, advanced_circuit=2, flying_robot_frame=1), ["  carry logistic-robot 12 in @57,58"], GEARS(), ["  when have battery >= 100"],
+        mkx("flying-robot-frame", 50, 7, steel_plate=1, battery=2, electronic_circuit=3, electric_engine_unit=1), ["  when research utility-science-pack"], mkx("utility-science-pack", 50, 8, processing_unit=2, low_density_structure=3, flying_robot_frame=1), ["  save s25", "  when have utility-science-pack >= 149", "  save s26"], GEARS(),
+        ["  request @58,76 requester-chest automation-science-pack=40 logistic-science-pack=40 chemical-science-pack=40 utility-science-pack=40", G("front.lua worker-robots-speed-2 worker-robots-speed-3"), "  when research worker-robots-speed-3", "  save s27"])
     return o + [end, ""]
 def stage12(hours, save, tech="space-platform-thruster"):      # requester chests can be made once logistic-system is in: the blue bench and the labs get theirs back; the platform keeps flying
     o = ["from " + save]
@@ -263,6 +272,7 @@ open(os.path.join(HERE, "s12.plan"), "w").write("\n".join(stage12(H10, os.enviro
 open(os.path.join(HERE, "s18.plan"), "w").write("\n".join(stage18(H10, os.environ.get("B18", "s16"))))
 open(os.path.join(HERE, "s19.plan"), "w").write("\n".join(stage19(H10, os.environ.get("B19", "s18w"))))
 open(os.path.join(HERE, "s21.plan"), "w").write("\n".join(stage21(H10, os.environ.get("B21", "s20"))))
+open(os.path.join(HERE, "s24.plan"), "w").write("\n".join(stage24(H10, os.environ.get("B24", "s23"))))
 open(os.path.join(HERE, "s16.plan"), "w").write("\n".join(stage16(H10, os.environ.get("B16", "s15k"), "B16" in os.environ)))
 open(os.path.join(HERE, "s15.plan"), "w").write("\n".join(stage15(H10, os.environ.get("B15", "s14b"))))
 open(os.path.join(HERE, "p7.plan"), "w").write("\n".join(stage15(5, "bs15")))
