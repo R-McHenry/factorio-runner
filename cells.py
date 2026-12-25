@@ -30,5 +30,5 @@ if __name__ == "__main__":
     r = Run(log=False); f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cells.json")
     if sys.argv[1] == "ask": r.say("chests that ask", ask(r, json.load(open(f))))
     else:
-        S, got = cells(r, int(sys.argv[2])); print(got, S.bill())
-        if sys.argv[1] == "lay": json.dump(got, open(f, "w")); r.lay(S, "circuit cells")
+        S, got = cells(r, int(sys.argv[2])); print(got, S.bill()); old = json.load(open(f)) if os.path.exists(f) and sys.argv[1] == "more" else []
+        if sys.argv[1] in ("lay", "more"): json.dump(old + got, open(f, "w")); r.lay(S, "circuit cells")

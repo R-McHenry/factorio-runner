@@ -3,6 +3,7 @@ the southern fire had a hole at (85,75) and sixty biters came through the southw
 Runs from s17h2: python s22_walls.py s17h2 all"""
 from s21_fire import *
 import s16_space
+from run import Workshop
 def ghosts_at(r, box, *k): return {i: n for i, n in bill_of_ghosts(r, *box).items() if any(q in i for q in k)}
 HOUSE = (-75, -90, 345, 95)
 def anew(r, sp, w, g):
@@ -105,7 +106,7 @@ def all_seven(r):
     """The labs' chest asks for every pack Nauvis and its orbit can give."""
     return r.lua("""local lab=game.surfaces.nauvis.find_entities_filtered{name='requester-chest',position={181.5,-49.5},radius=.6}[1] local S=lab.get_logistic_sections().sections[1]
 for i,n in pairs{'automation-science-pack','logistic-science-pack','chemical-science-pack','military-science-pack','space-science-pack','production-science-pack','utility-science-pack'} do S.set_slot(i,{value={type='item',name=n,quality='normal'},min=60}) end rcon.print(#S.filters)""")
-SHELF22 = {"utility-science-pack": 200, "production-science-pack": 200, "military-science-pack": 200, "piercing-rounds-magazine": 200, "logistic-robot": 20, "steel-furnace": 0}
+SHELF22 = {"utility-science-pack": 120, "production-science-pack": 90, "military-science-pack": 120, "piercing-rounds-magazine": 200}
 def energy(r):
     """The blackout of 61:40 had no enemy in it: the wells ran down, solid fuel ended, thirteen boilers went cold with every wall standing. Coal from the last corner of the home field for the smelters,
     so that all solid fuel goes to the boilers; sixty panels; small trainloads, so that what waits in the far stations still comes home."""
@@ -117,11 +118,14 @@ def energy(r):
     r.say("small loads", r.lua("local n=0 for _,c in pairs(game.surfaces.nauvis.find_entities_filtered{name='arithmetic-combinator',force='player'}) do local b=c.get_control_behavior() local p=b.parameters if p.second_constant==4000 or p.second_constant==-4000 then p.second_constant=p.second_constant/2 b.parameters=p n=n+1 end end rcon.print(n)"))
     F, n = sun.field(r, [(96, 65, 212, 74), (20, 78, 130, 89)], 10); r.lay(F, f"{6 * n} panels"); C, _ = cu_home.draw(r); r.lay(C, "new drills on the home copper"); return S
 def forts(r, sp, w, g):
+    Workshop.RAW.add("electronic-circuit")                # the circuit cells make them; benches that carried cable by air ate a third of the power
     look = post(r, sp, w, g); cut(r); let_go2(r); r.say("labs ask for", all_seven(r)); w.want = SHELF22; w.later = ("laser-turret", "gun-turret");        # no more lasers: 160 draw ten megawatts and the wells run down
     w.farx = BORDER
     r.agenda = []
     def hook():
-        look(); let_go2(r); choose(r)
+        look(); let_go2(r); choose(r); n = r.tick // (30 * MIN)
+        if n != getattr(w, "saved", n): r.save(f"s22k{n % 6}")
+        w.saved = n
         if r.tick % (4 * MIN) < 50 * SEC: rounds(r, low=6, n=10, area=(165, 220, 205, 262))              # the guns at the wells, since roboports reach them
    
     home = lambda *k: {i: n for i, n in bill_of_ghosts(r, -75, -90, BORDER, 262).items() if any(q in i for q in k)}
@@ -131,6 +135,8 @@ def forts(r, sp, w, g):
         if crew22(r) + r.stock("construction-robot") < 45: w.first = {"construction-robot": 20}                # nothing is built without builders: while they are few they come before everything
         elif r.tick % (4 * MIN) < 160 * SEC and int(r.lua("rcon.print(game.surfaces.nauvis.find_entities_filtered{name='roboport',position={8,8},radius=3}[1].logistic_network.all_logistic_robots)")) < 130: w.first = {"logistic-robot": 24}      # 53 carriers for 32 machines: every bench waited for parts
         if home("requester", "assembling"): w.first = {**home("requester", "assembling", "inserter", "provider", "pole")}                # the circuit cells before all else
+        W_ = {k: v for k, v in bill_of_ghosts(r, 150, 55, 215, 262).items() if k in ("roboport", "medium-electric-pole", "big-electric-pole", "pipe", "pipe-to-ground", "flamethrower-turret", "pumpjack")}
+        if W_: w.first = {**W_, "big-electric-pole": 3, "medium-electric-pole": 12}                # the line to the wells before all else: without it the house is dark in an hour
         return not {k: v for k, v in home("laser", "wall", "flame").items() if v > 4}
     w.until(ok, "walls and lasers", limit=90 * MIN, hook=hook); w.first = {}; w.only = False; r.save("s22b")
 if __name__ == "__main__":
@@ -145,6 +151,9 @@ if __name__ == "__main__":
     if sys.argv[2] not in ("all", "home", "border", "grow"): more_benches(w)
     if a == "forts": forts(r, sp, w, g); a = "iron"
     if a == "se": southeast(r, sp, w, g); a = "iron"
+    if a == "bridge":
+        laser_post(r, 172, 57, port=True); r.lua("for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost',name='entity-ghost'}) do if e.ghost_name=='solar-panel' then e.destroy() end end rcon.print(1)")
+        B = "big-electric-pole"; S = Sheet2(); p = S.put(B, 189, 138); q = S.put(B, 186, 161); t = S.put(B, 189, 164); S.wire(p, q); S.wire(q, t); r.lay(S, "a second pole beside (189,164)"); a = "forts"
     if a == "wells":
         import wells, sun; W_, _ = wells.draw(r); r.lay(W_, "roboports to the wells"); F, n = sun.field(r, [(96, 65, 212, 74), (20, 78, 130, 89), (60, -75, 160, -52), (-40, -30, 0, -20)], 10); r.lay(F, f"{6 * n} more panels"); a = "iron"
     if a == "iron": choose(r); s16_space.send(r, {"iron-plate": 1000}); r.save("s22c"); forts(r, sp, w, g)
