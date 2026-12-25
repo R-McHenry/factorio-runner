@@ -6,18 +6,25 @@ import s16_space
 def ghosts_at(r, box, *k): return {i: n for i, n in bill_of_ghosts(r, *box).items() if any(q in i for q in k)}
 HOUSE = (-75, -90, 345, 95)
 def anew(r, sp, w, g):
-    """The timetable, orbit, the pipe, light; then the southern gaps, home iron and walls. Nothing in the east but poles: turrets set up dry beside a camp of thirty died before the crude came (56:05)."""
-    r.say(lab_lua(r, "_x")); r.say(lab_lua(r, "_n")); south_pipe(r); r.lay(side_door(r), "side door"); S, _, _ = mine_h(r); r.lay(S, "the second home row"); r.lay(walls(r), "walls")
-    home22(r, sp, w, g)
-def home22(r, sp, w, g):
-    r.lua("for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost',area={{215,60},{345,95}}}) do local n=e.ghost_name if n=='flamethrower-turret' or n:find('pipe') then e.destroy() end end rcon.print(1)"); let_go(r)
-    S, _, _ = mine_h(r); r.lay(patch(S, lost(r, S)), "the second home row"); W_ = walls(r); r.lay(W_, "walls") if W_.e else None; F = ring21(r) if False else None
-    H = Sheet2(); [H.put("flamethrower-turret", x, 76.5, 8) for x in (37, 39, 81, 83, 109, 111, 137, 139)]; r.lay(patch(H, lost(r, H)), "the southern gaps")
-    look = post(r, sp, w, g); w.only = True; w.later = (); w.farx = 345; w.want = {"repair-pack": 100}; IN = (-75, -90, 240, 95)
+    """What went best of four tries from 55:43: timetable, orbit, pipe, second ore row, walls and poles at once, and a port for the railway's pole at (357,36), behind which 7437 steel waited."""
+    r.say(lab_lua(r, "_x")); r.say(lab_lua(r, "_n")); south_pipe(r); r.lay(side_door(r), "side door"); S, _, _ = mine_h(r); r.lay(S, "the second home row"); r.lay(walls(r), "walls"); let_go(r)
+    look = post(r, sp, w, g); w.only = True; w.later = (); w.want = {"repair-pack": 100}; w.farx = 345; laser_post(r, 332, 52, port=True)
     def ok():
-        w.first = {**ghosts_at(r, IN, "pipe", "flame", "belt"), "electric-mining-drill": 14, "medium-electric-pole": 30, "stone-wall": 640}
-        return not ghosts_at(r, IN, "pipe", "flame", "pole")
-    w.until(ok, "the house is closed", limit=60 * MIN, hook=lambda: (look(), let_go(r))); r.save("s22a")
+        w.first = {**ghosts_at(r, HOUSE, "pipe", "flame", "pole", "wall"), "electric-mining-drill": 14, "transport-belt": 40, "medium-electric-pole": 30}
+        return not ghosts_at(r, HOUSE, "pipe", "flame", "pole")
+    w.until(ok, "the ring closed and the poles up", limit=60 * MIN, hook=lambda: (look(), let_go(r))); r.save("s22a")
+BORDER = 255
+def cut(r):
+    """The border: beyond x 255 nothing is mended. Fifty to seventy builders died each time over the copper smelter, one flight after another, and with them the house. The outer ports are lifted, what falls there is not drawn again;
+    trains and mines there work on as long as they stand."""
+    r.lua(f"local s=game.surfaces.nauvis for _,p in pairs(s.find_entities_filtered{{name='roboport',force='player'}}) do if p.position.x>{BORDER - 20} then p.order_deconstruction('player') end end rcon.print(1)")
+def let_go2(r): return r.lua(f"local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='entity-ghost'}}) do if e.position.x>{BORDER} or e.position.y>120 then e.destroy() n=n+1 end end rcon.print(n)")
+EASTWALL = [(214, 30), (214, 52), (216, 8), (218, -14), (214, 70)]
+def border(r, sp, w, g):
+    """Iron, copper and steel come in for half an hour more by train; then the border is drawn and the benches grow behind it."""
+    look = post(r, sp, w, g); w.only = True; w.want = {"repair-pack": 60}; w.farx = BORDER; w.first = {"requester-chest": 4, "assembling-machine-2": 16}
+    w.until(lambda: r.tick > (56 * 60 + 14) * MIN or r.stock("steel-plate") > 9000, "the steel is home", limit=30 * MIN, hook=lambda: (look(), let_go(r)))
+    cut(r); let_go2(r); r.save("s22b")
 def lab_lua(r, name): return r.lua(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lab", name + ".lua")).read())
 def walls(r):
     """Two rows of stone from the northwest round the southwest corner and along the south, twelve tiles before the turrets: who chews stone stands in the fire."""
@@ -69,24 +76,30 @@ def grow(r, sp, w, g):
     look = post(r, sp, w, g); q = yard22(r, w); x0, x1, y0, y1 = min(x for x, y in q) - 6, max(x for x, y in q) + 6, min(y for x, y in q) - 6, max(y for x, y in q) + 6
     w.only = True; w.want = {}; w.farx = 245
     def ok(): b = {k: v for k, v in bill_of_ghosts(r, x0, y0, x1, y1).items() if k != "_"}; w.first = {**b, "medium-electric-pole": 12}; return not b
-    w.until(ok, "four more quads", limit=60 * MIN, hook=lambda: (look(), let_go(r))); w.first = {}
+    w.until(ok, "four more quads", limit=60 * MIN, hook=lambda: (look(), let_go2(r))); w.first = {}
     w.B.Q.plots = YARD + q; w.benches = [0] + [100 + i for i in range(len(w.B.Q.plots))]; json.dump(q, open(QF, "w")); r.save("s22b0")
 QF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "yard22.json")
 def more_benches(w):
     if os.path.exists(QF): w.B.Q.plots = YARD + [tuple(q) for q in json.load(open(QF))]; w.benches = [0] + [100 + i for i in range(len(w.B.Q.plots))]
+LEARN22 = ["effect-transmission", "worker-robots-speed-3", "laser-weapons-damage-1", "refined-flammables-3", "laser-shooting-speed-3", "laser-weapons-damage-2", "braking-force-2", "military-3", "worker-robots-storage-2", "laser-weapons-damage-3", "physical-projectile-damage-4", "weapon-shooting-speed-4", "productivity-module-2"]
+def all_seven(r):
+    """The labs' chest asks for every pack Nauvis and its orbit can give."""
+    return r.lua("""local lab=game.surfaces.nauvis.find_entities_filtered{name='requester-chest',position={181.5,-49.5},radius=.6}[1] local S=lab.get_logistic_sections().sections[1]
+for i,n in pairs{'automation-science-pack','logistic-science-pack','chemical-science-pack','military-science-pack','space-science-pack','production-science-pack','utility-science-pack'} do S.set_slot(i,{value={type='item',name=n,quality='normal'},min=60}) end rcon.print(#S.filters)""")
+SHELF22 = {"repair-pack": 60, "utility-science-pack": 60, "production-science-pack": 45, "military-science-pack": 60, "piercing-rounds-magazine": 200, "construction-robot": 10, "logistic-robot": 20}
 def forts(r, sp, w, g):
-    look = post(r, sp, w, g); w.want = {"repair-pack": 100, "piercing-rounds-magazine": 300, "construction-robot": 15}; w.later = (); w.farx = 245
-    def hook(): look(); let_go(r)
-    home = lambda *k: {i: n for i, n in bill_of_ghosts(r, -75, -90, 345, 95).items() if any(q in i for q in k)}
-    if len(bill_of_ghosts(r, -75, -90, 120, 95)) and not r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name={'laser-turret'},area={{52,75},{66,90}}}+game.surfaces.nauvis.count_entities_filtered{ghost_name='laser-turret',area={{52,75},{66,90}}})") != '0': [laser_post(r, x, y) for x, y in FORT]
-    w.only = True
-    def ok(): w.first = {**home("pipe", "flame", "pole", "wall", "laser", "roboport"), "medium-electric-pole": 30}; return not {k: v for k, v in home("laser", "wall", "flame").items() if v > 4}
+    look = post(r, sp, w, g); r.say("labs ask for", all_seven(r)); w.want = SHELF22; w.later = (); w.farx = BORDER
+    def hook(): look(); let_go2(r)
+    home = lambda *k: {i: n for i, n in bill_of_ghosts(r, -75, -90, BORDER, 95).items() if any(q in i for q in k)}
+    if len(bill_of_ghosts(r, -75, -90, 120, 95)) and not r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name={'laser-turret'},area={{52,75},{66,90}}}+game.surfaces.nauvis.count_entities_filtered{ghost_name='laser-turret',area={{52,75},{66,90}}})") != '0': [laser_post(r, x, y) for x, y in EASTWALL + FORT]
+    def ok(): w.first = {**home("pipe", "flame", "pole", "wall"), "laser-turret": min(16, home("laser").get("laser-turret", 0)), "medium-electric-pole": 20, "advanced-circuit": 60}; return not {k: v for k, v in home("laser", "wall", "flame").items() if v > 4}
     w.until(ok, "walls and lasers", limit=90 * MIN, hook=hook); w.first = {}; w.only = False; r.save("s22b")
 if __name__ == "__main__":
-    r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]
+    r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]; r.agenda = list(LEARN22); r.lua("while #game.forces.player.research_queue>0 do game.forces.player.cancel_current_research() end rcon.print(1)"); r.study()
     if a == "home": home22(r, sp, w, g); a = "grow"
-    if a == "all": anew(r, sp, w, g); a = "grow"
+    if a == "all": anew(r, sp, w, g); a = "border"
     if a == "east": east22(r, sp, w, g); a = "grow"
+    if a == "border": border(r, sp, w, g); a = "grow"
     if a == "grow": grow(r, sp, w, g); a = "forts"
     if a not in ("all", "grow", "forts"): more_benches(w)
     if a == "forts": forts(r, sp, w, g); a = "iron"

@@ -11171,3 +11171,153 @@ requester-chest asks {min = 60, value = {comparator = "=", name = "space-science
 56:34:20  quad 2: 4 machines -> iron-stick, up to 90
 56:35:00  quad 2: 4 machines -> stone-wall, up to 642
 56:35:40  quad 1: 4 machines -> stone-wall, up to 642
+56:39:40  quad 0: 4 machines -> transport-belt, up to 41
+56:39:40  quad 1: 4 machines -> electronic-circuit, up to 202
+56:39:40  quad 2: 4 machines -> repair-pack, up to 103
+56:39:40  bench 0: stone-wall -> electronic-circuit, up to 202
+56:40:20  quad 0: 4 machines -> electronic-circuit, up to 173
+56:45:00  quad 0: 4 machines -> iron-gear-wheel, up to 23
+56:45:00  quad 1: 4 machines -> iron-gear-wheel, up to 23
+56:45:40  quad 0: 4 machines -> iron-gear-wheel, up to 42
+56:45:40  quad 1: 4 machines -> iron-gear-wheel, up to 42
+56:45:40  quad 2: 4 machines -> engine-unit, up to 13
+56:45:40  bench 0: electronic-circuit -> engine-unit, up to 13
+56:46:20  quad 0: 4 machines -> engine-unit, up to 18
+56:46:20  quad 1: 4 machines -> engine-unit, up to 18
+56:47:00  quad 0: 4 machines -> flamethrower-turret, up to 6
+56:47:00  quad 1: 4 machines -> iron-gear-wheel, up to 47
+56:47:40  quad 2: 4 machines -> pipe, up to 63
+55:43:00  after Fuel to a Depot 0
+55:43:00  halved 8
+{{compare_type = "or", type = "full"}}
+{{allows_unloading = true, created_by_interrupt = false, station = "Load", temporary = false, wait_conditions = {{compare_type = "or", type = "full"}, {compare_type = "or", ticks = 3600, type = "inactivity"}}}, {allows_unloading = true, created_by_interrupt = false, station = "Depot", temporary = false, wait_conditions = {{compare_type = "or", ticks = 120, type = "inactivity"}}}}
+steel 124.5,27.5 -8000
+55:43:00  carbonic-asteroid-crushing en true
+carbonic-asteroid-crushing
+oxide-asteroid-crushing en true
+oxide-asteroid-crushing
+cargo-landing-pad asks {import_from = "[LuaSpaceLocationPrototype: nauvis (planet)]", min = 400, value = {comparator = "=", name = "space-science-pack", quality = "normal", type = "item"}}
+requester-chest asks {min = 60, value = {comparator = "=", name = "space-science-pack", quality = "normal", type = "item"}}
+55:43:40  lay the southern line over the strip nobody reaches import 0 entities 3 ghosts 3 revived 0 bad 0
+55:43:40  lay side door import 0 entities 2 ghosts 2 revived 0 bad 0
+55:43:40  lay the second home row import 0 entities 53 ghosts 52 revived 0 bad 0
+55:43:40  lay walls import 0 entities 637 ghosts 637 revived 0 bad 0
+55:43:40  lay a roboport at 332,52 import 0 entities 6 ghosts 4 revived 0 bad 0
+55:43:40    REFUSED by the ground: 1 [('medium-electric-pole', 333.5, 35.5, 0)]
+55:43:40  quad 0: 4 machines -> stone-wall, up to 639
+55:43:40  quad 1: 4 machines -> electronic-circuit, up to 245
+55:43:40  quad 2: 4 machines -> pipe, up to 164
+55:43:40  bench 0: engine-unit -> medium-electric-pole, up to 33
+55:44:20  quad 1: 4 machines -> engine-unit, up to 43
+55:45:00  bench 0: medium-electric-pole -> electric-mining-drill, up to 17
+55:49:00  quad 1: 4 machines -> flamethrower-turret, up to 11
+55:49:00  quad 2: 4 machines -> electronic-circuit, up to 244
+55:49:40  quad 0: 4 machines -> engine-unit, up to 43
+55:51:00  quad 2: 4 machines -> stone-wall, up to 426
+55:51:00  bench 0: electric-mining-drill -> pipe, up to 163
+55:53:00  quad 0: 4 machines -> iron-stick, up to 123
+55:53:00  quad 1: 4 machines -> electric-mining-drill, up to 16
+55:53:00  bench 0: pipe -> transport-belt, up to 43
+55:54:20  bench 0: transport-belt -> iron-gear-wheel, up to 218
+55:55:00  quad 0: 4 machines -> medium-electric-pole, up to 33
+55:55:00  quad 1: 4 machines -> transport-belt, up to 42
+55:55:40  quad 1: 4 machines -> stone-wall, up to 325
+55:56:20  quad 0: 4 machines -> stone-wall, up to 300
+55:56:20  bench 0: iron-gear-wheel -> stone-wall, up to 300
+55:57:00  ok: the ring closed and the poles up
+55:57:00  saved s22a
+55:57:00  quad 0: 4 machines -> electronic-circuit, up to 200
+55:57:00  quad 1: 4 machines -> assembling-machine-2, up to 18
+55:57:00  quad 2: 4 machines -> assembling-machine-1, up to 15
+55:57:00  bench 0: stone-wall -> electronic-circuit, up to 200
+56:00:20  quad 1: 4 machines -> electronic-circuit, up to 135
+56:00:20  quad 2: 4 machines -> electronic-circuit, up to 135
+56:02:20  quad 0: 4 machines -> repair-pack, up to 63
+56:02:20  quad 1: 4 machines -> repair-pack, up to 63
+56:02:20  quad 2: 4 machines -> repair-pack, up to 63
+56:02:20  bench 0: electronic-circuit -> repair-pack, up to 63
+56:07:00  quad 1: 4 machines -> electronic-circuit, up to 135
+56:07:00  quad 2: 4 machines -> electronic-circuit, up to 135
+56:08:20  quad 0: 4 machines -> electronic-circuit, up to 135
+56:08:20  bench 0: repair-pack -> electronic-circuit, up to 135
+56:10:20  quad 0: 4 machines -> iron-gear-wheel, up to 108
+56:10:20  quad 1: 4 machines -> iron-gear-wheel, up to 108
+56:10:20  quad 2: 4 machines -> iron-gear-wheel, up to 108
+56:10:20  bench 0: electronic-circuit -> iron-gear-wheel, up to 108
+56:11:00  quad 0: 4 machines -> repair-pack, up to 63
+56:11:00  quad 1: 4 machines -> repair-pack, up to 63
+56:11:00  quad 2: 4 machines -> repair-pack, up to 63
+56:11:00  bench 0: iron-gear-wheel -> repair-pack, up to 63
+56:11:40  quad 1: 4 machines -> electronic-circuit, up to 47
+56:11:40  quad 2: 4 machines -> electronic-circuit, up to 47
+56:14:20  ok: the steel is home
+56:14:20  saved s22b
+56:14:20  quad 83 -1 True
+56:14:20  quad 78 34 True
+56:14:20  quad 54 18 True
+56:14:20  quad 126 -8 True
+56:14:20  lay four more quads import 0 entities 77 ghosts 73 revived 0 bad 0
+56:15:00  quad 0: 4 machines -> iron-gear-wheel, up to 6
+56:15:40  quad 0: 4 machines -> storage-chest, up to 7
+56:16:20  quad 0: 4 machines -> advanced-circuit, up to 7
+56:16:20  quad 2: 4 machines -> steel-chest, up to 7
+56:16:20  bench 0: repair-pack -> advanced-circuit, up to 7
+56:18:20  quad 0: 4 machines -> requester-chest, up to 7
+56:19:00  ok: four more quads
+56:19:00  saved s22b0
+56:19:00  lay lasers at 214,32 import 0 entities 8 ghosts 7 revived 0 bad 0
+56:19:00  lay lasers at 214,54 import 0 entities 9 ghosts 8 revived 0 bad 0
+56:19:00  lay lasers at 216,10 import 0 entities 9 ghosts 8 revived 0 bad 0
+56:19:00  lay lasers at 218,-12 import 0 entities 9 ghosts 8 revived 0 bad 0
+56:19:00  lay lasers at 216,72 import 0 entities 8 ghosts 7 revived 0 bad 0
+56:19:00  lay lasers at -54,74 import 0 entities 10 ghosts 9 revived 0 bad 0
+56:19:00  lay lasers at -40,84 import 0 entities 8 ghosts 7 revived 0 bad 0
+56:19:00  lay lasers at 8,84 import 0 entities 9 ghosts 8 revived 0 bad 0
+56:19:00  lay lasers at 60,82 import 0 entities 10 ghosts 9 revived 0 bad 0
+56:19:00  lay lasers at -57,34 import 0 entities 8 ghosts 7 revived 0 bad 0
+56:19:00  lay lasers at -56,10 import 0 entities 9 ghosts 8 revived 0 bad 0
+56:19:00  lay lasers at 100,82 import 0 entities 12 ghosts 11 revived 0 bad 0
+56:19:00  quad 0: 4 machines -> laser-turret, up to 98
+56:19:00  quad 1: 4 machines -> copper-cable, up to 5782
+56:19:00  quad 2: 4 machines -> electronic-circuit, up to 1969
+56:19:00  quad 3: 4 machines -> engine-unit, up to 23
+56:19:00  quad 4: 4 machines -> stone-wall, up to 240
+56:19:00  quad 5: 4 machines -> iron-gear-wheel, up to 110
+56:19:00  quad 6: 4 machines -> iron-stick, up to 54
+56:19:00  bench 0: advanced-circuit -> medium-electric-pole, up to 32
+56:22:20  quad 6: 4 machines -> pipe, up to 72
+56:23:00  bench 0: medium-electric-pole -> copper-cable, up to 5729
+56:23:40  quad 3: 4 machines -> engine-unit, up to 27
+56:24:20  quad 3: 4 machines -> electronic-circuit, up to 1855
+56:25:00  quad 0: 4 machines -> stone-wall, up to 184
+56:25:00  quad 1: 4 machines -> iron-gear-wheel, up to 111
+56:25:00  quad 2: 4 machines -> copper-cable, up to 5441
+56:25:00  quad 4: 4 machines -> electronic-circuit, up to 1816
+56:25:00  quad 5: 4 machines -> copper-cable, up to 5441
+56:25:00  quad 6: 4 machines -> electronic-circuit, up to 1816
+56:29:00  bench 0: copper-cable -> laser-turret, up to 91
+56:30:20  quad 3: 4 machines -> engine-unit, up to 27
+56:31:00  quad 0: 4 machines -> copper-cable, up to 5483
+56:31:00  quad 1: 4 machines -> electronic-circuit, up to 1857
+56:31:00  quad 2: 4 machines -> iron-gear-wheel, up to 155
+56:31:00  quad 4: 4 machines -> pipe, up to 96
+56:31:00  quad 5: 4 machines -> stone-wall, up to 40
+56:31:00  quad 6: 4 machines -> copper-cable, up to 5483
+56:31:40  quad 4: 4 machines -> flamethrower-turret, up to 8
+56:33:40  quad 5: 4 machines -> pipe, up to 102
+56:35:00  bench 0: laser-turret -> stone-wall, up to 12
+56:35:39  after Fuel to a Depot 0
+56:35:40  labs ask for 7
+56:35:40  quad 0: 4 machines -> electronic-circuit, up to 2773
+56:35:40  quad 1: 4 machines -> advanced-circuit, up to 232
+56:35:40  quad 2: 4 machines -> iron-gear-wheel, up to 318
+56:35:40  bench 0: stone-wall -> pipe, up to 202
+56:41:40  quad 1: 4 machines -> iron-gear-wheel, up to 198
+56:41:40  quad 2: 4 machines -> pipe, up to 83
+56:41:40  bench 0: pipe -> stone-wall, up to 83
+56:43:00  quad 2: 4 machines -> laser-turret, up to 104
+56:45:40  bench 0: stone-wall -> electronic-circuit, up to 2698
+56:47:40  quad 0: 4 machines -> iron-gear-wheel, up to 158
+56:47:40  quad 1: 4 machines -> electronic-circuit, up to 2678
+56:49:00  quad 2: 4 machines -> electronic-circuit, up to 2618
+56:51:40  bench 0: electronic-circuit -> laser-turret, up to 98
