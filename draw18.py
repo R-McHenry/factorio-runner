@@ -143,3 +143,6 @@ wf.write()
 et = Layer(W, "eastcoal")              # the new field's coal by robot into the eastern trunk's coal lane, below its first splitter
 for y in (-24, -25, -27): et.put("fast-inserter", 239, y, "W"); et.put("requester-chest", 238, y, **want(coal=300))
 et.put("medium-electric-pole", 241, -27); et.put("medium-electric-pole", 238, -26); et.write()
+pg = Layer(W, "pucircuits")            # circuits for the processors by robot, onto the empty lane of their belt
+for x in (208, 209, 210, 211): pg.put("fast-inserter", x, 45, "N"); pg.put("requester-chest", x, 44, **want(electronic_circuit=400))
+pg.write()
