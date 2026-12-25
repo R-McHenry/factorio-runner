@@ -1,15 +1,7 @@
-# The light oil is cracked again (the refineries stood full, no plastic, no blue packs); then thruster, fuel plants, guns, Vulcanus known, and the ship leaves
+# The light oil is cracked again (the refineries stood full, no plastic, no blue packs); then the study goes on
 from h1500
 [ at +2s
   game --file lua/crack.lua a=1
-  when have chemical-plant >= 3 and research space-platform-thruster
-  decon 15,27,15,27
-  decon 13,25,13,25
-  recipe @13,27 assembling-machine-2 thruster
-  at +10s
-  paste out/m1w_thruster.fkp @0,0 ghosts
-  when made thruster >= 1
-  save thruster_made
 ]
 on react repeat 2m when made gun-turret >= 1 do game --file lua/spent.lua a=1
 on fl repeat 30s when have space-platform-foundation >= 78 do game --file lua/flight.lua surface=platform-1 step=auto
@@ -33,11 +25,5 @@ on study repeat 5m when made gun-turret >= 1 do game --file lua/study.lua a=1
 on chem repeat 10m when made gun-turret >= 1 do game --file lua/chem.lua a=1
 [ at 16h
   save h1600
-  at 17h
-  save h1700
-  at 18h
-  save h1800
-  at 19h
-  save h1900
 ]
-end 19h0m10s
+end 16h0m10s
