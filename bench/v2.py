@@ -9,7 +9,9 @@ g.lua("for _,t in pairs(F.technologies) do if (t.name:find('physical') or t.name
 sf=g.lua("local p=F.create_space_platform{name='Ship',planet='nauvis',starter_pack='space-platform-starter-pack'} p.apply_starter_pack() p.paused=false rcon.print(p.surface.name)")
 exec(src[src.index('def look'):src.index('if __name__')])
 b=ship(speed=int(argv[2])); g.lua(f"for _,p in pairs(F.platforms) do p.hub.insert{{name='space-platform-foundation',count=230+{argv[4]}}} end"); lay(g,sf,*FLOOR); noghosts(g,sf)
-print(paste_on(g,sf,b,free=True)); tap(g,sf,b,{"firearm-magazine":(int(argv[3]),100)})
+n={}
+for e in b.ents: n[e["name"]]=n.get(e["name"],0)+1
+g.lua("for _,p in pairs(F.platforms) do "+" ".join(f"p.hub.insert{{name='{k}',count={v}}}" for k,v in n.items())+" end"); print(paste_on(g,sf,b)); noghosts(g,sf); tap(g,sf,b,{"firearm-magazine":(int(argv[3]),100)})
 g.lua(f"for _,p in pairs(F.platforms) do p.hub.insert{{name='firearm-magazine',count={argv[3]}}} for _,k in pairs{{'inserter','crusher','asteroid-collector','gun-turret','solar-panel','medium-electric-pole','decider-combinator','pump','pipe'}} do p.hub.insert{{name=k,count=2}} end end")
 g.run(500); print(look()); route(g,"Ship",[("fulgora",[SECS(60)]),("nauvis",[SECS(6000)])])
 n=0
