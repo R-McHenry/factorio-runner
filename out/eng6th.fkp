@@ -1,0 +1,95 @@
+fkp 3 eng6th
+e eng6th1 pipe -58,122
+e eng6th2 pipe -57,122
+e eng6th3 pipe -56,122
+e eng6th4 pipe -55,122
+e eng6th5 pipe -54,122
+e eng6th6 pipe -53,122
+e eng6th7 pipe -52,122
+e eng6th8 pipe -51,122
+e eng6th9 pipe -50,122
+e eng6th10 pipe -49,122
+e eng6th11 pipe -48,122
+e eng6th12 pipe -47,122
+e eng6th13 pipe -46,122
+e eng6th14 pipe -45,122
+e eng6th15 pipe -44,122
+e eng6th16 pipe -43,122
+e eng6th17 pipe -42,122
+e eng6th18 pipe -41,122
+e eng6th19 pipe -40,122
+e eng6th20 pipe -39,122
+e eng6th21 pipe -38,122
+e eng6th22 steam-engine -44,119
+e eng6th23 steam-engine -44,114
+e eng6th24 steam-engine -44,109
+e eng6th25 steam-engine -44,125
+e eng6th26 steam-engine -44,130
+e eng6th27 steam-engine -44,135
+e eng6th28 steam-engine -40,119
+e eng6th29 steam-engine -40,114
+e eng6th30 steam-engine -40,109
+e eng6th31 steam-engine -40,125
+e eng6th32 steam-engine -40,130
+e eng6th33 steam-engine -40,135
+e eng6th34 medium-electric-pole -42,117
+e eng6th35 medium-electric-pole -42,127
+e eng6th36 medium-electric-pole -42,107
+e eng6th37 medium-electric-pole -42,135
+e eng6th38 steam-engine -51,119
+e eng6th39 steam-engine -51,114
+e eng6th40 steam-engine -51,109
+e eng6th41 steam-engine -51,125
+e eng6th42 steam-engine -51,130
+e eng6th43 steam-engine -51,135
+e eng6th44 steam-engine -47,119
+e eng6th45 steam-engine -47,114
+e eng6th46 steam-engine -47,109
+e eng6th47 steam-engine -47,125
+e eng6th48 steam-engine -47,130
+e eng6th49 steam-engine -47,135
+e eng6th50 medium-electric-pole -49,117
+e eng6th51 medium-electric-pole -49,127
+e eng6th52 medium-electric-pole -49,107
+e eng6th53 medium-electric-pole -49,135
+e eng6th54 steam-engine -58,119
+e eng6th55 steam-engine -58,114
+e eng6th56 steam-engine -58,109
+e eng6th57 steam-engine -58,125
+e eng6th58 steam-engine -58,130
+e eng6th59 steam-engine -58,135
+e eng6th60 steam-engine -54,119
+e eng6th61 steam-engine -54,114
+e eng6th62 steam-engine -54,109
+e eng6th63 steam-engine -54,125
+e eng6th64 steam-engine -54,130
+e eng6th65 steam-engine -54,135
+e eng6th66 medium-electric-pole -56,117
+e eng6th67 medium-electric-pole -56,127
+e eng6th68 medium-electric-pole -56,107
+e eng6th69 medium-electric-pole -56,135
+e coal385 medium-electric-pole -56,103
+e coal386 medium-electric-pole -48,103
+e coal387 medium-electric-pole -40,103
+e eng5th125 medium-electric-pole -35,117
+e eng5th126 medium-electric-pole -35,126
+e eng5th127 medium-electric-pole -35,127
+w 0 copper eng6th68 coal385
+w 0 copper eng6th52 coal386
+w 0 copper eng6th36 coal387
+w 0 copper eng6th34 eng5th125
+w 0 copper eng6th35 eng5th127
+w 0 copper eng6th50 eng6th34
+w 0 copper eng6th51 eng6th35
+w 0 copper eng6th52 eng6th36
+w 0 copper eng6th53 eng6th37
+w 0 copper eng6th66 eng6th50
+w 0 copper eng6th67 eng6th51
+w 0 copper eng6th68 eng6th52
+w 0 copper eng6th69 eng6th53
+w 0 copper eng6th35 eng5th126
+w 0 copper eng6th36 coal386
+w 0 copper eng6th37 eng6th35
+w 0 copper eng6th53 eng6th51
+w 0 copper eng6th69 eng6th67
+w 0 copper eng6th68 coal386
