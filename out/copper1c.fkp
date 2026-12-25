@@ -347,15 +347,16 @@ w 0 copper s/m377 s/m378
 w 0 copper s/m377 s/m375
 w 0 copper s/m380 s/m381
 w 0 copper s/m380 s/m220
-w 0 copper s/m385 s/m133
+w 0 copper s/m385 s/m219
 w 0 copper s/m382 s/m386
-w 0 copper s/m382 s/m384
+w 0 copper s/m383 s/m387
 w 0 copper s/m382 s/m385
 w 0 copper s/m383 s/m386
-w 0 copper s/m387 s/m375
-w 0 copper s/m388 s/m390
-w 0 copper s/m389 s/m238
-w 0 copper s/m388 s/m235
+w 0 copper s/m384 s/m387
+w 0 copper s/m388 s/m375
+w 0 copper s/m389 s/m391
+w 0 copper s/m390 s/m238
+w 0 copper s/m389 s/m235
 e s/m0 medium-electric-pole 8,11
 e s/m1 medium-electric-pole 10,14
 e s/m2 medium-electric-pole 10,18
@@ -738,12 +739,13 @@ e s/m378 small-electric-pole 68,-17
 e s/m379 small-electric-pole 68,-16
 e s/m380 small-electric-pole 54,-26
 e s/m381 small-electric-pole 57,-27
-e s/m382 small-electric-pole 40,-11
-e s/m383 small-electric-pole 32,-11
+e s/m382 small-electric-pole 28,-11
+e s/m383 small-electric-pole 36,-11
 e s/m384 small-electric-pole 44,-11
-e s/m385 small-electric-pole 41,-4
-e s/m386 small-electric-pole 39,-13
-e s/m387 small-electric-pole 62,-21
-e s/m388 small-electric-pole -52,24
-e s/m389 small-electric-pole -45,28
-e s/m390 small-electric-pole -54,22
+e s/m385 small-electric-pole 28,-4
+e s/m386 small-electric-pole 29,-13
+e s/m387 small-electric-pole 37,-13
+e s/m388 small-electric-pole 62,-21
+e s/m389 small-electric-pole -52,24
+e s/m390 small-electric-pole -45,28
+e s/m391 small-electric-pole -54,22

@@ -365,77 +365,68 @@ from rg
   when have steel-plate >= 20
   carry steel-plate 20 in @56,-11 --name iron-chest
   at +15s
-  when have steel-plate >= 160
-  carry steel-plate 160 in @22,-14 --name iron-chest
+  when have steel-plate >= 180
+  carry steel-plate 180 in @26,-14 --name iron-chest
   at +15s
-  when have steel-plate >= 160
-  carry steel-plate 160 in @26,-14 --name iron-chest
+  when have steel-plate >= 180
+  carry steel-plate 180 in @30,-14 --name iron-chest
   at +15s
-  when have steel-plate >= 160
-  carry steel-plate 160 in @30,-14 --name iron-chest
+  when have steel-plate >= 180
+  carry steel-plate 180 in @34,-14 --name iron-chest
   at +15s
-  when have steel-plate >= 160
-  carry steel-plate 160 in @34,-14 --name iron-chest
+  when have steel-plate >= 180
+  carry steel-plate 180 in @38,-14 --name iron-chest
   at +15s
-  when have steel-plate >= 160
-  carry steel-plate 160 in @38,-14 --name iron-chest
+  when have steel-plate >= 180
+  carry steel-plate 180 in @42,-14 --name iron-chest
   at +15s
-  when have steel-plate >= 160
-  carry steel-plate 160 in @42,-14 --name iron-chest
+  when have steel-plate >= 180
+  carry steel-plate 180 in @46,-14 --name iron-chest
   at +15s
-  when have steel-plate >= 160
-  carry steel-plate 160 in @46,-14 --name iron-chest
-  at +15s
-  when have steel-plate >= 160
-  carry steel-plate 160 in @50,-14 --name iron-chest
+  when have steel-plate >= 180
+  carry steel-plate 180 in @50,-14 --name iron-chest
   at +80s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @22,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @26,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @26,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @30,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @30,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @34,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @34,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @38,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @38,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @42,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @42,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @46,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @46,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @50,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @50,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @26,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @22,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @30,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @26,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @34,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @30,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @38,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @34,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @42,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @38,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @46,-14 --name iron-chest
   at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @42,-14 --name iron-chest
-  at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @46,-14 --name iron-chest
-  at +20s
-  when have copper-cable >= 80
-  carry copper-cable 80 in @50,-14 --name iron-chest
+  when have copper-cable >= 90
+  carry copper-cable 90 in @50,-14 --name iron-chest
 ]
 [ when built fo and built sb      # the ghost and its full chest wait for the silo
   when research low-density-structure

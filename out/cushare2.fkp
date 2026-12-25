@@ -1,0 +1,6 @@
+fkp 3 cushare2
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+e s/m0 fast-inserter -1,14
+e s/m1 fast-inserter -2,14
+e s/m2 transport-belt -1,15 E
+e s/m3 transport-belt -2,15 E
