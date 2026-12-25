@@ -10718,3 +10718,42 @@ requester-chest asks {min = 60, value = {comparator = "=", name = "space-science
 56:15:00  quad 1: 4 machines -> medium-electric-pole, up to 32
 56:15:00  quad 2: 4 machines -> copper-cable, up to 2872
 56:15:40  quad 1: 4 machines -> laser-turret, up to 39
+56:20:20  lay a train at (130, 29, 4) import 0 entities 3 ghosts 3 revived 0 bad 0
+56:20:20  a new train for the fleet
+56:21:00  quad 2: 4 machines -> medium-electric-pole, up to 32
+56:21:40  quad 1: 4 machines -> iron-stick, up to 6
+56:22:20  quad 1: 4 machines -> laser-turret, up to 31
+56:23:40  quad 2: 4 machines -> engine-unit, up to 13
+56:27:00  quad 2: 4 machines -> flamethrower-turret, up to 5
+56:31:40  bench 0: electronic-circuit -> pipe, up to 43
+56:33:00  quad 2: 4 machines -> electronic-circuit, up to 942
+56:33:00  bench 0: pipe -> engine-unit, up to 13
+56:34:20  quad 1: 4 machines -> stone-wall, up to 6
+56:35:00  quad 1: 4 machines -> laser-turret, up to 37
+56:39:00  quad 2: 4 machines -> engine-unit, up to 13
+56:39:00  bench 0: engine-unit -> iron-stick, up to 50
+56:39:40  bench 0: iron-stick -> electronic-circuit, up to 802
+56:41:00  quad 1: 4 machines -> flamethrower-turret, up to 5
+56:41:00  quad 2: 4 machines -> copper-cable, up to 2364
+56:44:20  quad 0: 4 machines -> laser-turret, up to 29
+56:45:40  bench 0: electronic-circuit -> pipe, up to 23
+56:47:00  quad 1: 4 machines -> copper-cable, up to 1895
+56:47:00  quad 2: 4 machines -> electronic-circuit, up to 622
+56:47:00  bench 0: pipe -> engine-unit, up to 8
+56:50:20  quad 0: 4 machines -> iron-stick, up to 122
+56:51:00  quad 0: 4 machines -> laser-turret, up to 15
+56:53:00  quad 2: 4 machines -> engine-unit, up to 8
+56:53:00  bench 0: engine-unit -> stone-wall, up to 10
+56:53:40  bench 0: stone-wall -> electronic-circuit, up to 382
+56:54:20  quad 2: 4 machines -> flamethrower-turret, up to 4
+56:55:40  ok: walls and lasers
+56:55:40  saved s22b
+56:55:40  lay the pole between import 0 entities 3 ghosts 0 revived 0 bad 0
+56:55:40    REFUSED by the ground: 1 [('medium-electric-pole', 332.5, 35.5, 0)]
+56:55:40  fire southeast {'flamethrower-turret': 6, 'pipe': 5, 'pipe-to-ground': 18}
+56:55:40  lay fire southeast import 0 entities 29 ghosts 29 revived 0 bad 0
+56:55:40  quad 0: 4 machines -> pipe, up to 128
+56:55:40  bench 0: electronic-circuit -> pipe, up to 128
+56:56:20  quad 1: 4 machines -> engine-unit, up to 33
+56:57:00  quad 0: 4 machines -> medium-electric-pole, up to 7
+56:57:00  bench 0: pipe -> engine-unit, up to 33

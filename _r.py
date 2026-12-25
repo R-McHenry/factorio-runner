@@ -1,2 +1,5 @@
 from s22_walls import *
-r=Run(log=False); S = Sheet2(); a = S.put(MP, 333.5, 27.5); b = S.tile(MP, 332, 35); c = S.put(MP, 331.5, 43.5); S.wire(a, b); S.wire(b, c); r.lay(S, "the pole between")
+r=Run(log=False)
+print(r.lua("""local f=game.forces.player local t=f.technologies['logistic-system'] local o={'LS '..tostring(t.researched)..' '..tostring(t.saved_progress)} local s=game.surfaces.nauvis local lab={} for _,l in pairs(s.find_entities_filtered{type='lab'}) do for _,i in pairs(l.get_inventory(defines.inventory.lab_input).get_contents()) do lab[i.name]=(lab[i.name] or 0)+i.count end end o[#o+1]=serpent.line(lab) local c=s.find_entities_filtered{name='requester-chest',position={181.5,-49.5},radius=.6}[1] o[#o+1]=serpent.line(c.get_inventory(1).get_contents())
+for _,p in pairs{'automation-science-pack','logistic-science-pack','chemical-science-pack','military-science-pack','space-science-pack'} do local st=f.get_item_production_statistics(s) o[#o+1]=p..' made '..st.get_input_count(p)..' used '..st.get_output_count(p) end
+for x=322,340 do for y=30,40 do local px,py=x+.5,y+.5 if (px-333.5)^2+(py-27.5)^2<81 and (px-331.5)^2+(py-43.5)^2<81 and s.can_place_entity{name='medium-electric-pole',position={px,py},force='player'} then o[#o+1]=px..','..py end end end rcon.print(table.concat(o,' ; '):sub(1,1800))"""))
