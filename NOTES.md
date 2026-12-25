@@ -58,6 +58,12 @@ What was changed from the standard start: nothing. No item was made by script in
 | 58:50 | **first rockets off Fulgora**: 594 EM packs, 1,200 blue chips, 474 structures, 528 red circuits aboard |
 | 59:13 | **the Kite home unharmed; EM packs in the labs on Nauvis** (lightning collectors, 54 labs, a gated hand from the pad to ring 3) |
 | 60:15 | third blackout, five game minutes; relit by tying station and base for one minute of daylight (`lua/tie.lua on`, then `off`). 64 more panels and 88 accumulators stand since |
+| 60:35 | the southern oil field taken back: 4 of 7 jacks pump |
+| 60:50 | the Kite home with 498 EM packs; **lightning-collector researched, 61:05** (1,000 EM packs in all, made on Fulgora, burnt at home) |
+| 61:05 | dead reactor taken up, a port by the northern sea: **641 of 641 machines gated** |
+| 61:20 | fourth blackout (coal face dug out); coal6 and coal7, 60 panels and some 100 batteries since |
+| 61:35 | six lightning collectors made and standing on Fulgora |
+| 61:55 | 53 of 58 builders lost in three minutes, by repair packs (below) |
 
 47 rockets launched by 50 h, 57 by 56 h, 70 by 59 h, and 9 from Fulgora. Science made: red 22.9k, green 22.4k, blue 14.9k, plus black, white, purple, yellow in smaller lots.
 
@@ -67,7 +73,7 @@ coal60, limits3, guards, of_1..of_5, oil3, of_pipe, of_jacks, of_guard, of_6, pl
 grid1, grid2, grid4, grid3 | (30:21) | east_guard, coal3, solid, sulfur2, sulfur2b, chests, ship.fkp on platform-2 + the hub's wire, sulfur3, speed modules in 11 northern copper drills, lay17, feed, radars, fuel2, fuel3, floor fix |
 Fulgora: yard_f, ring_f, scrap, keep_f, (second flight) keep2, holm | (48:40) solar_0..2, coal5, repairs by re-pasting ncu_belt, ncu_guard, farfast, far_mine, far_guard, far_4, raid1, of_guard, of_pipe, of_jacks.
 (50 h on) solar_3..8 + solar_link, west_cu.py: wcu_bridge, wcu_a, wcu_b (a), wcu_ga, wcu_base; packtap, pierce; erf (rocket fuel in the east, second way into the silo) | wcu_ra0, ra2, ra4, ra5 (the colony), wcu_road_depot, wcu2_port, wcu2_pw, wcu2_g1, wcu2_g2, wcu2_mine, wcu_road |
-Fulgora: flube, fshop, frfuel + lua/frf.lua, fsilo, fsilo_feed (fcirc drawn, not placed). (a) wcu_b's two far ports, wcu_mine, wcu_gb/gc/gm belong to the first try, which was lost: do not paste.
+Fulgora: flube, fshop, frfuel + lua/frf.lua, fsilo, fsilo_feed (fcirc drawn, not placed). (60:15 on) steelguard, pumpport + lua/retire.lua, coal6 (+ lua/coal6.lua first), solar_12..14, of_pipe again, coal7. (a) wcu_b's two far ports, wcu_mine, wcu_gb/gc/gm belong to the first try, which was lost: do not paste.
 Do not paste `far_belt` again: it is the old, slower belt, and marks the standing one for a change down.
 
 ## Scripts and plans since then
@@ -109,4 +115,10 @@ Do not paste `far_belt` again: it is the old, slower belt, and marks the standin
 - **60:15, blackout three, of my own making**: 88 empty accumulators went onto the grid at night. An empty accumulator is a load of 300 kW; together 26 MW, more than the base has after dark. The station was pulled under its latch before its boilers caught, and dead hands feed no boiler.
   Accumulators are to be placed in the morning. The way back: `lua/tie.lua on` by day (a wire past the switch), wait for 400/400, `off`.
 - What purple packs lacked was one thing after another, none on a board: rails (the ring's maker got crumbs; `rails.py`, a bench on the robots), bricks (setpoint 12, a furnace takes 10), plastic (no coal for the northern plant though it had 15,000 gas; `coaltap.py`). `lua/port2.lua` lays rails and bricks straight onto ring 2.
-- `lua/audit.lua` counts the gates in the live game: 635 of 642 machines read a wire or the robots' network, themselves or through every hand that feeds them. The seven others: three sea pumps at home, outside the robots' reach, and the dead reactor's four exchangers.
+- `lua/audit.lua` counts the gates in the live game. 61:05: 641 of 641 machines read a wire or the robots' network, themselves or through every hand that feeds them, on Nauvis, Fulgora and both platforms.
+- **Steel ran dry a third time, and this time the cause was looked for**: furnaces full, store empty, three belts gone at (76..78,80), biter corpses beside them. They came through a gap in the guns; `steelguard.py` closes it. Re-pasting twice had only hidden it.
+- **61:20, blackout four**: two of three coal drills had run out while 48k lay under labs and belts. `lua/rich.lua` finds the richest 5x5 squares whatever stands on them; `coal6.py`, `coal7.py` clear the ground and dig there.
+- A battery block pasted over buried pipes: `solar.py` knew the crude line's cells only down to y=98, and the field's crude stopped at (180,108). Its list of cells to keep off is longer now.
+- **Repair packs killed the builders.** For weeks there had been none in the store and nobody noticed. 40 made for the Kite's hub (which they mended, 566 -> 5000) also sent every builder at home to mend belts 400 cells away, across a colony at (-195,195). The bench is at 0 again.
+- The iron line to ring 1 was one full lane of yellow belt with half its furnaces standing: `lua/upline.lua ... go=1` marks a whole line for the fast belt: 460 -> 839 plates a minute.
+- A gate can starve its own source: the hand that keeps `iron < 800` in the store took every plate off ring 4 while the store stood at 0. A tap to the store needs a floor on the ring as well as a ceiling in the store.
