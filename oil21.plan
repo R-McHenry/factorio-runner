@@ -946,7 +946,6 @@ warn "opening 1a76842b76c0"
   when have steel-plate >= 180
   carry steel-plate 180 in @50,-14 --name iron-chest
   remove 45,-42,45,-42      # what the steel row makes from here on is for engines
-  remove 49,-42,49,-42
   remove 53,-42,53,-42
   at +80s
   when have copper-cable >= 90

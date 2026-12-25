@@ -1,0 +1,5 @@
+-- the last benches and what each holds, chests and proxies too
+local s=game.surfaces.nauvis local o={string.format("%.1f",game.tick/3600)} local inv={} for k,v in pairs(defines.entity_status) do inv[v]=k end
+for _,e in pairs(s.find_entities_filtered{area={{24,-34},{66,-6}}}) do local n=e.name if e.type=="assembling-machine" or n:find("chest") then local t={} for i=1,3 do local ok,v=pcall(function() return e.get_inventory(i) end) if ok and v then for _,x in pairs(v.get_contents()) do if x.name~="speed-module" then t[#t+1]=x.name.."="..x.count end end end end local r=e.type=="assembling-machine" and e.get_recipe() if #t>0 or r then o[#o+1]=(r and r.name or n).." "..math.floor(e.position.x)..","..math.floor(e.position.y).." "..(r and inv[e.status] or "").." "..table.concat(t," ") end end end
+for _,g in pairs(s.find_entities_filtered{type="item-request-proxy"}) do local t={} for _,i in pairs(g.item_requests) do t[#t+1]=i.name.."="..i.count end if g.position.y>-80 then o[#o+1]="WAITS "..math.floor(g.position.x)..","..math.floor(g.position.y).." "..table.concat(t," ") end end
+rcon.print(table.concat(o,"\n"))
