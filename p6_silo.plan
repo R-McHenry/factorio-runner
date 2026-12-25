@@ -58,7 +58,7 @@ from h315
   game --file lua/poles.lua
   game --file lua/stand.lua at=54,-61 n=8 rounds=12
   save chests
-  when have passive-provider-chest >= 11
+  when have passive-provider-chest >= 12
   decon 16,26,16,26
   decon 14,24,14,24
   recipe @16,24 assembling-machine-1 chemical-plant
