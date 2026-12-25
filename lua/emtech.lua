@@ -1,0 +1,2 @@
+-- technologies that want a pack, and what still stands before them: pack=
+local f=game.forces.player for n,t in pairs(f.technologies) do if not t.researched then local has,o=false,{} for _,i in pairs(t.research_unit_ingredients) do if i.name==ARGS.kv.pack then has=true end o[#o+1]=(i.name:gsub("-science%-pack","")) end if has then local b={} for k,p in pairs(t.prerequisites) do if not p.researched then b[#b+1]=k end end rcon.print(n.." x"..t.research_unit_count.." "..table.concat(o,"+").." before: "..table.concat(b,",")) end end end
