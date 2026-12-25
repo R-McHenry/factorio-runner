@@ -84,7 +84,8 @@ def orders(g, b, **k):
 if __name__ == "__main__":
     g = Game(sys.argv[1]); h = Hand(g); learn(g); b = whole(); print(s7.count(b))
     if len(sys.argv) > 2 and sys.argv[2] == "go":
-        Hand(g).research("plastics", "sulfur-processing", "advanced-circuit", "chemical-science-pack", "modules", "speed-module", "advanced-oil-processing", "lubricant", "processing-unit")
+        h.request(-1, 27, {f"{k}-science-pack": 6 for k in ("automation", "logistic", "chemical", "production")})
+        h.research("plastics", "sulfur-processing", "advanced-circuit", "chemical-science-pack", "modules", "speed-module", "advanced-oil-processing", "lubricant", "processing-unit")
         g.until("F.technologies['advanced-oil-processing'].researched and F.technologies['lubricant'].researched and F.technologies['processing-unit'].researched", 36000, 60, "studies for the fluids")
         strip(g, b, "{{-12,-23},{18,12}}"); g.lua("S.find_entity('assembling-machine-2',{-9.5,10.5}).direction=4")
         g.paste(b); tidy(g, b); orders(g, b); built(g, 14400, "fluid works"); g.save("s09")
