@@ -3,7 +3,13 @@ from cycle import *
 from s41_coal_swap import heal_trains, free_coal, feed_low
 print('  coal', free_coal(), feed_low(6, 40))
 print('  waiting trains',heal_trains())
-cycle(1.5,reach=110,need=420); save("auto")
+cycle(1.5,reach=110,need=420); 
+def keep():
+    """a save per half hour of play, three names in turn, and none while the plant is dark"""
+    n=sum(v for k,v in plant()["boilers"].items() if k in("s1","s32"))
+    if n<12: print("  NOT SAVED: boilers", n); return
+    lua("P(1)"); save(f"cyc{int(tick()/3600//10)%4}")
+keep()
 print("  ",furnaces(),jl("R={} for _,l in pairs(S.find_entities_filtered{type='lab'}) do local k=(l.position.x<100 and 'home' or 'blue')..l.status R[k]=(R[k] or 0)+1 end"))
 p_=plant(); print("  ",p_["boilers"],p_["steam"],p_["belt"],"home:",lua("local n=0 for _,e in pairs(S.find_entities_filtered{name='boiler',area={{-103,-40},{-45,32}}}) do n=n+e.get_fuel_inventory().get_item_count() end P(n)"))
 print("  ",stock("flying-robot-frame","electric-engine-unit","engine-unit","productivity-module","advanced-circuit","electronic-circuit","plastic-bar","gun-turret","splitter","coal","rocket-fuel"))
