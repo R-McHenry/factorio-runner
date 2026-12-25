@@ -1,0 +1,1 @@
+for _,p in pairs(game.forces.player.platforms) do if p.hub then local t={} for _,c in pairs(p.hub.get_inventory(defines.inventory.hub_main).get_contents()) do t[#t+1]=c.name..(c.quality~='normal' and '*' or '')..' '..c.count end rcon.print(p.name..': '..table.concat(t,', ')) end end

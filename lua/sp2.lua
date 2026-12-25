@@ -1,0 +1,1 @@
+local e=game.surfaces.gleba.find_entities_filtered{name='spidertron'}[1] e.autopilot_destination=nil for _,w in ipairs(ARGS.words) do local x,y=w:match('([^,]+),([^,]+)') e.add_autopilot_destination{x+0,y+0} end rcon.print(serpent.line(e.position))
