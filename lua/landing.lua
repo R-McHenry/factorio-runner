@@ -1,0 +1,5 @@
+-- one pod from ship SHIP down to X,Y, only over planet AT and only while the hub holds the first word: ARGS ship= at= x= y= words ITEM=N (what is there of each goes)
+local k=ARGS.kv for _,p in pairs(game.forces.player.platforms) do if p.name==k.ship and p.hub and p.space_location and p.space_location.name==k.at then local h=p.hub.get_inventory(defines.inventory.hub_main) local first=k.first if h.get_item_count(first)==0 then return end
+ local pod=p.hub.create_cargo_pod() if not pod then rcon.print('no pod now') return end local I=pod.get_inventory(defines.inventory.cargo_unit) local o={}
+ for w in k.items:gmatch('[^+]+') do local n,c=w:match('([%w-]+):(%d+)') c=tonumber(c) for i=1,#h do local t=h[i] if c>0 and t.valid_for_read and t.name==n then local g if t.count<=c then g=I.insert(t) if g==t.count then t.clear() else t.count=t.count-g end else g=I.insert{name=n,count=c} t.count=t.count-g end c=c-g o[n]=(o[n] or 0)+g end end end
+ pod.cargo_pod_destination={type=defines.cargo_destination.surface,surface=game.planets[k.at].surface,position={k.x+0,k.y+0},land_at_exact_position=true} rcon.print('down go '..serpent.line(o)) end end

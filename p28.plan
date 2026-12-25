@@ -7,6 +7,9 @@ on way repeat 1m when time < 400h do game --file lua/where.lua
 on backr repeat 1m when time < 400h do game --file lua/away.lua name=robin from=gleba to=nauvis low=1000
 on walk repeat 1m when time < 400h do game --file lua/gwalk.lua x=112 y=2 yumako=600 jellynut=250 low=60 eggs=6 maker=107.5,3.5
 [
+  paste out/g2b_pipe.fkp @0,0 ghosts force on gleba
+  at +12m
+  g2: paste out/g2_plant.fkp @0,0 ghosts force on gleba
   when research biochamber
   g3: paste out/g3_chambers.fkp @0,0 ghosts force on gleba
   when built g3

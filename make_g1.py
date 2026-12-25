@@ -38,6 +38,7 @@ if __name__ == "__main__":
     N.write(); N.wires = []; N.name = "g5_science"
     unit(N, 108, 14, BC, "agricultural-science-pack", {"bioflux": 20, "pentapod-egg": 3, "nutrients": 20}, "agricultural-science-pack", 2000)
     N.write()
+    P = Lay("g2b_pipe"); P.add(A2, 108, 6, recipe="pipe"); P.add(REQ, 107, 3, **reqs(iron_plate=12)); P.ins(109, 4, "S", **limit("pipe", 8)); P.write()  # the maker of chambers first makes the pipes for the pump; then g2_plant is laid again
     R = Lay("g_raid")
     for x in range(3):
         for y in range(3): R.tl("gun-turret", 2 * x, 2 * y)
