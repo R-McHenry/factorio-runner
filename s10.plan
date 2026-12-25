@@ -99,6 +99,44 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   paste fast-inserter @18,29 N ghosts
   paste out/mk_long-handed-inserter_4.fkp @0,0 ghosts
   when have long-handed-inserter >= 4
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=12 advanced-circuit=10 steel-chest=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 passive-provider-chest
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_passive-provider-chest_6.fkp @0,0 ghosts
+  when have passive-provider-chest >= 6
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 pipe
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_pipe_10.fkp @0,0 ghosts
+  when have pipe >= 10
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=10 flying-robot-frame=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 construction-robot
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_construction-robot_15.fkp @0,0 ghosts
+  when have construction-robot >= 15
+  carry construction-robot 15 in @-105,139 --name steel-chest
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-stick=16 copper-cable=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 medium-electric-pole
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_medium-electric-pole_15.fkp @0,0 ghosts
+  when have medium-electric-pole >= 15
+  carry medium-electric-pole 15 in @-105,139 --name steel-chest
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=80 processing-unit=80 space-platform-foundation=200
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 space-platform-starter-pack
@@ -108,6 +146,7 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   paste fast-inserter @18,29 N ghosts
   paste out/mk_space-platform-starter-pack_1.fkp @0,0 ghosts
   when have space-platform-starter-pack >= 1
+  carry gun-turret 25 in @-105,139 --name steel-chest
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=80 copper-cable=80
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 space-platform-foundation

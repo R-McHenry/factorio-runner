@@ -55,7 +55,14 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   {{mk('chemical-plant',6)}}
   {{mk('electric-furnace',2)}}
   {{mk('long-handed-inserter',4)}}
+  {{mk('passive-provider-chest',6)}}
+  {{mk('pipe',10)}}
+  {{mk('construction-robot',15)}}
+  carry construction-robot 15 in @-105,139 --name steel-chest
+  {{mk('medium-electric-pole',15,copper_cable=40)}}
+  carry medium-electric-pole 15 in @-105,139 --name steel-chest
   {{mk('space-platform-starter-pack',1)}}
+  carry gun-turret 25 in @-105,139 --name steel-chest
   {{mk('space-platform-foundation',265)}}
   game --file platform.lua create name=swift
   when used space-platform-starter-pack >= 2
