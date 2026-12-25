@@ -1,0 +1,6 @@
+local s=game.surfaces[1] local g={}
+for _,e in pairs(s.find_entities_filtered{type="furnace",force="player",area={{-150,-150},{255,150}}}) do local n for k,v in pairs(defines.entity_status) do if v==e.status then n=k end end
+local r=e.get_recipe() or (e.previous_recipe and e.previous_recipe.name) local k=e.name.." "..math.floor(e.position.x/32)*32 ..",y"..math.floor(e.position.y/4)*4 .." "..(r and (r.name or "?") or "-").." "..n g[k]=(g[k] or 0)+1 end
+local L={} for k,v in pairs(g) do L[#L+1]=k.." "..v end table.sort(L) rcon.print(table.concat(L,"\n"))
+for _,b in pairs{{-30.5,82.5},{-30.5,83.5},{-34.5,82.5},{-34.5,83.5},{-35.5,82.5},{-2.5,82.5},{-2.5,83.5},{-2.5,71.5},{-1.5,71.5},{-1.5,64.5}} do local e=s.find_entities_filtered{position=b,type={"transport-belt","underground-belt","splitter"}}[1] if e then rcon.print(b[1]..","..b[2].." "..e.name.." d"..e.direction.." "..serpent.line(e.get_transport_line(1).get_contents()).." "..serpent.line(e.get_transport_line(2).get_contents())) end end
+for _,e in pairs(s.find_entities_filtered{area={{-64,70},{-30,90}}}) do if e.force.name=="player" and e.position.x<-33 then rcon.print(e.name..(e.type=="entity-ghost" and e.ghost_name or "").." "..e.position.x..","..e.position.y) end end
