@@ -299,7 +299,7 @@ W.autopole(g); W.connect(g); W.flush(); trim(g); print('rf8', W.unpowered(g))
 g = 'stw'
 _O = {}
 for l_ in open(os.path.join(HERE, 'stone_west.txt')): q_ = l_.split(); _O[tuple(map(int, q_[0].split(',')))] = int(q_[1])
-for x, y in ((-40, -128), (-86, -162)): W.add(g, 'roboport', x, y)
+for x, y in ((-40, -128), (-88, -166)): W.add(g, 'roboport', x, y)
 for x, y in ((-14, -100), (-32, -118), (-52, -134), (-72, -150), (-82, -166), (-94, -172)): W.add(g, 'big-electric-pole', x, y)
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('stw', [(W.ents[k]['x'], W.ents[k]['y']) for k in W.groups[g]], W.unpowered(g))
 g = 'stw2'; _left = dict(_O); _k = 0
@@ -325,3 +325,21 @@ while _k < 12:
         for j in range(-2, 3):
             if (x + i, y + j) in _left: _left[x + i, y + j] *= .4
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('stw2', _k, dict(__import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g])), W.unpowered(g))
+# ==== uranium at 418..446,96..120: one drill with acid out of barrels opens uranium processing, and behind it the nuclear techs that want no purple and no grey
+g6 = __import__('fk.terrain', fromlist=['load']).load(os.path.join(HERE, 'ground6.txt')); W.block |= {tuple(c) for c in g6.blocking()} | {tuple(c) for c in g6.cliffs}
+def near(g, name, x, y, r=5):
+    for a, b in sorted(((i, j) for i in range(-r, r + 1) for j in range(-r, r + 1)), key=lambda q: q[0] ** 2 + q[1] ** 2):
+        try: return W.add(g, name, x + a, y + b)
+        except Clash: pass
+    raise Clash(f'no room for {name} near {x},{y}')
+g = 'uport'
+for x, y in ((298, -1), (339, 37), (380, 75), (409, 102)): near(g, 'roboport', x, y, 3)
+for k in range(1, 9): near(g, 'big-electric-pole', 270 + round(17.2 * k), -38 + round(17.6 * k), 2)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('uport', [(W.ents[k]['name'][:4], W.ents[k]['x'], W.ents[k]['y']) for k in W.groups[g]], W.unpowered(g))
+g = 'uran'
+W.add(g, 'requester-chest', 424, 96, **reqs(sulfuric_acid_barrel=5)); hand(g, 424, 97, 'N'); W.add(g, A2, 424, 99, 'N', recipe='empty-sulfuric-acid-barrel'); W.add(g, 'pipe', 424, 101); W.add(g, 'pipe', 424, 102)
+W.add(g, 'electric-mining-drill', 424, 104, 'S'); W.add(g, 'passive-provider-chest', 424, 106); hand(g, 426, 99, 'W', **ing('barrel') if False else {}); W.add(g, 'passive-provider-chest', 427, 99)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('uran', W.unpowered(g))
+g = 'mil2'      # magazines: grey packs and the ship had emptied the one maker
+for i, (rc, n, r) in enumerate((('firearm-magazine', 1000, dict(iron_plate=100)), ('firearm-magazine', 1000, dict(iron_plate=100)), ('piercing-rounds-magazine', 400, dict(firearm_magazine=20, copper_plate=50, steel_plate=20)), ('piercing-rounds-magazine', 400, dict(firearm_magazine=20, copper_plate=50, steel_plate=20)))): cell(g, 84 + 9 * (i % 3), 3 + 4 * (i // 3), rc, rc, n, **r)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('mil2', W.unpowered(g))

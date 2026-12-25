@@ -2,17 +2,17 @@ fkp 3 stw
 w 0 copper port8/3140 stw/7351
 w 0 copper stw/7343 stw/7352
 w 0 copper stw/7343 stw/7344
-w 0 copper stw/7344 stw/7350
 w 0 copper stw/7344 stw/7345
+w 0 copper stw/7344 stw/7350
 w 0 copper stw/7345 stw/7346
 w 0 copper stw/7346 stw/7348
 w 0 copper stw/7346 stw/7347
-w 0 copper stw/7347 stw/7349
 w 0 copper stw/7347 stw/7348
+w 0 copper stw/7347 stw/7349
 w 0 copper stw/7351 stw/7352
 e port8/3140 medium-electric-pole 8,-101
 e stw/7341 roboport -40,-128
-e stw/7342 roboport -86,-162
+e stw/7342 roboport -88,-166
 e stw/7343 big-electric-pole -14,-100
 e stw/7344 big-electric-pole -32,-118
 e stw/7345 big-electric-pole -52,-134

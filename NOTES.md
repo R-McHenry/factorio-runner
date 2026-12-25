@@ -21,7 +21,9 @@ shipmags.lua keep=1000); p24 stop 43h02 -> s24x; p24b and p24c are the lost flig
 p25 -> s25arr (over Vulcanus); p26 from s25arr saves s26rocks; p27 from s26rocks saves s27base, stop 46h10 -> s27dark; p28 stop 48h03 -> s28a;
 p29 stop 49h30 -> s29a; p30 stop 53h19 -> s30a; p31 saves s31acid, stop 56h18 -> s31b; p32 stop 57h47 -> s32a; p33 (its first flight was lost and
 rewound) stop 63h33 -> s33a; p34 stop 67h09 -> s34a; p35 stop 70h35 -> s35b; p36 stop 78h43 -> s36a; p37 saves s37land, stop 79h40 -> s37a;
-p38 (third version; two tries before it had no power for the ports) saves s38a at 80h15, runs to 91h20 -> s39a; p39 from s39a, open-ended (saves s39b, s39c).
+p38 (third version; two tries before it had no power for the ports) saves s38a at 80h15, runs to 91h20 -> s39a; p39 from s39a saves s39b, s39c, s39d (100.7h);
+p40 from s39d saves s40a, s40b, s40c (102.7h); p41 from s40c, stopped about 107h -> s42a; p42 from s42a saves s42b, s42c, stopped 111h30 -> s43a;
+p43 from s43a, open-ended: the last keeper (the captain that flies the ship, the research queue, robots into ports, modules).
 From p32 on much is done by hand on the running game: `fk paste out/GROUP.fkp @0,0 --sim ghosts [on fulgora]` of each group as its parts are in
 stock (order: build10.py and fulgora.py top to bottom), shop swaps (`swap` shorthand), ask.lua lists for the ship, cap.lua, mods.lua, labq.lua.
 Fulgora's order: f_mall, f_boot, f_rods, f_base, f_acc, f_polemaker, f_pad, f_drill1-4, f_rec1-5, f_sol, f_oil, f_empmaker, f_el, f_pk, f_sp, f_sc,
@@ -46,6 +48,17 @@ By hand in p07: the silo pasted again with `use_transitional_requests`, two carr
 - 78.9h: landed on Fulgora. Two ports, 14 panels, 51 accumulators, rods; 83.2h holmium plates; 84h first EM plant; 85h first electromagnetic packs;
   86h rocket silo built out of scrap; 91h first 429 EM packs up, home at 92h. 1,045 made by 93.5h.
 - 92h: that flight home left with 204 plain magazines and lost 5 guns, a tank and panels; the packs arrived. NOT rewound; the ship is repairing itself over Nauvis.
+- 100.7h: the ship ran dry of magazines over Fulgora (its electric furnace had gone, so no iron from chunks). REWOUND to s39d.
+- 103h: I had switched the boilers' chest to coal by robots, too slow a fuel for two hands: BLACKOUT. REWOUND to s40c (102.7h).
+- 94-112h: eastern coal belt, a second steam plant in the east (18 MW), north iron (24 drills, 24 electric furnaces), eastern copper, blue and yellow
+  pack cells fed by robots, 22 ports; on Fulgora twelve drills, five recyclers, voids, a third port, steam, rocket fuel, 39 more accumulators.
+- 112h: since then `lua/captain.lua` flies the ship home -> Vulcanus -> home -> Fulgora without a hand on it.
+- 116h: a branch of the coal belt (boilcoal) feeds the home boilers; 130h: two refineries of coal liquefaction with crackers (liq) run.
+  Some pipes were laid wrong the first time and oil had got into them: two pipes were flushed by script, as the pipe's own flush button does.
+- 126h: every store at home full (12,000 plates, 4,000 steel, 4,000 advanced circuits, 5,000 each of red, green, blue, yellow packs by 131h). What the labs
+  waited for then: purple and grey packs (no stone: the near patch dug out under its drills) and Vulcanus's.
+- 131h: six drills on what is left of the near stone (stone3); 132h: nine drills and six furnaces on the western stone (stw, stw2).
+- 132h: 48 technologies left of the frontier: 31,500 blue, 25,000 yellow, 20,200 grey, 10,250 Fulgora, 7,500 purple, 6,000 Vulcanus packs of work.
 - Gleba: its eggs come only from nests' loot, and a map without enemies has no nests. So no agricultural packs, no Aquilo, nothing behind them.
   The frontier of this run is every technology open without those: 123 left at 91h, about 50,000 red packs of work.
 
@@ -64,4 +77,9 @@ By hand in p07: the silo pasted again with `use_transitional_requests`, two carr
 - Fulgora: ten steel chests of storage fill in 6 game hours, then every recycler stops. Surplus must be recycled to nothing (f_void*).
 - Fulgora's orbit costs about 12 piercing rounds a minute, the flight home 320. Do not wait there with less than 1,000.
 - A hand's logistic condition is copied with a shop swap: the pole maker's hand watched the circuits' stock, and poles were made only when circuits ran out.
+- One lane of a belt is half a belt: a side-loaded join filled one lane of the iron main until the dead belt above it was taken away.
+- A paste can cut copper wires between standing poles and split the network: `lua/rewire.lua` after every paste.
+- A plan's `end` stops the clock without a word: p38 stood still at 91h20 until I looked. `end +9000m`.
+- Pipes drawn by a path finder may come back over their own cell: check that every dive has a partner before pasting (it cost me an hour of game).
+- What stands idle is the clue: robots all idle and stores full meant three pack types were missing, not materials.
 - Coal carried 350 tiles by robots took every robot home had, and light frames, circuits and packs stopped with it.

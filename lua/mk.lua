@@ -1,0 +1,3 @@
+-- the makers of named things: r=a,b,c (or their products): place, state, what they hold
+local s=game.surfaces[ARGS.kv.surface or 'nauvis'] local st={} for k,v in pairs(defines.entity_status) do st[v]=k end
+for n in ARGS.kv.r:gmatch('[^,]+') do for _,e in pairs(s.find_entities_filtered{type='assembling-machine',force='player'}) do local r=e.get_recipe() if r and r.name==n then local t='' for _,i in pairs{2,3} do local v=e.get_inventory(i) if v then t=t..(i==3 and ' OUT' or '') for _,c in pairs(v.get_contents()) do t=t..' '..c.name..'='..c.count end end end rcon.print(n..' '..e.position.x..','..e.position.y..' '..st[e.status]..t) end end end

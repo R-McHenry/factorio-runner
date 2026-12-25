@@ -1,0 +1,49 @@
+fkp 3 stw2
+w 0 copper stw/7348 stw2/7383
+w 0 copper stw/7348 stw2/7388
+w 0 copper stw2/7383 stw2/7384
+w 0 copper stw2/7383 stw2/7388
+w 0 copper stw2/7384 stw2/7385
+w 0 copper stw2/7385 stw2/7387
+w 0 copper stw2/7385 stw2/7386
+w 0 copper stw2/7386 stw2/7387
+w 0 copper stw2/7386 stw2/7389
+w 0 copper stw2/7387 stw2/7389
+e stw/7348 big-electric-pole -94,-172
+e stw2/7353 electric-mining-drill -103,-183 E
+e stw2/7354 passive-provider-chest -101,-183
+e stw2/7355 electric-mining-drill -104,-180 S
+e stw2/7356 electric-furnace -104,-177
+e stw2/7357 inserter -104,-175
+e stw2/7358 passive-provider-chest -104,-174
+e stw2/7359 electric-mining-drill -104,-186
+e stw2/7360 electric-furnace -104,-189
+e stw2/7361 inserter -104,-191 S
+e stw2/7362 passive-provider-chest -104,-192
+e stw2/7363 electric-mining-drill -100,-181 E
+e stw2/7364 passive-provider-chest -98,-181
+e stw2/7365 electric-mining-drill -106,-183 W
+e stw2/7366 electric-furnace -109,-183
+e stw2/7367 inserter -111,-183 E
+e stw2/7368 passive-provider-chest -112,-183
+e stw2/7369 electric-mining-drill -101,-186
+e stw2/7370 electric-furnace -101,-189
+e stw2/7371 inserter -101,-191 S
+e stw2/7372 passive-provider-chest -101,-192
+e stw2/7373 electric-mining-drill -107,-180 S
+e stw2/7374 passive-provider-chest -107,-178
+e stw2/7375 electric-mining-drill -101,-178 E
+e stw2/7376 electric-furnace -98,-178
+e stw2/7377 inserter -96,-178 W
+e stw2/7378 passive-provider-chest -95,-178
+e stw2/7379 electric-mining-drill -107,-186
+e stw2/7380 electric-furnace -107,-189
+e stw2/7381 inserter -107,-191 S
+e stw2/7382 passive-provider-chest -107,-192
+e stw2/7383 medium-electric-pole -101,-176
+e stw2/7384 medium-electric-pole -100,-183
+e stw2/7385 medium-electric-pole -103,-191
+e stw2/7386 medium-electric-pole -109,-186
+e stw2/7387 medium-electric-pole -109,-188
+e stw2/7388 medium-electric-pole -99,-176
+e stw2/7389 medium-electric-pole -111,-184

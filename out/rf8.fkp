@@ -1,12 +1,12 @@
 fkp 3 rf8
 w 0 copper ports6/6715 rf8/7336
 w 0 copper rf8/7336 rf8/7337
-w 0 copper rf8/7336 rf8/7338
 w 0 copper rf8/7336 rf8/7340
+w 0 copper rf8/7336 rf8/7338
 w 0 copper rf8/7337 rf8/7339
 w 0 copper rf8/7337 rf8/7338
-w 0 copper rf8/7338 rf8/7339
 w 0 copper rf8/7338 rf8/7340
+w 0 copper rf8/7338 rf8/7339
 e ports6/6715 medium-electric-pole 95,-21
 e rf8/7259 assembling-machine-2 87,-9 S recipe=rocket-fuel
 e rf8/7260 requester-chest 86,-12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
