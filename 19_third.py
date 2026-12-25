@@ -28,6 +28,6 @@ if __name__ == "__main__":
         relay(g, b, r5=dict([("decider-combinator", 4), ("boiler", 1), ("assembling-machine-1", 2), ("assembling-machine-2", 2)]), r10={"speed-module": 4}); g.until("S.count_entities_filtered{name='entity-ghost'}==0", 1800, 10, "blocks"); print("blocks", g.clock(), flush=True)
         print(bring(g, {"assembling-machine-2": 2, "speed-module": 4}, 14400), g.clock(), flush=True)
         targets(g, 5, assembling_machine_1=0, assembling_machine_2=0, decider_combinator=2, constant_combinator=1); targets(g, 10, assembling_machine_3=1); print(bring(g, {"assembling-machine-3": 1}, 7200), g.clock(), flush=True)
-        targets(g, 10, assembling_machine_3=0, speed_module=4); g.paste(b.part(lambda x, y, n: 13 < y < 17 and x > -14)); built(g, 3600, "assembler 3")
+        targets(g, 10, assembling_machine_3=0, speed_module=4); g.paste(b.part(lambda x, y, n: 12 < y < 18 and x < 0)); built(g, 3600, "assembler 3")      # the whole row at once: the block pasted alone leaves the machine without its wires
         print(bring(g, {"speed-module": 4}, 7200)); s18.s15.s14.s11.modules(g, "assembling-machine-3", -9.5, 15.5, {"speed-module": [0, 1, 2, 3]}, 4); targets(g, 10, speed_module=0); g.run(120)
         print(g.lua("local e=S.find_entity('assembling-machine-3',{-9.5,15.5}) rcon.print(e.speed_bonus..' '..e.status)")); print(Hand(g).status()[:300]); g.save("s19")

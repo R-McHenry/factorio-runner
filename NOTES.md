@@ -26,7 +26,13 @@ From the kit, standing at the start: six solar panels, two accumulators (to come
 The log above is the first game's. The second replays its steps with what they taught, in another order; its own log:
 - 0:18 electric drill; 1:57 circuit network; 3:12 control block on assembler 1 and the furnace; 5:30 assembler 2; 11:20 oil; 15:00 blue packs.
 - **Raised:** electric drills 1 -> 2 at 1:57 (copper ore gone); 2 -> 3 at 20:19 (the iron drill's ground mined out, ore falling from 1000 to 360).
-- Planned order: speed modules for assembler 2, plant and lab, purple packs, assembler 3, then silo and platform.
+- 25:12 advanced oil with valves; 25:51 speed modules; 29:35 electric furnace; 36:00 purple packs; 49:53 beacon; 58:33 ore trunk (step 34); 69:10 automation-3; 71:47 assembler 3 (its wires only at 83:40, see Learned).
+- **Raised:** electric drills 3 -> 4 at 25:59 (stone line, none was mined); 4 -> 9 at 44:45 (iron ore at 0, six on iron); 9 -> 10 at 64:34 (copper ore ended, all furnaces locked; four on copper). Worn-out drills are moved, not added to (step 40).
+- **Raised:** boilers 1 -> 2 and steam turbines 1 -> 2 at 82:30: the last fuel cell burnt, 2.9 MW asked, 2.05 MW left.
+- 51:00-52:30 stood still, no coal (the moved burner drill had no first fuel). 63:00-64:30 stood still, copper ore ended. 66:30 blackout: fifty spent cells filled the reactor (step 36 should run right after step 16).
+- 68:44 pipe fields as oil buffers; 80:00 basic oil; 81:44 the one pumpjack on a fresh well.
+- Still one of each: assemblers 1, 2, 3, stone, steel and electric furnace, plant, refinery, pumpjack, tank, lab, beacon, roboport, reactor, heat exchanger.
+- **Next:** rocket silo (study at 27 % at 82:33), platform, space packs, logistic-system, then planets. Science reached: red, green, blue, purple.
 
 ### Only drawn or run on a bench so far (free items)
 - `lib/space.py`, `bench/s1.py`: science platform with one collector, one crusher (recipe by circuit from the hub's stock), one assembler 1, four solar panels: 600 space packs an hour.
@@ -37,7 +43,7 @@ One of each over the whole world until space science runs: assembler 1 is taken 
 
 ## Rebuild
 `fk sim start --kickoff --folder .game/main`, then `python challenge/NN_*.py main` in this order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 11 ...
-(04 and 06_fix belong to the first game.) To step 9 it takes about fifteen minutes.
+(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 26 27. To step 9 it takes about fifteen minutes.
 
 ## Learned
 - **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.
@@ -53,3 +59,9 @@ One of each over the whole world until space science runs: assembler 1 is taken 
 - Inserters cannot load a spidertron and `carry` is refused; its own logistic requests (toolkit `spider.lua requests`) work.
 - A circuit or copper wire over nine tiles is dropped without a word; `BP.check` prints it.
 - A paste over a standing inserter does not upgrade it; order the upgrade.
+- **Stock that cannot move is worse than none.** With ore on a belt and barred from the request chests, 888 copper ore in storage kept "copper" chosen in all three furnaces after the drill ran dry: nothing was smelted for 90 minutes. And the chest at the belt's end is what tells the network there is ore: without it no furnace chooses that metal.
+- The logistic area ends at y 33: an out-chest half a tile outside kept 660 plates.
+- A machine pasted apart from its block has no wires to it. Paste the whole row again.
+- Smelting is the ceiling (about 6,300 plates an hour with one of each furnace): high plate targets fill the lulls.
+- A plant with one oil port loses the turn after a burn-off turn: the rest in the pipe bars the gas. No by-products, no such turns: basic oil whenever solid fuel is plenty.
+- Pipes are a free tank: a field of fifty on the gas line.
