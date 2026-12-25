@@ -20,3 +20,5 @@ m = Lay("mags3"); m.add(P, -9, 29); m.save()
 v = Lay("h3_under", over=["plant", "h3a", "h3b", "h3c", "op_frame"]); v.ins(40, 5, "S"); v.ins(38, 7, "W", **upto("underground-belt", 40)); v.add("storage-chest", 37, 7); v.save()      # H3's south side: undergrounds for repairs and the coal belt
 
 b = Lay("brick2", over=["silo_works"]); b.add("stone-furnace", 60, -28); b.save()
+v = Lay("drill26", over=["s_drill"]); v.ins(-6, 18, "N", **upto("electric-mining-drill", 26)); v.save()
+v = Lay("m1n_roboport", over=["mall1", "sc_red"]); v.ins(16, 26, "N", "fast-inserter"); v.ins(14, 24, "W", **upto("roboport", 3)); v.save()

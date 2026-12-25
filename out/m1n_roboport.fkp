@@ -1,0 +1,3 @@
+fkp 3 m1n_roboport
+e a0 fast-inserter 16,26 S
+e a1 inserter 14,24 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"roboport","type":"item"}}'

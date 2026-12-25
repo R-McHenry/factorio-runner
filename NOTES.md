@@ -38,14 +38,25 @@ See the bottom of this file for the latest state.
 | 2:19 | `p4_blue` | the routed oil and blue works laid when sulfur is known; first blue packs about 2:33 |
 | 2:41 | `p4_blue` | flamethrowers known; military packs flow |
 | 3:15 | `p5_fire` (h245) | a ring main of crude to flame turrets, 24 labs busy for the whole half hour, robotics known |
-Next: `p6_silo` (h315): advanced oil with cracking, the rocket's parts, the silo.
+| 4:00 | `p6_silo` (h315) | advanced oil with cracking, coal on a belt to the plastic plant, 14 flame turrets, 74 logistic robots; low density structure known; nothing standing in ruins |
+| 5:00 | `p7_rocket` (h400) | 17 flame turrets on one ring main: no guard lost for an hour; processing units, rocket fuel, concrete known; silo science begun |
+| 6:00 | `p7_rocket`, an earlier version without the west field | 280 processing units and 1100 concrete in store, silo science 22%; the home iron field runs out (45k left, 400 plates a minute and falling) |
 
-**Only drawn, not yet played** at this line: whatever plan is named "Next".
+**Only drawn, not yet played to the end**: the silo itself (`out/silo.fkp`), foundations and starter pack (end of `p7_rocket`).
 
 ### How the plans chain
 `p1_open` > `p2_science` > `p3_steel` > `p4_blue` > `p5_fire` > `p6_silo`. Each begins with `from SAVE`. Two drawings read what stands from the
 save before them: `lua/occ.lua` writes `occ-SAVE.txt`, then `python ring.py h245` draws the fire ring and `python silo.py h315 45,-21,52,-16` the silo works.
 All other drawings: `python make_*.py`.
+
+West field: `lua/occ.lua` at h400, then `python west.py h400` (roboports, trunk belt, drills, crude line with flame turrets).
+
+### Learned after 3:15
+- **What holds a death world is crude oil**: 17 flame turrets on a ring main killed a third of everything after 4:00 and the losses of guns went to none.
+  They stood late in the first tries because a storage chest, an engine tap and a turret shop's hand were missing: look at the shops first when ghosts stay.
+- Piercing rounds matter too: the same base without them lost 100 guns in an hour. But they eat a steel each two rounds: count them in the steel.
+- Kill nothing that plays: a helper's 300-second limit cut a long play and spoiled the save it had started from (made again from the save before, to the same tick and numbers).
+- The home iron (270k) is gone after six and a half hours at 900 a minute. The next field lies at (-160..-142,72..87), 360k.
 
 ### Learned after 1:45
 - **A wave breaks a base whose robots are busy.** With 500 ghosts laid at once the guards got neither rounds nor repairs and a wave of 160 went
