@@ -462,4 +462,14 @@ on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -
   at +8m
   recipe @17,53 assembling-machine-2 firearm-magazine
 ]
+[ # gears for the engines before anything else
+  when time >= 1209m
+  game --file lua/asks.lua off -11,123 -22,132 -9,57
+  recipe @17,53 assembling-machine-2 iron-gear-wheel
+  carry iron-plate 600 in @14,53 --name iron-chest
+  when made steam-engine >= 31
+  game --file lua/asks.lua on -11,123 -22,132 -9,57
+  at +4m
+  recipe @17,53 assembling-machine-2 flying-robot-frame
+]
 end +900m
