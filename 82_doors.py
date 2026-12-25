@@ -3,7 +3,7 @@ The plant makes lubricant and solid fuel as well. 82_doors.py GAME [parts] [lay]
 import sys, importlib; sys.path[:0] = ["challenge/lib", "challenge"]
 O = importlib.import_module("79_oil"); M = O.M; from vulcan import *; import vulcan; V, SP, L, S9, P7, ptg, st, aboard = O.V, O.SP, O.L, O.S9, O.P7, O.ptg, O.st, importlib.import_module('80_mines').aboard
 CHEM3 = O.CHEM2[:4]+[("battery", 1, 10), ("lubricant", 1, 1, [st("heavy-oil", 300)]), ("solid-fuel-from-light-oil", 1, 1, [st("light-oil", 1200)])]+O.CHEM2[4:]
-AM23 = [("concrete", 1, 10, [st("water", 1000)]), ("low-density-structure", 1, 3), ("rocket-fuel", 1, 5, [st("light-oil", 300)]), ("processing-unit", 1, 4), ("electric-engine-unit", 1, 5, [st("lubricant", 200)]), "chemical-science-pack", "logistic-science-pack", "automation-science-pack", "advanced-circuit", "engine-unit", "inserter", "transport-belt", "electronic-circuit"]
+AM23 = [("landfill", 20, 4), ("concrete", 1, 10, [st("water", 1000)]), ("low-density-structure", 1, 3), ("rocket-fuel", 1, 5, [st("light-oil", 300)]), ("processing-unit", 1, 4), ("electric-engine-unit", 1, 5, [st("lubricant", 200)]), "chemical-science-pack", "logistic-science-pack", "automation-science-pack", "advanced-circuit", "inserter", "transport-belt", "electronic-circuit"]      # engines: 43 in stock are enough for the silo; their column went to landfill, all chests stood full of stone at 268h
 def doors(am2=AM23, chem=CHEM3):
     b = O.oil(am2, chem); at_ = lambda x, y: [e for e in b.ents if (x, y) in O.cells(e)]
     gone = [(-13, 2), (-12, 2), (-11, 2), (-13, 3), (-12, 3), (-10, 3), (-8, 3)]+[(x, 3) for x in range(-7, -2)]+[(-3, 4), (-3, 5), (-5, 6), (-6, 7), (-6, 8), (-7, 7), (-8, 7), (-9, 7), (-10, 7), (-9, -2)]
@@ -11,7 +11,7 @@ def doors(am2=AM23, chem=CHEM3):
     one = lambda x, y: at_(x, y)[0]["entity_number"]; B = Brain(b); pump = lambda x, y, d, **k: b.add("pump", x, y, d, **k)
     zh = at_(-9, -15)[0]; zh["position"]["x"] = -10.5      # room for the lubricant's tank
     # heavy and light oil each serve a big recipe and a small one: how full the box may be follows what the row asks for (a run of 10 takes 40 at most, and the rest barred the door at 259h)
-    for (x, y), f, qs in (((-11, -15), "heavy-oil", (40, 10)), ((-16, -15), "light-oil", (30, 10))): M.measured(b, one(x, y), f, qs, cond("signal-S", "=", 0, G))
+    for (x, y), f, qs in (((-12, -15), "petroleum-gas", (20, 30)), ((-11, -15), "heavy-oil", (40, 10)), ((-16, -15), "light-oil", (30, 10))): M.measured(b, one(x, y), f, qs, cond("signal-S", "=", 0, G))
     pump(-9.5, 3, 8); pipes(b, [(-11, 1), (-7, 1)])
     v = [B.valve((-12, 1.5), 4, "sulfuric-acid", (-12, -1), 6), B.valve((-10.5, 0), 8, "water", (-10, -1), 250), B.valve((-8.5, 0), 8, "lubricant", (-8, -1), 30), B.valve((-6.5, 0), 8, "light-oil", (-6, -1), 20)]; t = B.pulse(-5, -1, -4, -1)
     m = one(-10, 5); next(e for e in b.ents if e["entity_number"] == m)["control_behavior"].update(read_contents=True, include_in_crafting=False, read_ingredients=True)
