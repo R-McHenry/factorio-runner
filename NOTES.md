@@ -69,3 +69,15 @@ The robots' stock of electronic circuits came from the loot and ran out at 40h; 
 ## Drawn and benched, not yet played for real
 - (now real) `make_n1.py`: an outpost on Nauvis (coal, iron, copper, stone by drills into chests, the rest by robots; steam by the lake at -42,-29; military science, six labs). Bench with free goods over Nauvis: the spidertron dropped, pad and port out of its trunk, everything built, power up, packs start. `p15` loads the ship and boards the spidertron, `p16` lands.
 - `lua/handover.lua` moves robots from the spidertron's trunk into the first roboport by script, as a hand would: nothing is made, but it is not a robot's work.
+
+## Vulcanus and metallurgic science (p22 to p26, played for real, 85h to 134h)
+- p22/p23: the spidertron landed on Vulcanus from Wren (85h), pad, ports, power; Robin brought the machines at about 101h. Robots digging `big-volcanic-rock` and `huge-volcanic-rock` give the tungsten and trigger the research; acid from one geyser makes tungsten carbide; lava through one pump feeds foundries. The first big mining drill opens the tungsten plate.
+- **The ninth science, metallurgic, was made at about 111h and used: asteroid reprocessing (500 packs of five kinds) finished at about 134h.** All the ore came out of rocks: `lua/vwalk.lua` walks the spidertron from rock to rock (2,300 ore on one walk), later into the demolishers' ground, turning home when a worm comes within 55 tiles.
+- A rocket silo made and built on Vulcanus (its last steel cast there in a foundry); it lifted the spidertron onto Robin at 134h.
+- What jammed: a ship's hold full to the last slot stops its own presses (59 slots; `lua/bow.lua` throws the surplus overboard); foundries stop when their stone chest is full (`lua/lava.lua`); a ship that empties its carbon into a pad has no fuel to leave with (`lua/carbon.lua` lets only the spare down).
+
+## What scripts do that a player's hand would do (no item is ever made by script)
+There is no player character, so some handling is done by small scripts that only move items which exist: `cargo.lua` packs a mixed rocket out of the robots' chests, `portfill.lua`/`portdraw.lua` put robots into and take them out of roboports, `unload.lua`/`setdown.lua` empty the spidertron's trunk into the robots' network, `bow.lua`/`lee.lua` set crusher recipes and filters and throw surplus overboard, `vwalk.lua`/`gwalk.lua` steer the spidertron. Destroying surplus (overboard, into lava) happens too.
+
+## Gleba: benched, being flown for real now
+`make_g1.py`, `lua/gwalk.lua`: on a free bench with the same map the whole chain ran: fruit by the spidertron, spoilage to nutrients, eggs from two lone small nests (six turrets each, set up and taken down by its robots), biochambers, bioflux, 18 agricultural packs. Not yet done in the real game (this line changes when it is).

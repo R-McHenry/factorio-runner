@@ -1,0 +1,2 @@
+-- robots out of the roboports into the robots' chests, as a hand would take them: ARGS surface=S item=NAME count=N (nothing is made)
+local k=ARGS.kv local n,o=tonumber(k.count),0 for _,r in pairs(game.surfaces[k.surface].find_entities_filtered{name='roboport'}) do local I=r.get_inventory(defines.inventory.roboport_robot) local c=math.min(n-o,I.get_item_count(k.item)) if c>0 then local g=r.logistic_network.insert({name=k.item,count=c},'storage') if g>0 then I.remove{name=k.item,count=g} o=o+g end end end rcon.print(o..' '..k.item..' drawn')
