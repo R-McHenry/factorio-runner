@@ -1,0 +1,38 @@
+fkp 3 bat3
+inst b literal origin 0,0 rot 0
+w 0 copper b/32 b/33
+w 0 copper b/32 b/34
+e b/1 pipe 211,102
+e b/2 pipe 212,102
+e b/3 pipe 213,102
+e b/4 pipe 214,102
+e b/5 pipe 215,102
+e b/6 pipe 216,102
+e b/7 pipe 217,102
+e b/8 pipe 218,102
+e b/9 pipe 219,102
+e b/10 pipe 220,102
+e b/11 pipe 221,102
+e b/12 pipe 222,102
+e b/13 pipe 223,102
+e b/14 pipe 224,102
+e b/15 pipe 225,102
+e b/16 pipe 226,102
+e b/17 chemical-plant 218,104 recipe=battery
+e b/18 fast-inserter 217,106 S
+e b/19 requester-chest 217,107 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":60}]}]}'
+e b/20 fast-inserter 219,106 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"battery"},"comparator":"<","constant":2000}'
+e b/21 passive-provider-chest 219,107 bar=11
+e b/22 chemical-plant 222,104 recipe=battery
+e b/23 fast-inserter 221,106 S
+e b/24 requester-chest 221,107 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":60}]}]}'
+e b/25 fast-inserter 223,106 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"battery"},"comparator":"<","constant":2000}'
+e b/26 passive-provider-chest 223,107 bar=11
+e b/27 chemical-plant 226,104 recipe=battery
+e b/28 fast-inserter 225,106 S
+e b/29 requester-chest 225,107 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":60},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":60}]}]}'
+e b/30 fast-inserter 227,106 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"battery"},"comparator":"<","constant":2000}'
+e b/31 passive-provider-chest 227,107 bar=11
+e b/32 medium-electric-pole 222,106
+e b/33 medium-electric-pole 230,109
+e b/34 medium-electric-pole 216,109

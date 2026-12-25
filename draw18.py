@@ -59,3 +59,7 @@ r5.write(); g5 = Layer(W, "gate55"); g5.put("transport-belt", -25, 55, "N", forc
 ei = W.layer("ironshelf")               # plates for the robots off the eastern row, which stood full while the battery makers waited
 for y in (-2, 0): ei.put("fast-inserter", 170, y, "W", **below("iron-plate", 1500)); ei.put("passive-provider-chest", 171, y)
 ei.cover(MP); ei.write()
+b3 = W.layer("bat3")                    # three more battery plants on the same acid
+for x in range(211, 227): b3.put("pipe", x, 102)
+for x in (218, 222, 226): bench(b3, x, 104, "battery", 2000, dict(iron_plate=60, copper_plate=60), m="chemical-plant", bar=11)
+b3.cover(MP); b3.write()
