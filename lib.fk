@@ -74,10 +74,3 @@ module ESteel box (-1, -3) (1, 3) {      # an electric furnace in the assembler'
   net a: a_in -> a_out, m.feed
   net p: p_in, m.take -> p_out
 }
-# three cells of belt between two nets: where one net's strand ends, another's begins
-module Tie<item> box (-2, 0) (0, 0) {
-  b = Literal<file="ents/tie.ent"> @(0, 0)
-  port a: in $item @(0, 0, e)
-  port z: out $item @(-2, 0, w)
-  net t: a -> z
-}

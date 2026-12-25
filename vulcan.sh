@@ -24,6 +24,7 @@ c foundry 1 out @109,-58 assembling-machine-2; till foundry 1 spider
 g foundry@94.5,-61.5:iron-ore-melting $(for y in 64 63 62 61 60 59 58; do echo pipe@91.5,-$y.5; done) pipe@92.5,-64.5 pipe@93.5,-64.5 pipe@92.5,-58.5 pipe@93.5,-58.5 medium-electric-pole@112.5,-51.5 solar-panel@110.5,-53.5 solar-panel@110.5,-49.5 solar-panel@113.5,-53.5 solar-panel@113.5,-49.5; sleep 6
 c iron-ore 50 in @94,-61 foundry; c calcite 2 in @94,-61 foundry; sleep 8
 r() { $F recipe @94,-61 foundry $1 on vulcanus | cut -c1-90; }
+c tungsten-carbide 150 out @104,-64 steel-chest; till tungsten-carbide 20 spider
 r big-mining-drill; c advanced-circuit 10 in @94,-61 foundry; c electric-engine-unit 10 in @94,-61 foundry; c tungsten-carbide 20 in @94,-61 foundry; c electric-mining-drill 1 in @94,-61 foundry; till big-mining-drill 1 94,-61
 c big-mining-drill 1 out @94,-61 foundry; till big-mining-drill 1 spider
 r tungsten-plate; c tungsten-ore 40 in @94,-61 foundry; till tungsten-plate 6 94,-61; c tungsten-plate 6 out @94,-61 foundry; till tungsten-plate 6 spider

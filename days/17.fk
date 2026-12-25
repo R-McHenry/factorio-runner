@@ -1,8 +1,8 @@
 # --- day 18: the near ore is gone; plates of the far east's rows go into the old rows' strands
-import Tie from "lib.fk"
-tie1 = Tie<item=iron-plate> @(86, 5)
-more feplate13: -> tie1.a rate=2.5/s
-more feplate4: tie1.z ->
-tie2 = Tie<item=iron-plate> @(75, -30)
-more feplate11: -> tie2.a rate=2.5/s
-more feplate7: tie2.z ->
+import Chest from "machines.fk"
+tie1 = Chest<entity=steel-chest> @(86, 5)
+more feplate13: -> tie1.fill rate=2.4/s
+more feplate4: tie1.take rate=2.4/s ->
+tie2 = Chest<entity=steel-chest> @(69, -30)
+more feplate11: -> tie2.fill rate=2.4/s
+more feplate7: tie2.take rate=2.4/s ->
