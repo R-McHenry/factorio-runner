@@ -744,3 +744,6 @@ for x in (58, 59, 61, 62):
     v.add("inserter", x, 98, "S", **filters(["coal"]), **below("coal", 9000)); v.add("passive-provider-chest", x, 97)
     v.add("inserter", x, 100, "N", **filters(["coal"]), **below("coal", 9000)); v.add("passive-provider-chest", x, 101)
 v.pole(60, 98); v.pole(60, 100); v.write()
+site.free(60, 55, 60, 55); v = site.layer("splice")      # the old calcite road is dry: the new one's calcite goes over to it, coal goes on
+v.add("splitter", 60, 55, "S", filter="calcite", output_priority="left"); v.belt([(61, 56), (61, 57)]); v.add("underground-belt", 61, 58, "S", ug="in"); v.add("underground-belt", 61, 61, "S", ug="out"); v.write()
+q = site.layer("eport5"); a, b_ = spot(145, -8); print("  port", a, b_); q.add("roboport", a, b_); print("   poles", polechain(q, (139, -54), (a + 2, b_))); q.pole(a + 2, b_); q.write()

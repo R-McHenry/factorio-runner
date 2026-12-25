@@ -1,0 +1,6 @@
+fkp 3 splice
+e splice1 splitter 60,55 S filter=calcite output_priority=left
+e splice2 transport-belt 61,56 S
+e splice3 transport-belt 61,57 S
+e splice4 underground-belt 61,58 S ug=in
+e splice5 underground-belt 61,61 S ug=out
