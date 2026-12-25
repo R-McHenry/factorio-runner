@@ -21,3 +21,10 @@ def chart(x0, y0, x1, y1):
         for y in range(max(b, y0), min(d, y1)):
             for x in range(max(a, x0), min(c, x1)): G[y-y0][x-x0] = ch
     print("x", x0); [print(f"{y0+i:5d} "+"".join(r)) for i, r in enumerate(G)]
+def plant():
+    """boilers (status, coal), engines by status, drills of the mine, coal on the plant's belt"""
+    return jl("""local function by(q) local c={} for _,e in pairs(S.find_entities_filtered(q)) do local k='s'..e.status c[k]=(c[k] or 0)+1 end return c end
+      local b={} for _,e in pairs(S.find_entities_filtered{name='boiler',area={{370,-230},{425,-150}}}) do if e.status~=1 then b[#b+1]={e.position.x,e.position.y,e.status,e.get_fuel_inventory().get_item_count()} end end
+      local s=0 for _,e in pairs(S.find_entities_filtered{name='steam-engine'}) do local f=0 for _,v in pairs(e.get_fluid_contents()) do f=f+v end s=s+f end
+      local t={} for _,y in pairs{-154,-160,-170,-180,-190,-200,-210,-217} do local l=S.find_entities_filtered{type={'transport-belt','underground-belt'},position={402.5,y+.5},radius=.6}[1] t[#t+1]=l and (#l.get_transport_line(1)..'/'..#l.get_transport_line(2)) or '-' end
+      R={boilers=by{name='boiler'},idle=b,engines=by{name='steam-engine'},steam=math.floor(s/#S.find_entities_filtered{name='steam-engine'}),drills=by{type='mining-drill',area={{370,-190},{430,-130}}},belt=t}""")

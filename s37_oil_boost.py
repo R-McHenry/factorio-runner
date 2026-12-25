@@ -129,3 +129,8 @@ def red_pods(a=(224, 68), b=(180, 64)):
     P1 = fast_pod(*a, {k: ("advanced-circuit", 300) for k in "NESW"}, {"copper-cable": 160, "electronic-circuit": 60, "plastic-bar": 60})
     P2 = fast_pod(*b, {"N": ("copper-cable", 800), "W": ("copper-cable", 800), "E": ("copper-cable", 800), "S": ("electronic-circuit", 600)}, {"copper-plate": 300, "copper-cable": 200, "iron-plate": 60})
     return P1, P2
+def both_lanes():
+    """the plant's belt had a full left lane and a thin right one: half the row at y -154 now dives under the belt and joins from the east"""
+    lua("for _,e in pairs(S.find_entities_filtered{type='transport-belt',area={{399,-154},{400,-153}}}) do e.order_deconstruction(F) end P(1)")
+    p = Plan("both lanes"); p.add("splitter", 399, -154, E); p.belt([(400, -154), (401, -154)]) if False else None
+    p.add("transport-belt", 400, -153, E); p.ug(401, -153, 404, -153); p.belt([(405, -153), (405, -152), (403, -152)]); return p
