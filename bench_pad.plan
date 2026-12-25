@@ -1,0 +1,18 @@
+# TEST BENCH, not the run: silo, rocket parts and pack are given here by script, to see how the pack gets into the rocket and the platform starts
+from h530
+[ at +2s
+  game --file lua/bench_pad.lua what=silo
+  at +60s
+  game --file lua/bench_pad.lua what=pack
+  at +5s
+  game --file platform.lua create name=P
+  on pack repeat 10s when made gun-turret >= 1 do game --file lua/pack.lua n=1
+  at +50s
+  game --file lua/bench_pad.lua what=look
+  game --file platform.lua launch name=P x=54.5 y=-42.5
+  at +60s
+  game --file platform.lua list
+  game --file lua/bench_pad.lua what=look
+  save bench_pad
+]
+end 5h36m10s
