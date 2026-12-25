@@ -188,3 +188,8 @@ def brick_pod(x, y, furnace="steel-furnace", out="storage-chest"):
     for (hx, hy, to), (fx, fy), (ox, oy), (cx, cy) in (((1, 0, E), (2, 0), (4, 0), (5, 0)), ((-1, 0, W), (-3, -1), (-4, 0), (-5, 0)), ((0, 1, S), (-1, 2), (0, 4), (0, 5)), ((0, -1, N), (0, -3), (0, -4), (0, -5))):
         p.ins(x+hx, y+hy, to, "fast-inserter"); p.add(furnace, x+fx, y+fy); p.ins(x+ox, y+oy, to, "fast-inserter"); p.add(out, x+cx, y+cy)
     p.add("medium-electric-pole", x+1, y+1); p.add("medium-electric-pole", x-1, y-1); return p
+def iron_queue():
+    """six trains shared the one platform left at `Iron`, and the steel furnaces starved: the west (32,000 iron in store) and the copper train of the blue works stop loading there"""
+    print(calls("West plates", [("Copper", {"copper-plate": 3000}, 60), ("West metals", "empty", 45)]))
+    print(calls("Copper to blue", [("Copper", {"copper-plate": 1000}, 30), ("Blue works metals", "empty", 90)]))
+    return calls("Coal 3", [("Coal mine", "full", 120), ("Oil works", "empty", 35), ("Fe smelter", "empty", 45)])
