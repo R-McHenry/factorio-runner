@@ -3,6 +3,9 @@ import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s12 = importlib.import_module("12_relief"); s11 = s12.s11; s9 = s11.s9; s7 = s11.s7; from brain import *
 low = lambda n, k=6: (n, 1, None, [cond(n, "<", k, R)])
 s9.AM2 = AM2 = [low(f"{k}-science-pack") for k in ("automation", "logistic", "chemical", "production")]+s11.AM2
+BASIC = ["electronic-circuit", "copper-cable", "iron-gear-wheel"]      # till assembler 3 stands: assembler 1 alone makes them at half speed and all else waits
+AM2[AM2.index("engine-unit"):AM2.index("engine-unit")] = BASIC
+s9.T2.update({"electronic-circuit": 100, "copper-cable": 200, "iron-gear-wheel": 80})
 def beacon():
     b = BP(); i = E(b, "beacon", -6, 12, w=3, h=3); return b
 if __name__ == "__main__":

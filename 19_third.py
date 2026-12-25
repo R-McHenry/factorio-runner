@@ -5,6 +5,7 @@ AM3 = [low(f"{k}-science-pack") for k in ("automation", "logistic", "chemical", 
        "electric-furnace", "low-density-structure", ("rail", 12, None), "inserter", "bulk-inserter", "decider-combinator", "production-science-pack", "chemical-science-pack", "logistic-science-pack", "automation-science-pack"]
 T3 = {"advanced-circuit": 40, "electronic-circuit": 100, "copper-cable": 200, "iron-gear-wheel": 60, "engine-unit": 20, "pipe": 20, "iron-stick": 60, "transport-belt": 30, "electric-furnace": 6, "productivity-module": 6, "rail": 240, "inserter": 15,
       "production-science-pack": 10, "chemical-science-pack": 40, "logistic-science-pack": 40, "automation-science-pack": 40}
+for k in s13.BASIC: s9.AM2.remove(k)
 s9.AM2[4:4] = ["electric-mining-drill", "medium-electric-pole", "pipe-to-ground"]      # what else assembler 1 made, before it goes up to the platform
 old = s9.whole
 def whole():
