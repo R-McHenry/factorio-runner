@@ -1,0 +1,1 @@
+for _,c in pairs(game.surfaces[ARGS.kv.on].find_entities_filtered{type='logistic-container',force='player'}) do local o={} for _,x in pairs(c.get_inventory(1).get_contents()) do o[#o+1]=x.name..' '..x.count end rcon.print(c.name:sub(1,8)..' '..c.position.x..','..c.position.y..' empty '..c.get_inventory(1).count_empty_stacks(true)..': '..table.concat(o,', ')) end

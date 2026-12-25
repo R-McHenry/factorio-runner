@@ -1,28 +1,35 @@
-# Gleba: Wren fetches the foothold from Fulgora (its loads by loads.sh, see NOTES), both ships fly there, the spidertron lands and builds. From p26a, saved by hand
+# Gleba: Robin fetches the foothold from Fulgora in mixed rockets (lua/loadq.lua), flies on to Gleba, the spidertron lands and builds. From p26a, saved by hand
 from p26a
 on helm1 repeat 5m when time < 400h do game --file lua/helm.lua name=wren -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
 on helm2 repeat 5m when time < 400h do game --file lua/helm.lua name=robin -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
 on bow repeat 1m when time < 400h do game --file lua/bow.lua
 on way repeat 1m when time < 400h do game --file lua/where.lua
-on ws repeat 1m when time < 400h do game --file lua/shuttle.lua name=wren a=nauvis b=fulgora full=2200 low=1000 unless=landfill carbon=50 ice=60
-on hopw repeat 1m when time < 400h do game --file lua/hop.lua name=wren from=nauvis to=gleba cargo-landing-pad=1 roboport=2 landfill=8 firearm-magazine=2400 carbon=60 ice=80 open=1
-on hopr repeat 1m when time < 400h do game --file lua/hop.lua name=robin after=wren from=nauvis to=gleba spidertron=1 firearm-magazine=2400 carbon=60 ice=80 open=1
+decon -23,-113,-23,-113
+[
+  at +1m
+  paste out/_m_solar3.fkp @0,0 ghosts
+  game --file lua/ask.lua hub=wren
+  game --file lua/ask.lua hub=robin
+  game --file lua/portdraw.lua surface=fulgora item=logistic-robot count=20
+]
+on lq repeat 1m when time < 400h do game --file lua/loadq.lua name=gleba surface=fulgora x=-61.5 y=-114.5 ship=robin loads=cargo-landing-pad:1/construction-robot:20+logistic-robot:29/roboport:2+requester-chest:11+passive-provider-chest:5+landfill:4+offshore-pump:1+pipe:8+gun-turret:7+electronic-circuit:60/solar-panel:40+big-electric-pole:2+storage-chest:4+assembling-machine-2:4/inserter:22+accumulator:20+medium-electric-pole:8/medium-electric-pole:22+accumulator:10+repair-pack:30/solar-panel:40+passive-provider-chest:4+pipe:10
+on rs repeat 1m when time < 400h do game --file lua/shuttle.lua name=robin a=nauvis b=fulgora full=3150 low=1050 unless=landfill queue=gleba carbon=60 ice=60
+on hopr repeat 1m when time < 400h do game --file lua/hop.lua name=robin from=nauvis to=gleba spidertron=1 landfill=2 cargo-landing-pad=1 firearm-magazine=2800 carbon=60 ice=80 open=1
 on dropr repeat 1m when time < 400h do game --file spider.lua drop platform=robin x=112 y=2 spiders=1
 on depl repeat 1m when time < 400h do game --file spider.lua deploy surface=gleba x=112 y=2 radius=8 label=kit-spider
-on backr repeat 1m when time < 400h do game --file lua/hop.lua name=robin from=gleba to=nauvis spidertron=0 ice=60 carbon=20 open=1
-on backw repeat 1m when time < 400h do game --file lua/away.lua name=wren from=gleba to=nauvis low=900
+on backr repeat 1m when time < 400h do game --file lua/away.lua name=robin from=gleba to=nauvis low=1000
 game --file lua/vground.lua planet=gleba x=112 y=2 r=6
 [
   when arrived kit-spider
   game --file spider.lua trash unrequested=no
-  game --file spider.lua drop platform=wren x=106 y=2 spiders=0 cargo-landing-pad=1 roboport=2 big-electric-pole=2 storage-chest=4 solar-panel=4 medium-electric-pole=10 construction-robot=20 gun-turret=7 firearm-magazine=200
+  game --file spider.lua drop platform=robin x=106 y=2 spiders=0 cargo-landing-pad=1 roboport=2 big-electric-pole=2 storage-chest=4 solar-panel=4 medium-electric-pole=10 construction-robot=20 gun-turret=7 firearm-magazine=200
   at +2m
   game --file lua/podrobots.lua surface=gleba x=106 y=2
   at +1m
   s0: paste out/g0_seed.fkp @0,0 ghosts force on gleba
   game --file spider.lua empty x=106 y=2 radius=5
   when built s0
-  request @98,-8 cargo-landing-pad solar-panel=60 medium-electric-pole=30 accumulator=8 assembling-machine-2=4 inserter=20 requester-chest=10 passive-provider-chest=9 offshore-pump=1 pipe=10 iron-plate=200 electronic-circuit=60 landfill=8 logistic-robot=29 repair-pack=40 gun-turret=2 on gleba
+  request @98,-8 cargo-landing-pad solar-panel=50 medium-electric-pole=30 accumulator=8 assembling-machine-2=4 inserter=20 requester-chest=11 passive-provider-chest=9 offshore-pump=1 pipe=10 iron-plate=120 electronic-circuit=60 landfill=8 logistic-robot=29 repair-pack=40 gun-turret=2 on gleba
   at +2m
   game --file lua/portfill.lua surface=gleba x=112 y=-3 item=logistic-robot count=29
   g1: paste out/g1_power.fkp @0,0 ghosts force on gleba

@@ -14,4 +14,5 @@ if here==kv.a then local miss={} if m<tonumber(kv.full) then miss[1]='rounds '..
 elseif here==kv.b then local L=p.hub.get_logistic_sections() local iced for _,s in pairs(L.sections) do if s.group=='ice-'..kv.name then iced=s end end
  if not iced then iced=L.add_section('ice-'..kv.name) iced.set_slot(1,{value={type='item',name='ice',quality='normal',comparator='='},min=150,import_from=kv.b,minimum_delivery_count=50}) end
  local ready=ice>=60 or fuel>=950 local miss={} for _,s in pairs(L.sections) do if s.group=='ask-'..kv.name then s.active=ready for _,f in pairs(s.filters) do if f.value and h.get_item_count(f.value.name)<f.min then miss[#miss+1]=f.value.name end end end end
+ if kv.queue then local q=storage.lq and storage.lq[kv.queue] if not q or q.left~=0 or game.tick-(q.done or 0)<7200 then miss[#miss+1]='the queue' if q and q.left==0 and not q.done then q.done=game.tick end end end
  if (#miss==0 or m<tonumber(kv.low)) and fuel>=850 and ice>=20 then go(kv.a) end rcon.print('rounds '..m..' ice '..ice..' fuel '..math.floor(fuel)..' lacks '..table.concat(miss,' ')) else rcon.print('under way, rounds '..m..' fuel '..math.floor(fuel)) end

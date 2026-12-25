@@ -24,6 +24,8 @@ if __name__ == "__main__":
     unit(N, 96, 6, A2, "yumako-processing", {"yumako": 60}, "yumako-mash", 400)
     unit(N, 100, 6, A2, "jellynut-processing", {"jellynut": 40}, "jelly", 200)
     unit(N, 104, 6, A2, "nutrients-from-spoilage", {"spoilage": 4000}, "nutrients", 60)
+    for x in (103, 104, 105): N.ins(x, 8, "S"); N.add(REQ, x, 9, **reqs(spoilage=1000))  # ten spoilage a nutrient: one hand is too slow
+    N.pole((106, 9))
     unit(N, 108, 6, A2, "biochamber", {"iron-plate": 40, "electronic-circuit": 10, "nutrients": 10, "pentapod-egg": 1, "landfill": 2}, "biochamber", 1)
     N.write(); N.wires = []; N.name = "g3_chambers"
     unit(N, 120, 14, BC, "pentapod-egg", {"pentapod-egg": 1, "nutrients": 100}, "pentapod-egg", 20, d="S")  # one egg asked for: the maker of chambers must get the others
