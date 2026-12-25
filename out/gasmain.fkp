@@ -1,0 +1,4 @@
+fkp 3 gasmain
+e w/gasmain0 pipe-to-ground 127,22 S
+e w/gasmain1 requester-chest 124,20 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","count":100,"comparator":"=","quality":"normal"}]}]}'
+e w/gasmain2 fast-inserter 124,21 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":200}'
