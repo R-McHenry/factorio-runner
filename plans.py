@@ -210,6 +210,14 @@ def stage15(hours, save, bench=False, surface="platform-1"):      # the ship: fo
     o += [f"on rp{n} repeat 2m when time >= 1m do paste out/orb{n}.fkp @0,0 ghosts on {surface}" for n in "gabcd"]
     o += ["on shp repeat 1m when time >= 15m do " + G("ship.lua arm=600 cruise=25").strip(), "on gos repeat 10s when time >= 60m do " + G("ship.lua go=nauvis mags=450 plates=800 rounds=200 fill=20 cruise=25").strip()]
     return o + [f"end +{int(hours * 60)}m", ""]
+def stage16(hours, save, tech="planet-discovery-vulcanus", surface="platform-1"):      # the packs home, the ship back to Nauvis' quiet orbit, the next planet's research, the voyage there
+    fly = "cruise=25 fill=20 rounds=180"
+    o = ["from " + save] + ground(hours) + ["request @38,46 cargo-landing-pad space-science-pack=1400", "request @75,119 requester-chest iron-plate=30 engine-unit=12 advanced-circuit=18 sulfur=8", "request @64,55 requester-chest stone=1", SILO, G("front.lua " + tech).strip()]
+    o += ["on sup repeat 30s when time >= 10s do " + G("supply.lua").strip(), "on wir repeat 1m when time >= 1m do " + G(f"wireup.lua surface={surface}").strip(), "on col repeat 30s when time >= 1m do " + G("collect.lua -3=metallic+carbonic+oxide 2=metallic").strip()]
+    o += [f"on rp{n} repeat 2m when time >= 1m do paste out/orb{n}.fkp @0,0 ghosts on {surface}" for n in "gabcd"]
+    o += ["on tr1 repeat 10s when time >= 1m do " + G(f"ship.lua trip=1 go=gleba from=nauvis mags=1200 {fly}").strip(), "on tr2 repeat 10s when time >= 10m do " + G(f"ship.lua trip=2 go=nauvis from=gleba none=space-science-pack mags=450 {fly}").strip(), f"on tr3 repeat 10s when research {tech} do " + G(f"ship.lua trip=3 go=vulcanus from=nauvis mags=1200 {fly}").strip()]
+    o += block("parts again once the packs are in", [f"  when research {tech}", "  save s16"], ask(64, 55, **PARTS), ["  request @75,119 requester-chest iron-plate=30"])
+    return o + [f"end +{int(hours * 60)}m", ""]
 def stage12(hours, save, tech="space-platform-thruster"):      # requester chests can be made once logistic-system is in: the blue bench and the labs get theirs back; the platform keeps flying
     o = ["from " + save]
     for b in stage10(hours):
@@ -229,6 +237,7 @@ B10 = os.environ.get("B10", "iron-gear-wheel >= 120,q3").split(",")
 open(os.path.join(HERE, "s10b.plan"), "w").write("\n".join(stage10b(H10, *B10)))
 open(os.path.join(HERE, "s10c.plan"), "w").write("\n".join(stage10c(H10, "r3")))
 open(os.path.join(HERE, "s12.plan"), "w").write("\n".join(stage12(H10, os.environ.get("B12", "m2"))))
+open(os.path.join(HERE, "s16.plan"), "w").write("\n".join(stage16(H10, os.environ.get("B16", "s15n"))))
 open(os.path.join(HERE, "s15.plan"), "w").write("\n".join(stage15(H10, os.environ.get("B15", "s14b"))))
 open(os.path.join(HERE, "p7.plan"), "w").write("\n".join(stage15(5, "bs15")))
 open(os.path.join(HERE, "p7a.plan"), "w").write("\n".join(["from bs14"] + ground(1) + [G("bank_bench.lua").strip(), "on sup repeat 30s when time >= 10s do " + G("supply.lua").strip(), "[", "  at +6m", G("surf.lua"), "  save bs15", "]", "end +7m", ""]))

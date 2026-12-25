@@ -3492,6 +3492,856 @@ on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65
   game --file lua/spider.lua go 84,119
   at +6s
   game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
+  at +1m
+  game --file lua/take.lua item=jellynut-seed box=23,91,23,91
+  game --file lua/take.lua item=yumako-seed box=1,91,1,91
+  at +20s
+  game --file lua/load.lua jellynut-seed=40
+  at +50s
+  game --file lua/load.lua jellynut-seed=40
+  at +40s
+  game --file lua/spi.lua
+  game --file lua/spider.lua go 268,-108
+  at +25s
+  game --file lua/spider.lua go 268,-108
+  at +6s
+  game --file lua/putinto.lua item=jellynut-seed n=40 at=273,-103
+  game --file lua/take.lua item=jellynut box=266,-104,268,-101
+  at +2m30s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/spider.lua go 84,119
+  at +25s
+  game --file lua/spider.lua go 84,119
+  at +6s
+  game --file lua/unload.lua only=jellynut
 ]
 on bu1 repeat 1m when have yumako-seed >= 150 do carry yumako-seed 10 in @39,64
 on bu2 repeat 1m when have yumako-seed >= 150 do carry yumako-seed 10 in @-1,74
@@ -3737,4 +4587,4 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   request @64,55 requester-chest electronic-circuit=100 advanced-circuit=20 iron-plate=20 sulfur=20 copper-plate=100 steel-plate=20 plastic-bar=30
 ]
 on sup repeat 30s when made thruster >= 1 do game --file lua/supply.lua
-end +960m
+end +1200m
