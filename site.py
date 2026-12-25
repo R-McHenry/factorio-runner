@@ -855,3 +855,10 @@ for (x, y), d in W11:
     v.pole(*c)
 P = (200, -54); c = min([p for p in site.poles if 150 < p[1] < 250], key=lambda p: math.dist(p[1:3], P)); polechain(v, tuple(c[1:3]), P); v.pole(*P)
 v.write()
+q = site.layer("acid6b")      # a well that faces west gives at its north-west, one that faces east at its south-east: two more pipes each
+for (x, y), d in W11:
+    for yy in (y, y - 1 if d == "W" else y + 1):
+        c = (x - 2 if d == "W" else x + 2, yy)
+        if c in site.cells: print("    ", c, site.cells[c])
+        else: q.add("pipe", *c)
+q.write()
