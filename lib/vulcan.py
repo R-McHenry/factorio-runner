@@ -52,9 +52,10 @@ def vset(g, row, d=SITE, **t):
 def acid(b, x, y):
     """the well at x,y (its centre, world cells): pumpjack, pipe to the base's corner; caller gives the way"""
     E(b, "pumpjack", int(x-1.5), int(y-1.5), w=3, h=3); return b
-def door(g, d=SITE):
-    """the flush button on assembler 2's door and the acid pump, before the one foundry is made: acid stands there"""
-    g.lua(f"local s=game.surfaces.vulcanus for _,p in pairs{{{{'pipe',-9.5,3.5}},{{'pump',-11,3.5}}}} do local e=s.find_entity(p[1],{{p[2]+{d[0]},p[3]+{d[1]}}}) if e then e.clear_fluid_inside() end end")
+def door(g, d=SITE, lube=False):
+    """the flush button on assembler 2's door and the acid pump, before the one foundry is made: acid stands there. lube: after it, the rest of the lubricant likewise, its tank and pump too"""
+    at_ = "{'pipe',-9.5,3.5},"+("{'pump',-8,3.5},{'storage-tank',-3.5,7.5},"+",".join(f"{{'pipe',{x+.5},{y+.5}}}" for x, y in [(-7, 3), (-6, 3), (-5, 3), (-4, 3), (-3, 3), (-3, 4), (-3, 5), (-6, 7), (-6, 8), (-7, 7), (-8, 7), (-9, 7), (-10, 7)]) if lube else "{'pump',-11,3.5}")
+    g.lua(f"local s=game.surfaces.vulcanus for _,p in pairs{{{at_}}} do local e=s.find_entity(p[1],{{p[2]+{d[0]},p[3]+{d[1]}}}) if e then e.clear_fluid_inside() end end")
 WELL = (80.5, -27.5)      # 368 %; the pipe to it meets no cliff either
 def acidline(d=SITE):
     """world cells: pumpjack on the geyser, its pipe under everything to the base's north, poles beside it"""

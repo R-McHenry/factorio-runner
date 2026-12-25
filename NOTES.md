@@ -91,3 +91,4 @@ The spidertron stays one: the base's own flies to Vulcanus.
 - A valve's `below` counts one run plus what the box holds: a run of 50 with `below` 30 never opens it (lubricant barrels held assembler 2 for five hours).
 - `pipes(b, [(x, y)])` with one point draws nothing; write the point twice.
 - Lubricant until its pipes are full locks the plant: the last 10 units find no way out and a machine that holds a leftover takes no new recipe (154h). Flush a few of its pipes; stop the batch at 2,900.
+- A condition "stock under target" needs the target on that row's own combinator: solid fuel from gas asked for rocket fuel's target, which only assembler 2's row had, and never ran (found at 163h; `targets(g, 0, rocket_fuel=500)`).
