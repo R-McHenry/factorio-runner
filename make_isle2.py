@@ -1,5 +1,5 @@
 """The second tiny island: 48 by 60 tiles of Fulgora with a vault in the middle and 47 million scrap in crumbs. Three big drills drop into three recyclers, they drop onto a belt ring, hands take out
-what is wanted and three recyclers eat whatever goes round, so nothing can stop it. Solid fuel and ice out of the scrap make the steam. Writes out/scrap*.fkp."""
+what is wanted and four recyclers eat whatever goes round. Solid fuel and ice out of the scrap make the steam. Writes out/scrap*.fkp."""
 from make_vita import *
 ROWS = [(int(l.split()[0]), l[6:] if len(l.split()[0]) < 6 else l) for l in open(os.path.join(HERE, "map", "fulgora_isle.txt")) if l.strip()[:1] == "-" and l.split()[0].lstrip("-").isdigit()]
 MAP = {}
@@ -22,10 +22,12 @@ for k in range(3):
     x = X0 + 3 + 5 * k; ring.put("r", "big-mining-drill", x, Y0 - 7, "S", "resource=scrap"); ring.put("r", "recycler", x - 1, Y0 - 3, "S", "recipe=scrap-recycling")
 for x in range(X0, X0 + L - 1): ring.put("r", "transport-belt", x, Y0, "E"); ring.put("r", "transport-belt", x + 1, Y0 + 1, "W")
 ring.put("r", "transport-belt", X0 + L - 1, Y0, "S"); ring.put("r", "transport-belt", X0, Y0 + 1, "N")
-B = (X0 + 4, X0 + 9, X0 + 14)
-for x in B: ring.put("r", "recycler", x, Y0 + 5, "N"); ring.put("r", "transport-belt", x - 1, Y0 + 2, "N"); ring.put("r", "inserter", x, Y0 + 2, "N")
+# An eater gives back through a chest and a hand, which lays on the far, inner lane. New scrap falls on the outer lane only. (First drawn with a belt stub onto the outer lane: that lane filled, no eater could
+# empty itself, and all stood still with 160 pieces on the ring.)
+B = (X0 + 3, X0 + 7, X0 + 11, X0 + 15)
+for x in B: ring.put("r", "recycler", x, Y0 + 6, "N"); ring.put("r", "passive-provider-chest", x - 1, Y0 + 3); ring.put("r", "inserter", x - 1, Y0 + 2, "S"); ring.put("r", "long-handed-inserter", x, Y0 + 3, "N")
 top = [x for x in range(X0 + 1, X0 + L - 1) if all(x not in (X0 + 2 + 5 * k, X0 + 3 + 5 * k) for k in range(3))]; low = [x for x in range(X0 + 1, X0 + L - 1) if all(x not in (b - 1, b) for b in B)]
-want_top = ["holmium-ore", "ice", "solid-fuel", "holmium-ore", "ice", "solid-fuel", "holmium-ore", "stone", "battery"]; want_low = ["holmium-ore", "ice", "solid-fuel", "processing-unit", "concrete", "iron-plate", "electronic-circuit", "steel-plate", "iron-gear-wheel", "copper-plate"]
+want_top = ["holmium-ore", "ice", "solid-fuel", "holmium-ore", "ice", "solid-fuel", "holmium-ore", "stone", "battery"]; want_low = ["holmium-ore", "ice", "concrete", "processing-unit", "electronic-circuit", "steel-plate", "iron-plate", "solid-fuel"]
 for x, i in zip(top, want_top): ring.put("r", "inserter", x, Y0 - 1, "S", only_(i)); ring.put("r", "passive-provider-chest", x, Y0 - 2)
 for x, i in zip(low, want_low): ring.put("r", "inserter", x, Y0 + 2, "N", only_(i)); ring.put("r", "passive-provider-chest", x, Y0 + 3)
 ask = lambda x, y, **k: core.put("c", "requester-chest", x, y, attrs=asks_attr({n.replace("_", "-"): c for n, c in k.items()})); H = lambda x, y, f, a="": core.put("c", "inserter", x, y, f, a)

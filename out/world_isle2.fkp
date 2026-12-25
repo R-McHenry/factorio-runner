@@ -4,7 +4,7 @@ w 0 copper +w/gq__power_p0 +w/gq__power_p5
 w 0 copper +w/gq__power_p1 +w/gq__power_p6
 w 0 copper +w/gq__power_p2 +w/gq__power_p3
 w 0 copper +w/gq__power_p2 +w/gq__power_p6
-w 0 copper +w/gq__power_p3 +w/gq__power_p5
+w 0 copper +w/gq__power_p3 +w/gq__power_p4
 w 0 copper +w/gq__power_p4 +w/gq__power_p5
 e +w/g_r_0 big-mining-drill -63,-117 S resource=scrap
 e +w/g_r_1 recycler -64,-113 S recipe=scrap-recycling
@@ -48,59 +48,62 @@ e +w/g_r_38 transport-belt -50,-110 E
 e +w/g_r_39 transport-belt -49,-109 W
 e +w/g_r_40 transport-belt -49,-110 S
 e +w/g_r_41 transport-belt -66,-109
-e +w/g_r_42 recycler -62,-105
-e +w/g_r_43 transport-belt -63,-108
-e +w/g_r_44 inserter -62,-108
-e +w/g_r_45 recycler -57,-105
-e +w/g_r_46 transport-belt -58,-108
-e +w/g_r_47 inserter -57,-108
-e +w/g_r_48 recycler -52,-105
-e +w/g_r_49 transport-belt -53,-108
-e +w/g_r_50 inserter -52,-108
-e +w/g_r_51 inserter -65,-111 S filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_52 passive-provider-chest -65,-112
-e +w/g_r_53 inserter -62,-111 S filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_54 passive-provider-chest -62,-112
-e +w/g_r_55 inserter -61,-111 S filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_56 passive-provider-chest -61,-112
-e +w/g_r_57 inserter -60,-111 S filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_58 passive-provider-chest -60,-112
-e +w/g_r_59 inserter -57,-111 S filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_60 passive-provider-chest -57,-112
-e +w/g_r_61 inserter -56,-111 S filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_62 passive-provider-chest -56,-112
-e +w/g_r_63 inserter -55,-111 S filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_64 passive-provider-chest -55,-112
-e +w/g_r_65 inserter -52,-111 S filters='[{"index":1,"name":"stone","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_66 passive-provider-chest -52,-112
-e +w/g_r_67 inserter -51,-111 S filters='[{"index":1,"name":"battery","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_68 passive-provider-chest -51,-112
-e +w/g_r_69 inserter -65,-108 filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_70 passive-provider-chest -65,-107
-e +w/g_r_71 inserter -64,-108 filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_72 passive-provider-chest -64,-107
-e +w/g_r_73 inserter -61,-108 filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_74 passive-provider-chest -61,-107
-e +w/g_r_75 inserter -60,-108 filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_76 passive-provider-chest -60,-107
-e +w/g_r_77 inserter -59,-108 filters='[{"index":1,"name":"concrete","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_78 passive-provider-chest -59,-107
-e +w/g_r_79 inserter -56,-108 filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_80 passive-provider-chest -56,-107
-e +w/g_r_81 inserter -55,-108 filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_82 passive-provider-chest -55,-107
-e +w/g_r_83 inserter -54,-108 filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_84 passive-provider-chest -54,-107
-e +w/g_r_85 inserter -51,-108 filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_86 passive-provider-chest -51,-107
-e +w/g_r_87 inserter -50,-108 filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]' use_filters=true
-e +w/g_r_88 passive-provider-chest -50,-107
+e +w/g_r_42 recycler -63,-104
+e +w/g_r_43 passive-provider-chest -64,-107
+e +w/g_r_44 inserter -64,-108 S
+e +w/g_r_45 long-handed-inserter -63,-107
+e +w/g_r_46 recycler -59,-104
+e +w/g_r_47 passive-provider-chest -60,-107
+e +w/g_r_48 inserter -60,-108 S
+e +w/g_r_49 long-handed-inserter -59,-107
+e +w/g_r_50 recycler -55,-104
+e +w/g_r_51 passive-provider-chest -56,-107
+e +w/g_r_52 inserter -56,-108 S
+e +w/g_r_53 long-handed-inserter -55,-107
+e +w/g_r_54 recycler -51,-104
+e +w/g_r_55 passive-provider-chest -52,-107
+e +w/g_r_56 inserter -52,-108 S
+e +w/g_r_57 long-handed-inserter -51,-107
+e +w/g_r_58 inserter -65,-111 S filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_59 passive-provider-chest -65,-112
+e +w/g_r_60 inserter -62,-111 S filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_61 passive-provider-chest -62,-112
+e +w/g_r_62 inserter -61,-111 S filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_63 passive-provider-chest -61,-112
+e +w/g_r_64 inserter -60,-111 S filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_65 passive-provider-chest -60,-112
+e +w/g_r_66 inserter -57,-111 S filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_67 passive-provider-chest -57,-112
+e +w/g_r_68 inserter -56,-111 S filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_69 passive-provider-chest -56,-112
+e +w/g_r_70 inserter -55,-111 S filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_71 passive-provider-chest -55,-112
+e +w/g_r_72 inserter -52,-111 S filters='[{"index":1,"name":"stone","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_73 passive-provider-chest -52,-112
+e +w/g_r_74 inserter -51,-111 S filters='[{"index":1,"name":"battery","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_75 passive-provider-chest -51,-112
+e +w/g_r_76 inserter -65,-108 filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_77 passive-provider-chest -65,-107
+e +w/g_r_78 inserter -62,-108 filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_79 passive-provider-chest -62,-107
+e +w/g_r_80 inserter -61,-108 filters='[{"index":1,"name":"concrete","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_81 passive-provider-chest -61,-107
+e +w/g_r_82 inserter -58,-108 filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_83 passive-provider-chest -58,-107
+e +w/g_r_84 inserter -57,-108 filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_85 passive-provider-chest -57,-107
+e +w/g_r_86 inserter -54,-108 filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_87 passive-provider-chest -54,-107
+e +w/g_r_88 inserter -53,-108 filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_89 passive-provider-chest -53,-107
+e +w/g_r_90 inserter -50,-108 filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_91 passive-provider-chest -50,-107
 e +w/gq__power_p0 substation -56,-113 power=0
 e +w/gq__power_p1 substation -33,-103 power=0
 e +w/gq__power_p2 substation -35,-86 power=0
 e +w/gq__power_p3 substation -48,-92 power=0
 e +w/gq__power_p4 substation -65,-92 power=0
-e +w/gq__power_p5 substation -60,-103 power=0
+e +w/gq__power_p5 substation -61,-103 power=0
 e +w/gq__power_p6 substation -32,-89 power=0
 e +w/gz__sol_g0 pipe-to-ground -43,-103
 e +w/gz__sol_g1 pipe-to-ground -43,-96 S

@@ -1,9 +1,37 @@
 fkp 3 flat
 cover w
-e +w/rc_r_0 recycler -54,-105
-e +w/rc_r_1 transport-belt -55,-108
-e +w/rc_r_2 inserter -54,-108
-e +w/rc_r_3 recycler -53,-113 S recipe=scrap-recycling
-e +w/rc_r_4 inserter -56,-108 filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' use_filters=true
-e +w/rc_r_5 inserter -51,-108 filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
-e +w/rc_r_6 passive-provider-chest -51,-107
+e +w/g_r_1 recycler -64,-113 S recipe=scrap-recycling
+e +w/g_r_3 recycler -59,-113 S recipe=scrap-recycling
+e +w/g_r_5 recycler -54,-113 S recipe=scrap-recycling
+e +w/g_r_42 recycler -63,-104
+e +w/g_r_43 passive-provider-chest -64,-107
+e +w/g_r_44 inserter -64,-108 S
+e +w/g_r_45 long-handed-inserter -63,-107
+e +w/g_r_46 recycler -59,-104
+e +w/g_r_47 passive-provider-chest -60,-107
+e +w/g_r_48 inserter -60,-108 S
+e +w/g_r_49 long-handed-inserter -59,-107
+e +w/g_r_50 recycler -55,-104
+e +w/g_r_51 passive-provider-chest -56,-107
+e +w/g_r_52 inserter -56,-108 S
+e +w/g_r_53 long-handed-inserter -55,-107
+e +w/g_r_54 recycler -51,-104
+e +w/g_r_55 passive-provider-chest -52,-107
+e +w/g_r_56 inserter -52,-108 S
+e +w/g_r_57 long-handed-inserter -51,-107
+e +w/g_r_76 inserter -65,-108 filters='[{"index":1,"name":"holmium-ore","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_77 passive-provider-chest -65,-107
+e +w/g_r_78 inserter -62,-108 filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_79 passive-provider-chest -62,-107
+e +w/g_r_80 inserter -61,-108 filters='[{"index":1,"name":"concrete","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_81 passive-provider-chest -61,-107
+e +w/g_r_82 inserter -58,-108 filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_83 passive-provider-chest -58,-107
+e +w/g_r_84 inserter -57,-108 filters='[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_85 passive-provider-chest -57,-107
+e +w/g_r_86 inserter -54,-108 filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_87 passive-provider-chest -54,-107
+e +w/g_r_88 inserter -53,-108 filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_89 passive-provider-chest -53,-107
+e +w/g_r_90 inserter -50,-108 filters='[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"="}]' use_filters=true
+e +w/g_r_91 passive-provider-chest -50,-107
