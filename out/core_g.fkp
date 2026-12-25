@@ -789,10 +789,6 @@ e core.iron-gear-wheel/assembling-machine-1@-37,35 assembling-machine-1 -37,35 r
 e core.iron-stick.h/inserter@-41,42 inserter -41,42 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
 e core.iron-stick.h/inserter@-41,44 inserter -41,44 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"iron-stick","type":"item"},"comparator":"<","constant":1}'
 e core.iron-stick/assembling-machine-1@-43,43 assembling-machine-1 -43,43 recipe=iron-stick
-e core.lab.h/inserter@-29,64 inserter -29,64 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"lab","type":"item"},"comparator":"<","constant":10}'
-e core.lab.h/inserter@-33,62 inserter -33,62 W use_filters=true filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"transport-belt","quality":"normal","comparator":"="}]'
-e core.lab.h/inserter@-33,63 inserter -33,63 W use_filters=true filters='[{"index":1,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":2,"name":"electronic-circuit","quality":"normal","comparator":"="},{"index":3,"name":"transport-belt","quality":"normal","comparator":"="}]'
-e core.lab/assembling-machine-1@-31,63 assembling-machine-1 -31,63 recipe=lab
 e core.labs/inserter@-35,13 inserter -35,13 S
 e core.labs/inserter@-35,17 inserter -35,17 S
 e core.labs/inserter@-35,21 inserter -35,21 S use_filters=true filters='[{"index":1,"name":"automation-science-pack","quality":"normal","comparator":"="},{"index":2,"name":"logistic-science-pack","quality":"normal","comparator":"="},{"index":3,"name":"chemical-science-pack","quality":"normal","comparator":"="},{"index":4,"name":"space-science-pack","quality":"normal","comparator":"="}]'
@@ -829,6 +825,10 @@ e core.more/lab@-27,19 lab -27,19
 e core.more/lab@-31,11 lab -31,11
 e core.more/lab@-31,15 lab -31,15
 e core.more/lab@-31,19 lab -31,19
+e core.radar.h/inserter@-29,64 inserter -29,64 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"radar","type":"item"},"comparator":"<","constant":6}'
+e core.radar.h/inserter@-33,62 inserter -33,62 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
+e core.radar.h/inserter@-33,63 inserter -33,63 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="},{"index":3,"name":"electronic-circuit","quality":"normal","comparator":"="}]'
+e core.radar/assembling-machine-1@-31,63 assembling-machine-1 -31,63 recipe=radar
 e core.red2.h/inserter@-35,48 inserter -35,48 E use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="},{"index":2,"name":"iron-gear-wheel","quality":"normal","comparator":"="}]'
 e core.red2.h/inserter@-35,50 inserter -35,50 W circuit_enabled=true circuit_condition='{"first_signal":{"name":"automation-science-pack","type":"item"},"comparator":"<","constant":1}'
 e core.red2/assembling-machine-2@-37,49 assembling-machine-2 -37,49 recipe=automation-science-pack

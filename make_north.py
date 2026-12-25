@@ -3,7 +3,7 @@ down the east side of the lake and joins the blue ring at its north-east corner,
 splitter sends half to the core ring. This is no ring and feeds no machine: ore gets onto the sushi belts at its two ends, whose last belt
 runs only while the stretch it joins holds few pieces of ore."""
 from make_rust import *
-SIZE.setdefault("splitter", (2, 1))
+SIZE.setdefault("splitter", (2, 1)); SIZE.setdefault("radar", (3, 3))
 NY, NX, N1, N2 = -211, 4, -17, -15
 for x in (18, 21, 25, 28, 32):
     L.put("electric-mining-drill", x, NY - 2, "S", tag="north.drills"); L.put("electric-mining-drill", x, NY + 2, "N", tag="north.drills")
@@ -33,6 +33,8 @@ def top_row():
     belts([(x, -218) for x in range(22, 16, -1)], "W"); belts([(16, y) for y in range(-218, -213)], "S"); belts([(16, -213)], "W"); belts([(15, y) for y in (-213, -212)], "S")
     for x, y in ((23, -216), (23, -220), (17, -222), (31, -216), (31, -220)): L.pole(x, y, tag="north.line")
 top_row()
+# home's copper runs out at hour 58: eyes for another field
+for x, y in ((9, -172), (9, -80)): L.put("radar", x, y, tag="north.radar")
 def gates(rings=(B, R)):
     """After the stretches are wired: each gate reads seven belts of the ring from where it joins (one belt never holds as many as it waits for)."""
     for (g, c), ring in zip(GATES, rings):

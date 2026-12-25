@@ -35,7 +35,7 @@ inside(45, "automation-science-pack", 34); inside(49, "automation-science-pack",
 inside(56, "logistic-science-pack", 34, tag="green1"); inside(59, "logistic-science-pack", 34, tag="green2"); inside(63, "logistic-science-pack", 34, tag="green3"); inside(66, "logistic-science-pack", 34, tag="green4"); inside(24, "iron-gear-wheel", 80, tag="gear2", kind="fast-inserter", second=True)
 # outside, east: the first mall, its goods on a mixed belt to two chests
 def mall(u, rec, stock, ring=None, **k): R.asm(eo, u, rec, limit=ring, stock=stock, **k)
-mall(63, "lab", 10, second=True); mall(59, "stone-furnace", 90) if "--opening" in sys.argv else mall(59, "steel-furnace", 40, second=True); mall(56, "assembling-machine-1", 12, second=True); mall(52, "transport-belt", 200, ring=14, second=True, kind="fast-inserter")
+mall(63, *(("lab", 10) if "--opening" in sys.argv else ("radar", 6)), second=True); mall(59, "stone-furnace", 90) if "--opening" in sys.argv else mall(59, "steel-furnace", 40, second=True); mall(56, "assembling-machine-1", 12, second=True); mall(52, "transport-belt", 200, ring=14, second=True, kind="fast-inserter")
 mall(49, "inserter", 60, ring=14, second=True); mall(45, "electric-mining-drill", 12, second=True); mall(42, "medium-electric-pole", 100, second=True); mall(38, "fast-inserter", 60, second=True)
 GX = XE + 6
 R.asm(wo, 43, "iron-stick", limit=24)
@@ -100,10 +100,10 @@ if __name__ == "__main__":
     a = L.write("core_a" if port else "core_unused", lambda k, e: not machine(e) and not (e["tag"] == "core.labs" and e["y"] < 21) and not (e["tag"] == "core.smelt" and (-41 >= e["x"] and e["y"] < 58 or e["x"] > -34 and e["y"] > 28 and e["y"] < 60)) and not any(t in k for t in later) and not k.startswith(("port", "line", "stands")) or "electric-pole" in e["name"]); print("first:", dict(a))
     b = L.write("core_o" if "--opening" in sys.argv else "core_b", lambda k, e: e["tag"] not in ("core.burners", "core.guard", "core.more", "core.far", "pad") and not machine(e)); print("then:", dict(b))
     if GUARD: L.write("core_g", lambda k, e: e["tag"] != "core.burners"); sys.exit()
-    for n in ("stone-furnace" if "--opening" in sys.argv else "steel-furnace", "iron-gear-wheel", "copper-cable", "electronic-circuit", "lab", "automation-science-pack", "assembling-machine-1", "inserter", "transport-belt", "electric-mining-drill", "red2", "red3", "gear2", "cable2", "circuit2", "green1", "green2", "green3", "green4", "medium-electric-pole", "fast-inserter", "iron-stick") + (() if "--opening" in sys.argv else ("decider-combinator", "constant-combinator")):
+    for n in ("stone-furnace" if "--opening" in sys.argv else "steel-furnace", "iron-gear-wheel", "copper-cable", "electronic-circuit", ("lab" if "--opening" in sys.argv else "radar"), "automation-science-pack", "assembling-machine-1", "inserter", "transport-belt", "electric-mining-drill", "red2", "red3", "gear2", "cable2", "circuit2", "green1", "green2", "green3", "green4", "medium-electric-pole", "fast-inserter", "iron-stick") + (() if "--opening" in sys.argv else ("decider-combinator", "constant-combinator")):
         if port is None and os.path.exists(f"{OUT}/m_{n}.fkp") and n not in ("steel-furnace", "decider-combinator", "constant-combinator"): continue
         c = L.write("m_" + n, lambda k, e: machine(e) and e["tag"] == "core." + n); assert sum(c.values()) == 1, (n, c)
-    if port: L.write("lab1", lambda k, e: e["name"] == "lab" and e["y"] == 19 and e["x"] == -39)
+    if port: L.write("lab1", lambda k, e: e["name"] == ("lab" if "--opening" in sys.argv else "radar") and e["y"] == 19 and e["x"] == -39)
     L.write("labs", lambda k, e: e["name"] == "lab" and e["tag"] == "core.labs")
     for k, e in L.e.items():
         if e["name"] == "burner-mining-drill": print(k)
