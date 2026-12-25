@@ -8,6 +8,22 @@ robots sit in the first roboport and have never had an order.
 Standard map and kit (seed of the toolkit's kickoff, 2.1.28, Space Age, biters on). Everything is ghosts, deconstruction orders, item requests,
 recipes and research. No item is made by script. No bench game has given the run anything: `.game/bench` was used to read the ground and, with free items, to try out the space station (`ship.py`) before it is built for real.
 
+## Where the run ends
+**48:05:34 of game time (save b84n5).** Standing there: rocket silo, reactor (without cells since; coal carries the load), 21 labs, 22 roboports, 160 gun turrets, 86 technologies;
+in store 6,900 iron plates, 6,100 copper, 3,900 steel, 7,400 green circuits, 920 magazines. In orbit: the station Alder (232 tiles) and the ship Magpie (444 tiles),
+which has been to Vulcanus, Gleba and Fulgora and back. Logistic robots flying: 0. Requester and buffer chests: 0.
+
+**This is a stopping point, not a safe base.** All four continuations played from 48:01 to 48:08 lost to a raid from the west, which arrives at (0-30, 30-60)
+at about 48:06: `boot84` (power gone 48:12), `boot85` (forty guns, western ones first: power gone about 48:23), `boot86` (packs only: power gone about 48:12) and `boot87` (reactor lost 48:10).
+Evolution is 0.62 and the guns fire plain magazines. No landing was made on any planet: it needs a player or a landing pad.
+
+## What comes next
+1. The west first: from b82n3 (47:42) or b84n1 (47:47), piercing rounds and lasers at (-20..0, 25..60) before the iron field goes back on. Batteries were always the brake on lasers.
+2. Benches beside the plates for everything (31-42, 30-44), and faster ones; the old workshop at (130-160, 54-66) only for what needs fluids.
+3. Inserter capacity bonus 1 stands at 70%; then quality module, efficiency module 2; utility packs from the 980 low density structures in store.
+4. The Magpie needs about 1,400 rounds and 400 plates before it flies again (138 rounds were left at 45:58).
+5. Uranium: the kit's cells are used up, so the reactor is cold until there is a mine.
+
 ## How it is built
 - `fac.py`: a drawing library of its own (tiles, a belt router and a pipe router by A*, greedy poles). Pure drawing.
 - `base.py`: the base, one function a stage, always drawn in the same order, so a stage can be routed round what stands.
@@ -15,7 +31,7 @@ recipes and research. No item is made by script. No bench game has given the run
 - `bench.py`: the workshop (assemblers fed by item requests), `raise_stage` (make what is missing, order, wait), `Study` (research list).
 - `raid.py` (nests by blocks of guns), `dark.py` (poles for what has no power), `launch.py` (silo and cargo), `ship.py` (station and ship).
 - `boot*.py`: the play itself, in order: `boot boot1 boot2 boot3 boot4 ...`; each loads nothing and saves a state (`b1`..).
-- Rebuild: `python -m fk sim start --kickoff --folder .game/main`, then the boot scripts in order. About four minutes of real time to blue science.
+- Rebuild: `python -m fk sim start --kickoff --folder .game/main`, then the boot scripts in order; each reads parts of earlier ones, so keep them all. From hour 32 the kept line is boot36, 41, 45, 44, 46, 47, 56, 57, 52 (vulcanus), 58, 59, 60, 63, 52 (gleba), 65, 69, 70, 72, 52 (fulgora), 74 to 77, 80, 81, 82, 83 (to its first save), 84 (to its fifth). Scripts with other numbers were tried and dropped. The game is not repeatable to the tick: a replay needs the same looking and reloading. About four minutes of real time to blue science.
 - `data/`: the ground (from a survey), recipes, technologies, sizes, read from the game.
 
 ## What stands (played, in the real run)
@@ -75,7 +91,7 @@ The run goes back to a save whenever a play fails (about a dozen times by now, m
 
 ## Drawn or tried only, not in the real run
 - `ship.py ship()`: 508 floor tiles, 9 guns, 2 thrusters, fuel and rounds made aboard. On the free bench (items by script there) it flew Nauvis to Vulcanus in 140 s unhurt,
-  526 magazines of 1,000 spent. It cannot stay: the orbit of Vulcanus costs 30 magazines a minute and it makes 9. Two bench ships that waited there were torn apart on
+  526 magazines of 1,000 spent. (The slim form of this ship was then built in the real run and flew, see the table.) It cannot stay: the orbit of Vulcanus costs 30 magazines a minute and it makes 9. Two bench ships that waited there were torn apart on
   the way home. So: a full hold, there and straight back. A rocket of 1,000 iron plates is worth 250 magazines aboard, a rocket of magazines only 100.
 
 ## What went wrong, and what it was
