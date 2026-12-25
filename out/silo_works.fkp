@@ -16,7 +16,7 @@ e a13 assembling-machine-2 56,-34 S recipe=processing-unit
 e a14 inserter 53,-33
 e a15 assembling-machine-2 53,-31 W recipe=electric-engine-unit
 e a16 medium-electric-pole 54,-33
-e a17 inserter 50,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e a17 inserter 50,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":56,"first_signal":{"name":"low-density-structure","type":"item"}}'
 e a18 passive-provider-chest 50,-37
 e a19 inserter 50,-38 S
 e a20 inserter 55,-37 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"rocket-fuel","type":"item"}}'

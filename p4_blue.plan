@@ -159,7 +159,7 @@ from h145
   game --file lua/poles.lua
   save blue_labs
 ]
-[ when made steel-furnace >= 12
+[ when made steel-furnace >= 17
   at +20s                                # the first shop takes up new work: piercing rounds, better machines, labs
   decon 17,27,17,27
   decon 16,28,16,28
@@ -179,6 +179,13 @@ from h145
   when research military-2
   recipe @13,27 assembling-machine-1 pipe-to-ground
   recipe @16,30 assembling-machine-1 piercing-rounds-magazine
+]
+[ when made steel-furnace >= 17        # a second steel works, fed by the new iron works' west row
+  at +60s
+  when have steel-furnace >= 5 and have transport-belt >= 23 and have long-handed-inserter >= 5
+  paste out/steel2.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  save steel2
 ]
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=advanced-material-processing,military-science-pack,sulfur-processing,plastics,flammables,flamethrower,advanced-circuit,chemical-science-pack,military-science-pack,physical-projectile-damage-2,weapon-shooting-speed-2,physical-projectile-damage-3,research-speed-1,research-speed-2,weapon-shooting-speed-3,battery,concrete
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13

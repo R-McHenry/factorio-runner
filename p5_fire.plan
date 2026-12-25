@@ -14,6 +14,13 @@ from h245
   paste out/ring.fkp @0,0 ghosts
   save ring_laid
 ]
+[ at +30s                                # coal comes to the plastic plant on a belt
+  when have transport-belt >= 85 and have underground-belt >= 8 and have splitter >= 1
+  decon 45,-36,45,-36
+  at +8s
+  paste out/coalway.fkp @0,0 ghosts
+  save coalway
+]
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=physical-projectile-damage-2,weapon-shooting-speed-2,physical-projectile-damage-3,research-speed-1,research-speed-2,weapon-shooting-speed-3,advanced-oil-processing,lubricant,electric-engine,robotics,logistic-robotics,worker-robots-speed-2,battery,construction-robotics,worker-robots-speed-2,refined-flammables-2,physical-projectile-damage-4,low-density-structure,concrete,processing-unit,advanced-material-processing-2,rocket-fuel,rocket-silo
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
