@@ -98,3 +98,11 @@ western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home a
 - Construction robots die in raids: 330 fell to none in 75 game minutes, and with none left nothing can be repaired or even put into a port. `lua/danger.lua` (run by `suploop.sh`) takes the ghosts and orders out of the west while enemies are there and lays them again after; `lua/supply.lua` puts robots first when fewer than 40 are left.
 - Laser creep works: nine to sixteen lasers 19 tiles short of a nest, poles first, guns all at once, clear a cluster of nine nests in half a minute (`creep.sh 16 X,Y`, `lua/creep.lua`, targets from `lua/clusters.lua`).
 - Limits found one after the other, each by `eaters.py` and `lack.lua`: one long hand per processing-unit maker (13 → 25 a minute), one long hand of sulfur for all acid, five laser makers instead of two, plates for the battery makers, coal (boilers first at the splitters, speed modules into the coal drills: 433 → 727 a minute), a third cable maker, brick for walls; at 18h50 it is crude oil.
+
+## The `last` line (from k18, 18h00 of keep), real game
+
+- 19h42 (tick ~4,275,000, 00:33 UTC): **second rocket launched with a satellite, 2000 space packs in all.** It stood ten minutes with 100 parts: the landing pad had been lost in a raid without a trace. `lay.sh landing`, the spare pad came by robot, the rocket left at once. Look for the pad before each launch.
+- Rocket fuel held the last 24 parts: solid fuel had been paused and light oil went to cracking. Light cracking paused for ten minutes filled the makers; refineries and fuel makers have speed modules now.
+- A paste with a pole or substation in it cuts wires that stand: `sunall` once put the whole grid out. Region layers leave them out; `lua/rewire.lua` repairs.
+- `lua/safe.lua` holds ghosts near enemies on the neutral force until calm, so robots do not fly into a raid. With it robots went from 14 to over 300.
+- Laser creep works against nests with few worms; medium and big worms kill the robots that bring the lasers.
