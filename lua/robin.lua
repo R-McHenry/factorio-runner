@@ -1,0 +1,4 @@
+-- Robots lying in chests: carried into the port at= (an order on the port, stack slot 2 on), as many as fit one slot
+local x,y=ARGS.kv.at:match("(-?%d+),(-?%d+)") local s=game.surfaces.gleba local p=s.find_entities_filtered{type="roboport",position={tonumber(x),tonumber(y)},radius=3}[1] local n=s.find_logistic_network_by_position(p.position,"player").get_item_count("logistic-robot")
+for _,q in pairs(s.find_entities_filtered{name="item-request-proxy",position=p.position,radius=1}) do q.destroy() end local v=p.get_inventory(defines.inventory.roboport_robot) local k for i=#v,2,-1 do if not v[i].valid_for_read then k=i end end
+if n>0 and k then s.create_entity{name="item-request-proxy",position=p.position,force="player",target=p,modules={{id={name="logistic-robot"},items={in_inventory={{inventory=defines.inventory.roboport_robot,stack=k-1,count=math.min(n,50)}}}}}} end rcon.print("robots in chests "..n.." slot "..tostring(k))

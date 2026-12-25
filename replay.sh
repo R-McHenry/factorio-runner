@@ -18,3 +18,5 @@ draw B18=s16 B19=s18w; play s19                                        # from an
 draw; play s21                                                        # from s20, the ship staying at Nauvis: production science (s22, s23)
 draw; play s24                                                        # from s23: batteries, robot frames, utility science
 draw; play s28                                                        # from an hourly save after s27 (s27x, 67h40m): packs, Fulgora, Gleba, Nauvis
+draw; play s30                                                        # from s29: fifty more robots
+draw; play s31                                                        # from s30: 300 production packs, robot capacity 2

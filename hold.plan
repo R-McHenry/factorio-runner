@@ -3518,4 +3518,5 @@ on rpd repeat 2m when time >= 1m do paste out/orbd.fkp @0,0 ghosts on platform-1
 ]
 on hea repeat 30m when time >= 1m do game --file lua/heatwire.lua T=700
 on shp repeat 1m when time >= 15s do game --file lua/ship.lua cruise=25
+on rob repeat 10m when have logistic-robot >= 5 do game --file lua/robin.lua at=70,100
 end +960m

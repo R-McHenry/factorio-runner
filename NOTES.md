@@ -39,6 +39,8 @@
 | s24 | 64h29m | battery plant on the acid pipe, robot frames, 12 more logistic robots (62 now); the base runs on rocket fuel alone, core held at about 700 degrees by `heatwire.lua` |
 | s27 | 67h26m | **utility science**: 150 packs from the mall (50 frames, 100 processors, 150 light structures), spent on robot speed 3; the ship meanwhile stocked itself to 3,342 magazines at Nauvis |
 | s28 | 68h44m | **the round**: 760 space packs made at Nauvis, then Fulgora, Gleba (packs down), Nauvis, without a stop for supplies: 14 of 14 guns, hub unharmed. Left with 840 magazines in the guns and 3,171 in the hub, came back with 754 and 395 |
+| s29 | 70h28m | landing-pad-unloading-bay researched from those packs |
+| s30 | 71h52m | 50 more robots made (112 in all, once `robin.lua` had put the last 32 into a second port); lubricant from the fuel chamber, lent for half an hour |
 
 The flight was replayed five times from q3; what each lacked is under "learned". The last one waited until 750 processing
 units and light structures and 600 rocket fuel lay in store, and carried spare collectors and assemblers.
