@@ -1,0 +1,9 @@
+fkp 3 eport9
+e eport91 roboport -35,108
+e eport92 medium-electric-pole -38,107
+e coal387 medium-electric-pole -40,103
+e coal388 medium-electric-pole -32,103
+e eng6th36 medium-electric-pole -42,107
+w 0 copper eport92 eng6th36
+w 0 copper eport92 coal387
+w 0 copper eport92 coal388

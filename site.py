@@ -972,3 +972,4 @@ for c_ in (-42, -49, -56):
     for y in (117, 127, 107, 135):
         if free_((c_, y)): t.pole(c_, y)
 print("   engines 6th", n); t.write()
+q = site.layer("eport9"); q.add("roboport", -35, 108); q.pole(-38, 107); q.write()      # the west engines' last four stood just outside every port's reach
