@@ -56,6 +56,15 @@
 - A carry of cable to a chest while the steel carried there is still in the air cuts the steel to half.
 - A silo pasted from a layout does not ask for the starter pack: `use_transitional_requests` is off. `orbit.lua`.
 
+- **Where the time between 0:32 and the launch goes** (found on the second night, by looking at what every bench, lab and robot does):
+  - 270 pieces of coal carried to six small steel furnaces at 0:42 took all forty robots for three minutes. Left out (oil8).
+  - Labs were the limit from 0:41 (32 labs, both pack belts full): the last sixteen go up with the first circuits (oil8).
+  - Green packs, not blue, set the end: the launch wants about 5,200, and they came at 50 a minute. Three gear benches shared the one lane of iron green lives on. They eat from the standing belt north of them now (`gearnorth`), and the science line is first at its splitter (`sciprio`, oil9).
+  - Engines hold blue at 54 a minute: speed modules go to them first (`up7.lua`).
+  - Iron is the ceiling under it all (1,400/min). `iron5` puts six more drills on the southern edge (oil10). Steel was made far past need (9,000 for about 6,000 wanted): its taps stop at 500.
+  - While the first 72 blue packs pile up the labs study lab speed, concrete and modules, not the advanced oil that waits for blue. Mining productivity is dropped: 250 green packs.
+- The tenth circuit bench stands where the circuits' tap had its chest: with both, processing units get nothing (`rctap2` puts the tap south of the belt).
+
 ## Next
 1. Done: the first launch. Now oil6 on p2, the plan alone, to a sooner one.
 2. Blue 60/min as soon after 0:55 as can be; copper for circuits and processing units.
