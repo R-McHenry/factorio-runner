@@ -7,20 +7,22 @@ The job began 19:57 UTC on 24 December 2026. Rail is the base's main transport.
 **Played** means it happened in the real game (`.game/main`). **Drawn** means it exists only as a plan or script.
 Bench tests ran in a separate free game (`.game/survey`: everything researched, items free). Nothing from it entered the real run.
 
-## Where it stands (played, game minute 2245)
+## Where it stands (played, game minute ~2790)
 - **The Line**: one-way ring drawn as double track, eastbound y=55, westbound y=51, x -390 to x 430 (turning loops at both ends), stub stations
-  every 32 tiles, 35 stops (8 are depots), 18 trains (engine, wagon, wagon, engine; one train to a stop). By rail: iron and copper ore, plates, steel, coal,
+  every 32 tiles, 37 stops (8 are depots), 21 trains (engine, wagon, wagon, engine; one train to a stop). By rail: iron and copper ore, plates, steel, coal,
   crude, plastic, sulfur, and the west works' goods. Robots do the last stretch.
 - **Iron**: two mines, 27 drills at x 291 and 40 drills on an 11 M field at (545,-70), and two smelters (x 105 and x 341, 24 steel furnaces in the new one).
 - **Copper**: one mine far west (-430..-395,217), 39 drills, and the smelter at x 169.
 - **Coal**: a 4.3 M field at (395,-155), stub at x 325.
 - **Oil**: seven southern pumpjacks with two speed modules each, two crude trains; home refineries on advanced processing with one heavy and four light crackers; west oil block.
-- **Power**: 53 to 55 steam engines at (402,-200), 48 MW at best, used 35 to 41 MW. **One plant, one water pipe: the weakest point of the base.**
-- **Works**: smelters, steel works (231,97), oil works (80..140,-26..5), red-green works (172..186,-20), blue works with labs (178..235,-45..0),
+- **Power**: 77 steam engines at (402,-200), fed by a belt from their own coal mine, and a second steam plant at home (-86,-20) whose coal comes by train (14 to 23 MW). Together ~37 to 54 MW.
+  The far plant's mine and belt at (385..405,-165..-136) are what raids hit most: **still the weakest point**, but the home plant now keeps the base alive.
+- **Works**: smelters, steel works (231,97), doubled to 48 furnaces, oil works (80..140,-26..5), red-green works (172..186,-20), blue works with labs (178..235,-45..0),
   west works (-130..-50,124..145), rocket silo (-112,172), parts pods at home (27..70,0..25).
 - **Robots**: 223 logistic, about 210 construction. New construction robots go into the roboport at (40,30) through a requester chest and a hand.
 - **Space**: *Keel* flew to Vulcanus and back (minutes ~1936 to ~1943) and makes space science over Nauvis; its iron and the pack store are used up (needs about 1000 plates a rocket).
-- **Science**: 70 packs a minute of red, green, blue with purple or space from stock (seen at minutes 2134, 2206, 2208); purple and yellow are made at about 7 a minute each.
+- **Science at 2790**: about 45 packs a minute of red, green and blue, with purple going straight into the labs; yellow (300) and space (1000) wait in store. Between raids it falls to 0..24.
+- **Science earlier**: 70 packs a minute of red, green, blue with purple or space from stock (seen at minutes 2134, 2206, 2208); purple and yellow are made at about 7 a minute each.
   Vulcanus and Fulgora discovered; mining productivity 3, physical damage 5, inserter capacity 4 done.
 - **Defence**: the spidertron (nine shields) shells nests with explosive rockets; about 95 gun posts, about 70 lasers.
 
@@ -96,6 +98,14 @@ Each script holds its functions; the calls were given one at a time from the she
 - 2445 raid on the plant's coal mine: 20 drills, 68 belts; 0 MW until ~2453. Restarted with 6 rocket fuel in each boiler, brought by the spidertron: far quicker than coal.
 - 2456..2472 nests (215,-211), (47,-107), (-198,183). 2466 four more boilers on the west side: 54 MW by the numbers, not yet asked for in full.
 - 2475 speed modules in the blue works' cable and circuit makers; the frame pod at (214,66) makes circuits for the robots, which had none for an hour of play.
+
+- 2495..2620 oil field razed and rebuilt with lasers; a home steam plant begun; iron smelter 2 razed (~2620) and rebuilt with a ring of guns. Science 48 a minute at ~2620.
+- ~2573 blackout: one big pole (339,-165) lost, and the plant hung on it alone. A second link stands now.
+- ~2595, ~2675 west works and home steam plant razed in part; rebuilt with lasers.
+- 2590..2650 stop `Home goods` (267,9) with three crude tanks, because `Oil works` had more trains than time; it takes plastic, processors and low density structures home.
+- 2650..2720 steel works doubled; fourth coal train; two trains that had lost an engine stood in manual mode and blocked stops: `mend_trains()` puts the engine back.
+- 2445, 2712, 2735, 2772 the far plant's belt, drills or boilers cut by raids, mended each time by the spidertron with rocket fuel for a warm start.
+- 2425..2768 about 20 nests cleared. Researched since 2376: laser damage 4, research laser 3, inserter capacity 5, military 4, logistics 3, automation 3, quality and efficiency modules.
 
 ## What comes next
 Circuits for the robots' shops (drills, repair packs, beacons and modules all wait for them); more beacons at the wells; productivity modules in refineries and plastic
