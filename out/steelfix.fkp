@@ -1,0 +1,30 @@
+fkp 3 steelfix
+inst m literal origin -60,70 rot 0 box 0,0,10,8
+cover power
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 m/e23
+e +power/p0 medium-electric-pole -55,74 power=0
+e +power/p1 medium-electric-pole -54,73 power=0
+e m/e1 transport-belt -60,72 E
+e m/e2 transport-belt -59,72 E
+e m/e3 transport-belt -58,72 E
+e m/e4 transport-belt -57,72 E
+e m/e5 transport-belt -56,72 E
+e m/e6 transport-belt -55,72 E
+e m/e7 transport-belt -54,72 E
+e m/e8 transport-belt -53,72 E
+e m/e9 transport-belt -52,72 E
+e m/e10 fast-inserter -58,73 filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' use_filters=true
+e m/e11 fast-inserter -57,73 filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' use_filters=true
+e m/e12 assembling-machine-2 -57,75 recipe=space-platform-foundation
+e m/e13 fast-inserter -57,77
+e m/e14 passive-provider-chest -57,78
+e m/e15 assembling-machine-2 -53,75 recipe=copper-cable
+e m/e16 fast-inserter -55,75 E
+e m/e17 requester-chest -50,75 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":100}]}]}'
+e m/e18 fast-inserter -51,75 E
+e m/e19 fast-inserter -54,71 S filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' use_filters=true
+e m/e20 passive-provider-chest -54,70
+e m/e21 fast-inserter -53,71 S filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' use_filters=true
+e m/e22 passive-provider-chest -53,70
+e m/e23 medium-electric-pole -59,73

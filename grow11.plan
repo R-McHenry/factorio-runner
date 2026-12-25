@@ -296,4 +296,10 @@ on landf repeat 1m when done latef and stands burner-mining-drill < 1 do game --
   when made substation >= 1
   game --file lua/asks.lua on 4,-5
 ]
+[ # the second steel works freed (its feed ran into its output), a floor press on it
+  when time >= 1006m
+  decon -61,72,-56,72
+  at +80s
+  paste out/steelfix.fkp @0,0 ghosts
+]
 end +900m
