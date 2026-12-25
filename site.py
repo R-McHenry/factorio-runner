@@ -738,7 +738,11 @@ m = site.layer("emine2")      # the patch north of the first: coal on both lanes
 for y in (-306, -301): m.add("big-mining-drill", 230, y, "E"); m.add("big-mining-drill", 236, y, "W")
 m.belt([(233, -308), (233, -297)]); print("   poles", polechain(m, (a + 2, b_), (226, -300))); m.pole(226, -300); m.pole(234, -298); m.pole(239, -303); m.write()
 q = site.layer("eport4"); a, b_ = spot(137, -54); print("  port", a, b_); q.add("roboport", a, b_); print("   poles", polechain(q, (126, -61), (a + 2, b_))); q.pole(a + 2, b_); q.write()
-v = site.layer("eroad3"); H = hopway(site, (233, -296), (63, 99), first=1, box=(40, -329, 298, 112)); print("  second road", hoproad(v, H), sum(h[0] != "transport-belt" for h in H), H[-1]); v.write()
+v = site.layer("eroad3"); H = []      # drawn once by hopway from (233, -296) to (63, 99); kept as built, for new ground data moved the drawing off the real road
+for r in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "eroad3.txt")):
+    r = r.split()
+    if r[0] == "e": H.append((r[2], *map(int, r[3].split(",")), r[4] if len(r) > 4 and r[4] in "NESW" else "N", next((k[3:] for k in r if k.startswith("ug=")), None)))
+print("  second road", hoproad(v, H), sum(h[0] != "transport-belt" for h in H), H[-1]); v.write()
 v = site.layer("estation3"); v.belt([(62, 99), (57, 99)])
 for x in (58, 59, 61, 62):
     v.add("inserter", x, 98, "S", **filters(["coal"]), **below("coal", 9000)); v.add("passive-provider-chest", x, 97)
