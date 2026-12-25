@@ -25,12 +25,17 @@ read from a wire or from the robots' network. Every builder script ends with an 
 - **Ring 1's iron read 8 beside a trunk packed with plates.** A trunk joins a loop from the side and can use one lane only; that lane held 120 circuits and 130 copper plates, both exactly at their setpoints. `lua/trunkset.lua`: both to 60, and iron went to 160 in fifteen seconds. Setpoints on a loop share its lanes: the sum on the near lane matters, not each number.
 - Black packs from two benches to five (`lua/swap.lua`, `lua/wiregate.lua`), copper plate to the store for the piercing rounds (`lua/tapany.lua ITEM N x0 y0 x1 y1` finds a place by a belt itself, as `portany` does by a loop).
 
+**The last four minutes (67.7 h on): coal is the end of this base as it stands**
+- Two drills dig 84 coal a minute and the base uses 92; 5,100 lie under one and 580 under the other. 26k more lie in the field under belts and labs (`lua/rich.lua coal 30 38 96 66`, `lua/drillroom.lua` finds no free place any more). Grenades (so black packs) and plastic (so red circuits, furnaces, purple packs) stop for it.
+- The station's eastern eight boilers run on solid fuel, of which 600 lie in store and 20,000 gas behind it, so both coal taps now send the coal to the store (106,-15 and 54,56, each under 400). By day the sun carries all. A dark night with no coal has not been watched to its end: look at `lua/grid.lua` first.
+- First thing to do next: clear the belts at (51..55, 45..49) or reach a new field; and let the western boilers take solid fuel.
+
 ### What comes next
 1. See how far the iron goes now that the splitters are fast; then express belts (logistics-3 is known) from the eastern iron. Before that, opening the steel tap (`lua/steeltap.lua`, 800) starved ring 1 within three minutes. It is at 200 now.
 2. The outposts bleed: the far iron lost a pole and fifteen drills, the southern oil all its jacks, once more in the last hour. Cure so far: paste `far_1..4 far_guard far_mine far_mine2 farfast` and `of_1..6 of_pipe of_guard of_jacks` again; it takes a minute. Better: 20 guns more at each, and laser turrets, for which there is now power by day.
 3. The colony at (-215..-178, 180..207) (8 nests, 12 worms, 56 units) under the builders' way west, and the one at (217..237, 150..178), as the southern one was done.
 4. Plastic: 20,000 gas in the east and no coal for it. Coal is what the base lacks most now; the big fields lie at (360,-160) (3.9M) and (-240,-400) (2.4M), neither reached. Red circuits, electric furnaces and so purple packs all wait on plastic.
-5. Coal at home: about 20k under two drills, 44k in all; then sun only.
+5. Coal at home: see just above.
 6. `turn.lua` into the play, a second bench for productivity modules (purple waits on them), then quality-module-3 with the EM packs that lie on Fulgora.
 
 ## How it works
