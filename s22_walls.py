@@ -96,15 +96,24 @@ def all_seven(r):
     return r.lua("""local lab=game.surfaces.nauvis.find_entities_filtered{name='requester-chest',position={181.5,-49.5},radius=.6}[1] local S=lab.get_logistic_sections().sections[1]
 for i,n in pairs{'automation-science-pack','logistic-science-pack','chemical-science-pack','military-science-pack','space-science-pack','production-science-pack','utility-science-pack'} do S.set_slot(i,{value={type='item',name=n,quality='normal'},min=60}) end rcon.print(#S.filters)""")
 SHELF22 = {"utility-science-pack": 60, "production-science-pack": 45, "military-science-pack": 60, "piercing-rounds-magazine": 200, "construction-robot": 10, "logistic-robot": 20}
+def energy(r):
+    """The blackout of 61:40 had no enemy in it: the wells ran down, solid fuel ended, thirteen boilers went cold with every wall standing. Coal from the last corner of the home field for the smelters,
+    so that all solid fuel goes to the boilers; sixty panels; small trainloads, so that what waits in the far stations still comes home."""
+    import sun, cu_home
+    r.say("boilers first", r.lua("local e=game.surfaces.nauvis.find_entities_filtered{name='splitter',position={35,39.5},radius=.6}[1] e.splitter_output_priority='right' rcon.print(e.splitter_output_priority)"))
+    S = Sheet2(); ps = mine(S, 43, 46, 2, sides="a"); S.wire(ps[0], S.put(MP, 40.5, 47.5)); no = power.taken(r, 30, 35, 70, 60); r.say("in the way", [k for k in S.e if set(tiles(*k)) & no]); r.lay(S, "the last corner of the home coal")
+    r.say("small loads", r.lua("local n=0 for _,c in pairs(game.surfaces.nauvis.find_entities_filtered{name='arithmetic-combinator',force='player'}) do local b=c.get_control_behavior() local p=b.parameters if p.second_constant==4000 or p.second_constant==-4000 then p.second_constant=p.second_constant/2 b.parameters=p n=n+1 end end rcon.print(n)"))
+    F, n = sun.field(r, [(96, 65, 212, 74), (20, 78, 130, 89)], 10); r.lay(F, f"{6 * n} panels"); C, _ = cu_home.draw(r); r.lay(C, "new drills on the home copper"); return S
 def forts(r, sp, w, g):
     look = post(r, sp, w, g); cut(r); let_go2(r); r.say("labs ask for", all_seven(r)); w.want = SHELF22; w.later = (); w.farx = BORDER
     def hook(): look(); let_go2(r)
     home = lambda *k: {i: n for i, n in bill_of_ghosts(r, -75, -90, BORDER, 95).items() if any(q in i for q in k)}
     if len(bill_of_ghosts(r, -75, -90, 120, 95)) and not r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name={'laser-turret'},area={{52,75},{66,90}}}+game.surfaces.nauvis.count_entities_filtered{ghost_name='laser-turret',area={{52,75},{66,90}}})") != '0': [laser_post(r, x, y) for x, y in EASTWALL + FORT]
     def ok():
-        w.first = {**home("pipe", "flame", "pole", "wall", "belt", "splitter", "solar"), "laser-turret": min(16, home("laser").get("laser-turret", 0)), "medium-electric-pole": 20, "advanced-circuit": 60}
+        w.first = {**home("pipe", "flame", "pole", "wall", "belt", "splitter", "solar", "drill", "requester", "provider", "assembling", "inserter"), "laser-turret": min(8, home("laser").get("laser-turret", 0)), "medium-electric-pole": 20, "advanced-circuit": 60}
         if crew22(r) + r.stock("construction-robot") < 45: w.first = {"construction-robot": 20}                # nothing is built without builders: while they are few they come before everything
         elif r.tick % (4 * MIN) < 160 * SEC and int(r.lua("rcon.print(game.surfaces.nauvis.find_entities_filtered{name='roboport',position={8,8},radius=3}[1].logistic_network.all_logistic_robots)")) < 130: w.first = {"logistic-robot": 24}      # 53 carriers for 32 machines: every bench waited for parts
+        if home("requester", "assembling"): w.first = {**home("requester", "assembling", "inserter", "provider", "pole")}                # the circuit cells before all else
         return not {k: v for k, v in home("laser", "wall", "flame").items() if v > 4}
     w.until(ok, "walls and lasers", limit=90 * MIN, hook=hook); w.first = {}; w.only = False; r.save("s22b")
 if __name__ == "__main__":
@@ -113,6 +122,7 @@ if __name__ == "__main__":
     if a == "all": anew(r, sp, w, g); a = "border"
     if a == "east": east22(r, sp, w, g); a = "grow"
     if a == "border": border(r, sp, w, g); a = "grow"
+    if a == "energy": energy(r); a = "forts"
     if a == "grow": grow(r, sp, w, g); a = "forts"
     if sys.argv[2] not in ("all", "home", "border", "grow"): more_benches(w)
     if a == "forts": forts(r, sp, w, g); a = "iron"
