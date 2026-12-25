@@ -1,4 +1,4 @@
-from s15k
+from s16n
 on seedi repeat 5m when have jellynut >= 40 do carry jellynut 30 in @20,94
 on unjam repeat 45s when time >= 1m do game --file lua/unjam.lua
 on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
@@ -5225,7 +5225,7 @@ on fee repeat 45s when time >= 20s do game --file lua/feedfix.lua
 request @38,46 cargo-landing-pad space-science-pack=1400
 request @64,42 requester-chest processing-unit=200 low-density-structure=200 rocket-fuel=400
 [ # the research once the ship is off
-  at +50m
+  at +5s
   request @75,119 requester-chest iron-plate=30 engine-unit=12 advanced-circuit=18 sulfur=8
   request @64,55 requester-chest stone=1
   game --file lua/front.lua planet-discovery-vulcanus
@@ -5240,9 +5240,7 @@ on rpc repeat 2m when time >= 1m do paste out/orbc.fkp @0,0 ghosts on platform-1
 on rpd repeat 2m when time >= 1m do paste out/orbd.fkp @0,0 ghosts on platform-1
 on shp repeat 1m when time >= 15s do game --file lua/ship.lua arm=600 cruise=25
 on tr1 repeat 10s when time >= 2m do game --file lua/ship.lua trip=1 go=nauvis from=gleba mags=400 stock=720 cruise=25 fill=20 rounds=200
-on tr2 repeat 10s when time >= 20m do game --file lua/ship.lua trip=2 go=gleba from=nauvis mags=1500 cruise=25 fill=20 rounds=180
-on tr3 repeat 10s when time >= 40m do game --file lua/ship.lua trip=3 go=nauvis from=gleba none=space-science-pack mags=400 cruise=25 fill=20 rounds=180
-on tr4 repeat 10s when research planet-discovery-vulcanus do game --file lua/ship.lua trip=4 go=vulcanus from=nauvis mags=1500 cruise=25 fill=20 rounds=180
+on tr2 repeat 10s when research planet-discovery-vulcanus do game --file lua/ship.lua trip=2 go=vulcanus from=nauvis mags=1500 cruise=25 fill=20 rounds=180
 [ # parts again once the packs are in
   when research planet-discovery-vulcanus
   save s16
