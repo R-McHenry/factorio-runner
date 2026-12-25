@@ -1,0 +1,25 @@
+fkp 3 circ3
+e circ31 requester-chest -66,24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":600,"index":2,"name":"copper-cable","quality":"normal"}],"index":1}]}'
+e circ32 assembling-machine-2 -66,21 recipe=electronic-circuit
+e circ33 fast-inserter -66,23 S
+e circ34 fast-inserter -68,21 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e circ35 assembling-machine-2 -63,24 recipe=electronic-circuit
+e circ36 fast-inserter -65,24 W
+e circ37 fast-inserter -63,26 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e circ38 assembling-machine-2 -66,27 recipe=electronic-circuit
+e circ39 fast-inserter -66,25
+e circ310 fast-inserter -64,27 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e circ311 assembling-machine-2 -69,24 recipe=electronic-circuit
+e circ312 fast-inserter -67,24 E
+e circ313 fast-inserter -69,22 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e circ314 passive-provider-chest -63,27
+e circ315 passive-provider-chest -69,21
+e circ316 medium-electric-pole -68,22
+e circ317 medium-electric-pole -64,26
+e labrows79 medium-electric-pole -58,20
+e labrows81 medium-electric-pole -58,26
+e pad10 medium-electric-pole -64,16
+w 0 copper circ317 circ316
+w 0 copper circ317 labrows81
+w 0 copper circ316 pad10
+w 0 copper circ317 labrows79

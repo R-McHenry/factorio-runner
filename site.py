@@ -811,3 +811,8 @@ H = hopway(site, (268, -426), (233, -309), first=1, box=(225, -430, 290, -300));
 print("   poles", polechain(m, (262, -384), (269, -404))); m.pole(269, -404)
 for y in (-408, -416, -424): m.pole(262, y); m.pole(274, y)
 m.write()
+m = site.layer("emine4")      # four more on the field's east side, for the coal lane of the first road
+for y in (-424, -419, -414, -409): m.add("big-mining-drill", 278, y, "E")
+H = hopway(site, (281, -426), (234, -274), first=1, box=(225, -430, 290, -270)); print("   emine4 road", hoproad(m, H), sum(h[0] != "transport-belt" for h in H), H[-1]); m.write()
+bench("circ3", {z: ("electronic-circuit", 4000) for z in "NESW"}, {"iron-plate": 200, "copper-cable": 600}, near=(-45, 0), hand="fast-inserter")
+for n in ("eng3", "eng4"): bench(n, {z: ("engine-unit", 600) for z in "NESW"}, {"steel-plate": 40, "iron-gear-wheel": 40, "pipe": 80}, near=(-30, -10))
