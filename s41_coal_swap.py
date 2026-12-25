@@ -22,3 +22,31 @@ def fuel_to_belt():
     p.add("fast-transport-belt", 336, 74, W); p.add("fast-transport-belt", 335, 74, S); p.add("fast-transport-belt", 335, 75, S); p.add("fast-transport-belt", 335, 76, S); p.add("fast-transport-belt", 335, 77, E)
     p.ins(337, 75, W, "fast-inserter"); p.add("medium-electric-pole", 337, 76)
     return p
+from s28_more_trains import new_train, go_group, calls
+def steel_iron_two():
+    """a second train takes iron to the 48 furnaces of the steel works"""
+    return new_train("Iron to steel 2", "iron-plate", "Iron", "Steel works", c=-145)
+def steel_iron_go():
+    print(go_group("Iron to steel 2", "iron-plate"))
+    return calls("Iron to steel 2", [("Iron", {"iron-plate": 6000}, 90), ("Steel works", "empty", 45)], "Iron")
+def routes():
+    """coal to the oil works first; steel to the west works again"""
+    print(calls("Coal 2", [("Coal mine", {"coal": 3000}, 120), ("Oil works", "empty", 60), ("Steel works", "empty", 60)], "Oil works"))
+    print(calls("Steel", [("Steel", {"steel-plate": 2500}, 120), ("West oil", "empty", 45), ("Home goods", "empty", 40), ("Blue works goods", "empty", 30)]))
+def fuel_loop(x, side, kind="fast-transport-belt"):
+    """the same loop for any smelter stop: x is the tile of its fuel chest (y 75), side -1 when the furnaces' belt lies west of it, 1 when east.
+    Hand and loop lie between the chest and the head of the belt at (x+2*side, 77)"""
+    b, o = x+2*side, x+3*side; p = Plan(f"fuel loop {x}")
+    out, back = (W, E) if side < 0 else (E, W)
+    p.add(kind, b, 75, N); p.add(kind, b, 74, out)
+    for y in (74, 75, 76): p.add(kind, o, y, S)
+    p.add(kind, o, 77, back); p.ins(x+side, 75, out, "fast-inserter"); p.add("medium-electric-pole", x+side, 76); return p
+def loop_room(x, side):
+    x0, x1 = sorted((x+side, x+3*side))
+    return jl(f"R={{}} for _,e in pairs(S.find_entities_filtered{{area={{{{{x0},73}},{{{x1+1},79}}}}}}) do if e.type~='resource' and e.type~='logistic-robot' and e.type~='construction-robot' then R[#R+1]={{e.name,e.position.x,e.position.y,e.direction}} end end")
+LOOPS = ((230, -1), (235, 1), (102, -1), (107, 1), (166, -1), (171, 1))
+def clear_heads(L=LOOPS):
+    for x, s in L: lua(f"for _,e in pairs(S.find_entities_filtered{{type='transport-belt',position={{{x+2*s+.5},76.5}}}}) do e.order_deconstruction(F) end for _,e in pairs(S.find_entities_filtered{{type='electric-pole',position={{{x+s+.5},75.5}}}}) do e.order_deconstruction(F) end P(1)")
+def lay_loops(L=LOOPS):
+    for x, s in L:
+        p = fuel_loop(x, s); print(x, standing(p)); p.place(poles=False)
