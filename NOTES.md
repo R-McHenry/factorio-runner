@@ -9,15 +9,15 @@ Standard map and kit (seed of the toolkit's kickoff, 2.1.28, Space Age, biters o
 recipes and research. No item is made by script. No bench game has given the run anything: `.game/bench` was used to read the ground and, with free items, to try out the space station (`ship.py`) before it is built for real.
 
 ## Where the run ends
-**49:01:18 of game time (save b93, scripts to `boot93`).** Standing there: rocket silo, reactor (its cells are used up; coal carries the load), 21 labs, 181 gun turrets,
-thirty of them the new block in the west, 88 technologies, the eastern iron field delivering; in store 5,400 iron plates and 470 magazines. In orbit: the station Alder (232 tiles)
+**49:19:02 of game time (save b94, scripts to `boot94`).** Standing there: rocket silo, reactor (its cells are used up; coal carries the load), 21 labs, 191 gun turrets,
+thirty of them the new block in the west, 88 technologies, the eastern iron field delivering; in store 6,200 iron plates and 500 magazines. In orbit: the station Alder (232 tiles)
 and the ship Magpie (444 tiles), which has been to Vulcanus, Gleba and Fulgora and back. Logistic robots flying: 0. Requester and buffer chests: 0.
-Some 240 things of the drawing are still missing, most of them guns and parts of the iron field; raids go on and are being held, not ended.
+Some 200 things of the drawing are still missing, most of them guns and parts of the iron field; raids go on and are being held, not ended.
 No later script than the last one named here has been judged.
 
 **How it was held (`boot90`, `boot91`):** from 47:42, thirty guns in the open west at (-34..-4, 4..51), finished by 47:48, then the four
 roboports, then the iron field. The base had only two lasers on that whole side, with some 80 biters and spitters camped 100 tiles off. With the block in place
-the raids from 48:03 to 49:01 cost guns and belts, and neither the silo nor the reactor.
+the raids from 48:03 to 49:19 cost guns and belts, and neither the silo nor the reactor.
 
 The older line b84n5 is a stopping point, not a safe base. All six continuations played from 47:58 to 48:08 lost to a raid from the west, which arrives at (0-30, 30-60)
 at about 48:06: `boot84` (power gone 48:12), `boot85` (forty guns, western ones first: power gone about 48:23), `boot86` (packs only: power gone about 48:12) `boot87` (reactor lost 48:10) and `boot88` (iron field off again at 47:58: silo gone by 48:04, power by 48:17); `boot89` from 47:58 lost its power at 48:15.
@@ -27,7 +27,7 @@ Evolution is 0.62 and the guns fire plain magazines. No landing was made on any 
 ## What comes next
 1. The west now has guns with plain rounds: give them piercing rounds in bulk, then lasers. Batteries were always the brake on lasers.
 2. Benches beside the plates for everything (31-42, 30-44), and faster ones; the old workshop at (130-160, 54-66) only for what needs fluids.
-3. Fluid wagon, then quality module, efficiency module 2; utility packs from the 980 low density structures in store.
+3. Research stood still from 49:01 to 49:19 (braking force 1 at 30%): the benches made guns and rounds, and hardly a red or green pack reached the labs. Packs need benches of their own. Then fluid wagon, then quality module, efficiency module 2; utility packs from the 980 low density structures in store.
 4. The Magpie needs about 1,400 rounds and 400 plates before it flies again (138 rounds were left at 45:58).
 5. Uranium: the kit's cells are used up, so the reactor is cold until there is a mine.
 
@@ -38,7 +38,7 @@ Evolution is 0.62 and the guns fire plain magazines. No landing was made on any 
 - `bench.py`: the workshop (assemblers fed by item requests), `raise_stage` (make what is missing, order, wait), `Study` (research list).
 - `raid.py` (nests by blocks of guns), `dark.py` (poles for what has no power), `launch.py` (silo and cargo), `ship.py` (station and ship).
 - `boot*.py`: the play itself, in order: `boot boot1 boot2 boot3 boot4 ...`; each loads nothing and saves a state (`b1`..).
-- Rebuild: `python -m fk sim start --kickoff --folder .game/main`, then the boot scripts in order; each reads parts of earlier ones, so keep them all. From hour 32 the kept line is boot36, 41, 45, 44, 46, 47, 56, 57, 52 (vulcanus), 58, 59, 60, 63, 52 (gleba), 65, 69, 70, 72, 52 (fulgora), 76 (to its save at 46:32, set aside as b76m), 80, 81, 82 (to its third save, 47:42), 90 (to its save b90a), 91, 92, 93. Scripts with other numbers were tried and dropped. The game is not repeatable to the tick: a replay needs the same looking and reloading. About four minutes of real time to blue science.
+- Rebuild: `python -m fk sim start --kickoff --folder .game/main`, then the boot scripts in order; each reads parts of earlier ones, so keep them all. From hour 32 the kept line is boot36, 41, 45, 44, 46, 47, 56, 57, 52 (vulcanus), 58, 59, 60, 63, 52 (gleba), 65, 69, 70, 72, 52 (fulgora), 76 (to its save at 46:32, set aside as b76m), 80, 81, 82 (to its third save, 47:42), 90 (to its save b90a), 91, 92, 93, 94. Scripts with other numbers were tried and dropped. The game is not repeatable to the tick: a replay needs the same looking and reloading. About four minutes of real time to blue science.
 - `data/`: the ground (from a survey), recipes, technologies, sizes, read from the game.
 
 ## What stands (played, in the real run)
