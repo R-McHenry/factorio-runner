@@ -1982,8 +1982,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h109: paste fast-inserter @49,95 E ghosts
-  when built h109
+  h108: paste fast-inserter @49,95 E ghosts
+  when built h108
   recipe @47,95 assembling-machine-1 stone-furnace
   game --file lua/cap.lua at=47,97 item=stone-furnace n=14
   when have stone-furnace >= 9
@@ -1991,8 +1991,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h110: paste fast-inserter @49,95 E ghosts
-  when built h110
+  h109: paste fast-inserter @49,95 E ghosts
+  when built h109
   recipe @47,95 assembling-machine-1 steel-chest
   game --file lua/cap.lua at=47,97 item=steel-chest n=7
   when have steel-chest >= 2
@@ -2000,8 +2000,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h111: paste fast-inserter @49,95 E ghosts
-  when built h111
+  h110: paste fast-inserter @49,95 E ghosts
+  when built h110
   recipe @47,95 assembling-machine-1 storage-chest
   game --file lua/cap.lua at=47,97 item=storage-chest n=7
   when have storage-chest >= 2
@@ -2013,8 +2013,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h112: paste fast-inserter @49,95 E ghosts
-  when built h112
+  h111: paste fast-inserter @49,95 E ghosts
+  when built h111
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   when built sm
@@ -2032,8 +2032,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h113: paste fast-inserter @49,95 E ghosts
-  when built h113
+  h112: paste fast-inserter @49,95 E ghosts
+  when built h112
   recipe @47,95 assembling-machine-1 assembling-machine-1
   game --file lua/cap.lua at=47,97 item=assembling-machine-1 n=15
   when have assembling-machine-1 >= 10
@@ -2041,8 +2041,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h114: paste fast-inserter @49,95 E ghosts
-  when built h114
+  h113: paste fast-inserter @49,95 E ghosts
+  when built h113
   recipe @47,95 assembling-machine-1 assembling-machine-2
   game --file lua/cap.lua at=47,97 item=assembling-machine-2 n=13
   when have assembling-machine-2 >= 8
@@ -2050,8 +2050,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h115: paste fast-inserter @49,95 E ghosts
-  when built h115
+  h114: paste fast-inserter @49,95 E ghosts
+  when built h114
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   when have iron-gear-wheel >= 100
@@ -2059,8 +2059,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h116: paste fast-inserter @49,95 E ghosts
-  when built h116
+  h115: paste fast-inserter @49,95 E ghosts
+  when built h115
   recipe @47,95 assembling-machine-1 chemical-plant
   game --file lua/cap.lua at=47,97 item=chemical-plant n=6
   when have chemical-plant >= 1
@@ -2068,8 +2068,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h117: paste fast-inserter @49,95 E ghosts
-  when built h117
+  h116: paste fast-inserter @49,95 E ghosts
+  when built h116
   recipe @47,95 assembling-machine-1 steel-chest
   game --file lua/cap.lua at=47,97 item=steel-chest n=15
   when have steel-chest >= 10
@@ -2077,8 +2077,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h118: paste fast-inserter @49,95 E ghosts
-  when built h118
+  h117: paste fast-inserter @49,95 E ghosts
+  when built h117
   recipe @47,95 assembling-machine-1 storage-chest
   game --file lua/cap.lua at=47,97 item=storage-chest n=15
   when have storage-chest >= 10
@@ -2086,8 +2086,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h119: paste fast-inserter @49,95 E ghosts
-  when built h119
+  h118: paste fast-inserter @49,95 E ghosts
+  when built h118
   recipe @47,95 assembling-machine-1 pipe-to-ground
   game --file lua/cap.lua at=47,97 item=pipe-to-ground n=7
   when have pipe-to-ground >= 2
@@ -2095,8 +2095,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h120: paste fast-inserter @49,95 E ghosts
-  when built h120
+  h119: paste fast-inserter @49,95 E ghosts
+  when built h119
   recipe @47,95 assembling-machine-1 fast-inserter
   game --file lua/cap.lua at=47,97 item=fast-inserter n=15
   when have fast-inserter >= 10
@@ -2104,8 +2104,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h121: paste fast-inserter @49,95 E ghosts
-  when built h121
+  h120: paste fast-inserter @49,95 E ghosts
+  when built h120
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   at +10s
@@ -2117,8 +2117,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h122: paste fast-inserter @49,95 E ghosts
-  when built h122
+  h121: paste fast-inserter @49,95 E ghosts
+  when built h121
   recipe @47,95 assembling-machine-1 stone-furnace
   game --file lua/cap.lua at=47,97 item=stone-furnace n=11
   when have stone-furnace >= 6
@@ -2126,8 +2126,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h123: paste fast-inserter @49,95 E ghosts
-  when built h123
+  h122: paste fast-inserter @49,95 E ghosts
+  when built h122
   recipe @47,95 assembling-machine-1 boiler
   game --file lua/cap.lua at=47,97 item=boiler n=9
   when have boiler >= 4
@@ -2135,8 +2135,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h124: paste fast-inserter @49,95 E ghosts
-  when built h124
+  h123: paste fast-inserter @49,95 E ghosts
+  when built h123
   recipe @47,95 assembling-machine-1 heating-tower
   game --file lua/cap.lua at=47,97 item=heating-tower n=7
   when have heating-tower >= 2
@@ -2144,8 +2144,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h125: paste fast-inserter @49,95 E ghosts
-  when built h125
+  h124: paste fast-inserter @49,95 E ghosts
+  when built h124
   recipe @47,95 assembling-machine-1 assembling-machine-2
   game --file lua/cap.lua at=47,97 item=assembling-machine-2 n=6
   when have assembling-machine-2 >= 1
@@ -2153,8 +2153,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h126: paste fast-inserter @49,95 E ghosts
-  when built h126
+  h125: paste fast-inserter @49,95 E ghosts
+  when built h125
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   request @30,64 requester-chest jellynut=150
@@ -2170,8 +2170,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h127: paste fast-inserter @49,95 E ghosts
-  when built h127
+  h126: paste fast-inserter @49,95 E ghosts
+  when built h126
   recipe @47,95 assembling-machine-1 pipe
   game --file lua/cap.lua at=47,97 item=pipe n=505
   when have pipe >= 500
@@ -2179,8 +2179,8 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h128: paste fast-inserter @49,95 E ghosts
-  when built h128
+  h127: paste fast-inserter @49,95 E ghosts
+  when built h127
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   paste out/lube.fkp @0,0 ghosts
@@ -2240,15 +2240,15 @@ on fs110 repeat 50m when made boiler >= 4 do carry rocket-fuel 3 in @19,110
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h129: paste fast-inserter @49,95 E ghosts
-  when built h129
+  h128: paste fast-inserter @49,95 E ghosts
+  when built h128
   when have rocket-silo >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h130: paste fast-inserter @49,95 E ghosts
-  when built h130
+  h129: paste fast-inserter @49,95 E ghosts
+  when built h129
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   si: paste out/silo.fkp @0,0 ghosts
