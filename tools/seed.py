@@ -204,7 +204,7 @@ def parts():
     chest(z, "c", 15, 45, "steel-plate", 10)
     # -- copper
     q = part("copper")
-    c, o, _ = smelter(4, "copper-ore", "copper-plate", linked=False)
+    c, o, _ = smelter(4, "copper-ore", "copper-plate", linked=False, most=COPPER)
     q.merge(c, -7, 14, "s_")
     q.poles((0, 13), start=(8, 11))
     q.copper("pole0,13", "s_pole")
@@ -223,7 +223,7 @@ def parts():
     cw = part("cablemaker")
     cw.add("b0", M, 0, 23, again=True), cw.add("p", M, 4, 26), cw.copper("b0", "p")
     cw.add("m", "assembling-machine-1", 5, 25, recipe="copper-cable")
-    cw.add("i", "inserter", 6, 24, N), cw.add("o", "inserter", 6, 28, N), chest(cw, "c", 6, 29, "copper-cable", 2)
+    cw.add("i", "fast-inserter", 6, 24, N), cw.add("o", "fast-inserter", 6, 28, N), chest(cw, "c", 6, 29, "copper-cable", 2)
     r = part("copperore")
     c, o, _ = miner(3, "copper-ore", linked=False)
     r.merge(c, -40, 31, "m_")

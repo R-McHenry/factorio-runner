@@ -51,12 +51,12 @@ class Run:
         """what can be begun now on the way to the first goal that is not reached; then LATER; with packs that are made already"""
         lua = """local F=game.forces.player local st=F.get_item_production_statistics('nauvis') local o,seen={},{}
           local function can(t) if t.prototype.research_trigger then return false end for _,p in pairs(t.prerequisites) do if not p.researched then return false end end
-            for _,i in pairs(t.research_unit_ingredients) do if st.get_input_count(i.name)==0 then return false end end return true end
+            for _,i in pairs(t.research_unit_ingredients) do if st.get_input_count(i.name)==0 or i.name=='chemical-science-pack' and game.tick>60*3600 and st.get_flow_count{name=i.name,category='input',precision_index=defines.flow_precision_index.ten_minutes}==0 and i.amount*t.research_unit_count>30 then return false end end return true end
           local function walk(t) if t.researched or seen[t.name] then return end seen[t.name]=true if can(t) then o[#o+1]=t.name return end for _,p in pairs(t.prerequisites) do walk(p) end end
           for _,n in ipairs{%s} do if F.technologies[n] then walk(F.technologies[n]) end if #o>0 then break end end rcon.print(table.concat(o,' ',1,math.min(#o,3)))"""
         t = self.g.lua(lua % ",".join(f"'{t}'" for t in GOALS + LATER))
         if not t.strip():     # the list is done: the cheapest that red, green and blue packs can still buy
-            t = self.g.lua("""local F=game.forces.player local b local k={['automation-science-pack']=1,['logistic-science-pack']=1,['chemical-science-pack']=1}
+            t = self.g.lua("""local F=game.forces.player local b local k={['automation-science-pack']=1,['logistic-science-pack']=1,['chemical-science-pack']=F.get_item_production_statistics('nauvis').get_flow_count{name='chemical-science-pack',category='input',precision_index=defines.flow_precision_index.ten_minutes}>0 and 1 or nil}
               for n,t in pairs(F.technologies) do if not t.researched and t.enabled and not t.prototype.research_trigger then local ok=true for _,p in pairs(t.prerequisites) do ok=ok and p.researched end
               for _,i in pairs(t.research_unit_ingredients) do ok=ok and k[i.name] end if ok and (not b or t.research_unit_count<b.research_unit_count) then b=t end end end rcon.print(b and b.name or '')""")
         self.research(*t.split())
@@ -287,6 +287,9 @@ def tape(r, pages, minutes, seen=0, laid=0):
     """the game goes on by itself; here it is only watched, and research chosen"""
     g = r.g
     r.every(1, lambda: r.study() if g.lua("rcon.print(#game.forces.player.research_queue)") == "0" else None)
+    # the lap gives the bench of the blue packs away: what needs them then stands still and is dropped
+    r.every(10, lambda: g.lua("""local F=game.forces.player local t=F.current_research if t and game.tick>60*3600 then for _,i in pairs(t.research_unit_ingredients) do if i.name=='chemical-science-pack' and F.get_item_production_statistics('nauvis').get_flow_count{name=i.name,category='input',precision_index=defines.flow_precision_index.ten_minutes}==0
+      then local l=game.surfaces.nauvis.find_entities_filtered{name='lab'} local w=0 for _,q in pairs(l) do if q.status==defines.entity_status.missing_science_packs then w=w+1 end end if w>#l/2 then while F.current_research do F.cancel_current_research() end end end end end rcon.print(1)"""))
     tape = len(program.steps()[2])        # behind it the lap, and the territory's pages
     last, left = g.g.tick(), tape - laid
     while g.g.tick() < minutes * 3600:

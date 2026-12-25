@@ -23,7 +23,7 @@ a few combinators, a scanner) and puts one blueprint book into it, 40 thousand c
 | 375 / 442 | 15 / 25 roboports, 130 / 150 logistic robots, of which the kit gave 50 and the base made the rest (`out/map_m7.svg`) | m7 |
 
 `m6` and `m7` were played from the kit to minute 125 or so and then resumed from their own saves whenever the tape was mended, so no one of them
-is a run in one piece with the last tape. **`m8`, `m9` and `m10` are**: next heading.
+is a run in one piece with the last tape. **`m8` to `m11` are**: next heading.
 Earlier runs, kept for their curves: `m3` (one piece, first tape: blue packs 145, `construction-robotics` 300, 32 roboports at 410), `m4`.
 
 By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. The page "iron C" answers that in `m8`.
@@ -37,8 +37,12 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
 - What a lap costs, measured there: 67 minutes for eight roboports (one red-circuit stock of 100, 360 needed) and 27 for fifty robot frames.
 - `m9` (535 minutes, `out/m9.log`): red circuits stocked to 400, assemblers 2 on the lap bench, builders as well as carriers: 15 ports at 300 instead of 325, 25 at 365
   instead of 430. It stood still from 460: two pages of the lap had been laid within a second and the bench kept its rest order, so no more robots were made.
-- `m10`, the tape in this folder: robot frames also on the bench of the blue packs once the first lap is round (growth before science); four posts of four turrets round the home, a page of the lap, so that each
-  round draws again what biters took; the roboport page ends as well when red circuits run dry.
+- `m10` (`out/m10.log`): a home guard (four posts of four turrets, a page of the lap, so that each round draws again what biters took), robot frames also on the
+  bench of the blue packs once the first lap is round (growth before science), a roboport page that ends when red circuits run dry. 20 ports at 320, 25 at 392.
+  Then I looked at what it starved for: copper cable, all of it through one slow hand of 50 a minute. Two fast hands ordered by me at minute 380 (not by the genome) gave
+  34 ports at 410. Research stood still from 270, on a technology that wants the blue packs it had given up.
+- `m11`, the tape in this folder: the two fast hands are in the genome; the copper smelter grows (its probe for "I am long enough" had always looked at the kit's solar panels);
+  research skips what needs blue packs when none are made.
 
 ### On free benches (things, research or a map given by script)
 
@@ -115,6 +119,8 @@ What stops growth, in the order it was met
 | lattice, flood | the stock, then construction robots | grows along its edge only |
 | replicator | logistic robots, all in the air | each cell brings 50: twice as fast |
 | main lap | pages laid 15 ticks apart when their goals were met already: the counter runs on over the change of pages; a bench kept the order of its rest page and `m9` stood still at 460 | the deployer itself keeps the patience from the last page it laid |
+| copper smelter | never grew past six furnaces, in every run: the probe tile that says "long enough" lay under a solar panel of the kit | the probe looks further; one to remember, a brain that sees *something* does not know what |
+| tissue | other worlds: a few ghosts that cannot be paid for kept the signal "somebody builds" up for ever; mining tiles spent the same four drills several times | up only from a dozen ghosts; tiles are shy too |
 | tissue | circuits held by too many malls; robots; cable; stone | malls only when circuits are short |
 | main run | poles, then packs, then the kit's 50 robots | robot works |
 | main run, later | red circuits; then the first iron row was dug out | two benches for red circuits; a third row |
