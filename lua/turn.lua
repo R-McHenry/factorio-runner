@@ -1,7 +1,7 @@
 -- turn: what the labs study is gated by the packs on their own loop: of the black and the purple branch, the one whose pack is there in greater number goes first (a pack that waits shuts its makers)
 local s=game.surfaces.nauvis local f=game.forces.player local b=s.find_entities_filtered{type="transport-belt",position={54.5,46.5},radius=.5}[1] local n=b.get_circuit_network(defines.wire_connector_id.circuit_red) or b.get_circuit_network(defines.wire_connector_id.circuit_green)
 local function on(i) return n and n.get_signal({type="item",name=i}) or 0 end local m,p,u=on("military-science-pack"),on("production-science-pack"),on("utility-science-pack")
-local B={"refined-flammables-2","laser-weapons-damage-2","tank","distractor","follower-robot-count-2","discharge-defense-equipment","personal-laser-defense-equipment","laser-shooting-speed-3","stronger-explosives-3"}
+local B={"refined-flammables-2","laser-weapons-damage-2","tank","distractor","follower-robot-count-2","discharge-defense-equipment","personal-laser-defense-equipment","laser-shooting-speed-3","stronger-explosives-3","laser-weapons-damage-3","refined-flammables-3","laser-shooting-speed-4","follower-robot-count-3","power-armor-mk2","destroyer","flamethrower-turret","rocketry"}
 local P={"elevated-rail","inserter-capacity-bonus-4","logistics-3","worker-robots-storage-3","research-speed-5","automation-3"}
 local function pick(T) for _,t in ipairs(T) do local x=f.technologies[t] if x and not x.researched and x.enabled then local ok=true for _,r in pairs(x.prerequisites) do if not r.researched then ok=false end end if ok then return t end end end end
 local cur=f.current_research and f.current_research.name local isP=false for _,t in pairs(P) do if t==cur then isP=true end end
