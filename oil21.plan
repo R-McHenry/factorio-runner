@@ -1366,62 +1366,206 @@ warn "opening 1a76842b76c0"
   carry firearm-magazine 7 in @89,-89
   carry firearm-magazine 7 in @95,-89
   carry firearm-magazine 7 in @97,-89
-  when made firearm-magazine >= 700      # enough: rounds eat a sixth of the iron
-  recipe @32,-1 assembling-machine-2 wooden-chest
-  at +4m
-  when have firearm-magazine >= 100
-  carry firearm-magazine 7 in @39,-89
-  carry firearm-magazine 7 in @41,-89
-  carry firearm-magazine 7 in @47,-89
-  carry firearm-magazine 7 in @49,-89
-  carry firearm-magazine 7 in @55,-89
-  carry firearm-magazine 7 in @57,-89
-  carry firearm-magazine 7 in @63,-89
-  carry firearm-magazine 7 in @65,-89
-  carry firearm-magazine 7 in @71,-89
-  carry firearm-magazine 7 in @73,-89
-  carry firearm-magazine 7 in @79,-89
-  carry firearm-magazine 7 in @81,-89
-  carry firearm-magazine 7 in @87,-89
-  carry firearm-magazine 7 in @89,-89
-  carry firearm-magazine 7 in @95,-89
-  carry firearm-magazine 7 in @97,-89
+  when have firearm-magazine >= 72
+  carry firearm-magazine 9 in @55,-89
+  carry firearm-magazine 9 in @57,-89
+  carry firearm-magazine 9 in @63,-89
+  carry firearm-magazine 9 in @65,-89
+  carry firearm-magazine 9 in @71,-89
+  carry firearm-magazine 9 in @73,-89
+  carry firearm-magazine 9 in @79,-89
+  carry firearm-magazine 9 in @81,-89
+  at +60s
+  when have firearm-magazine >= 40
+  carry firearm-magazine 5 in @-23,-36
+  carry firearm-magazine 5 in @-21,-42
+  carry firearm-magazine 5 in @-18,-43
+  carry firearm-magazine 5 in @-18,-40
+  carry firearm-magazine 5 in @-31,-27
+  carry firearm-magazine 5 in @-31,-24
+  carry firearm-magazine 5 in @-31,-7
+  carry firearm-magazine 5 in @-63,23
+  at +2m
+  when have firearm-magazine >= 72
+  carry firearm-magazine 9 in @55,-89
+  carry firearm-magazine 9 in @57,-89
+  carry firearm-magazine 9 in @63,-89
+  carry firearm-magazine 9 in @65,-89
+  carry firearm-magazine 9 in @71,-89
+  carry firearm-magazine 9 in @73,-89
+  carry firearm-magazine 9 in @79,-89
+  carry firearm-magazine 9 in @81,-89
+  at +60s
+  when have firearm-magazine >= 40
+  carry firearm-magazine 5 in @39,-89
+  carry firearm-magazine 5 in @41,-89
+  carry firearm-magazine 5 in @47,-89
+  carry firearm-magazine 5 in @49,-89
+  carry firearm-magazine 5 in @87,-89
+  carry firearm-magazine 5 in @89,-89
+  carry firearm-magazine 5 in @95,-89
+  carry firearm-magazine 5 in @97,-89
   at +30s
-  when have firearm-magazine >= 60
-  carry firearm-magazine 6 in @-63,23
-  carry firearm-magazine 6 in @-63,25
-  carry firearm-magazine 6 in @-63,39
-  carry firearm-magazine 6 in @-63,41
-  carry firearm-magazine 6 in @-45,67
-  carry firearm-magazine 6 in @-45,69
-  carry firearm-magazine 6 in @-45,85
-  carry firearm-magazine 6 in @-45,87
-  carry firearm-magazine 2 in @-23,-36
-  carry firearm-magazine 2 in @-21,-42
-  carry firearm-magazine 2 in @-18,-43
-  carry firearm-magazine 2 in @-18,-40
-  carry firearm-magazine 2 in @-31,-27
-  carry firearm-magazine 2 in @-31,-24
-  carry firearm-magazine 2 in @-31,-7
-  carry firearm-magazine 2 in @-31,-4
-  at +4m
-  when have firearm-magazine >= 100
-  carry firearm-magazine 7 in @39,-89
-  carry firearm-magazine 7 in @41,-89
-  carry firearm-magazine 7 in @47,-89
-  carry firearm-magazine 7 in @49,-89
-  carry firearm-magazine 7 in @55,-89
-  carry firearm-magazine 7 in @57,-89
-  carry firearm-magazine 7 in @63,-89
-  carry firearm-magazine 7 in @65,-89
-  carry firearm-magazine 7 in @71,-89
-  carry firearm-magazine 7 in @73,-89
-  carry firearm-magazine 7 in @79,-89
-  carry firearm-magazine 7 in @81,-89
-  carry firearm-magazine 7 in @87,-89
-  carry firearm-magazine 7 in @89,-89
-  carry firearm-magazine 7 in @95,-89
-  carry firearm-magazine 7 in @97,-89
+  when have firearm-magazine >= 40
+  carry firearm-magazine 4 in @1,-83
+  carry firearm-magazine 4 in @3,-83
+  carry firearm-magazine 4 in @9,-83
+  carry firearm-magazine 4 in @11,-83
+  carry firearm-magazine 4 in @17,-83
+  carry firearm-magazine 4 in @19,-83
+  carry firearm-magazine 4 in @25,-83
+  carry firearm-magazine 4 in @27,-83
+  at +2m
+  when have firearm-magazine >= 72
+  carry firearm-magazine 9 in @55,-89
+  carry firearm-magazine 9 in @57,-89
+  carry firearm-magazine 9 in @63,-89
+  carry firearm-magazine 9 in @65,-89
+  carry firearm-magazine 9 in @71,-89
+  carry firearm-magazine 9 in @73,-89
+  carry firearm-magazine 9 in @79,-89
+  carry firearm-magazine 9 in @81,-89
+  at +60s
+  when have firearm-magazine >= 40
+  carry firearm-magazine 5 in @-23,-36
+  carry firearm-magazine 5 in @-21,-42
+  carry firearm-magazine 5 in @-18,-43
+  carry firearm-magazine 5 in @-18,-40
+  carry firearm-magazine 5 in @-31,-27
+  carry firearm-magazine 5 in @-31,-24
+  carry firearm-magazine 5 in @-31,-7
+  carry firearm-magazine 5 in @-63,23
+  at +2m
+  when have firearm-magazine >= 72
+  carry firearm-magazine 9 in @55,-89
+  carry firearm-magazine 9 in @57,-89
+  carry firearm-magazine 9 in @63,-89
+  carry firearm-magazine 9 in @65,-89
+  carry firearm-magazine 9 in @71,-89
+  carry firearm-magazine 9 in @73,-89
+  carry firearm-magazine 9 in @79,-89
+  carry firearm-magazine 9 in @81,-89
+  at +60s
+  when have firearm-magazine >= 40
+  carry firearm-magazine 5 in @39,-89
+  carry firearm-magazine 5 in @41,-89
+  carry firearm-magazine 5 in @47,-89
+  carry firearm-magazine 5 in @49,-89
+  carry firearm-magazine 5 in @87,-89
+  carry firearm-magazine 5 in @89,-89
+  carry firearm-magazine 5 in @95,-89
+  carry firearm-magazine 5 in @97,-89
+  at +2m
+  when have firearm-magazine >= 72
+  carry firearm-magazine 9 in @55,-89
+  carry firearm-magazine 9 in @57,-89
+  carry firearm-magazine 9 in @63,-89
+  carry firearm-magazine 9 in @65,-89
+  carry firearm-magazine 9 in @71,-89
+  carry firearm-magazine 9 in @73,-89
+  carry firearm-magazine 9 in @79,-89
+  carry firearm-magazine 9 in @81,-89
+  at +60s
+  when have firearm-magazine >= 40
+  carry firearm-magazine 5 in @-23,-36
+  carry firearm-magazine 5 in @-21,-42
+  carry firearm-magazine 5 in @-18,-43
+  carry firearm-magazine 5 in @-18,-40
+  carry firearm-magazine 5 in @-31,-27
+  carry firearm-magazine 5 in @-31,-24
+  carry firearm-magazine 5 in @-31,-7
+  carry firearm-magazine 5 in @-63,23
+  at +30s
+  when have firearm-magazine >= 40
+  carry firearm-magazine 4 in @1,-83
+  carry firearm-magazine 4 in @3,-83
+  carry firearm-magazine 4 in @9,-83
+  carry firearm-magazine 4 in @11,-83
+  carry firearm-magazine 4 in @17,-83
+  carry firearm-magazine 4 in @19,-83
+  carry firearm-magazine 4 in @25,-83
+  carry firearm-magazine 4 in @27,-83
+  at +2m
+  when have firearm-magazine >= 72
+  carry firearm-magazine 9 in @55,-89
+  carry firearm-magazine 9 in @57,-89
+  carry firearm-magazine 9 in @63,-89
+  carry firearm-magazine 9 in @65,-89
+  carry firearm-magazine 9 in @71,-89
+  carry firearm-magazine 9 in @73,-89
+  carry firearm-magazine 9 in @79,-89
+  carry firearm-magazine 9 in @81,-89
+  at +60s
+  when have firearm-magazine >= 40
+  carry firearm-magazine 5 in @39,-89
+  carry firearm-magazine 5 in @41,-89
+  carry firearm-magazine 5 in @47,-89
+  carry firearm-magazine 5 in @49,-89
+  carry firearm-magazine 5 in @87,-89
+  carry firearm-magazine 5 in @89,-89
+  carry firearm-magazine 5 in @95,-89
+  carry firearm-magazine 5 in @97,-89
+  recipe @32,-1 assembling-machine-2 wooden-chest
+  at +2m
+  when have firearm-magazine >= 72
+  carry firearm-magazine 9 in @55,-89
+  carry firearm-magazine 9 in @57,-89
+  carry firearm-magazine 9 in @63,-89
+  carry firearm-magazine 9 in @65,-89
+  carry firearm-magazine 9 in @71,-89
+  carry firearm-magazine 9 in @73,-89
+  carry firearm-magazine 9 in @79,-89
+  carry firearm-magazine 9 in @81,-89
+  at +60s
+  when have firearm-magazine >= 40
+  carry firearm-magazine 5 in @-23,-36
+  carry firearm-magazine 5 in @-21,-42
+  carry firearm-magazine 5 in @-18,-43
+  carry firearm-magazine 5 in @-18,-40
+  carry firearm-magazine 5 in @-31,-27
+  carry firearm-magazine 5 in @-31,-24
+  carry firearm-magazine 5 in @-31,-7
+  carry firearm-magazine 5 in @-63,23
+  at +2m
+  when have firearm-magazine >= 72
+  carry firearm-magazine 9 in @55,-89
+  carry firearm-magazine 9 in @57,-89
+  carry firearm-magazine 9 in @63,-89
+  carry firearm-magazine 9 in @65,-89
+  carry firearm-magazine 9 in @71,-89
+  carry firearm-magazine 9 in @73,-89
+  carry firearm-magazine 9 in @79,-89
+  carry firearm-magazine 9 in @81,-89
+  at +60s
+  when have firearm-magazine >= 40
+  carry firearm-magazine 5 in @39,-89
+  carry firearm-magazine 5 in @41,-89
+  carry firearm-magazine 5 in @47,-89
+  carry firearm-magazine 5 in @49,-89
+  carry firearm-magazine 5 in @87,-89
+  carry firearm-magazine 5 in @89,-89
+  carry firearm-magazine 5 in @95,-89
+  carry firearm-magazine 5 in @97,-89
+  at +2m
+  when have firearm-magazine >= 72
+  carry firearm-magazine 9 in @55,-89
+  carry firearm-magazine 9 in @57,-89
+  carry firearm-magazine 9 in @63,-89
+  carry firearm-magazine 9 in @65,-89
+  carry firearm-magazine 9 in @71,-89
+  carry firearm-magazine 9 in @73,-89
+  carry firearm-magazine 9 in @79,-89
+  carry firearm-magazine 9 in @81,-89
+  at +60s
+  when have firearm-magazine >= 40
+  carry firearm-magazine 5 in @-23,-36
+  carry firearm-magazine 5 in @-21,-42
+  carry firearm-magazine 5 in @-18,-43
+  carry firearm-magazine 5 in @-18,-40
+  carry firearm-magazine 5 in @-31,-27
+  carry firearm-magazine 5 in @-31,-24
+  carry firearm-magazine 5 in @-31,-7
+  carry firearm-magazine 5 in @-63,23
 ]
 [ at 32m06s, game --file sp.lua transport-belt=150 inserter=40 long-handed-inserter=30 stone-furnace=12 small-electric-pole=20 underground-belt=6 splitter=2 pipe-to-ground=10 ]
 [ at 32m16s, game --file sp.lua transport-belt=150 inserter=40 long-handed-inserter=30 stone-furnace=12 small-electric-pole=20 underground-belt=6 splitter=2 pipe-to-ground=10 ]
