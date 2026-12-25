@@ -1,0 +1,1 @@
+local s=game.surfaces.gleba local x,y=-155,247 local c={} for _,e in pairs(s.find_entities_filtered{position={x,y},radius=60}) do c[e.name]=(c[e.name] or 0)+1 end rcon.print(serpent.line(c)) local n=0 for dx=-16,16 do for dy=-16,16 do if s.can_place_entity{name="gun-turret",position={x+dx,y+dy},force="player"} then n=n+1 end end end rcon.print("fit "..n)

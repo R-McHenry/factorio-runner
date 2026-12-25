@@ -5,7 +5,7 @@
 -- iron plate is never waited for: her press eats it. rounds: 1,750 whatever is written, for with the whole camp aboard her hold is full at 1,830; over Vulcanus the pad may take what it asks for (sulfur, packs), which makes room
 local p for _,q in pairs(game.forces.player.platforms) do if q.name==ARGS.kv.platform then p=q end end if not p then return end
 local L=storage.leg or 1
-if ARGS.words[32] then ARGS.words[30]=ARGS.words[30]:gsub("advanced%-circuit>","landfill>12,advanced-circuit>") ARGS.words[32]=ARGS.words[32]:gsub("logistic%-robot>","requester-chest>5,passive-provider-chest>5,assembling-machine-2>2,substation>1,logistic-robot>") end
+if ARGS.words[32] then ARGS.words[30]=ARGS.words[30]:gsub("advanced%-circuit>","landfill>12,advanced-circuit>") ARGS.words[32]=ARGS.words[32]:gsub("logistic%-robot>","electric-furnace>1,requester-chest>5,passive-provider-chest>5,assembling-machine-2>2,substation>1,logistic-robot>") end
 if ARGS.words[24] then ARGS.words[24]=ARGS.words[24]:gsub("spidertron>1","spidertron>1,construction-robot>10") end
 -- white=N of a leg `nauvis:...space-science-pack>N...`: with her rounds aboard the press makes white packs until N lie in the hold, then it is a press again (as white_on and white_off did by hand)
 local W=tonumber((ARGS.words[L] or ""):match("[:,]space%-science%-pack>(%d+)")) or 0 local here=p.space_location and p.space_location.name=="nauvis"

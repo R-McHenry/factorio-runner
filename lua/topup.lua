@@ -5,7 +5,7 @@ if ARGS.kv.leg and (storage.leg or 1)~=tonumber(ARGS.kv.leg) then return end
 -- the wait over Vulcanus at leg 12 cost her the thruster and all spare deck: they ride along
 if ARGS.kv.leg=="12" then ARGS.kv["space-platform-foundation"]="30" ARGS.kv.thruster="1" ARGS.kv.pipe="8" ARGS.kv["pipe-to-ground"]="2" ARGS.kv["solar-panel"]="1" end
 if ARGS.kv.leg=="24" then ARGS.kv["construction-robot"]="10" ARGS.kv["space-platform-foundation"]="30" end      -- the spider's robots stayed behind when it folded
-if ARGS.kv.leg=="32" then local a=ARGS.kv a["requester-chest"]="5" a["passive-provider-chest"]="5" a["assembling-machine-2"]="2" a["iron-plate"]="100" a.substation="1" end      -- for the biochambers
+if ARGS.kv.leg=="32" then local a=ARGS.kv a["requester-chest"]="5" a["passive-provider-chest"]="5" a["assembling-machine-2"]="2" a["electric-furnace"]="1" a.substation="1" end      -- for the biochambers
 if ARGS.kv.leg=="30" then ARGS.kv.landfill="12" end
 local kv,p=ARGS.kv,nil for _,q in pairs(game.forces.player.platforms) do if q.name==kv.platform then p=q end end
 if not (p and p.hub and p.space_location and p.space_location.name==(kv.on or "nauvis")) then return end
