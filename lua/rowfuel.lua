@@ -1,0 +1,5 @@
+-- rowfuel: the upper row of home iron furnaces gets solid fuel out of the store (chest 29,56; hand 29,55 onto the branch at 29,54) while the store holds over 100
+local s=game.surfaces.nauvis local a=s.find_entities_filtered{name="medium-electric-pole",position={24.5,53.5},radius=.5}[1]
+local p=s.create_entity{name="entity-ghost",inner_name="medium-electric-pole",position={30.5,56.5},force="player"} p.get_wire_connector(5,true).connect_to(a.get_wire_connector(5,true))
+local c=s.create_entity{name="entity-ghost",inner_name="requester-chest",position={29.5,56.5},force="player"} local L=c.get_logistic_sections().sections[1] or c.get_logistic_sections().add_section() L.set_slot(1,{value={type="item",name="solid-fuel",quality="normal",comparator="="},min=100})
+local g=s.create_entity{name="entity-ghost",inner_name="fast-inserter",position={29.5,55.5},direction=8,force="player"} local b=g.get_or_create_control_behavior() b.connect_to_logistic_network=true b.logistic_condition={first_signal={type="item",name="solid-fuel"},comparator=">",constant=100} rcon.print("laid")
