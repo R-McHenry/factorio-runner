@@ -116,3 +116,9 @@ an hour and a half earlier. The voyage waits for that highway.
   Worth doing next time: burner inserters at the boilers.
 - **21h39: the spider launched to the freighter; 21h51 it stood on Fulgora.** 22h06: ports, rods, chests and landing pad stand there; recycling researched from a broken vault.
 - Trips 2, 3 (half) and 4 were loaded together; she waited only on rocket parts, about 50 processing units a rocket.
+- 23h15: trips 2 to 4 unloaded; the works, the scrap line, the steam plant and the makers stood within minutes. Fulgora made its own recyclers (14) and, with pipes made on the spot,
+  its own rocket silo; its first rocket was ready at about 23h45. Holmium plates and the first electromagnetic plants followed by 23h52.
+- An ice melter was missing from the works after the first paste, neither standing nor a ghost, and the whole holmium chain stood dry; pasting the works again put it in.
+- 23h38, first telling: a fourth blackout. The coal mine was hit again and its trickle did not keep the boilers. The ship, with no rounds from home, was eaten down from 220 platform tiles to 74.
+  Stepped back to 23h36: 279 rocket fuel in store now go to the boilers through a requester on the coal belt's empty lane, 8 more iron drills came down.
+- A round trip Nauvis-Fulgora costs about 1,270 rounds; she makes 12 a minute. She leaves with 850 and waits at Fulgora for 750 and 200 packs.
