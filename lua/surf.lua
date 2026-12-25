@@ -1,0 +1,1 @@
+for _,s in pairs(game.surfaces) do rcon.print(s.name) end for _,p in pairs(game.forces.player.platforms) do rcon.print(p.name.." "..p.index.." "..(p.surface and p.surface.name or "-").." state "..p.state) end

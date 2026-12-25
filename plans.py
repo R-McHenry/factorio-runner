@@ -193,7 +193,7 @@ def ground(hours):      # the rules that keep the ground alive, whatever is buil
     return FEED + CHEM + ROT + ["on kic repeat 4m when have spoilage >= 100 do carry spoilage 50 in @1,78"] + [f"on fu{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 4 in @{q},92" for q in (49, 51, 53, 55)] + [f"on fs{q} repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @19,{q}" for q in range(102, 111, 2)] + ["on fuc repeat 50m when have rocket-fuel >= 8 do carry rocket-fuel 3 in @48,65"] + block("the jellynut round", courier2(int(hours * 60 / 6.9))) + ["on bu1 repeat 1m when have yumako-seed >= 150 do carry yumako-seed 10 in @39,64", "on bu2 repeat 1m when have yumako-seed >= 150 do carry yumako-seed 10 in @-1,74"] + ["on spe repeat 1h when time >= 20s do " + G("spent.lua").strip()] + ["on fee repeat 45s when time >= 20s do " + G("feedfix.lua").strip()]
 def stage13(hours, save):      # the old platform is lost: the thruster's research from the packs on the ground, then a whole new platform's goods, engine and guns with them, then the bank of rocket parts; supply.lua founds the platform when all lies ready
     o = ["from " + save] + ground(hours) + [G(f"cap.lua at={a} item=electric-engine-unit n=90").strip() for a in ("35,55", "41,55")] + [G("bar.lua at=52,49 slots=1").strip()]
-    o += [G(f"cap.lua at={a} item={i} n={n}").strip() for a, i, n in (("62,52", "processing-unit", 1500), ("67,57", "processing-unit", 1500), ("66,59", "low-density-structure", 1050), ("32,69", "rocket-fuel", 1000))]
+    o += [G(f"cap.lua at={a} item={i} n={n}").strip() for a, i, n in (("48,79", "iron-plate", 9000), ("48,89", "iron-plate", 9000), ("62,52", "processing-unit", 1500), ("67,57", "processing-unit", 1500), ("66,59", "low-density-structure", 1050), ("32,69", "rocket-fuel", 1000))]
     o += ["request @38,46 cargo-landing-pad space-science-pack=1200", "request @64,55 requester-chest stone=1", "request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20"]
     if save == "s11": o += block("chests", [], mkx("steel-chest", 5, 2, steel_plate=8), mkx("requester-chest", 5, 12, steel_chest=1, electronic_circuit=3, advanced_circuit=1), GEARS(), paste("rq2"), [G("front.lua space-platform-thruster")], paste("eerq"), ["  save s12"])
     o += block("goods for the new platform", ["  when research space-platform-thruster", "  save s13", "  request @75,119 requester-chest iron-plate=30", G("cap.lua at=20,98 item=stone-brick n=60"), "  carry stone 50 in @19,98"],
@@ -203,7 +203,7 @@ def stage13(hours, save):      # the old platform is lost: the thruster's resear
         mkx("solar-panel", 10, 9, copper_plate=5, steel_plate=5, electronic_circuit=15), GEARS(), ["  request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20"],
         mkx("asteroid-collector", 4, 5, processing_unit=5, electric_engine_unit=8, low_density_structure=20), mkx("crusher", 4, 5, steel_plate=10, electric_engine_unit=10, low_density_structure=20), mkx("thruster", 1, 3, steel_plate=10, processing_unit=10, electric_engine_unit=5), GEARS(), ["  save s14"], ask(64, 55, **PARTS), ["  request @67,115 requester-chest rocket-fuel=10"][:0])
     return o + ["on sup repeat 30s when made thruster >= 1 do " + G("supply.lua").strip(), f"end +{int(hours * 60)}m", ""]
-def stage15(hours, save, bench=False, surface="platform-2"):      # the ship: founded out of the bank, built stage by stage, stocked with rounds, sent to Nauvis (all by lua/supply.lua and lua/ship.lua)
+def stage15(hours, save, bench=False, surface="platform-1"):      # the ship: founded out of the bank, built stage by stage, stocked with rounds, sent to Nauvis (all by lua/supply.lua and lua/ship.lua)
     o = ["from " + save] + ground(hours) + ([G("bank_bench.lua").strip()] if bench else [])
     o += ["on sup repeat 30s when time >= 10s do " + G("supply.lua").strip(), f"on wir repeat 1m when time >= 10m do " + G(f"wireup.lua surface={surface}").strip(), "on col repeat 30s when time >= 10m do " + G("collect.lua -3=carbonic+oxide 2=metallic").strip()]
     o += [f"on rp{n} repeat 2m when time >= 10m do paste out/orb{n}.fkp @0,0 ghosts on {surface}" for n in "gabcd"]
@@ -229,7 +229,8 @@ open(os.path.join(HERE, "s10b.plan"), "w").write("\n".join(stage10b(H10, *B10)))
 open(os.path.join(HERE, "s10c.plan"), "w").write("\n".join(stage10c(H10, "r3")))
 open(os.path.join(HERE, "s12.plan"), "w").write("\n".join(stage12(H10, os.environ.get("B12", "m2"))))
 open(os.path.join(HERE, "s15.plan"), "w").write("\n".join(stage15(H10, os.environ.get("B15", "s14b"))))
-open(os.path.join(HERE, "p7.plan"), "w").write("\n".join(stage15(5, "bs14", True)))
+open(os.path.join(HERE, "p7.plan"), "w").write("\n".join(stage15(5, "bs15")))
+open(os.path.join(HERE, "p7a.plan"), "w").write("\n".join(["from bs14"] + ground(1) + [G("bank_bench.lua").strip(), "on sup repeat 30s when time >= 10s do " + G("supply.lua").strip(), "[", "  at +6m", G("surf.lua"), "  save bs15", "]", "end +7m", ""]))
 open(os.path.join(HERE, "s13.plan"), "w").write("\n".join(stage13(H10, os.environ.get("B13", "s11"))))
 open(os.path.join(HERE, "s10.plan"), "w").write("\n".join(["from s9"] + sum(stage10(H10), []) + [f"end +{int(H10 * 60)}m", ""]))
 H9 = float(os.environ.get("H9", "7"))

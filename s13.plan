@@ -6525,6 +6525,8 @@ on fee repeat 45s when time >= 20s do game --file lua/feedfix.lua
 game --file lua/cap.lua at=35,55 item=electric-engine-unit n=90
 game --file lua/cap.lua at=41,55 item=electric-engine-unit n=90
 game --file lua/bar.lua at=52,49 slots=1
+game --file lua/cap.lua at=48,79 item=iron-plate n=9000
+game --file lua/cap.lua at=48,89 item=iron-plate n=9000
 game --file lua/cap.lua at=62,52 item=processing-unit n=1500
 game --file lua/cap.lua at=67,57 item=processing-unit n=1500
 game --file lua/cap.lua at=66,59 item=low-density-structure n=1050
