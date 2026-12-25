@@ -1,0 +1,21 @@
+# Eggs for the breeder first, then packs into the labs beside it. From p32's checkpoint at 154.21h (saved as p32s): the raid's one egg went into a pack and the breeder stood without
+from p32s
+on helm1 repeat 5m when time < 400h do game --file lua/helm.lua name=wren -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on helm2 repeat 5m when time < 400h do game --file lua/helm.lua name=robin -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on bow repeat 1m when time < 400h do game --file lua/bow.lua
+on way repeat 1m when time < 400h do game --file lua/where.lua
+on backr repeat 1m when time < 400h do game --file lua/away.lua name=robin from=gleba to=nauvis low=1000
+on backw repeat 1m when time < 400h do game --file lua/away.lua name=wren from=gleba to=nauvis low=1000
+game --file lua/rq.lua tree-seeding coal-liquefaction
+on walk repeat 1m when time < 400h do game --file lua/gwalk.lua x=112 y=2 yumako=600 jellynut=250 low=60 eggs=6 maker=107.5,3.5
+on foe repeat 3m when time < 400h do game --file lua/foes.lua
+decon 113,-19,113,-19 on gleba
+decon 117,-19,117,-19 on gleba
+decon 121,-19,121,-19 on gleba
+[
+  at +3m
+  paste out/g8_labs.fkp @0,0 ghosts on gleba
+  at +22m
+  paste out/g7_guard.fkp @0,0 ghosts on gleba
+]
+end +3000m

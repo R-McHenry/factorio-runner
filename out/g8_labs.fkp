@@ -27,11 +27,11 @@ w 0 copper P_102_-27 P_94_-27
 w 0 copper P_110_-27 P_118_-27
 w 0 copper P_118_-27 P_126_-27
 e k1 requester-chest 112,-19 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":50,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":50,"index":5,"name":"agricultural-science-pack","quality":"normal"}],"index":1}]}'
-e k2 inserter 113,-19 E
+e k2 inserter 113,-19 W
 e k3 lab 115,-19
-e k4 inserter 117,-19 E
+e k4 inserter 117,-19 W
 e k5 lab 119,-19
-e k6 inserter 121,-19 E
+e k6 inserter 121,-19 W
 e k7 lab 123,-19
 e P_109_-3 big-electric-pole 109,-3
 e P_109_-8 medium-electric-pole 109,-8

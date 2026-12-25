@@ -53,7 +53,7 @@ if __name__ == "__main__":
     U.write()  # the raid's four turrets, afterwards, against what hatches
     G = Lay("g8_labs")  # three labs in a row, each hands the packs on to the next
     G.add(REQ, 112, -19, **reqs(automation_science_pack=50, logistic_science_pack=50, chemical_science_pack=50, space_science_pack=50, agricultural_science_pack=50))
-    for x in (113, 117, 121): G.ins(x, -19, "E"); G.tl("lab", x + 1, -20)
+    for x in (113, 117, 121): G.ins(x, -19, "W"); G.tl("lab", x + 1, -20)
     G.write()
     R = Lay("g_raid")
     for x in range(3):
