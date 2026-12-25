@@ -1,0 +1,2 @@
+-- wireset X Y N: the wire gate of the hand or machine at X,Y keeps its item and takes a new number
+local w=ARGS.words local e=game.surfaces.nauvis.find_entities_filtered{type={"inserter","assembling-machine","mining-drill"},position={tonumber(w[1]),tonumber(w[2])},radius=.6}[1] local b=e.get_control_behavior() local q=b.circuit_condition local old=q.constant q.constant=tonumber(w[3]) b.circuit_condition=q rcon.print(e.name.." "..q.first_signal.name..q.comparator..old.." -> "..w[3].." fulfilled "..tostring(b.circuit_condition.fulfilled))
