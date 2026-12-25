@@ -22,6 +22,9 @@ read from a wire or from the robots' network. Every builder script ends with an 
 - Two small drills into chests (`lua/coalbox.lua`) for the store's coal; ports by `lua/portany.lua`: belts and inserters on ring 1, plastic on ring 2; the furnace bench at (80,27) makes productivity modules now.
 - A port's hand with two filters has only one number: red packs ran to 205 on ring 3 before I took the second filter out.
 
+- **Ring 1's iron read 8 beside a trunk packed with plates.** A trunk joins a loop from the side and can use one lane only; that lane held 120 circuits and 130 copper plates, both exactly at their setpoints. `lua/trunkset.lua`: both to 60, and iron went to 160 in fifteen seconds. Setpoints on a loop share its lanes: the sum on the near lane matters, not each number.
+- Black packs from two benches to five (`lua/swap.lua`, `lua/wiregate.lua`), copper plate to the store for the piercing rounds (`lua/tapany.lua ITEM N x0 y0 x1 y1` finds a place by a belt itself, as `portany` does by a loop).
+
 ### What comes next
 1. See how far the iron goes now that the splitters are fast; then express belts (logistics-3 is known) from the eastern iron. Before that, opening the steel tap (`lua/steeltap.lua`, 800) starved ring 1 within three minutes. It is at 200 now.
 2. The outposts bleed: the far iron lost a pole and fifteen drills, the southern oil all its jacks, once more in the last hour. Cure so far: paste `far_1..4 far_guard far_mine far_mine2 farfast` and `of_1..6 of_pipe of_guard of_jacks` again; it takes a minute. Better: 20 guns more at each, and laser turrets, for which there is now power by day.
