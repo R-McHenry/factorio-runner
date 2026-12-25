@@ -1,4 +1,4 @@
-"""Step 27: the science platform. Assembler 1 leaves Nauvis for it: its block and cell come down, assembler 3 has taken its list over. Four of the kit's six solar panels go up too."""
+"""Step 27: the science platform. A platform is a surface of its own and the limit counts per surface: it gets an assembler 1 of its own. Four of the kit's six solar panels go up. Productivity modules in the silo."""
 import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s26 = importlib.import_module("26_silo"); s19 = s26.s19; from space import *
 FLOOR = 80
@@ -8,6 +8,10 @@ local st={} for k,v in pairs(defines.rocket_silo_status) do st[v]=k end for _,e 
 if __name__ == "__main__":
     g = Game(sys.argv[1]); learn(g); h = Hand(g)
     targets(g, 10, processing_unit=150, rocket_fuel=60, electric_engine_unit=40, concrete=200); targets(g, 15, low_density_structure=100, space_platform_starter_pack=1, cargo_landing_pad=1, crusher=1, asteroid_collector=1, space_platform_foundation=FLOOR)
+    targets(g, 5, assembling_machine_1=1); targets(g, 0, electric_engine_unit=0)
+    for c in (25, 30): targets(g, c, steel_plate=800, iron_plate=900)
+    s19.s18.s15.s14.s11.modules(g, "rocket-silo", 25.5, -12.5, {"productivity-module": [0, 1, 2, 3]}, "defines.inventory.rocket_silo_modules or 4")
+    g.lua("for _,p in pairs{{8.5,15.5},{8.5,19.5},{12.5,15.5},{12.5,19.5}} do local e=S.find_entity('solar-panel',p) if e then e.order_deconstruction(F) end end")
     if g.lua("rcon.print(#F.platforms)") == "0": g.lua("F.create_space_platform{name='Orbit',planet='nauvis',starter_pack='space-platform-starter-pack'}")
     print("up", g.until("(function() for _,p in pairs(F.platforms) do return p.surface and p.hub and p.hub.valid end end)()", 200000, 60, "platform up"), g.clock(), orbit(g), flush=True)
     targets(g, 15, space_platform_starter_pack=0)
