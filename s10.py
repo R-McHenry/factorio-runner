@@ -11,6 +11,13 @@ if __name__=="__main__":
         d={}
         for w in (a+" "+b).split(): k,v=w.split("="); d[k]=d.get(k,0)+int(v)
         return " ".join(f"{k}={v}" for k,v in d.items())
+    l=L("taps2")      # the iron taps leave the belt to the circuits behind them once 4,000 plates lie in store
+    for x in (-12,-11,-10,-8,-7,-6): l.hand(x,41,"N",kind="fast-inserter",limit=("iron-plate",4000))
+    l.raw()
+    # the reactor had stood still since about 17 h: fifty spent cells filled its slot for them
+    l=L("spent"); l.hand(-15,-12,"E",only=["depleted-uranium-fuel-cell"]); l.add("steel-chest",-16,-12); l.raw()
+    l=L("depoteast2"); l.hand(203,-63,"W",only=["firearm-magazine","gun-turret","transport-belt","big-electric-pole","medium-electric-pole"]); l.raw()
+    l=L("eastfix"); l.add("roboport",154,-66); l.raw()
     plan("s10",'''# Stage 10: the ship, and Fulgora.
 from s09
 on keep repeat 10m when alert no-research do research {{KEEP}}
@@ -39,6 +46,13 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   {{mk('chemical-plant',6)}}
   {{mk('electric-furnace',2)}}
   {{mk('long-handed-inserter',4)}}
+  # the big pole at 190,-66 was lost and with it the iron mine's power: the middle port stands again till home's builders have set a new one
+  {{mk('big-electric-pole',8)}}
+  paste out/depoteast2.fkp @0,0 ghosts force
+  paste out/eastfix.fkp @0,0 ghosts force
+  carry big-electric-pole 4 in @136,-63 --name steel-chest
+  at +8m
+  decon 152,-68,155,-65
   {{mk('space-platform-starter-pack',1)}}
   {{mk('space-platform-foundation',265)}}
   game --file platform.lua create name=swift
@@ -48,6 +62,10 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   {{s.coll_line("swift")}}
   game --file lua/cargo.lua on=swift list=1 from=nauvis firearm-magazine=400
   game --file spider.lua go 50,4
+]
+[ when stands rocket-silo >= 1
+  paste out/taps2.fkp @0,0 ghosts force
+  paste out/spent.fkp @0,0 ghosts force
 ]
 [ when done ship
   {{mk('accumulator',39)}}

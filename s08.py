@@ -38,7 +38,7 @@ if __name__=="__main__":
             for j in range(2): l.add("gun-turret",x+3*i,y+3*j,"N")
     l.raw()
     l=L("depoteast")      # home's builders flew past the nests at (150,0) to the iron mine and died: the east gets a network of its own, goods cross on a belt
-    l.add("steel-chest",136,-63); l.hand(137,-63,"W"); l.belt((138,-63),(202,-63)); l.hand(202,-64,"S"); l.hand(203,-63,"W",only=["firearm-magazine","gun-turret","transport-belt","electric-mining-drill","medium-electric-pole"]); l.add("storage-chest",204,-63)
+    l.add("steel-chest",136,-63); l.hand(137,-63,"W"); l.belt((138,-63),(202,-63)); l.hand(202,-64,"S"); l.hand(203,-63,"W",only=["firearm-magazine","gun-turret","transport-belt","big-electric-pole","medium-electric-pole"]); l.add("storage-chest",204,-63)
     l.pole(137,-64); l.save()
     l=L("rounds3"); l.hand(24,27,"S",limit=("firearm-magazine",2500)); l.hand(27,28,"E",kind="fast-inserter"); l.raw()      # the pipe maker of wheel m2 makes rounds from here on
     plan("s08",'''# Stage 8: rounds and turrets first, the east cut off with a depot of its own; then the silo, the first platform and white packs.

@@ -82,6 +82,21 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   paste fast-inserter @18,29 N ghosts
   paste out/mk_long-handed-inserter_4.fkp @0,0 ghosts
   when have long-handed-inserter >= 4
+  # the big pole at 190,-66 was lost and with it the iron mine's power: the middle port stands again till home's builders have set a new one
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=20 iron-stick=32 copper-cable=16
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 big-electric-pole
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_big-electric-pole_8.fkp @0,0 ghosts
+  when have big-electric-pole >= 8
+  paste out/depoteast2.fkp @0,0 ghosts force
+  paste out/eastfix.fkp @0,0 ghosts force
+  carry big-electric-pole 4 in @136,-63 --name steel-chest
+  at +8m
+  decon 152,-68,155,-65
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=80 processing-unit=80 space-platform-foundation=200
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 space-platform-starter-pack
@@ -107,6 +122,10 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   game --file lua/collectors.lua on=swift 6,-2,E,metallic-asteroid-chunk,carbonic-asteroid-chunk,oxide-asteroid-chunk -7,-2,W,metallic-asteroid-chunk,carbonic-asteroid-chunk,oxide-asteroid-chunk
   game --file lua/cargo.lua on=swift list=1 from=nauvis firearm-magazine=400
   game --file spider.lua go 50,4
+]
+[ when stands rocket-silo >= 1
+  paste out/taps2.fkp @0,0 ghosts force
+  paste out/spent.fkp @0,0 ghosts force
 ]
 [ when done ship
   request @18,28 requester-chest copper-plate=40 iron-plate=60 battery=20
