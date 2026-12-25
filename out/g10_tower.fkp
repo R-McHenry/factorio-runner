@@ -1,0 +1,70 @@
+fkp 3 g10_tower
+w 0 copper P_104_12 P_106_9
+w 0 copper P_106_9 P_108_12
+w 0 copper P_100_12 P_104_12
+w 0 copper P_100_4 P_104_4
+w 0 copper P_100_4 P_96_4
+w 0 copper P_104_4 P_108_4
+w 0 copper P_109_-12 P_109_-8
+w 0 copper P_116_12 P_120_12
+w 0 copper P_108_12 P_112_11
+w 0 copper P_112_11 P_116_12
+w 0 copper P_109_-3 P_109_-8
+w 0 copper P_110_-22 P_110_-27
+w 0 copper P_104_4 P_106_9
+w 0 copper P_110_-22 P_112_-17
+w 0 copper P_109_-12 P_112_-17
+w 0 copper P_102_-27 P_102_-33
+w 0 copper P_110_-27 P_110_-33
+w 0 copper P_118_-27 P_118_-33
+w 0 copper P_126_-27 P_126_-33
+w 0 copper P_94_-27 P_94_-33
+w 0 copper P_105_-17 P_109_-12
+w 0 copper P_-14_207 P_-21_207
+w 0 copper P_-21_207 P_-21_214
+w 0 copper P_-21_207 P_-28_207
+w 0 copper P_112_-17 P_119_-17
+w 0 copper P_108_4 P_109_-3
+w 0 copper P_-21_214 P_-21_222
+w 0 copper P_102_-27 P_110_-27
+w 0 copper P_102_-27 P_94_-27
+w 0 copper P_110_-27 P_118_-27
+w 0 copper P_118_-27 P_126_-27
+e k1 assembling-machine-2 108,6 items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]' recipe=agricultural-tower
+e k2 inserter 107,4
+e k3 requester-chest 107,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":3,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"spoilage","quality":"normal"},{"comparator":"=","count":1,"index":4,"name":"landfill","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k4 inserter 109,4 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"agricultural-tower"},"constant":2,"comparator":"<"}'
+e k5 passive-provider-chest 109,3 bar=8
+e P_108_4 medium-electric-pole 108,4
+e P_109_-3 big-electric-pole 109,-3
+e P_109_-8 medium-electric-pole 109,-8
+e P_109_-12 medium-electric-pole 109,-12
+e P_112_-17 medium-electric-pole 112,-17
+e P_105_-17 medium-electric-pole 105,-17
+e P_94_-27 medium-electric-pole 94,-27
+e P_94_-33 medium-electric-pole 94,-33
+e P_102_-27 medium-electric-pole 102,-27
+e P_102_-33 medium-electric-pole 102,-33
+e P_110_-27 medium-electric-pole 110,-27
+e P_110_-33 medium-electric-pole 110,-33
+e P_118_-27 medium-electric-pole 118,-27
+e P_118_-33 medium-electric-pole 118,-33
+e P_126_-27 medium-electric-pole 126,-27
+e P_126_-33 medium-electric-pole 126,-33
+e P_110_-22 medium-electric-pole 110,-22
+e P_119_-17 medium-electric-pole 119,-17
+e P_96_4 medium-electric-pole 96,4
+e P_100_4 medium-electric-pole 100,4
+e P_104_4 medium-electric-pole 104,4
+e P_106_9 medium-electric-pole 106,9
+e P_120_12 medium-electric-pole 120,12
+e P_112_11 medium-electric-pole 112,11
+e P_116_12 medium-electric-pole 116,12
+e P_108_12 medium-electric-pole 108,12
+e P_100_12 medium-electric-pole 100,12
+e P_104_12 medium-electric-pole 104,12
+e P_-21_222 medium-electric-pole -21,222
+e P_-21_214 medium-electric-pole -21,214
+e P_-21_207 medium-electric-pole -21,207
+e P_-28_207 medium-electric-pole -28,207
+e P_-14_207 medium-electric-pole -14,207

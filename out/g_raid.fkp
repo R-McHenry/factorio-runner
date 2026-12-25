@@ -20,8 +20,12 @@ w 0 copper P_118_-27 P_118_-33
 w 0 copper P_126_-27 P_126_-33
 w 0 copper P_94_-27 P_94_-33
 w 0 copper P_105_-17 P_109_-12
+w 0 copper P_-14_207 P_-21_207
+w 0 copper P_-21_207 P_-21_214
+w 0 copper P_-21_207 P_-28_207
 w 0 copper P_112_-17 P_119_-17
 w 0 copper P_108_4 P_109_-3
+w 0 copper P_-21_214 P_-21_222
 w 0 copper P_102_-27 P_110_-27
 w 0 copper P_102_-27 P_94_-27
 w 0 copper P_110_-27 P_118_-27
@@ -63,3 +67,8 @@ e P_116_12 medium-electric-pole 116,12
 e P_108_12 medium-electric-pole 108,12
 e P_100_12 medium-electric-pole 100,12
 e P_104_12 medium-electric-pole 104,12
+e P_-21_222 medium-electric-pole -21,222
+e P_-21_214 medium-electric-pole -21,214
+e P_-21_207 medium-electric-pole -21,207
+e P_-28_207 medium-electric-pole -28,207
+e P_-14_207 medium-electric-pole -14,207

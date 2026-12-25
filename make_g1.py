@@ -55,6 +55,16 @@ if __name__ == "__main__":
     G.add(REQ, 112, -19, **reqs(automation_science_pack=50, logistic_science_pack=50, chemical_science_pack=50, space_science_pack=50, agricultural_science_pack=50))
     for x in (113, 117, 121): G.ins(x, -19, "W"); G.tl("lab", x + 1, -20)
     G.write()
+    F = Lay("g9_farm")  # a tower on natural yumako soil, its own light, a chest of seeds and one of fruit; the spidertron comes and goes
+    F.tl("agricultural-tower", -20, 220); F.add(STORE, -22, 220); F.ins(-21, 220, "W"); F.add(STORE, -22, 221); F.ins(-21, 221, "E")
+    F.pole((-21, 222), (-21, 214), (-21, 207), (-28, 207), (-14, 207))
+    for px in (-28, -21, -14):
+        for y in (204, 208):
+            F.tl(SP, px - 3, y)
+            if (px, y) != (-14, 208): F.tl(SP, px + 1, y)
+    F.tl("accumulator", -13, 208); F.tl("accumulator", -11, 208); F.tl("accumulator", -13, 210)
+    F.write()
+    T = Lay("g10_tower"); unit(T, 108, 6, A2, "agricultural-tower", {"steel-plate": 10, "electronic-circuit": 3, "spoilage": 20, "landfill": 1}, "agricultural-tower", 2); T.write()
     R = Lay("g_raid")
     for x in range(3):
         for y in range(3): R.tl("gun-turret", 2 * x, 2 * y)

@@ -1,0 +1,1 @@
+local s=game.surfaces.gleba for y=196,244 do local r='' for x=-34,14 do local t=s.get_tile(x,y) r=r..(t.collides_with('water_tile') and '#' or t.name=='natural-yumako-soil' and 'y' or '.') end rcon.print(y..' '..r) end
