@@ -16,3 +16,6 @@
 - **`paste ... ghosts` of an older stage marks newer belts for a change down** (353 fast belts, `far_belt` over `farfast`): a paste over what stands should say "would downgrade" or leave better pieces alone.
 - `fk sim play` has no word for a slower clock; `game.speed` set through `fk game` holds, and is the only way to think without the base ageing.
 - `~/bin/fk paste` with a wire line that lacks its net number says only `w <net> red|green|copper <key> <key>`: clear and quick to mend.
+- `fk paste out/greentap.fkp @0,0 ghosts --sim` (62 h) said "0 ghosts built over 4 entities" on four free cells and gave no reason; `create_entity{name="entity-ghost"}` at the same cells worked at once. The same happened with a lone pole at 59 h. A paste that builds nothing could name what refused.
+- `fk game --file X.lua --sim` with no words or keys after it runs the file with no `ARGS` at all, so any script that reads `ARGS.kv` fails; one dummy word (`go`) cures it. An empty `ARGS` would be kinder.
+- A drill wired to a belt puts its own remaining ore on the same wire (`circuit_read_resources` is on by default): a gate "coal < 6" read 8,172 and never opened.
