@@ -2,7 +2,7 @@
 The plant makes lubricant and solid fuel as well. 82_doors.py GAME [parts] [lay]"""
 import sys, importlib; sys.path[:0] = ["challenge/lib", "challenge"]
 O = importlib.import_module("79_oil"); M = O.M; from vulcan import *; import vulcan; V, SP, L, S9, P7, ptg, st, aboard = O.V, O.SP, O.L, O.S9, O.P7, O.ptg, O.st, importlib.import_module('80_mines').aboard
-CHEM3 = O.CHEM2[:4]+[("battery", 1, 10), ("lubricant", 1, 1, [st("heavy-oil", 300)]), ("solid-fuel-from-light-oil", 1, 1, [st("light-oil", 1200)])]+O.CHEM2[4:]
+CHEM3 = O.CHEM2[:4]+[("battery", 1, 10), ("lubricant", 1, 1, [st("heavy-oil", 300)]), ("solid-fuel-from-light-oil", 1, 1, [st("light-oil", 300)])]+O.CHEM2[4:]
 AM23 = [("landfill", 20, 4), ("concrete", 1, 10, [st("water", 1000)]), ("low-density-structure", 1, 3), ("rocket-fuel", 1, 5, [st("light-oil", 300)]), ("processing-unit", 1, 4), ("electric-engine-unit", 1, 5, [st("lubricant", 200)]), "chemical-science-pack", "logistic-science-pack", "automation-science-pack", "advanced-circuit", "inserter", "transport-belt", "electronic-circuit"]      # engines: 43 in stock are enough for the silo; their column went to landfill, all chests stood full of stone at 268h
 def doors(am2=AM23, chem=CHEM3):
     b = O.oil(am2, chem); at_ = lambda x, y: [e for e in b.ents if (x, y) in O.cells(e)]
