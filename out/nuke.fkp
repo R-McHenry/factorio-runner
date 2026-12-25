@@ -1,0 +1,37 @@
+fkp 3 nuke
+w 0 copper adv3/7583 nuke/8286
+w 0 copper nuke/8283 prod3/8259
+w 0 copper nuke/8284 prod3/8258
+w 0 copper nuke/8284 nuke/8285
+w 0 copper nuke/8284 prod3/8261
+w 0 copper nuke/8285 prod3/8260
+e adv3/7583 medium-electric-pole 112,14
+e prod3/8258 medium-electric-pole 91,33
+e prod3/8259 medium-electric-pole 112,34
+e prod3/8260 medium-electric-pole 95,34
+e prod3/8261 medium-electric-pole 88,34
+e nuke/8262 requester-chest 84,40 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"concrete","quality":"normal"}],"index":1}]}'
+e nuke/8263 fast-inserter 85,40 W filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","index":4,"name":"concrete","quality":"normal"}]' use_filters=true
+e nuke/8264 assembling-machine-2 87,40 recipe=centrifuge
+e nuke/8265 fast-inserter 89,40 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"centrifuge","type":"item"}}'
+e nuke/8266 passive-provider-chest 90,40
+e nuke/8267 requester-chest 93,40 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"uranium-ore","quality":"normal"}],"index":1}]}'
+e nuke/8268 fast-inserter 94,40 W
+e nuke/8269 centrifuge 96,40 recipe=uranium-processing
+e nuke/8270 inserter 98,40 W
+e nuke/8271 passive-provider-chest 99,40
+e nuke/8272 requester-chest 110,40 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"uranium-ore","quality":"normal"}],"index":1}]}'
+e nuke/8273 fast-inserter 111,40 W
+e nuke/8274 centrifuge 113,40 recipe=uranium-processing
+e nuke/8275 inserter 115,40 W
+e nuke/8276 passive-provider-chest 116,40
+e nuke/8277 requester-chest 119,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":2,"index":2,"name":"uranium-235","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"uranium-238","quality":"normal"}],"index":1}]}'
+e nuke/8278 fast-inserter 120,12 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":2,"name":"uranium-235","quality":"normal"},{"comparator":"=","index":3,"name":"uranium-238","quality":"normal"}]' use_filters=true
+e nuke/8279 assembling-machine-2 122,12 recipe=uranium-fuel-cell
+e nuke/8280 fast-inserter 124,12 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"uranium-fuel-cell","type":"item"}}'
+e nuke/8281 passive-provider-chest 125,12
+e nuke/8282 requester-chest -16,-14 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
+e nuke/8283 medium-electric-pole 112,38
+e nuke/8284 medium-electric-pole 88,38
+e nuke/8285 medium-electric-pole 95,38
+e nuke/8286 medium-electric-pole 121,14

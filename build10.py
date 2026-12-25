@@ -427,3 +427,23 @@ for k in range(12):
         try: hand(g, x, -158 + s_, a); W.add(g, 'electric-furnace', x, -158 + 3 * s_); hand(g, x, -158 + 5 * s_, a, **limit('iron-plate', 5000)); W.add(g, 'passive-provider-chest', x, -158 + 6 * s_); _f += 1
         except Clash as e_: print('fe6', e_)
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('fe6', _n, _f, dict(__import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g])), W.unpowered(g))
+g = 'fe7'      # and a third row below, that fills the first belt up again (8 of its 24 drills are dug out)
+W.belt(g, [(141, -303), (175, -303)]); _n = 0
+for k in range(6):
+    for y, d in ((-305, 'S'), (-301, 'N')):
+        try: W.add(g, 'electric-mining-drill', 144 + 3 * k, y, d); _n += 1
+        except Clash as e_: print('fe7', e_)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('fe7', _n, W.unpowered(g))
+g = 'prod3'      # purple packs twice over: rails, furnaces, modules, three more makers
+_c = [('rail', 2000, dict(stone=100, steel_plate=100, iron_stick=100)), ('electric-furnace', 40, dict(steel_plate=40, advanced_circuit=20, stone_brick=40)), ('productivity-module', 20, dict(advanced_circuit=40, electronic_circuit=40))] \
+   + [('production-science-pack', 5000, dict(rail=200, electric_furnace=4, productivity_module=4))] * 3
+for i, (rc, n, r) in enumerate(_c): cell(g, (84, 93, 110)[i % 3], 32 + 4 * (i // 3), rc, rc, n, **r)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('prod3', W.unpowered(g))
+job('job_ugb', R4, 'S', 'underground-belt', 10); W.flush()
+g = 'nuke'      # the kit's reactor (two exchangers, four turbines still stand) lit again: a centrifuge maker, two centrifuges, a maker of fuel cells
+cell(g, 84, 40, 'centrifuge', 'centrifuge', 1, steel_plate=100, iron_gear_wheel=100, advanced_circuit=100, concrete=100)
+for x in (93, 110):
+    W.add(g, 'requester-chest', x, 40, **reqs(uranium_ore=100)); hand(g, x + 1, 40, 'W', 'fast-inserter'); W.add(g, 'centrifuge', x + 3, 40, recipe='uranium-processing'); hand(g, x + 5, 40, 'W'); W.add(g, 'passive-provider-chest', x + 6, 40)
+cell(g, 119, 12, 'uranium-fuel-cell', 'uranium-fuel-cell', 100, iron_plate=50, uranium_235=2, uranium_238=40)
+W.rm(-16, -14, -16, -14); W.add(g, 'requester-chest', -16, -14, **reqs(uranium_fuel_cell=5))
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('nuke', W.unpowered(g))
