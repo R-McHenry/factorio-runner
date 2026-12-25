@@ -238,6 +238,10 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   game --file lua/spider.lua drop platform=swallow x=-168 y=-73 spiders=0 accumulator=48 storage-chest=40 logistic-robot=100
   at +40s
   game --file lua/spider.lua empty x=-170 y=-73 radius=14 unit=spider-f
+  game --file lua/asks.lua off 14,-20          # rocket fuel is for rockets now
+  game --file out/cargo_f2.lua hub=swallow trip=2          # she fetches trips 2 and 4 while the camp goes up
+  game --file out/cargo_f2.lua hub=swallow trip=4 as=t4
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100,carbon>60 fulgora:quiet>60,carbon>60
   at +1m
   frods: paste out/f_rods.fkp @0,0 ghosts on fulgora
   fyard: paste out/f_yard.fkp @0,0 ghosts on fulgora
@@ -258,9 +262,8 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   fscrap2: paste out/f_scrap2.fkp @0,0 ghosts on fulgora
   fmake: paste out/f_makers.fkp @0,0 ghosts on fulgora
   fsteam: paste out/f_steam.fkp @0,0 ghosts on fulgora
-  game --file out/cargo_fulgora.lua pad=-172,-64 trip=2
-  game --file out/cargo_fulgora.lua hub=swallow trip=2
-  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100,carbon>60 fulgora:quiet>60,carbon>60
+  fsilo: paste out/f_silo.fkp @0,0 ghosts on fulgora          # packs home: Fulgora makes its own silo
+  game --file out/cargo_f2.lua pad=-172,-64 trip=4
   game --file lua/spider.lua go -120,-90 -80,-95 -50,-100 unit=spider-f
   at +4m
   game --file lua/ruins.lua fulgora -50 -110 -30 -90 vault
@@ -268,14 +271,7 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   at +5m
   game --file lua/spider.lua go -80,-95 -120,-90 -178,-66 unit=spider-f
   when made recycler >= 16
-  game --file out/cargo_fulgora.lua pad=-172,-64 trip=3
-  game --file out/cargo_fulgora.lua hub=swallow trip=3
-  at +20m
-  when built fmake
-  fsilo: paste out/f_silo.fkp @0,0 ghosts on fulgora          # packs home: Fulgora makes its own silo, engines and fuel come from here
-  when have electric-engine-unit >= 200 and have rocket-fuel >= 200
-  game --file out/cargo_fulgora.lua pad=-172,-64 trip=4
-  game --file out/cargo_fulgora.lua hub=swallow trip=4
+  game --file out/cargo_f2.lua hub=swallow trip=3 as=t3
   when built fsilo
   game --file out/cargo_nauvis.lua hub=swallow trip=em as=packs
   game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100,carbon>60 fulgora:carbon>60,electromagnetic-science-pack>199
