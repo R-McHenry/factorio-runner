@@ -1,28 +1,28 @@
 fkp 3 f_base
-w 0 copper f_mall/1 f_mall/436
-w 0 copper f_boot/437 f_mall/1
-w 0 copper f_boot/437 f_boot/438
-w 0 copper f_boot/437 f_mall/436
-w 0 copper f_boot/438 f_boot/439
-w 0 copper f_boot/439 f_boot/441
-w 0 copper f_boot/439 f_boot/442
-w 0 copper f_boot/439 f_boot/440
-w 0 copper f_boot/440 f_boot/441
-w 0 copper f_boot/441 f_boot/442
-w 0 copper f_base/443 f_base/444
-w 0 copper f_base/443 f_boot/440
-w 0 copper f_base/443 f_boot/441
-w 0 copper f_base/444 f_base/445
-w 0 copper f_base/445 f_base/446
-w 0 copper f_base/446 f_base/447
+w 0 copper f_mall/1 f_mall/446
+w 0 copper f_boot/447 f_mall/1
+w 0 copper f_boot/447 f_mall/446
+w 0 copper f_boot/447 f_boot/448
+w 0 copper f_boot/448 f_boot/449
+w 0 copper f_boot/449 f_boot/450
+w 0 copper f_boot/449 f_boot/451
+w 0 copper f_boot/449 f_boot/452
+w 0 copper f_boot/450 f_boot/451
+w 0 copper f_boot/451 f_boot/452
+w 0 copper f_base/453 f_base/454
+w 0 copper f_base/453 f_boot/450
+w 0 copper f_base/453 f_boot/451
+w 0 copper f_base/454 f_base/455
+w 0 copper f_base/455 f_base/456
+w 0 copper f_base/456 f_base/457
 e f_mall/1 medium-electric-pole -26,-120
-e f_mall/436 medium-electric-pole -30,-116
-e f_boot/437 medium-electric-pole -33,-123
-e f_boot/438 medium-electric-pole -33,-132
-e f_boot/439 medium-electric-pole -42,-132
-e f_boot/440 medium-electric-pole -42,-125
-e f_boot/441 medium-electric-pole -45,-125
-e f_boot/442 medium-electric-pole -45,-133
+e f_mall/446 medium-electric-pole -30,-116
+e f_boot/447 medium-electric-pole -33,-123
+e f_boot/448 medium-electric-pole -33,-132
+e f_boot/449 medium-electric-pole -42,-132
+e f_boot/450 medium-electric-pole -42,-125
+e f_boot/451 medium-electric-pole -45,-125
+e f_boot/452 medium-electric-pole -45,-133
 e f_base/2 roboport -46,-112
 e f_base/3 roboport -46,-88
 e f_base/5 storage-chest -51,-83
@@ -37,8 +37,8 @@ e f_base/13 storage-chest -47,-83
 e f_base/14 storage-chest -47,-82
 e f_base/15 requester-chest -43,-112 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"construction-robot","quality":"normal"}],"index":1}]}'
 e f_base/16 inserter -44,-112 E
-e f_base/443 medium-electric-pole -46,-117
-e f_base/444 medium-electric-pole -46,-115
-e f_base/445 medium-electric-pole -47,-107
-e f_base/446 medium-electric-pole -47,-99
-e f_base/447 medium-electric-pole -47,-93
+e f_base/453 medium-electric-pole -46,-117
+e f_base/454 medium-electric-pole -46,-115
+e f_base/455 medium-electric-pole -47,-107
+e f_base/456 medium-electric-pole -47,-99
+e f_base/457 medium-electric-pole -47,-93

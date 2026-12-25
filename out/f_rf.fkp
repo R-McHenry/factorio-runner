@@ -1,86 +1,86 @@
 fkp 3 f_rf
-w 0 copper f_mall/1 f_mall/436
-w 0 copper f_mall/436 f_polemaker/448
-w 0 copper f_mall/436 f_rec5/451
-w 0 copper f_boot/437 f_mall/1
-w 0 copper f_boot/437 f_rec5/451
-w 0 copper f_boot/437 f_boot/438
-w 0 copper f_boot/437 f_mall/436
-w 0 copper f_boot/438 f_boot/439
-w 0 copper f_boot/439 f_boot/441
-w 0 copper f_boot/439 f_boot/442
-w 0 copper f_boot/439 f_boot/440
-w 0 copper f_boot/440 f_boot/441
-w 0 copper f_boot/441 f_boot/442
-w 0 copper f_base/443 f_rec4/450
-w 0 copper f_base/443 f_base/444
-w 0 copper f_base/443 f_boot/440
-w 0 copper f_base/443 f_rec3/449
-w 0 copper f_base/443 f_boot/441
-w 0 copper f_base/444 f_base/445
-w 0 copper f_base/444 f_rec3/449
-w 0 copper f_base/444 f_sol/454
-w 0 copper f_base/445 f_el/458
-w 0 copper f_base/445 f_sol/455
-w 0 copper f_base/445 f_base/446
-w 0 copper f_base/446 f_base/447
-w 0 copper f_base/447 f_rplas/452
-w 0 copper f_base/447 f_oil/456
-w 0 copper f_rec3/449 f_rec4/450
-w 0 copper f_rec3/449 f_sol/454
-w 0 copper f_rgear/453 f_rplas/452
-w 0 copper f_sol/454 f_sol/455
-w 0 copper f_oil/456 f_pk/459
-w 0 copper f_oil/456 f_rf/468
-w 0 copper f_oil/456 f_oil/457
-w 0 copper f_oil/456 f_sp/460
-w 0 copper f_oil/457 f_rf/468
-w 0 copper f_oil/457 f_pk/459
-w 0 copper f_el/458 f_sol/455
-w 0 copper f_pk/459 f_sp/460
-w 0 copper f_sc/461 f_steam/464
-w 0 copper f_sc/461 f_sp/460
-w 0 copper f_sc/461 f_steam/465
-w 0 copper f_mall2/462 f_rec4/450
-w 0 copper f_mall2/462 f_rec3/449
-w 0 copper f_mall2/463 f_polemaker/448
-w 0 copper f_steam/464 f_steam/465
-w 0 copper f_steam/464 f_steam/466
-w 0 copper f_steam/465 f_steam/466
-w 0 copper f_rf/467 f_steam/464
-w 0 copper f_rf/467 f_sc/461
+w 0 copper f_mall/1 f_mall/446
+w 0 copper f_mall/446 f_polemaker/458
+w 0 copper f_mall/446 f_rec5/461
+w 0 copper f_boot/447 f_rec5/461
+w 0 copper f_boot/447 f_mall/1
+w 0 copper f_boot/447 f_mall/446
+w 0 copper f_boot/447 f_boot/448
+w 0 copper f_boot/448 f_boot/449
+w 0 copper f_boot/449 f_boot/450
+w 0 copper f_boot/449 f_boot/451
+w 0 copper f_boot/449 f_boot/452
+w 0 copper f_boot/450 f_boot/451
+w 0 copper f_boot/451 f_boot/452
+w 0 copper f_base/453 f_rec4/460
+w 0 copper f_base/453 f_base/454
+w 0 copper f_base/453 f_rec3/459
+w 0 copper f_base/453 f_boot/450
+w 0 copper f_base/453 f_boot/451
+w 0 copper f_base/454 f_sol/464
+w 0 copper f_base/454 f_rec3/459
+w 0 copper f_base/454 f_base/455
+w 0 copper f_base/455 f_base/456
+w 0 copper f_base/455 f_sol/465
+w 0 copper f_base/455 f_el/468
+w 0 copper f_base/456 f_base/457
+w 0 copper f_base/457 f_oil/466
+w 0 copper f_base/457 f_rplas/462
+w 0 copper f_rec3/459 f_sol/464
+w 0 copper f_rec3/459 f_rec4/460
+w 0 copper f_rgear/463 f_rplas/462
+w 0 copper f_sol/464 f_sol/465
+w 0 copper f_oil/466 f_sp/470
+w 0 copper f_oil/466 f_pk/469
+w 0 copper f_oil/466 f_oil/467
+w 0 copper f_oil/466 f_rf/478
+w 0 copper f_oil/467 f_rf/478
+w 0 copper f_oil/467 f_pk/469
+w 0 copper f_el/468 f_sol/465
+w 0 copper f_pk/469 f_sp/470
+w 0 copper f_sc/471 f_sp/470
+w 0 copper f_sc/471 f_steam/474
+w 0 copper f_sc/471 f_steam/475
+w 0 copper f_mall2/472 f_rec3/459
+w 0 copper f_mall2/472 f_rec4/460
+w 0 copper f_mall2/473 f_polemaker/458
+w 0 copper f_steam/474 f_steam/475
+w 0 copper f_steam/474 f_steam/476
+w 0 copper f_steam/475 f_steam/476
+w 0 copper f_rf/477 f_sc/471
+w 0 copper f_rf/477 f_steam/474
 e f_mall/1 medium-electric-pole -26,-120
-e f_mall/436 medium-electric-pole -30,-116
-e f_boot/437 medium-electric-pole -33,-123
-e f_boot/438 medium-electric-pole -33,-132
-e f_boot/439 medium-electric-pole -42,-132
-e f_boot/440 medium-electric-pole -42,-125
-e f_boot/441 medium-electric-pole -45,-125
-e f_boot/442 medium-electric-pole -45,-133
-e f_base/443 medium-electric-pole -46,-117
-e f_base/444 medium-electric-pole -46,-115
-e f_base/445 medium-electric-pole -47,-107
-e f_base/446 medium-electric-pole -47,-99
-e f_base/447 medium-electric-pole -47,-93
-e f_polemaker/448 medium-electric-pole -29,-109
-e f_rec3/449 medium-electric-pole -45,-115
-e f_rec4/450 medium-electric-pole -42,-116
-e f_rec5/451 medium-electric-pole -33,-121
-e f_rplas/452 medium-electric-pole -40,-93
-e f_rgear/453 medium-electric-pole -36,-93
-e f_sol/454 medium-electric-pole -48,-115
-e f_sol/455 medium-electric-pole -48,-107
-e f_oil/456 medium-electric-pole -55,-91
-e f_oil/457 medium-electric-pole -59,-88
-e f_el/458 medium-electric-pole -52,-107
-e f_pk/459 medium-electric-pole -55,-92
-e f_sp/460 medium-electric-pole -53,-89
-e f_sc/461 medium-electric-pole -53,-81
-e f_mall2/462 medium-electric-pole -38,-115
-e f_mall2/463 medium-electric-pole -29,-104
-e f_steam/464 medium-electric-pole -53,-75
-e f_steam/465 medium-electric-pole -48,-79
-e f_steam/466 medium-electric-pole -48,-71
+e f_mall/446 medium-electric-pole -30,-116
+e f_boot/447 medium-electric-pole -33,-123
+e f_boot/448 medium-electric-pole -33,-132
+e f_boot/449 medium-electric-pole -42,-132
+e f_boot/450 medium-electric-pole -42,-125
+e f_boot/451 medium-electric-pole -45,-125
+e f_boot/452 medium-electric-pole -45,-133
+e f_base/453 medium-electric-pole -46,-117
+e f_base/454 medium-electric-pole -46,-115
+e f_base/455 medium-electric-pole -47,-107
+e f_base/456 medium-electric-pole -47,-99
+e f_base/457 medium-electric-pole -47,-93
+e f_polemaker/458 medium-electric-pole -29,-109
+e f_rec3/459 medium-electric-pole -45,-115
+e f_rec4/460 medium-electric-pole -42,-116
+e f_rec5/461 medium-electric-pole -33,-121
+e f_rplas/462 medium-electric-pole -40,-93
+e f_rgear/463 medium-electric-pole -36,-93
+e f_sol/464 medium-electric-pole -48,-115
+e f_sol/465 medium-electric-pole -48,-107
+e f_oil/466 medium-electric-pole -55,-91
+e f_oil/467 medium-electric-pole -59,-88
+e f_el/468 medium-electric-pole -52,-107
+e f_pk/469 medium-electric-pole -55,-92
+e f_sp/470 medium-electric-pole -53,-89
+e f_sc/471 medium-electric-pole -53,-81
+e f_mall2/472 medium-electric-pole -38,-115
+e f_mall2/473 medium-electric-pole -29,-104
+e f_steam/474 medium-electric-pole -53,-75
+e f_steam/475 medium-electric-pole -48,-79
+e f_steam/476 medium-electric-pole -48,-71
 e f_rf/260 assembling-machine-2 -60,-77 recipe=rocket-fuel
 e f_rf/261 pipe -60,-79
 e f_rf/262 requester-chest -57,-77 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
@@ -92,5 +92,5 @@ e f_rf/267 requester-chest -60,-85 request_filters='{"sections":[{"filters":[{"c
 e f_rf/268 inserter -60,-84
 e f_rf/269 inserter -59,-84 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"rocket-fuel","type":"item"}}'
 e f_rf/270 passive-provider-chest -59,-85
-e f_rf/467 medium-electric-pole -57,-78
-e f_rf/468 medium-electric-pole -59,-87
+e f_rf/477 medium-electric-pole -57,-78
+e f_rf/478 medium-electric-pole -59,-87

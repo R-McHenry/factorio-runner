@@ -343,3 +343,20 @@ W.autopole(g); W.connect(g); W.flush(); trim(g); print('uran', W.unpowered(g))
 g = 'mil2'      # magazines: grey packs and the ship had emptied the one maker
 for i, (rc, n, r) in enumerate((('firearm-magazine', 1000, dict(iron_plate=100)), ('firearm-magazine', 1000, dict(iron_plate=100)), ('piercing-rounds-magazine', 400, dict(firearm_magazine=20, copper_plate=50, steel_plate=20)), ('piercing-rounds-magazine', 400, dict(firearm_magazine=20, copper_plate=50, steel_plate=20)))): cell(g, 84 + 9 * (i % 3), 3 + 4 * (i // 3), rc, rc, n, **r)
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('mil2', W.unpowered(g))
+g = 'coal6'      # a second row on the eastern coal, joining the belt from the south: boilers and liquefiers had run it dry
+W.belt(g, [(404, -138), (379, -138)]); 
+for bx in (382, 381, 380, 379, 378, 375, 374, 372):      # over the coal belt and down into it: the copper belt lies along its south side
+    try: W.path(g, (378, -138), 'W', (bx, -152), 'S', pad=20); print('joins at', bx); break
+    except Clash: pass
+_n = 0
+for k in range(8):
+    for y, d in ((-140, 'S'), (-136, 'N')):
+        try: W.add(g, 'electric-mining-drill', 382 + 3 * k, y, d); _n += 1
+        except Clash as e_: print('no drill', 382 + 3 * k, y, e_)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('coal6', _n, W.unpowered(g))
+g = 'stone4'      # a port for the chests of stone3, which stood outside every port's reach, and five more drills around the coal belt
+near(g, 'roboport', 77, -13, 4)
+for x, y, d in ((66, -18, 'S'), (58, -18, 'E'), (70, -7, 'N'), (66, -22, 'N'), (72, -22, 'N')):
+    try: W.add(g, 'electric-mining-drill', x, y, d); W.add(g, 'passive-provider-chest', x + 2 * D[d][0], y + 2 * D[d][1])
+    except Clash as e_: print('stone4', e_)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('stone4', W.unpowered(g))

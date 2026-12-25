@@ -122,7 +122,15 @@ for a, x, y in best:
         try: F.add(f'f_drill{k + 1}', 'electric-mining-drill', x, y, d)
         except Clash: break
         give(f'f_drill{k + 1}', *c); k += 1; print('drill', x, y, d, -a); break
-GR = ['f_mall', 'f_boot', 'f_base', 'f_pad', 'f_polemaker', 'f_empmaker'] + RECS + ['f_rplas', 'f_rgear'] + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_mall2', 'f_steam', 'f_rf', 'f_port3'] + VOIDS + ['f_silo', 'f_acc', 'f_acc2', 'f_rods'] + [f'f_drill{i + 1}' for i in range(k)]
+g = 'f_acm'; _k = 0      # two more accumulator makers, and room looked for by the code: ask, hand, machine, hand, give in one row
+F.block |= {(x, y) for x in range(-50, -45) for y in range(-130, -72)} & set() 
+for y in range(-128, -74):
+    for x in range(-68, -26):
+        if _k >= 2: break
+        cs = [(x + i, y) for i in range(7)] + [(x + i, y + j) for i in (2, 3, 4) for j in (-1, 1)] + [(x, y + 1)]
+        if any(c in F.occ or c in F.block for c in cs): continue
+        ask(g, x, y, battery=50, iron_plate=20); hand(g, x + 1, y, 'W'); F.add(g, A2, x + 3, y, recipe='accumulator'); hand(g, x + 5, y, 'W', **limit('accumulator', 100)); give(g, x + 6, y); _k += 1; print('accumulator maker', x, y)
+GR = ['f_mall', 'f_boot', 'f_base', 'f_pad', 'f_polemaker', 'f_empmaker'] + RECS + ['f_rplas', 'f_rgear'] + ['f_sol', 'f_oil', 'f_el', 'f_pk', 'f_sp', 'f_sc', 'f_mall2', 'f_steam', 'f_rf', 'f_port3'] + VOIDS + ['f_silo', 'f_acc', 'f_acc2', 'f_rods', 'f_acm'] + [f'f_drill{i + 1}' for i in range(k)]
 for g in GR: F.autopole(g); 
 for g in GR: F.connect(g)
 for g in GR: F.write(g); u = F.unpowered(g); print(g, dict(Counter(F.ents[e]['name'] for e in F.groups[g])), 'UNPOWERED ' + str(u) if u else '')
