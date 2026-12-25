@@ -1,0 +1,18 @@
+# O28: as o27, from just before the second pick-up flight.
+from o27go
+[ at +20m
+  at +10h
+  save o28h1
+  at +10h
+  save o28h2
+  at +10h
+  save o28h3
+  at +10h
+  save o28h4
+]
+on again repeat 15m when time > 10m do paste out/full1.fkp @0,0 ghosts
+on guard repeat 15m when time > 10m do paste out/guard2.fkp @0,0 ghosts
+on box repeat 15m when time > 10m do game --file lua/only.lua -122,-60,150,120
+on saver repeat 20m when time > 5m do save o28now
+on tour repeat 5m when time > 5m do game --file lua/arm.lua x firearm-magazine=10 below=5
+end +2400m
