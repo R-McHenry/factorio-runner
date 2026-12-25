@@ -36,7 +36,9 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   when made gun-turret >= 268
   recipe @17,46 assembling-machine-2 steel-chest
   carry steel-plate 200 in @14,45 --name iron-chest
-  when made steel-chest >= 112
+  when made steel-chest >= 111
+  recipe @17,46 assembling-machine-2 small-electric-pole          # a raid at 15h53 took seventeen poles: the copper furnaces stood full with no hand moving
+  at +50s
   recipe @17,46 assembling-machine-2 passive-provider-chest
   carry steel-chest 24 in @20,45 --name iron-chest
   carry electronic-circuit 72 in @20,46 --name iron-chest
