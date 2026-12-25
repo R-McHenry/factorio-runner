@@ -1,0 +1,2 @@
+local s=game.surfaces[1]
+for _,c in pairs(s.find_entities_filtered{type={"logistic-container","container","construction-robot","logistic-robot","roboport","cargo-landing-pad"}}) do for i=1,c.get_max_inventory_index() do local v=c.get_inventory(i) if v then for _,n in pairs{"cargo-wagon","locomotive","fluid-wagon"} do if v.get_item_count(n)>0 then rcon.print(n.." "..v.get_item_count(n).." "..c.name.." "..c.position.x..","..c.position.y) end end end end end

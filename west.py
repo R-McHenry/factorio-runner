@@ -3,6 +3,7 @@ One straight track, one train with an engine at each end (needs no loop, no junc
 (one source, one customer: nothing to decide). The ore leaves on the home mine's second belt. Three roboports carry the building, four gun crosses fed by robots guard it.
   python west.py bench   draws it on a free bench     python west.py lay   ghosts in the real game     python west.py train   the rolling stock, after the track stands"""
 from s22_walls import *
+import math
 from railkit import *
 from parts import mine
 B = "big-electric-pole"
@@ -42,6 +43,15 @@ def rolling():
     S.trains.append(([ids[0], ids[3]], {"group": "West", "records": [
         {"station": LOAD, "wait_conditions": [{"compare_type": "or", "type": "full"}, {"compare_type": "or", "type": "inactivity", "ticks": 1800}]},
         {"station": drop_name("iron-ore"), "wait_conditions": [{"compare_type": "or", "type": "empty"}]}]})); return S
+L_AIR, D_AIR = [(-129.5, 74.5), (-126.5, 74.5), (-122.5, 74.5), (-119.5, 74.5)], [(-42.5, 79.5), (-45.5, 79.5), (-49.5, 79.5), (-52.5, 79.5)]
+def air(r):
+    """Before there are wagons: four chests of the Load become provider chests, four of the Drop requester chests, and the carriers do the train's work between the same two stations."""
+    import time
+    for (x, y) in L_AIR + D_AIR: r.decon(math.floor(x), int(y), math.floor(x), int(y), ["iron-chest"])
+    for _ in range(40):
+        time.sleep(.5)
+        if r.lua("rcon.print(#game.surfaces.nauvis.find_entities_filtered{name='iron-chest',to_be_deconstructed=true})") == "0": break
+    S = Sheet2(); [S.put("passive-provider-chest", *p, bar=20) for p in L_AIR]; [S.put("requester-chest", *p, **want(iron_ore=600)) for p in D_AIR]; r.lay(S, "ore by air between the two stations")
 if __name__ == "__main__":
     a = sys.argv[1]; S = shuttle(); print(S.bill()); from run import clashes; print("clashes", clashes(S))
     if a == "lay":
@@ -50,3 +60,4 @@ if __name__ == "__main__":
         print(r.decon(-63, 76, -62, 77, ["stone-wall"])); r.lay(S, "the western shuttle")
     if a == "train":
         r = Run(log=False); r.lay(rolling(), "a train with two heads")
+    if a == "air": air(Run(log=False))

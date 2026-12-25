@@ -124,6 +124,7 @@ def energy(r):
     F, n = sun.field(r, [(96, 65, 212, 74), (20, 78, 130, 89)], 10); r.lay(F, f"{6 * n} panels"); C, _ = cu_home.draw(r); r.lay(C, "new drills on the home copper"); return S
 def forts(r, sp, w, g):
     Workshop.RAW.add("electronic-circuit")                # the circuit cells make them; benches that carried cable by air ate a third of the power
+    import guard; guard.drivers = lambda r: None          # it took the western shuttle apart while it was being built (every train of fewer than three cars) and gave its wagons to the dead east
     look = post(r, sp, w, g); cut(r); let_go2(r); r.say("labs ask for", all_seven(r)); w.want = SHELF22; w.later = ("laser-turret", "gun-turret", "solar-panel");        # no more lasers: 160 draw ten megawatts and the wells run down
     w.farx = BORDER
     r.agenda = []
@@ -139,7 +140,8 @@ def forts(r, sp, w, g):
         w.first = {**home("pipe", "flame", "pole", "wall", "belt", "splitter", "drill", "requester", "provider", "assembling", "inserter", "chemical", "engine"), "medium-electric-pole": 20, "big-electric-pole": 4, "pumpjack": 1, "advanced-circuit": 60}
         if crew22(r) + r.stock("construction-robot") < 45: w.first = {"construction-robot": 20}                # nothing is built without builders: while they are few they come before everything
         elif r.tick % (4 * MIN) < 160 * SEC and int(r.lua("rcon.print(game.surfaces.nauvis.find_entities_filtered{name='roboport',position={8,8},radius=3}[1].logistic_network.all_logistic_robots)")) < 130: w.first = {"logistic-robot": 24}      # 53 carriers for 32 machines: every bench waited for parts
-        if home("requester", "assembling"): w.first = {**home("requester", "assembling", "inserter", "provider", "pole")}                # the circuit cells before all else
+        if r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{ghost_name='cargo-wagon',area={{-160,60},{-30,95}}})") != "0": w.first = {"cargo-wagon": 2}       # the western shuttle's
+        elif home("requester", "assembling"): w.first = {**home("requester", "assembling", "inserter", "provider", "pole")}                # the circuit cells before all else
         W_ = {k: v for k, v in bill_of_ghosts(r, 150, 55, 215, 262).items() if k in ("roboport", "medium-electric-pole", "big-electric-pole", "pipe", "pipe-to-ground", "flamethrower-turret", "pumpjack")}
         if W_: w.first = {**W_, "big-electric-pole": 3, "medium-electric-pole": 12}                # the line to the wells before all else: without it the house is dark in an hour
         return not {k: v for k, v in home("laser", "wall", "flame").items() if v > 4}
