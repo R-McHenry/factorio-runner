@@ -344,4 +344,8 @@ on landf repeat 1m when done latef and stands burner-mining-drill < 1 do game --
   recipe @17,53 assembling-machine-2 firearm-magazine
   carry iron-plate 800 in @14,53 --name iron-chest
 ]
+[ # the ship's machines ride up while the silo waits for floor (the later paste of the same finds them standing)
+  when time >= 1055m
+  paste ../spine/out/swallow.fkp @0,0 ghosts on platform-2
+]
 end +900m
