@@ -1,0 +1,6 @@
+# TEST BENCH, not the run
+from bench_pad
+[ at +2s
+  game --file lua/floor.lua surface=platform-1
+]
+end 5h34m55s

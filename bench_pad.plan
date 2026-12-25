@@ -2,17 +2,19 @@
 from h530
 [ at +2s
   game --file lua/bench_pad.lua what=silo
+  game --file lua/poles.lua
   at +60s
   game --file lua/bench_pad.lua what=pack
   at +5s
   game --file platform.lua create name=P
   on pack repeat 10s when made gun-turret >= 1 do game --file lua/pack.lua n=1
-  at +50s
+  at +70s
   game --file lua/bench_pad.lua what=look
   game --file platform.lua launch name=P x=54.5 y=-42.5
   at +60s
   game --file platform.lua list
   game --file lua/bench_pad.lua what=look
+  game --file lua/bench_info.lua
   save bench_pad
 ]
-end 5h36m10s
+end 5h34m50s

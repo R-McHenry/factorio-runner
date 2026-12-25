@@ -1,0 +1,4 @@
+-- the platform's floor drawn, with what stands.   floor.lua surface=platform-1
+local s=game.surfaces[ARGS.kv.surface or "platform-1"] local g={} for _,t in pairs(s.find_tiles_filtered{name="space-platform-foundation"}) do g[t.position.x..","..t.position.y]="." end for _,t in pairs(s.find_entities_filtered{name="tile-ghost"}) do g[math.floor(t.position.x)..","..math.floor(t.position.y)]="o" end
+local c=s.count_tiles_filtered{name="space-platform-foundation"} for _,e in pairs(s.find_entities_filtered{force="player"}) do local B=e.bounding_box if e.type~="tile-ghost" then for x=math.floor(B.left_top.x+.01),math.ceil(B.right_bottom.x-.01)-1 do for y=math.floor(B.left_top.y+.01),math.ceil(B.right_bottom.y-.01)-1 do g[x..","..y]=e.name=="entity-ghost" and "?" or e.name:sub(1,1) end end end end
+rcon.print("floor "..c) for y=-14,13 do local r={} for x=-14,13 do r[#r+1]=g[x..","..y] or " " end rcon.print(table.concat(r)) end
