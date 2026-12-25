@@ -137,3 +137,6 @@ for x in range(36, 56):                 # the drills drawn here are spent and go
 for x in (43, 44, 45): cc.put("fast-inserter", x, 51, "N")
 cc.path([(45, 52), (42, 52), (42, 56)]); cc.put("transport-belt", 42, 56, "S", force=True)
 cc.put("fast-inserter", 38, 51, "N", **below("coal", 600)); cc.put("passive-provider-chest", 38, 52); cc.write()
+wf = Layer(W, "westfuel")              # and solid fuel into the western coal line, whose coal goes east now
+for x in (39, 40, 41): wf.put("fast-inserter", x, 51, "S"); wf.put("requester-chest", x, 52, **want(solid_fuel=150))
+wf.write()

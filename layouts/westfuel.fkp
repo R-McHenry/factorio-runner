@@ -1,0 +1,8 @@
+fkp 3 westfuel
+inst b literal origin 0,0 rot 0
+e b/1 fast-inserter 39,51 S
+e b/2 requester-chest 39,52 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":150}]}]}'
+e b/3 fast-inserter 40,51 S
+e b/4 requester-chest 40,52 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":150}]}]}'
+e b/5 fast-inserter 41,51 S
+e b/6 requester-chest 41,52 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":150}]}]}'
