@@ -9,3 +9,8 @@ L.put("assembling-machine-2", -58, 74, recipe="space-platform-foundation"); L.in
 L.put("assembling-machine-2", -54, 74, recipe="copper-cable"); L.ins(-55, 75, "E", kind="fast-inserter"); L.ask(-50, 75, {"copper-plate": 100}); L.ins(-51, 75, "E", kind="fast-inserter")
 for x in (-54, -53): L.ins(x, 71, "S", kind="fast-inserter", **S); L.put("passive-provider-chest", x, 70)
 L.save(pole="medium-electric-pole", stand=[("medium-electric-pole", -59, 73)], off={(x, y) for x in range(-90, -54) for y in range(58, 74)} | {(x, y) for x in range(-90, -59) for y in range(58, 90)})
+# the freighter's floor was the narrow place: the two presses by the structure makers get steel by robot too (their belt has none left for them), the third a second ask for copper
+L = Lay("pressfeed")
+for x in (-32, -24): L.ask(x, 38, {"steel-plate": 200}); L.ins(x, 39, "N", kind="fast-inserter")
+L.ask(-53, 78, {"copper-plate": 200}); L.ins(-53, 77, "S", kind="fast-inserter")
+L.save()

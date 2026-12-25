@@ -310,4 +310,12 @@ on landf repeat 1m when done latef and stands burner-mining-drill < 1 do game --
   paste out/steelfix.fkp @0,0 ghosts
   recipe @17,46 assembling-machine-2 lightning-rod
 ]
+[ # floor: 698 pieces wait and the presses starve
+  when time >= 1022m
+  paste out/pressfeed.fkp @0,0 ghosts
+  game --file lua/asks.lua on -33,114,-24,114
+  carry speed-module 2 in @-31,41 --name assembling-machine-2
+  carry speed-module 2 in @-23,41 --name assembling-machine-2
+  carry speed-module 2 in @-57,75 --name assembling-machine-2
+]
 end +900m

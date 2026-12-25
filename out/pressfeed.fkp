@@ -1,0 +1,8 @@
+fkp 3 pressfeed
+inst m literal origin -53,38 rot 0 box 0,0,29,40
+e m/e1 requester-chest -32,38 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":200}]}]}'
+e m/e2 fast-inserter -32,39
+e m/e3 requester-chest -24,38 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":200}]}]}'
+e m/e4 fast-inserter -24,39
+e m/e5 requester-chest -53,78 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":200}]}]}'
+e m/e6 fast-inserter -53,77 S
