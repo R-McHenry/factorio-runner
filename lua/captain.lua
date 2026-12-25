@@ -17,6 +17,6 @@ if where=='nauvis' then
  if mins>=6 and (ok or (mins>90 and rounds>=700)) then local n=C.next C.next=n=='vulcanus' and 'fulgora' or 'vulcanus' go(n) return end
 elseif where=='vulcanus' then ask('vulcanus',100,{['metallurgic-science-pack']=3000}) local have=v.get_item_count('metallurgic-science-pack')
  if rounds<650 or mins>=60 or (have>=900 and mins>=25) then go('nauvis') return end
-elseif where=='fulgora' then ask('fulgora',100,{['electromagnetic-science-pack']=3000,['advanced-circuit']=2000,['processing-unit']=600,['low-density-structure']=400})
+elseif where=='fulgora' then ask('fulgora',100,{['advanced-circuit']=4000,['electromagnetic-science-pack']=1000,['processing-unit']=600})
  if rounds<650 or free<=3 or mins>=60 then go('nauvis') return end end
 rcon.print('captain: '..where..' '..math.floor(mins)..' min, next '..C.next..', rounds '..rounds..', free '..free)
