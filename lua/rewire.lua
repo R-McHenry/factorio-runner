@@ -1,0 +1,4 @@
+-- rewire.lua X0,Y0,X1,Y1: every substation of the box is wired to the substations and poles in reach that are not on its network yet
+local a={} for n in ARGS.words[1]:gmatch("-?%d+") do a[#a+1]=tonumber(n) end local s=game.surfaces.nauvis local n=0 local W=defines.wire_connector_id.pole_copper
+for pass=1,2 do for _,p in pairs(s.find_entities_filtered{name="substation",force="player",area={{a[1],a[2]},{a[3],a[4]}}}) do for _,q in pairs(s.find_entities_filtered{type="electric-pole",force="player",position=p.position,radius=18.1}) do
+ if q~=p and (q.name=="substation" or pass==2) and q.electric_network_id~=p.electric_network_id then local c=p.get_wire_connector(W,true) if c.can_wire_reach(q) and c.connect_to(q.get_wire_connector(W,true),false) then n=n+1 end end end end end rcon.print("wires "..n)

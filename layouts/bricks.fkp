@@ -1,17 +1,17 @@
 fkp 3 bricks
 inst b literal origin 0,0 rot 0
 w 0 copper b/16 b/17
-e b/1 steel-furnace 150,87
+e b/1 stone-furnace 150,87
 e b/2 fast-inserter 149,88 S
 e b/3 requester-chest 149,89 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":100},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
 e b/4 fast-inserter 150,88 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":1000}'
 e b/5 passive-provider-chest 150,89
-e b/6 steel-furnace 154,87
+e b/6 stone-furnace 154,87
 e b/7 fast-inserter 153,88 S
 e b/8 requester-chest 153,89 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":100},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
 e b/9 fast-inserter 154,88 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":1000}'
 e b/10 passive-provider-chest 154,89
-e b/11 steel-furnace 158,87
+e b/11 stone-furnace 158,87
 e b/12 fast-inserter 157,88 S
 e b/13 requester-chest 157,89 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone","quality":"normal","comparator":"=","count":100},{"index":2,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
 e b/14 fast-inserter 158,88 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":1000}'

@@ -69,7 +69,7 @@ for x, y in spots(3, 6, 139, 86, 188, 130):
     if len(BR) < 3 and all(abs(x - a) > 3 or abs(y - b) > 6 for a, b in BR): BR.append((x, y))
 print("bricks", BR)
 for x, y in BR:
-    br.put("steel-furnace", x + 1, y + 1); br.put("fast-inserter", x, y + 2, "S"); br.put("requester-chest", x, y + 3, **want(stone=100, coal=10))
+    br.put("stone-furnace", x + 1, y + 1); br.put("fast-inserter", x, y + 2, "S"); br.put("requester-chest", x, y + 3, **want(stone=100, coal=10))
     br.put("fast-inserter", x + 1, y + 2, "N", **below("stone-brick", 1000)); br.put("passive-provider-chest", x + 1, y + 3)
 br.cover(MP); br.write()
 c3 = W.layer("cable3")                  # a third cable maker for the eastern red circuits: the last five of twelve stood for want of it
@@ -84,7 +84,7 @@ def region(name, x0, y0, x1, y1):       # what stands in a box in the end, but t
     l = Layer(W, name)
     for q in list(W.layers.values()):
         for k, (n, x, y, d, a) in list(q.e.items()):
-            if x0 <= x <= x1 and y0 <= y <= y1 and "pole" not in n and any(W.occ.get(c, [0] * 5)[4] == q.name for c in foot(n, x, y, d)): l.e[k] = (n, x, y, d, a)
+            if x0 <= x <= x1 and y0 <= y <= y1 and "pole" not in n and n != "substation" and any(W.occ.get(c, [0] * 5)[4] == q.name for c in foot(n, x, y, d)): l.e[k] = (n, x, y, d, a)
     l.write()
 n13 = W.layer("lasers13")               # the raid of 19h15 came from the north, right into the mall
 guns_at(n13, [(58, -36, 4), (76, -36, 4), (94, -36, 4), (112, -36, 4), (130, -36, 4)]); n13.cover(MP); n13.write()
