@@ -28,7 +28,7 @@ if __name__ == "__main__":
     N.pole((106, 9))
     unit(N, 108, 6, A2, "biochamber", {"iron-plate": 40, "electronic-circuit": 10, "nutrients": 10, "pentapod-egg": 1, "landfill": 2}, "biochamber", 1)
     N.write(); N.wires = []; N.name = "g3_chambers"
-    unit(N, 120, 14, BC, "pentapod-egg", {"pentapod-egg": 1, "nutrients": 100}, "pentapod-egg", 8, d="S"); N.ins(120, 11, "E", filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"}]', use_filters="true"); N.tl("gun-turret", 123, 9); N.tl("gun-turret", 116, 8)  # one egg asked for: the maker of chambers must get the others
+    unit(N, 120, 14, BC, "pentapod-egg", {"pentapod-egg": 1, "nutrients": 100}, "pentapod-egg", 8, d="S"); N.ins(120, 11, "E", filters='[{"comparator":"=","index":1,"name":"pentapod-egg","quality":"normal"}]', use_filters="true")  # one egg asked for: the maker of chambers must get the others
     N.pole((112, 11), (116, 12), (108, 12))
     N.add("offshore-pump", 127, 16, "E"); N.pipe((126, 16), (121, 16))
     N.write(); N.wires = []; N.name = "g3b_mash"

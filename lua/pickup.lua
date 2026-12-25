@@ -1,0 +1,3 @@
+-- the spidertron at home takes ITEM=N out of the robots' chests into its trunk, as a hand would: ARGS surface=S (nothing is made)
+local s=game.surfaces[ARGS.kv.surface] local e=s.find_entities_filtered{name='spidertron'}[1] local T=e.get_inventory(defines.inventory.spider_trunk) local net for _,r in pairs(s.find_entities_filtered{name='roboport',position=e.position,radius=40}) do net=r.logistic_network end if not net then rcon.print('not at home') return end
+for i,n in pairs(ARGS.kv) do if prototypes.item[i] then local g=net.remove_item{name=i,count=math.min(tonumber(n),net.get_item_count(i))} if g>0 then local p=T.insert{name=i,count=g} if p<g then net.insert{name=i,count=g-p} end end rcon.print(i..' '..g) end end
