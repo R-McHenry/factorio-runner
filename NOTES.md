@@ -84,6 +84,11 @@ The log above is the first game's. The second replays its steps with what they t
 - 287h21 production packs of Vulcanus in the lab: elevated-rail (needs 100 of them).
 - 291h elevated-rail studied on Vulcanus' own production packs. 291h33 the list swapped again (step 87 `utility`): **292h first utility (yellow) packs, a colour this run had never made**; frames, processing units, density structure; worker-robots-speed-3 needs 150 of them.
 - 294h-297h my mistake: the steam target lowered from 30,500 to 24,000 to free plant turns. The turbine's tank takes the first 25,000, the plant's own tank ran dry, no water, all stood still for two hours. Set back.
+- By 297h47 the platform "Forge" was gone: a bare platform over Vulcanus is shot to pieces by asteroids within 13 hours. It wants a gun with rounds from the first hour. A second rocket has stood ready since then (50 of 50 parts).
+- 299h (step 87 `all`) **one list for all five packs made on Vulcanus by assembler 2** (red, green, blue, purple, yellow; landfill as the sink): 19 recipes on assembler 2, no swapping any more. The lava pipe goes under the six new columns.
+- 301h54 worker-robots-speed-3 studied: 150 yellow packs. Then worker-robots-storage-2, logistics-3, research-speed-5 in the queue (purple).
+- 303h44 (step 89) Vulcanus' assembler 1 (first of its tier there) makes nothing but green circuits: 0 -> 670 in stock in half an hour. Its out hand stood half a tile outside the pole's reach for two hours.
+- **Raised:** solar panels at Vulcanus' base 3 -> 13 at 305h03 (step 90). Real stall: plastic at 80 and falling, the one chemical plant spent two turns of five on steam (1.5 MW from the turbine).
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
@@ -102,7 +107,7 @@ The spidertron stays one: the base's own flies to Vulcanus.
 
 ## Rebuild
 `fk sim start --kickoff --folder .game/main`, then `python challenge/NN_*.py main` in this order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 11 ...
-(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77 78 79 80 82 83 84 85 86 88 87 (81 runs in between). To step 9 it takes about fifteen minutes.
+(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77 78 79 80 82 83 84 85 86 88 87 (`all` at once) 89 90 (81 runs in between). To step 9 it takes about fifteen minutes.
 
 ## Learned
 - **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.

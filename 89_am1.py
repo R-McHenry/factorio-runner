@@ -5,12 +5,12 @@ def circuits():
     """world cells"""
     b = BP(); E(b, "requester-chest", 10, -27, **req({"copper-cable": 200, "iron-plate": 80})); E(b, "fast-inserter", 11, -27, 12); E(b, "assembling-machine-1", 12, -28, w=3, h=3, recipe="electronic-circuit")
     i = E(b, "fast-inserter", 15, -27, 12, control_behavior=dict(circuit_enabled=True, circuit_condition=dict(first_signal=dict(name="electronic-circuit"), comparator="<", constant=600)))
-    c = E(b, "passive-provider-chest", 16, -27); b.wire(i, 1, c, 1); E(b, "medium-electric-pole", 11, -26); return b
+    c = E(b, "passive-provider-chest", 16, -27); b.wire(i, 1, c, 1); u, w = E(b, "medium-electric-pole", 11, -26), E(b, "medium-electric-pole", 16, -25); b.wire(u, 5, w, 5); return b      # the second one: the out hand stood half a tile outside the first one's reach
 if __name__ == "__main__":
     g = Game(sys.argv[1]); know(g); g.studies = False; b = circuits(); need = M.lack(g, b); need.pop("x"); print(need); have = S9.net(g, *need); short = {n: c for n, c in need.items() if have[n] < c}
     if short:
-        M.fit(g, "electronic-circuit", 12); M.fit(g, "advanced-circuit", 2)
-        if have["assembling-machine-1"] < 1 and "assembling-machine-1" in short: M.fit(g, "assembling-machine-1", 1)
+        if len(short) > 1: M.fit(g, "electronic-circuit", 12); M.fit(g, "advanced-circuit", 2)
+        if "assembling-machine-1" in short: M.fit(g, "assembling-machine-1", 1)
         for n in ("requester-chest", "passive-provider-chest"):
             if n in short: M.fit(g, "steel-chest", 1); M.fit(g, "electronic-circuit", 3); M.fit(g, "advanced-circuit", 1); M.fit(g, n, 1)
         for n, c in short.items(): M.fit(g, n, c)
