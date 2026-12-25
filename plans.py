@@ -258,6 +258,11 @@ def stage28(hours, save, surface="platform-1"):      # the round: packs made at 
     o += [voyage(6, "go=fulgora from=nauvis packs=760 have=space-science-pack:760 mags=2200"), voyage(7, "go=gleba from=fulgora mags=0"), voyage(8, "go=nauvis from=gleba none=space-science-pack mags=600")]
     o += block("what the packs buy", ["  when have space-science-pack >= 400", "  save s28", G("front.lua landing-pad-unloading-bay"), "  when research landing-pad-unloading-bay", "  save s29"])
     return o + [end, ""]
+def stage30(hours, save, surface="platform-1"):      # fifty more robots; the ship lies at Nauvis. robots=False (hold.plan): nothing but the standing rules, to see how long all of it lives unattended
+    o = [l for l in stage18(hours, save, "planet-discovery-fulgora", surface) if not l.startswith("on tr") and "front.lua" not in l and "save s18" not in l and "@64,55 requester-chest stone=1" not in l]; end = o[-2]; o = o[:-2]
+    o += ["on hea repeat 30m when time >= 1m do " + G("heatwire.lua T=700").strip(), "on shp repeat 1m when time >= 15s do " + G("ship.lua cruise=25").strip()]
+    if save != "hold": o += block("fifty more robots", ["  at +10s", "  request @64,55 requester-chest iron-plate=20 sulfur=20", "  when have electronic-circuit >= 250"] + GEARS() + ["  when have electric-engine-unit >= 50", "  when have battery >= 100"], mkx("flying-robot-frame", 50, 7, steel_plate=1, battery=2, electronic_circuit=3, electric_engine_unit=1), ["  when have advanced-circuit >= 100"], mkx("logistic-robot", 50, 5, advanced_circuit=2, flying_robot_frame=1), ["  carry logistic-robot 50 in @57,58"], GEARS(), ask(64, 55, **PARTS), ["  at +5m", "  save s30"])
+    return o + [end, ""]
 def stage12(hours, save, tech="space-platform-thruster"):      # requester chests can be made once logistic-system is in: the blue bench and the labs get theirs back; the platform keeps flying
     o = ["from " + save]
     for b in stage10(hours):
@@ -282,6 +287,7 @@ open(os.path.join(HERE, "s19.plan"), "w").write("\n".join(stage19(H10, os.enviro
 open(os.path.join(HERE, "s21.plan"), "w").write("\n".join(stage21(H10, os.environ.get("B21", "s20"))))
 open(os.path.join(HERE, "s24.plan"), "w").write("\n".join(stage24(H10, os.environ.get("B24", "s23"))))
 open(os.path.join(HERE, "s28.plan"), "w").write("\n".join(stage28(H10, os.environ.get("B28", "s27x"))))
+for n, b in (("s30", "s29"), ("hold", "hold")): open(os.path.join(HERE, n + ".plan"), "w").write("\n".join(stage30(H10, b)))
 open(os.path.join(HERE, "s16.plan"), "w").write("\n".join(stage16(H10, os.environ.get("B16", "s15k"), "B16" in os.environ)))
 open(os.path.join(HERE, "s15.plan"), "w").write("\n".join(stage15(H10, os.environ.get("B15", "s14b"))))
 open(os.path.join(HERE, "p7.plan"), "w").write("\n".join(stage15(5, "bs15")))
