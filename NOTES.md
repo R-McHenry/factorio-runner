@@ -68,13 +68,21 @@ Drawings: `python make_ship.py s1|s9|s11|s12|s13` (in `challenge/`), written to 
 - the builder of better assemblers ran out of plain ones, so nine machines were never built and the ship stood still from hour 6;
 - the first productivity modules ate the 285 red circuits of the starting kit before advanced oil was studied. **That is a deadlock**: no cracking, so no plastic, so no red circuits, so no blue packs to study it with. Advanced oil must come first.
 
-The third start (23:03 UTC) ran clean to hour 39 and then stood still. The script takes five furnaces down for the purple packs and left no steel furnace that worked. I had it leave one, and went on **from the game's own save at hour 29**. It stood still again at hour 36, and only then did I find the cause: **one odd piece of stone left in a furnace that had smelted bricks blocks it for good** (a brick wants two). `lua/unjam.lua` asks the hub to take it out. I ran it by hand at hour 40, so this game had one hand on it; the script now does it itself, which has not been played. It is faster than either game before it:
+The third start (23:03 UTC) ran untouched to hour 39. After that it needed me three times, so **it is not a hands-off run**. Every cure is now in the script, but the script with all of them has not been played from start to end:
+- hour 36: the last steel furnace stood still. **One odd piece of stone left in a furnace that has smelted bricks blocks it for good** (a brick wants two). `lua/unjam.lua` asks the hub to take it out. (I first blamed the five furnaces that go into the purple packs, all three for steel among them, and went back to the game's own save at hour 29; the ten lost hours are not in the clock.)
+- hour 45: the hold filled up with 4,449 iron ore, because five furnaces fewer smelt less than the crushers make and two hands cannot throw that much overboard. Higher limit for plates, and 1,500 rounds ordered to use them.
+- hour 45: military packs had stopped at 520 for want of plain rounds, which had dropped out of the builder's order.
+
+**Its stone: 9,860 of 10,000 used up** at hour 51, for 924 military and 168 purple packs; 120 stand in five furnaces and the refinery, 20 are the spare refinery. That is enough for 13 stone technologies (911 and 157 packs), one more than `main`, if the rest of the research gets done.
+
+It is faster than both games before it:
 | | `main` | `again` | `whole` |
 |---|---|---|---|
 | quick north ring (`s11`) | h16 | | h7 |
 | twelve more collectors (`s12`) | h25 | h34 | h20 |
 | all better modules in | h50 | h43 | h28 |
 | stone smelted, first military packs | h50–55 | | h29 (775 stone kept for rails, 4,558 bricks) |
+| all stone spent | h110 | | h51 |
 
 ## What was learnt (measured in the game)
 - **A mixed ring hands things out in bunches.** 40 of one thing pass in five seconds, then none for a minute, so an ordinary hand takes a few and the machine starves beside a full hold. Big hands on what comes in bulk doubled the oil chain.
