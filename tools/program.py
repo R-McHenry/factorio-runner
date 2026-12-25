@@ -247,9 +247,9 @@ LAP = [("rest", {}, {}),
        ("rest", {}, {}),
        ("provider chests", {0: CHESTS}, {"passive-provider-chest": 12}),
        ("rest", {}, {}),
-       ("turrets", {0: ("gun-turret", {"iron-plate": 40, "copper-plate": 20, "iron-gear-wheel": 20}, 24)}, {"gun-turret": 20}),
+       ("turrets", {0: ("gun-turret", {"iron-plate": 40, "copper-plate": 20, "iron-gear-wheel": 20}, 40)}, {"gun-turret": 34}),
        ("rest", {}, {}),
-       ("magazines", {0: ("firearm-magazine", {"iron-plate": 60}, 250)}, {"firearm-magazine": 200}),
+       ("magazines", {0: ("firearm-magazine", {"iron-plate": 60}, 380)}, {"firearm-magazine": 320}),
        ("rest", {}, {}),
        ("home guard", {}, {}),      # drawn again every lap: what biters took comes back, and every turret gets ten magazines more
        ("rest", {}, {}),
@@ -270,7 +270,7 @@ LAP = [("rest", {}, {}),
        ("frames, bench 5", {5: FRAMES}, {}),
        ("wait", {}, {})]
 # what the territory takes may keep a stock from ever reaching its number: these pages also end when the raw thing is spent
-GUARD = [(-25, -20), (10, -37), (-62, 18), (6, 84)]      # posts of four turrets round the home: the oil, the north, the west, the south
+GUARD = [(-25, -20), (-25, -24), (10, -37), (-62, 13), (-62, 18), (-62, 23), (6, 84)]      # posts of four turrets round the home: the oil, the north, the west (where m15 was overrun), the south
 SPENT = {"roboports": {"advanced-circuit": 1}, "provider chests": {"steel-chest": 1}, "builders": {"flying-robot-frame": 34}, "robots": {"flying-robot-frame": 1}}
 LOW = {"passive-provider-chest": 6, "gun-turret": 5, "logistic-robot": 5, "construction-robot": 2, "roboport": 1}
 

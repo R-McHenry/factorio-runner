@@ -15,4 +15,4 @@ into one empty deployer of it, and the rest follows by the red wire.
 | `tissue.txt` | 18 | 20341 | a cell whose plots become furnaces, steel, a mall or laboratories by what is short; needs requester chests |
 | `rule90.txt` | 2 | 1305 | Sierpinski's triangle on a platform |
 | `rivals.txt` | 8 | 3077 | pages 1-4 the greedy raft, 5-8 the careful one |
-| `main-run.txt` | 78 | 41253 | the genome of the main run: cells, tape, lap, territory; bound to the places of the standard map |
+| `main-run.txt` | 78 | 41353 | the genome of the main run: cells, tape, lap, territory; bound to the places of the standard map |

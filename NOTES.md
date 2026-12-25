@@ -55,12 +55,15 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
   them, for the belt kept the storage chests full.
 - `m13` was stopped early for a wrong number in the steel smelter's probe.
 - `m14` (`out/m14.log`): steel smelter with a second cell. 33 roboports at 385, 40 at 430, 47 at 480, 56 techs. From about 455 its automatic bench stood still as in `m12`.
-- `m15` (`out/m15.log`), **the tape in this folder**: plates and cable go from the belt into the stock only while the whole stock is low, so what lies elsewhere is used first;
+- `m15` (`out/m15.log`): plates and cable go from the belt into the stock only while the whole stock is low, so what lies elsewhere is used first;
   magazines are a page of the lap, and the guard page after it brings every standing turret ten more (tried on a bench: laying a turret with ammunition over one that stands
   orders the ammunition). 35 roboports at 390, 46 at 455, 205 carriers and 105 builders, 44 techs, 3822 red and 3559 green packs. The bench no longer stops, the home turrets had
   50 magazines each at 415, and five posts stood by the nearest ports towards the nests, laid by the cells themselves. **Then it was overrun from the west.** From about 450
   small biters came in numbers (159 killed by 435, 513 by 457, 621 by 478) at one post of four turrets; its magazines ran out, and they ate the western copper row, half the iron
   rows, a roboport and the labs. At 478, where the run ended with the job: 46 roboports, 47 of 99 drills, 31 furnaces, 1 lab, 996 ghosts, no plates in stock. It would not have come back by itself.
+
+- `m16` (`out/m16.log`), **the tape in this folder now**: `m15` taken up again from its own save at page 42 (minute 212), so not in one piece. Seven posts round the home in place of
+  four, three of them in the west; more magazines a lap (320); turret damage and shooting speed right after `logistic-robotics`. RESULT_M16
 
 ### On free benches (things, research or a map given by script)
 

@@ -319,7 +319,7 @@ def stuck(r, pages, left):
 
 
 GOALS = ["electric-energy-distribution-1", "automation-2", "research-speed-1", "chemical-science-pack", "gun-turret", "construction-robotics", "logistic-robotics",
-         "worker-robots-speed-1", "worker-robots-storage-1", "worker-robots-speed-2", "mining-productivity-1", "mining-productivity-2"]      # robots carry everything: they come first
+         "physical-projectile-damage-1", "weapon-shooting-speed-1", "worker-robots-speed-1", "worker-robots-storage-1", "worker-robots-speed-2", "mining-productivity-1", "mining-productivity-2"]      # robots carry everything: they come first
 LATER = ["electric-energy-distribution-1", "automation-2", "research-speed-1", "engine", "fluid-handling", "oil-gathering", "oil-processing", "plastics", "advanced-circuit",
          "sulfur-processing", "chemical-science-pack", "battery", "advanced-oil-processing", "lubricant", "electric-engine", "robotics", "construction-robotics",
          "fast-inserter", "logistics-2", "advanced-material-processing", "stone-wall", "gun-turret", "military", "research-speed-2", "toolbelt", "solar-energy",
