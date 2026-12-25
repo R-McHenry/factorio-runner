@@ -24,10 +24,8 @@ for yb in (76, 83):
     for x in (-159, -155, -152, -148, -145): take(o, "electric-mining-drill", x, yb - 2, "S"); take(o, "electric-mining-drill", x, yb + 2, "N")
     for x in (-157, -150, -143): take(o, "medium-electric-pole", x, yb - 2)
     for x in range(-160, -140): take(o, "transport-belt", x, yb, "E")
-for y in range(76, 82): take(o, "transport-belt", -140, y, "S")
-take(o, "splitter", -139, 83, "E") if 0 else None
-for c in ((-140, 82), (-140, 83)): MINE[c] = "m"
-o.add("splitter", -140, 83, "E")                 # cells -140,82 and -140,83: both rows into one belt
+for y in range(76, 83): take(o, "transport-belt", -140, y, "S")
+take(o, "transport-belt", -140, 83, "E")          # the north row runs in from the side (a splitter stood here till 9:30: it takes nothing from its side, and ten drills stood still)
 MINE[-139, 82] = "x"
 # the trunk: A* on belts
 def trunk(l, src, d0, dst, d1):

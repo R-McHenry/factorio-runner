@@ -1,0 +1,2 @@
+fkp 3 plastic_hand
+e a0 inserter 40,-34 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"plastic-bar","type":"item"}}'
