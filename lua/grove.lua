@@ -1,0 +1,1 @@
+local o={} for _,e in pairs(game.surfaces.gleba.find_entities_filtered{name="yumako-tree"}) do o[#o+1]=math.floor(e.position.x)..","..math.floor(e.position.y)..(e.to_be_deconstructed() and "!" or "") end rcon.print(#o.." "..table.concat(o," "):sub(1,1500))

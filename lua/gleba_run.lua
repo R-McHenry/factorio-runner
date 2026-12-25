@@ -1,10 +1,10 @@
 -- the spider's round on Gleba, a step every five game seconds (storage.gr = {k=stage, n=steps in it}):
--- 1 camp: guards, wire, iron smelted from the spider's ore, guns and rounds aboard; 2, 3 yumako; 4, 5 the nest at (-155,247); 6, 7 jellynut; 8, 9 the nest at (85,-127); 10 home: eggs and spoilage out, chests' lists; 11 the second biochamber
+-- 1 camp: guards, wire, iron smelted from the spider's ore, guns and rounds aboard, wait for dusk; 2, 3 yumako; 4, 5 jellynut; 6 home, fruit and spoilage out; 7, 8 the nest at (-155,247); 9, 10 the nest at (85,-127); 11 home with the eggs at dawn; 12 nutrients, 13 breeding, 14 bioflux, 15 science: one biochamber after another
 local G=storage.gr or {k=1,n=0} storage.gr=G G.n=G.n+1 if G.hold then return end
 local s=game.surfaces.gleba local sp for _,e in pairs(s.find_entities_filtered{name="spidertron"}) do sp=e end if not sp then G.dead=G.dead or game.tick return end
 local INV=defines.inventory local tr=sp.get_inventory(INV.spider_trunk) local function has(i) return tr.get_item_count(i) end
 local net=s.find_logistic_network_by_position({7,-2},"player") local function stock(i) return net and net.get_item_count(i) or 0 end
-local function d2(p,x,y) return (p.x-x)^2+(p.y-y)^2 end local function near(x,y) return d2(sp.position,x,y)<36 end
+local function d2(p,x,y) return (p.x-x)^2+(p.y-y)^2 end local function near(x,y) return not sp.autopilot_destination and d2(sp.position,x,y)<64 end
 local function go(x,y) sp.autopilot_destination=nil sp.add_autopilot_destination{x,y} end
 local function nxt(k) G.k=k G.n=0 G.z=0 G["t"..k]=game.tick end
 local function slots(e,t) local L=e.get_logistic_sections() while L.sections_count>0 do L.remove_section(1) end local c=L.add_section() local i=0 for _,q in ipairs(t) do i=i+1 c.set_slot(i,{value={type="item",name=q[1],quality="normal",comparator="="},min=q[2],max=q[3]}) end end
@@ -20,6 +20,9 @@ local function fight(nx,ny,k,x,y) local a=arm(nx,ny,24) local sw=s.find_entities
  if sw and G.n<200 then return end local l=0 for _,e in pairs(s.find_entities_filtered{position={nx,ny},radius=20,name="item-on-ground"}) do l=l+1 e.order_deconstruction("player") end G.z=G.z+1
  if G.z>2 then for _,e in pairs(s.find_entities_filtered{position={nx,ny},radius=24,name="gun-turret"}) do e.order_deconstruction("player") end for _,e in pairs(s.find_entities_filtered{position={nx,ny},radius=24,name="entity-ghost"}) do e.destroy() end end
  if (G.z>6 and l==0 and #s.find_entities_filtered{position={nx,ny},radius=24,name="gun-turret"}==0) or G.z>30 then G["eggs"..k]=has("pentapod-egg") go(x,y) nxt(k+1) end end
+local function cell(x,r,d) G["c"..x]=s.create_entity{name="entity-ghost",inner_name="biochamber",position={x+.5,20.5},recipe=r,direction=d,force="player"}~=nil end
+local function chamber(x) return s.find_entities_filtered{name="biochamber",position={x+.5,20.5},radius=1}[1] end
+local function wire(x,y,u,v) local id=defines.wire_connector_id.pole_copper local function pole(x,y) return s.find_entities_filtered{type="electric-pole",position={x,y},radius=1}[1] end local a,b=pole(x,y),pole(u,v) return a and b and a.get_wire_connector(id,true).connect_to(b.get_wire_connector(id,true)) end
 if G.k==1 then
  if (storage.leg or 0)<34 then return end
  if not G.set then G.set=true slots(sp,{{"gun-turret",16,16},{"piercing-rounds-magazine",140,140},{"stone",0,0},{"iron-ore",0,0},{"copper-ore",0,0},{"wood",0,0},{"electronic-circuit",0,0},{"iron-plate",0,0}})
@@ -27,16 +30,22 @@ if G.k==1 then
   local id=defines.wire_connector_id.pole_copper local function pole(x,y) return s.find_entities_filtered{type="electric-pole",position={x,y},radius=1}[1] end local a,b=pole(18,12),pole(32,19) if a and b then G.wire=a.get_wire_connector(id,true).connect_to(b.get_wire_connector(id,true)) end end
  G.guards=arm(22,18,18) local f=s.find_entities_filtered{name="electric-furnace",position={13.5,4.5},radius=1.5}[1]
  if f then local out=f.get_inventory(INV.crafter_output).get_item_count() G.plates=out if out>=80 then f.order_deconstruction("player") G.smelted=true elseif not G.smelted and f.get_inventory(INV.crafter_input).is_empty() and not f.is_crafting() and stock("iron-ore")>=30 then if #s.find_entities_filtered{position=f.position,radius=0.5,name="item-request-proxy"}==0 then local M={{id={name="iron-ore",quality="normal"},items={in_inventory={{inventory=INV.crafter_input,stack=0,count=50}}}}} if f.get_fuel_inventory() and f.get_fuel_inventory().get_item_count()<5 then M[2]={id={name="wood",quality="normal"},items={in_inventory={{inventory=INV.fuel,stack=0,count=20}}}} end s.create_entity{name="item-request-proxy",position=f.position,force="player",target=f,modules=M} end end end
- G.iron=stock("iron-plate") if G.smelted and G.iron>=20 and G.guards>=3 and has("gun-turret")>=16 and has("piercing-rounds-magazine")>=120 then slots(sp,{}) go(-27,196) nxt(2) end
-elseif G.k==2 then if near(-27,196) or G.n>60 then G.trees=gather("yumako-tree",9) nxt(3) end
-elseif G.k==3 then local _,l=gather("yumako-tree",0) if l==0 then G.z=G.z+1 end if G.z>6 or G.n>50 then go(-142,240) nxt(4) end
-elseif G.k==4 then if near(-142,240) or G.n>60 then G.g1=siege(-155,247) nxt(5) end
-elseif G.k==5 then fight(-155,247,5,7,-190)
-elseif G.k==6 then if near(7,-190) or G.n>120 then G.stems=gather("jellystem",5) nxt(7) end
-elseif G.k==7 then local _,l=gather("jellystem",0) if l==0 then G.z=G.z+1 end if G.z>6 or G.n>50 then go(72,-117) nxt(8) end
-elseif G.k==8 then if near(72,-117) or G.n>60 then G.g2=siege(85,-127) nxt(9) end
-elseif G.k==9 then fight(85,-127,9,12,9)
-elseif G.k==10 then if near(12,9) or G.n>60 then local eggs=has("pentapod-egg") G.home=eggs slots(sp,{{"pentapod-egg",0,0},{"yumako",0,0},{"jellynut",0,0},{"spoilage",0,0},{"yumako-seed",0,0},{"jellynut-seed",0,0}})
-  chest(20,0,{{"spoilage",200},{"nutrients",10},{"landfill",2},{"iron-plate",60},{"electronic-circuit",20},{"pentapod-egg",1}}) if eggs>1 then chest(25,20,{{"pentapod-egg",1},{"nutrients",40}}) end nxt(11) end
-elseif G.k==11 then local b=s.find_entities_filtered{name="biochamber"}[1] if b then chest(9,20,{{"yumako-mash",40},{"nutrients",5}}) s.create_entity{name="entity-ghost",inner_name="biochamber",position={12.5,20.5},recipe="nutrients-from-yumako-mash",force="player"} nxt(12) end end
-if G.k==11 or G.k==12 then arm(22,18,18) end
+ G.iron=stock("iron-plate") local day=s.daytime if (G.smelted and day>0.28 and day<0.36) and G.guards>=3 and has("gun-turret")>=16 and has("piercing-rounds-magazine")>=120 then slots(sp,{}) go(-22,219) nxt(2) end
+elseif G.k==2 then if near(-22,219) or G.n>90 then G.trees=gather("yumako-tree",9) nxt(3) end
+elseif G.k==3 then local _,l=gather("yumako-tree",0) if l==0 then G.z=G.z+1 end if G.z>6 or G.n>50 then go(7,-190) nxt(4) end
+elseif G.k==4 then if near(7,-190) or G.n>120 then G.stems=gather("jellystem",5) nxt(5) end
+elseif G.k==5 then local _,l=gather("jellystem",0) if l==0 then G.z=G.z+1 end if G.z>6 or G.n>50 then go(12,9) nxt(6) end
+elseif G.k==6 then if near(12,9) or G.n>60 then if G.z==0 then slots(sp,{{"yumako",0,0},{"jellynut",0,0},{"spoilage",0,0},{"yumako-seed",0,0},{"jellynut-seed",0,0}})
+   if not chamber(12) then for _,g in pairs(s.find_entities_filtered{name="entity-ghost",ghost_name="biochamber"}) do g.destroy() end cell(12,"nutrients-from-yumako-mash") wire(18,12,6,16) end end G.z=G.z+1
+  if (has("yumako")==0 and has("spoilage")==0 and has("jellynut")==0 and G.z>8) or G.z>90 then slots(sp,{}) if G.only then nxt(20) else go(-142,240) nxt(7) end end end
+elseif G.k==7 then if near(-142,240) or G.n>60 then G.g1=siege(-155,247) nxt(8) end
+elseif G.k==8 then fight(-155,247,8,72,-117) if G.k==9 then chest(20,0,{{"spoilage",200},{"nutrients",20},{"landfill",2},{"iron-plate",60},{"electronic-circuit",20}}) end
+elseif G.k==9 then if near(72,-117) or G.n>90 then G.g2=siege(85,-127) nxt(10) end
+elseif G.k==10 then fight(85,-127,10,12,9)
+elseif G.k==11 then if near(12,9) or G.n>60 then G.home=has("pentapod-egg") slots(sp,{{"pentapod-egg",0,0},{"spoilage",0,0}})
+  chest(20,0,{{"spoilage",200},{"nutrients",20},{"landfill",2},{"iron-plate",60},{"electronic-circuit",20},{"pentapod-egg",1},{"yumako",20}}) chest(25,20,{{"pentapod-egg",math.max(1,G.home-2)}}) chest(9,20,{{"yumako-mash",40},{"nutrients",5}}) nxt(12) end
+elseif G.k==12 then if chamber(12) then cell(28,"pentapod-egg",defines.direction.south) chest(25,20,{{"pentapod-egg",2},{"nutrients",60}}) for _,m in pairs(s.find_entities_filtered{name="assembling-machine-2",position={20.5,3.5},radius=1}) do G.made=m.products_finished end nxt(13) end
+elseif G.k==13 then if chamber(28) then cell(4,"bioflux") chest(1,20,{{"yumako-mash",60},{"jelly",48},{"nutrients",10}})
+  chest(20,0,{{"spoilage",50},{"nutrients",20},{"landfill",2},{"iron-plate",60},{"electronic-circuit",20},{"yumako",20},{"jellynut",20}}) nxt(14) end
+elseif G.k==14 then if not G.more and stock("pentapod-egg")>=4 then G.more=true chest(20,0,{{"spoilage",50},{"nutrients",20},{"landfill",2},{"iron-plate",60},{"electronic-circuit",20},{"pentapod-egg",1},{"yumako",20},{"jellynut",20}}) end if chamber(4) and game.forces.player.recipes["agricultural-science-pack"].enabled then cell(20,"agricultural-science-pack") chest(17,20,{{"pentapod-egg",4},{"bioflux",20},{"nutrients",10}}) nxt(15) end end
+if G.k>=11 then arm(22,18,18) end

@@ -1,0 +1,1 @@
+local s=game.surfaces.gleba rcon.print("day "..s.daytime.." dark "..s.darkness.." dusk "..s.dusk.." evening "..s.evening.." morning "..s.morning.." dawn "..s.dawn.." ticks "..s.ticks_per_day.." tick "..game.tick)
