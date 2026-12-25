@@ -372,6 +372,8 @@ from rg
 ]
 [ when made rocket-silo >= 1
   si: paste out/silo.fkp @0,0 ghosts
+  when built si
+  game --file orbit.lua
 ]
 [ when research rocket-silo
   game --file ../fk/library/platform.lua create name=P

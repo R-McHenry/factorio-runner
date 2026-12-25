@@ -1,7 +1,7 @@
 # Run 21: rocket speedrun (least game time to the first launch, Space Age on)
 
 ## What stands (25 Dec 2026, 00:10 UTC)
-**No launch from real items yet.** Best real play so far (folder p1): blue packs from 0:56, 60/min at 1:09.
+**The rocket is up: first launch at 2:19:26 game time, real items only** (folder p1, `launch1/`). One more thing made it go: the silo's tick box for platform requests is off on a pasted silo, `orbit.lua` sets it.
 
 ### Played from the kit, real items only
 - Automation 6:18; electric drills 8:46; copper mine ~15:30; red packs from 26-30 min; `save rg` at 32:00; engine 0:37; steel row north 0:46; chemical science known 0:52; blue row pasted 0:53.
@@ -52,7 +52,11 @@
 - A new `[ ]` block in a plan counts as started at the play's start, so it throws every checkpoint away. Edit later lines of standing blocks.
 - A play that has ended goes on in the same planner with a plan without `from` (`tail.py`).
 
+- `when have ITEM >= N` for the last of three lots waits for ever if the stock ends one short (333 concrete of 334): make spares.
+- A carry of cable to a chest while the steel carried there is still in the air cuts the steel to half.
+- A silo pasted from a layout does not ask for the starter pack: `use_transitional_requests` is off. `orbit.lua`.
+
 ## Next
-1. The first real launch (p1), then the plan's own (p2).
+1. Done: the first launch. Now oil6 on p2, the plan alone, to a sooner one.
 2. Blue 60/min as soon after 0:55 as can be; copper for circuits and processing units.
 3. The end: silo bench, floor and pack while the last study runs.

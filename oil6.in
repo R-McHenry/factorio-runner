@@ -89,26 +89,7 @@ from rg
   remove 10,-50,10,-50
   when made chemical-science-pack >= 380
   paste out/sulhand.fkp @0,0 ghosts
-  when made sulfur >= 330
-  remove 10,-50,10,-50
-  when made chemical-science-pack >= 480
-  paste out/sulhand.fkp @0,0 ghosts
-  when made sulfur >= 380
-  remove 10,-50,10,-50
-  when made chemical-science-pack >= 580
-  paste out/sulhand.fkp @0,0 ghosts
-  when made sulfur >= 430
-  remove 10,-50,10,-50
-  when made chemical-science-pack >= 680
-  paste out/sulhand.fkp @0,0 ghosts
-  when made sulfur >= 480
-  remove 10,-50,10,-50
-  when made chemical-science-pack >= 780
-  paste out/sulhand.fkp @0,0 ghosts
-  when made sulfur >= 530
-  remove 10,-50,10,-50
-  when made chemical-science-pack >= 880
-  paste out/sulhand.fkp @0,0 ghosts
+  paste out/rc2.fkp @0,0 ghosts      # the gas runs over by now: sulfur flows, and circuits get a tenth bench
 ]
 [ when research advanced-oil-processing
   paste out/feshare.fkp @0,0 ghosts
@@ -270,7 +251,7 @@ from rg
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  when made speed-module >= 42
+  when made speed-module >= 60
   recipe @58,-1 assembling-machine-2 wooden-chest
 ]
 [ # the rocket's goods, fuel first: one bench makes four a minute
@@ -467,6 +448,128 @@ from rg
 ]
 [ when made rocket-silo >= 1
   si: paste out/silo.fkp @0,0 ghosts
+  when built si
+  game --file orbit.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
+  at +5s
+  game --file won.lua
 ]
 [ when research rocket-silo
   game --file ../fk/library/platform.lua create name=P
