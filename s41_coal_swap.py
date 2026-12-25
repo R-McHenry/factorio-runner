@@ -32,7 +32,7 @@ def steel_iron_go():
 def routes():
     """coal to the oil works first; steel to the west works again"""
     print(calls("Coal 2", [("Coal mine", {"coal": 3000}, 120), ("Oil works", "empty", 60), ("Steel works", "empty", 60)], "Oil works"))
-    print(calls("Steel", [("Steel", {"steel-plate": 2500}, 120), ("West oil", "empty", 45), ("Home goods", "empty", 40), ("Blue works goods", "empty", 30)]))
+    print(calls("Steel", [("Steel", {"steel-plate": 1500}, 90), ("Home goods", "empty", 40), ("Blue works goods", "empty", 30), ("West oil", "empty", 30)]))
 def fuel_loop(x, side, kind="fast-transport-belt"):
     """the same loop for any smelter stop: x is the tile of its fuel chest (y 75), side -1 when the furnaces' belt lies west of it, 1 when east.
     Hand and loop lie between the chest and the head of the belt at (x+2*side, 77)"""
