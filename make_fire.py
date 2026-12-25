@@ -17,3 +17,4 @@ for it, lim in (("steel-chest", 14), ("logistic-robot", 10), ("construction-robo
 P = "passive-provider-chest"
 b = Lay("belt_tap", over=["h3a"]); b.ins(63, 34, "E", **{**filt("transport-belt"), **upto("transport-belt", 200)}); b.add(P, 64, 34); b.cover(near=["block", "block_labs" if os.path.exists(f"{OUT}/block_labs.fkp") else "block"]); b.link(near=["block", "block_labs"]); b.save()
 m = Lay("mags3"); m.add(P, -9, 29); m.save()
+v = Lay("h3_under", over=["plant", "h3a", "h3b", "h3c", "op_frame"]); v.ins(40, 5, "S"); v.ins(38, 7, "W", **upto("underground-belt", 40)); v.add("storage-chest", 37, 7); v.save()      # H3's south side: undergrounds for repairs and the coal belt

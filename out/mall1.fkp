@@ -6,7 +6,7 @@ e a3 assembling-machine-1 19,27 recipe=assembling-machine-1
 e a4 inserter 19,29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":34,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
 e a5 inserter 16,28
 e a6 assembling-machine-1 16,30 recipe=underground-belt
-e a7 inserter 18,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":110,"first_signal":{"name":"underground-belt","type":"item"}}'
+e a7 inserter 18,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"underground-belt","type":"item"}}'
 e a8 inserter 15,27 E
 e a9 assembling-machine-1 13,27 recipe=pipe-to-ground
 e a10 inserter 13,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"pipe-to-ground","type":"item"}}'

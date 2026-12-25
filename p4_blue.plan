@@ -70,7 +70,13 @@ from h145
   decon 51,5,51,5
   decon 52,4,52,4
   decon 50,4,50,4
+  decon 40,5,40,5                        # H3's south side goes over to undergrounds
+  decon 38,7,38,7
+  recipe @40,7 assembling-machine-1 underground-belt
+  recipe @40,7 assembling-machine-2 underground-belt
+  request @40,4 requester-chest iron-plate=80 iron-gear-wheel=20 electronic-circuit=8 inserter=6 transport-belt=20
   at +20s
+  paste out/h3_under.fkp @0,0 ghosts
   when research military-science-pack
   paste out/mil.fkp @0,0 ghosts
   game --file lua/poles.lua

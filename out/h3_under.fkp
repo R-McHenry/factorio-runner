@@ -1,0 +1,4 @@
+fkp 3 h3_under
+e a0 inserter 40,5
+e a1 inserter 38,7 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"underground-belt","type":"item"}}'
+e a2 storage-chest 37,7
