@@ -1,0 +1,3 @@
+-- coalto.lua STEAM WEST TRUNK PLASTIC: how much coal each group of requester chests asks for (0: none), the share-out of what robots fly from the north-eastern field
+local s=game.surfaces.nauvis local w=ARGS.words local G={{{65.5,84.5},{65.5,85.5},{65.5,87.5}},{{39.5,52.5},{40.5,52.5},{41.5,52.5}},{{238.5,-26.5},{238.5,-24.5},{238.5,-23.5}},{{207.5,97.5},{207.5,98.5}}}
+for i,g in ipairs(G) do local m=tonumber(w[i]) for _,p in ipairs(g) do local c=s.find_entity("requester-chest",p) if c then local q=c.get_requester_point() for k=1,3 do q.sections[1].clear_slot(k) end if m>0 then q.sections[1].set_slot(1,{value={type="item",name="coal",quality="normal",comparator="="},min=m}) end end end end rcon.print("coal asked "..table.concat(w," "))
