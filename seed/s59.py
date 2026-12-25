@@ -30,5 +30,6 @@ for x0 in X:
             L.at('inserter',x0+1,t+1,d=W); L.at('boiler',x0+2,t,2,3,E); L.at('steam-engine',x0+4,t,5,3,E); L.at('steam-engine',x0+9,t,5,3,E)
     for y in range(-141,-107): L.at('transport-belt',x0,y,d=S)
     L.at('fast-inserter',x0,-142,d=N); L.at('requester-chest',x0,-143,**Q); L.at('fast-inserter',x0-1,-141,d=W); L.at('requester-chest',x0-2,-141,**Q)
+L.at('roboport',195,-148,4,4); L.at('medium-electric-pole',195,-144); L.at('medium-electric-pole',195,-149)      # stacks two and three stood outside the robots' area
 print(L.clash[:4],L.bill(),'on',[c for c in L.occ if c in C and True][:10])
 if 'go' in sys.argv: print(L.paste(g)); print(autowire(g))
