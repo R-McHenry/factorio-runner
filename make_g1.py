@@ -1,0 +1,44 @@
+"""g1: the foothold on Gleba: fruit by the spidertron, two processors, nutrients out of spoilage and mash, eggs bred by the water, bioflux, agricultural science. Everything by robots from chest to chest: what spoils goes round again as spoilage."""
+import json, lib, collections
+from lib import *
+BC, SP = "biochamber", "solar-panel"
+def unit(L, cx, cy, kind, rec, ask, item, lim, d=None, bar=8):
+    L.add(kind, cx, cy, *([d] if d else []), recipe=rec); L.ins(cx - 1, cy - 2, "N")
+    j = json.loads(reqs(**{k.replace("-", "_"): v for k, v in ask.items()})["request_filters"]); j["trash_not_requested"] = True
+    L.add(REQ, cx - 1, cy - 3, request_filters=json.dumps(j, separators=(",", ":")))
+    L.ins(cx + 1, cy - 2, "S", **limit(item, lim)); L.add(PASS, cx + 1, cy - 3, bar=bar); L.pole((cx, cy - 2))
+if __name__ == "__main__":
+    keep = dict(lib.POLES); lib.POLES.clear()
+    L = Lay("g0_seed"); L.tl("cargo-landing-pad", 94, -12); L.pole((109, -3), kind=BIG); L.tl("roboport", 110, -5)
+    for x, y in ((114, -6), (114, -5), (114, -4), (109, -6)): L.add(STORE, x, y)
+    L.pole((109, -8), (109, -12), (112, -17), (105, -17))
+    for x, y in ((110, -15), (107, -15), (110, -18), (107, -18)): L.add(SP, x, y)
+    L.write()
+    N = Lay("g1_power"); N.used.update(L.used)
+    for px in (94, 102, 110, 118, 126):
+        for y in (-24, -27, -30, -33, -36): N.add(SP, px - 2, y); N.add(SP, px + 2, y)
+        N.pole((px, -27), (px, -33))
+    N.pole((110, -22), (119, -17))
+    for x in (116, 118, 120, 122): N.tl("accumulator", x, -16 + 1); N.tl("accumulator", x, -13)
+    N.write(); N.wires = []; N.name = "g2_plant"
+    unit(N, 96, 6, A2, "yumako-processing", {"yumako": 60}, "yumako-mash", 200)
+    unit(N, 100, 6, A2, "jellynut-processing", {"jellynut": 40}, "jelly", 200)
+    unit(N, 104, 6, A2, "nutrients-from-spoilage", {"spoilage": 200}, "nutrients", 60)
+    unit(N, 108, 6, A2, "biochamber", {"iron-plate": 40, "electronic-circuit": 10, "nutrients": 10, "pentapod-egg": 2, "landfill": 2}, "biochamber", 1)
+    N.write(); N.wires = []; N.name = "g3_chambers"
+    unit(N, 100, 14, BC, "nutrients-from-yumako-mash", {"yumako-mash": 60, "nutrients": 10}, "nutrients", 200)
+    unit(N, 120, 14, BC, "pentapod-egg", {"pentapod-egg": 4, "nutrients": 100}, "pentapod-egg", 20, d="S")
+    N.pole((112, 12), (116, 12))
+    N.add("offshore-pump", 127, 16, "E"); N.pipe((126, 16), (121, 16))
+    N.write(); N.wires = []; N.name = "g4_flux"
+    unit(N, 104, 14, BC, "bioflux", {"yumako-mash": 60, "jelly": 48, "nutrients": 20}, "bioflux", 200)
+    unit(N, 108, 14, BC, "nutrients-from-bioflux", {"bioflux": 20, "nutrients": 10}, "nutrients", 200)
+    N.write(); N.wires = []; N.name = "g5_science"
+    unit(N, 112, 14, BC, "agricultural-science-pack", {"bioflux": 20, "pentapod-egg": 10, "nutrients": 20}, "agricultural-science-pack", 2000)
+    N.write()
+    R = Lay("g_raid")
+    for x in range(3):
+        for y in range(3): R.tl("gun-turret", 2 * x, 2 * y)
+    R.write()
+    n0 = collections.Counter(e[1] for e in L.ents); n1 = collections.Counter(e[1] for e in N.ents); print("seed", dict(n0)); print("all", dict(n1))
+    json.dump(dict(all={**n1}), open(os.path.join(OUT, "gleba_bill.json"), "w")); lib.POLES.clear(); lib.POLES.update(keep); json.dump(keep, open(lib.REG, "w"))

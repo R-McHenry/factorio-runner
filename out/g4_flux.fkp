@@ -1,0 +1,159 @@
+fkp 3 g4_flux
+w 0 copper P_100_12 P_104_12
+w 0 copper P_100_4 P_104_4
+w 0 copper P_100_4 P_96_4
+w 0 copper P_104_12 P_108_12
+w 0 copper P_104_4 P_108_4
+w 0 copper P_108_12 P_112_12
+w 0 copper P_109_-12 P_109_-8
+w 0 copper P_112_12 P_116_12
+w 0 copper P_116_12 P_120_12
+w 0 copper P_109_-3 P_109_-8
+w 0 copper P_110_-22 P_110_-27
+w 0 copper P_110_-22 P_112_-17
+w 0 copper P_109_-12 P_112_-17
+w 0 copper P_102_-27 P_102_-33
+w 0 copper P_110_-27 P_110_-33
+w 0 copper P_118_-27 P_118_-33
+w 0 copper P_126_-27 P_126_-33
+w 0 copper P_94_-27 P_94_-33
+w 0 copper P_105_-17 P_109_-12
+w 0 copper P_112_-17 P_119_-17
+w 0 copper P_108_4 P_109_-3
+w 0 copper P_100_12 P_100_4
+w 0 copper P_102_-27 P_110_-27
+w 0 copper P_102_-27 P_94_-27
+w 0 copper P_110_-27 P_118_-27
+w 0 copper P_118_-27 P_126_-27
+e k1 solar-panel 92,-24
+e k2 solar-panel 96,-24
+e k3 solar-panel 92,-27
+e k4 solar-panel 96,-27
+e k5 solar-panel 92,-30
+e k6 solar-panel 96,-30
+e k7 solar-panel 92,-33
+e k8 solar-panel 96,-33
+e k9 solar-panel 92,-36
+e k10 solar-panel 96,-36
+e P_94_-27 medium-electric-pole 94,-27
+e P_94_-33 medium-electric-pole 94,-33
+e k13 solar-panel 100,-24
+e k14 solar-panel 104,-24
+e k15 solar-panel 100,-27
+e k16 solar-panel 104,-27
+e k17 solar-panel 100,-30
+e k18 solar-panel 104,-30
+e k19 solar-panel 100,-33
+e k20 solar-panel 104,-33
+e k21 solar-panel 100,-36
+e k22 solar-panel 104,-36
+e P_102_-27 medium-electric-pole 102,-27
+e P_102_-33 medium-electric-pole 102,-33
+e k25 solar-panel 108,-24
+e k26 solar-panel 112,-24
+e k27 solar-panel 108,-27
+e k28 solar-panel 112,-27
+e k29 solar-panel 108,-30
+e k30 solar-panel 112,-30
+e k31 solar-panel 108,-33
+e k32 solar-panel 112,-33
+e k33 solar-panel 108,-36
+e k34 solar-panel 112,-36
+e P_110_-27 medium-electric-pole 110,-27
+e P_110_-33 medium-electric-pole 110,-33
+e k37 solar-panel 116,-24
+e k38 solar-panel 120,-24
+e k39 solar-panel 116,-27
+e k40 solar-panel 120,-27
+e k41 solar-panel 116,-30
+e k42 solar-panel 120,-30
+e k43 solar-panel 116,-33
+e k44 solar-panel 120,-33
+e k45 solar-panel 116,-36
+e k46 solar-panel 120,-36
+e P_118_-27 medium-electric-pole 118,-27
+e P_118_-33 medium-electric-pole 118,-33
+e k49 solar-panel 124,-24
+e k50 solar-panel 128,-24
+e k51 solar-panel 124,-27
+e k52 solar-panel 128,-27
+e k53 solar-panel 124,-30
+e k54 solar-panel 128,-30
+e k55 solar-panel 124,-33
+e k56 solar-panel 128,-33
+e k57 solar-panel 124,-36
+e k58 solar-panel 128,-36
+e P_126_-27 medium-electric-pole 126,-27
+e P_126_-33 medium-electric-pole 126,-33
+e P_110_-22 medium-electric-pole 110,-22
+e P_119_-17 medium-electric-pole 119,-17
+e k63 accumulator 117,-14
+e k64 accumulator 117,-12
+e k65 accumulator 119,-14
+e k66 accumulator 119,-12
+e k67 accumulator 121,-14
+e k68 accumulator 121,-12
+e k69 accumulator 123,-14
+e k70 accumulator 123,-12
+e P_109_-3 big-electric-pole 109,-3
+e P_109_-8 medium-electric-pole 109,-8
+e P_109_-12 medium-electric-pole 109,-12
+e P_112_-17 medium-electric-pole 112,-17
+e P_105_-17 medium-electric-pole 105,-17
+e k71 assembling-machine-2 96,6 recipe=yumako-processing
+e k72 inserter 95,4
+e k73 requester-chest 95,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k74 inserter 97,4 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"yumako-mash"},"constant":200,"comparator":"<"}'
+e k75 passive-provider-chest 97,3 bar=8
+e P_96_4 medium-electric-pole 96,4
+e k77 assembling-machine-2 100,6 recipe=jellynut-processing
+e k78 inserter 99,4
+e k79 requester-chest 99,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"jellynut","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k80 inserter 101,4 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"jelly"},"constant":200,"comparator":"<"}'
+e k81 passive-provider-chest 101,3 bar=8
+e P_100_4 medium-electric-pole 100,4
+e k83 assembling-machine-2 104,6 recipe=nutrients-from-spoilage
+e k84 inserter 103,4
+e k85 requester-chest 103,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"spoilage","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k86 inserter 105,4 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"nutrients"},"constant":60,"comparator":"<"}'
+e k87 passive-provider-chest 105,3 bar=8
+e P_104_4 medium-electric-pole 104,4
+e k89 assembling-machine-2 108,6 recipe=biochamber
+e k90 inserter 107,4
+e k91 requester-chest 107,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"nutrients","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","count":2,"index":5,"name":"landfill","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k92 inserter 109,4 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"biochamber"},"constant":1,"comparator":"<"}'
+e k93 passive-provider-chest 109,3 bar=8
+e P_108_4 medium-electric-pole 108,4
+e k95 biochamber 100,14 recipe=nutrients-from-yumako-mash
+e k96 inserter 99,12
+e k97 requester-chest 99,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k98 inserter 101,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"nutrients"},"constant":200,"comparator":"<"}'
+e k99 passive-provider-chest 101,11 bar=8
+e P_100_12 medium-electric-pole 100,12
+e k101 biochamber 120,14 S recipe=pentapod-egg
+e k102 inserter 119,12
+e k103 requester-chest 119,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k104 inserter 121,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pentapod-egg"},"constant":20,"comparator":"<"}'
+e k105 passive-provider-chest 121,11 bar=8
+e P_120_12 medium-electric-pole 120,12
+e P_112_12 medium-electric-pole 112,12
+e P_116_12 medium-electric-pole 116,12
+e k109 offshore-pump 127,16 E
+e k110 pipe 126,16
+e k111 pipe 125,16
+e k112 pipe 124,16
+e k113 pipe 123,16
+e k114 pipe 122,16
+e k115 pipe 121,16
+e k116 biochamber 104,14 recipe=bioflux
+e k117 inserter 103,12
+e k118 requester-chest 103,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":48,"index":2,"name":"jelly","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k119 inserter 105,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"bioflux"},"constant":200,"comparator":"<"}'
+e k120 passive-provider-chest 105,11 bar=8
+e P_104_12 medium-electric-pole 104,12
+e k122 biochamber 108,14 recipe=nutrients-from-bioflux
+e k123 inserter 107,12
+e k124 requester-chest 107,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"bioflux","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k125 inserter 109,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"nutrients"},"constant":200,"comparator":"<"}'
+e k126 passive-provider-chest 109,11 bar=8
+e P_108_12 medium-electric-pole 108,12

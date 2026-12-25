@@ -1,0 +1,20 @@
+fkp 3 g0_seed
+w 0 copper P_109_-12 P_109_-8
+w 0 copper P_109_-3 P_109_-8
+w 0 copper P_109_-12 P_112_-17
+w 0 copper P_105_-17 P_109_-12
+e k1 cargo-landing-pad 98,-8
+e P_109_-3 big-electric-pole 109,-3
+e k3 roboport 112,-3
+e k4 storage-chest 114,-6
+e k5 storage-chest 114,-5
+e k6 storage-chest 114,-4
+e k7 storage-chest 109,-6
+e P_109_-8 medium-electric-pole 109,-8
+e P_109_-12 medium-electric-pole 109,-12
+e P_112_-17 medium-electric-pole 112,-17
+e P_105_-17 medium-electric-pole 105,-17
+e k12 solar-panel 110,-15
+e k13 solar-panel 107,-15
+e k14 solar-panel 110,-18
+e k15 solar-panel 107,-18

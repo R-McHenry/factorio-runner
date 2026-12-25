@@ -1,0 +1,3 @@
+local p=prototypes.entity['biochamber'] for i,b in pairs(p.fluidbox_prototypes) do for _,c in pairs(b.pipe_connections) do rcon.print(i..' '..b.production_type..' '..serpent.line(c.positions)..' dir '..tostring(c.direction)) end end
+rcon.print(p.tile_width..' '..serpent.line(p.burner_prototype and p.burner_prototype.fuel_categories)..' '..p.get_max_energy_usage()*60 ..' nutrient '..prototypes.item.nutrients.fuel_value)
+local s=game.planets.gleba.surface s.request_to_generate_chunks({0,0},14) s.force_generate_chunk_requests() for _,e in pairs(s.find_entities_filtered{type='unit-spawner'}) do rcon.print(e.name..' '..e.position.x..','..e.position.y) end

@@ -1,0 +1,3 @@
+-- Gleba's ground tile by tile: . buildable, ~ water a pump takes, = marsh, t tree/rock, ARGS words x0 y0 x1 y1
+local s=game.planets.gleba.surface local w=ARGS.words for y=w[2]+0,w[4]+0 do local r='' for x=w[1]+0,w[3]+0 do local t=s.get_tile(x,y) local ch='.' if t.collides_with('water_tile') then ch='~' elseif not s.can_place_entity{name='steel-chest',position={x+.5,y+.5},force='player'} then ch='t' end r=r..ch end rcon.print(string.format('%4d ',y)..r) end
+local c={} for _,t in pairs(s.find_tiles_filtered{area={{w[1]+0,w[2]+0},{w[3]+0,w[4]+0}}}) do c[t.name]=(c[t.name] or 0)+1 end rcon.print(serpent.line(c))
