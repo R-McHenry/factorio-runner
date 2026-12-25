@@ -15,4 +15,5 @@ for i in $(seq 30); do run 60s; o=$(g flight.lua); echo "$o"; case "$o" in *" $t
 [ -n "$REST" ] && { run $REST; g flight.lua; }      # REST=10m: lie there that long first
 g route.lua nauvis wait=99999
 for i in $(seq 30); do run 60s; o=$(g flight.lua); echo "$o"; case "$o" in *" nauvis speed 0"*) break;; *"NO SHIP"*) exit 1;; esac; done
-g route.lua nauvis wait=99999; g bill.lua ring=N iron-plate=130 copper-plate=70 copper-cable=60 electronic-circuit=50 carbon=110 firearm-magazine=6 | wc -c; g bill.lua u=2 inserter=30 transport-belt=40 pipe=40 gun-turret=8 space-platform-foundation=60 firearm-magazine=400
+g route.lua nauvis wait=99999; g bill.lua u=2 inserter=30 transport-belt=40 pipe=40 gun-turret=8 space-platform-foundation=60 firearm-magazine=400
+# the ring keeps the smaller bill: the rounds stay on it, and with the full bill on top it carries more than it holds and stops for good (`main` h97, `whole` h89). If it has: pick.lua ring=N item=firearm-magazine n=40, then build.sh FOLDER s13 1m, then the smaller bill again
