@@ -50,9 +50,13 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
   deployers had stopped. Each time the wires change its recipe it throws what it holds into its own output chest: 1801 iron plates, all its slots. Robots never fetched
   them, for the belt kept the storage chests full.
 - `m13` was stopped early for a wrong number in the steel smelter's probe.
-- `m14`: steel smelter with a second cell. Otherwise as `m12`.
-- `m15`, the tape in this folder: plates and cable go from the belt into the stock only while the whole stock is low, so what lies elsewhere is used first; magazines are a page of the
-  lap, and the guard page after it brings every standing turret ten more (tried on a bench: laying a turret with ammunition over one that stands orders the ammunition).
+- `m14` (`out/m14.log`): steel smelter with a second cell. 33 roboports at 385, 40 at 430, 47 at 480, 56 techs. From about 455 its automatic bench stood still as in `m12`.
+- `m15` (`out/m15.log`), **the tape in this folder**: plates and cable go from the belt into the stock only while the whole stock is low, so what lies elsewhere is used first;
+  magazines are a page of the lap, and the guard page after it brings every standing turret ten more (tried on a bench: laying a turret with ammunition over one that stands
+  orders the ammunition). 35 roboports at 390, 46 at 455, 205 carriers and 105 builders, 44 techs, 3822 red and 3559 green packs. The bench no longer stops, the home turrets had
+  50 magazines each at 415, and five posts stood by the nearest ports towards the nests, laid by the cells themselves. **Then it was overrun from the west.** From about 450
+  hundreds of small biters (513 killed by 457) came at one post of four turrets; its magazines ran out, and they ate the western copper row, half the iron
+  rows, a roboport and most of the labs. STATE_AT_END
 
 ### On free benches (things, research or a map given by script)
 
@@ -139,6 +143,8 @@ What stops growth, in the order it was met
 | main run, at 380 | copper cable, all of it through one slow arm; then circuits, for want of copper | two fast arms: 25 to 34 roboports in 18 minutes |
 | main run, at 400 | nothing at all, every stock full: the lap bench's output chest had no slot left for a new kind of thing | twenty slots in place of eight |
 | main run, at 460 | the automatic bench's own output chest, filled by leftovers of its recipe changes | the belts fill the stock only while it is low |
+| main run, at 420 | steel, for want of iron plates: 17 iron furnaces, all of them busy | next: more iron smelters |
+| main run, at 450 | biters: the wider the territory, the more nests it wakes, and all the attacks fall on the first post in their way | next: see below |
 | main run, later | red circuits; then the first iron row was dug out | two benches for red circuits; a third row |
 
 Order
@@ -176,6 +182,14 @@ Traps
     ./job.sh rep replicator.py 120      # a bench in the background, lines in /tmp/rep.log
 
 `mod/` is packed by `g.py`; `designs/plant.fk` + `tools/make_plant.py` give the reactor (`out/plant.fkp`).
+
+## What comes next for the main run
+
+1. A guard that grows with the attacks. Four turrets on each side are right at minute 300 and wrong at 450. The brain exists: `guard.py` counts its own cartridges, and `solar.py`
+   shows how a cell copies itself while something runs low. A post that lays another post beside it whenever its cartridges fell would be both.
+2. Turret damage and shooting speed earlier in `GOALS` (`run.py`).
+3. More iron furnaces (301 plates a minute feed everything), then circuits.
+4. Not seen yet in the main run: a mine planted by the territory. The first far iron came under a port's eyes in `m11` and `m15`, when the stock had no poles or deployers left.
 
 ## Ideas not built
 

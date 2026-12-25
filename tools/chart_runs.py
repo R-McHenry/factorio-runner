@@ -1,7 +1,7 @@
-"""chart_runs.py: out/runs.svg, roboports by minute for the one-piece runs m8 to m13, from the logs in out/"""
+"""chart_runs.py: out/runs.svg, roboports by minute for the one-piece runs m8 to m15, from the logs in out/"""
 import os, re
 O = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "out")
-S = [("m8", "#c4c4c4"), ("m9", "#9c9c9c"), ("m10", "#6b6b6b"), ("m11", "#00b894"), ("m12", "#f47230"), ("m13", "#257de0")]
+S = [("m8", "#c4c4c4"), ("m9", "#9c9c9c"), ("m10", "#6b6b6b"), ("m11", "#00b894"), ("m14", "#f47230"), ("m15", "#257de0")]
 R = {}
 for n, _ in S:
     f = f"{O}/{n}.log"
@@ -17,7 +17,7 @@ def text(x, y, t, size=12, fill="#666666", a="start", w="normal"):
     s.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{a}" font-weight="{w}">{t}</text>')
 text(20, 28, "Roboports in the main run, by game minute", 17, "#191919", w="600")
 text(20, 48, "Every line is one run in one piece from the starting kit; each tape mends what stopped the one before.", 12)
-text(20, 66, "m10 had two fast arms ordered by hand at 380, m11 a chest opened by hand at 455.", 12)
+text(20, 66, "By hand: two fast arms in m10 at 380, a chest opened in m11 at 455. Not drawn: m12 (as m11, 41 at 455), m13 (cut short).", 12)
 for v in range(0, int(TOP) + 1, 10):
     s.append(f'<line x1="{X0}" x2="{X0+W}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#e6e6e6"/>'), text(X0 - 8, Y(v) + 4, str(v), 11, a="end")
 for t in range(0, int(END) + 1, 100):
