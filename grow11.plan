@@ -108,6 +108,8 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   carry electronic-circuit 30 in @14,52 --name iron-chest
   carry advanced-circuit 30 in @20,53 --name iron-chest
   when have speed-module >= 4
+  recipe @17,46 assembling-machine-2 gun-turret          # fifteen from what is left in its chests, for the southeast
+  paste out/guard_se.fkp @0,0 ghosts
   carry speed-module 4 in @6,34 --name rocket-silo          # some 55 launches to come at three and a half minutes each: the silo is the narrow place
 ]
 [ # the freighter: Spine's Swallow (the toolkit's own drawing), over Nauvis
@@ -301,5 +303,6 @@ on landf repeat 1m when done latef and stands burner-mining-drill < 1 do game --
   decon -61,72,-56,72
   at +80s
   paste out/steelfix.fkp @0,0 ghosts
+  recipe @17,46 assembling-machine-2 lightning-rod
 ]
 end +900m

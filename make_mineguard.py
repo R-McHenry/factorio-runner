@@ -11,3 +11,7 @@ L = Lay("mine_rounds")
 L.put("electric-mining-drill", 403, -11, "E"); L.put("electric-furnace", 406, -11); L.ins(409, -10, "W", kind="fast-inserter")
 L.put("assembling-machine-2", 410, -11, recipe="firearm-magazine"); L.ins(413, -10, "W"); L.put("passive-provider-chest", 414, -10, bar=4)
 L.save(pole="medium-electric-pole", stand=[("medium-electric-pole", 410, -17)], off={(x, y) for x in range(395, 473) for y in range(-34, -12)} | {(x, y) for x in range(395, 473) for y in range(-8, 1)})
+# the southeast, between the benches, the fuel works and the nests at 100,100: nothing stood there, and a raid at 16h50 took the benches' chests with the ship's parts in them
+L = Lay("guard_se")
+for x, y in ((28, 44), (31, 44), (28, 47), (31, 47), (28, 54), (31, 54), (31, 57), (50, 62), (53, 62), (50, 75), (53, 75), (36, 85), (39, 85), (36, 88), (39, 88)): L.put("gun-turret", x, y)
+L.save()
