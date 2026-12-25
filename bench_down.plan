@@ -1,0 +1,9 @@
+# TEST BENCH, not the run: the pad and the packs' way to the labs
+from bench_sta
+[ at +2s
+  game --file lua/bench_paditem.lua a=1
+  game --file lua/orbit.lua a=1
+]
+on l repeat 20s when made gun-turret >= 1 do game --file lua/pad.lua at=30,-20
+on o repeat 1m when made gun-turret >= 1 do game --file lua/orbit.lua a=1
+end 6h2m

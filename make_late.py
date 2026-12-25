@@ -8,3 +8,5 @@ v = Lay("pu_hand", over=["silo_works"]); v.ins(54, -34, "E", "fast-inserter"); v
 v = Lay("lds_hand", over=["silo_works"]); v.ins(50, -36, "N", **upto("low-density-structure", 200)); v.save()
 v = Lay("m1w_steel-furnace", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto("steel-furnace", 9)); v.save()
 for it, lim in (("asteroid-collector", 2), ("crusher", 2)): v = Lay(f"m1w_{it}", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto(it, lim)); v.save()
+v = Lay("m1w_low-density-structure", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto("low-density-structure", 200)); v.save()
+v = Lay("m1w_steel-furnace", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto("steel-furnace", 9)); v.save()
