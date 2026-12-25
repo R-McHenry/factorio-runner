@@ -1,0 +1,4 @@
+fkp 3 t51m
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+e s/m0 fast-inserter 50,-3 N
+e s/m1 inserter 51,-3 S

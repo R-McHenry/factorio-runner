@@ -238,10 +238,13 @@ from rg
   carry iron-plate 40 in @30,-74 --name iron-chest
   when have sulfur >= 45
   carry sulfur 45 in @30,-74 --name iron-chest
-  at +20s
+  at +90s
   when have sulfur >= 45
   carry sulfur 45 in @30,-74 --name iron-chest
-  at +20s
+  at +90s
+  when have sulfur >= 45
+  carry sulfur 45 in @30,-74 --name iron-chest
+  at +90s
   when have sulfur >= 45
   carry sulfur 45 in @30,-74 --name iron-chest
   when made electric-engine-unit >= 201
@@ -549,24 +552,31 @@ from rg
   carry pipe 60 in @32,-1
   at +60s
   recipe @32,-1 assembling-machine-2 firearm-magazine
-  when made firearm-magazine >= 460      # enough: rounds eat a sixth of the iron
+  at +4m
+  when have firearm-magazine >= 100
+{GUNS:7}
+  at +4m
+  when have firearm-magazine >= 100
+{GUNS:7}
+  at +30s
+  when have firearm-magazine >= 60
+{GUNS2:6}
+{GUNS3:2}
+  at +4m
+  when have firearm-magazine >= 100
+{GUNS:7}
+  when made firearm-magazine >= 900      # enough: rounds eat a sixth of the iron
   recipe @32,-1 assembling-machine-2 wooden-chest
-  at +8m
-  when have firearm-magazine >= 240
-{GUNS}
-{GUNS4}
-  recipe @32,-1 assembling-machine-2 firearm-magazine
-  at +10m
-  when have firearm-magazine >= 240
-{GUNS}
-{GUNS4}
-  recipe @32,-1 assembling-machine-2 wooden-chest
-  at +10m
-  when have firearm-magazine >= 160
-{GUNS}
-  at +10m
-  when have firearm-magazine >= 160
-{GUNS}
+  at +4m
+  when have firearm-magazine >= 100
+{GUNS:7}
+  at +30s
+  when have firearm-magazine >= 60
+{GUNS2:6}
+{GUNS3:2}
+  at +4m
+  when have firearm-magazine >= 100
+{GUNS:7}
 ]
 {SPIDER}
 end 2h40m
