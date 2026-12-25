@@ -1,0 +1,4 @@
+-- rich ITEM X0 Y0 X1 Y1: the richest 5x5 squares (one drill's reach), greedy, each tile counted once, with what stands on the drill's own 3x3
+local w=ARGS.words local s=game.surfaces.nauvis local X0,Y0,X1,Y1=tonumber(w[2]),tonumber(w[3]),tonumber(w[4]),tonumber(w[5]) local m={}
+for _,r in pairs(s.find_entities_filtered{name=w[1],area={{X0-2,Y0-2},{X1+2,Y1+2}}}) do m[math.floor(r.position.x)..","..math.floor(r.position.y)]=r.amount end
+for k=1,12 do local best,bx,by=0 for x=X0,X1 do for y=Y0,Y1 do local t=0 for a=-2,2 do for b=-2,2 do t=t+(m[(x+a)..","..(y+b)] or 0) end end if t>best then best,bx,by=t,x,y end end end if best<800 then break end local o="" local z={} for _,e in pairs(s.find_entities_filtered{force="player",area={{bx-1,by-1},{bx+2,by+2}}}) do z[e.name]=(z[e.name] or 0)+1 end for n,c in pairs(z) do o=o.." "..n.."x"..c end rcon.print(bx..","..by.." "..best..o) for a=-2,2 do for b=-2,2 do m[(bx+a)..","..(by+b)]=nil end end end

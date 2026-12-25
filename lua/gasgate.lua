@@ -1,0 +1,2 @@
+-- gasgate N: the eastern solid-fuel plants and their hands run while the works' gas is over N
+local n=tonumber(ARGS.words[1]) local c=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type={"assembling-machine","inserter"},area={{134,2},{140.4,24}}}) do local b=e.get_control_behavior() if b and b.circuit_enable_disable and b.circuit_condition.first_signal.name=="petroleum-gas" then local q=b.circuit_condition q.constant=n b.circuit_condition=q c=c+1 end end rcon.print(c.." gates at "..n)

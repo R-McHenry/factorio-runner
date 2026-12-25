@@ -1,0 +1,8 @@
+fkp 3 coal7
+e w/coal70 underground-belt 52,57 N ug=in
+e w/coal71 underground-belt 52,52 N ug=out
+e w/coal72 electric-mining-drill 51,55 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":3000}'
+e w/coal73 electric-mining-drill 52,61 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":3000}'
+e w/coal74 transport-belt 52,59 E
+e w/coal75 underground-belt 53,59 N ug=in
+e w/coal76 underground-belt 53,57 N ug=out
