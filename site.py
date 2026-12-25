@@ -943,3 +943,6 @@ for c_ in (-6, -13, -21, -28, -35):
         t.pole(c_, y); last_ = (c_, y)
 polechain(t, (-13, 117), (-15, 109)); t.pole(-15, 109)
 print("   eng5 power", polechain(t, (3, 127), (-6, 127))); print("   eng5 acid", pipehop(t, (10, 97), (-10, 106), box=(-40, 80, 30, 135))); print("   engines 5th", n); t.write()
+for n, at in (("advs6", (-60, 44)), ("advs7", (20, 60))): bench(n, {z: ("advanced-circuit", 600) for z in "NESW"}, {"electronic-circuit": 100, "plastic-bar": 100, "copper-cable": 200}, near=at, hand="fast-inserter")
+q = site.layer("link7"); P = min((p for p in site.poles if p[1:3] not in ((18, -10), (22, -6))), key=lambda p: math.dist(p[1:3], (18, -10))); print("   link7 from", P[1:3], polechain(q, tuple(P[1:3]), (18, -10))); q.pole(18, -10) if (18, -10) not in site.cells else None
+q.write()

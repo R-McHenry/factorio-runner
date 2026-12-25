@@ -1,0 +1,8 @@
+fkp 3 link7
+e link71 medium-electric-pole 16,-10
+e s118 medium-electric-pole 8,-9
+e advs716 medium-electric-pole 18,-10
+e advs717 medium-electric-pole 22,-6
+w 0 copper link71 advs716
+w 0 copper link71 advs717
+w 0 copper link71 s118
