@@ -509,4 +509,38 @@ on walk2 repeat 30s when time >= 1264m do game --file lua/walk2.lua
   game --file lua/shed.lua 435 -10 70 keep=8 labs=0
   game --file lua/asks.lua off -11,123 -22,132 -9,57
 ]
+[ # trips 2 and 4 want a fourth steam engine and a fifteenth rod
+  when time >= 1329m
+  game --file lua/cargo_less.lua hub=swallow construction-robot=8 iron-plate=250 gun-turret=27 medium-electric-pole=85
+  recipe @17,53 assembling-machine-2 steam-engine
+  carry iron-plate 40 in @14,53 --name iron-chest
+  carry pipe 20 in @14,54 --name iron-chest
+  carry stone-brick 12 in @14,52 --name iron-chest
+  at +1m
+  recipe @17,53 assembling-machine-2 lightning-rod
+]
+[ # the lists as they were, but for what is short
+  when time >= 1337m
+  game --file out/cargo_f2.lua hub=swallow trip=own as=own
+  game --file out/cargo_f2.lua hub=swallow trip=2
+  game --file out/cargo_f2.lua hub=swallow trip=4 as=t4
+  game --file lua/cargo_less.lua hub=swallow construction-robot=8 iron-plate=250 gun-turret=27 asteroid-collector=1 crusher=0 repair-pack=0 firearm-magazine=100
+]
+[ # recyclers with this load; power is there again, so the iron and the circuit cells come back
+  when time >= 1364m
+  carry iron-ore 60 in @20,60 --name iron-chest
+  game --file lua/asks.lua on -11,123 -22,132 -9,57
+  paste out/mine_iron2.fkp @0,0 ghosts
+  when have concrete >= 200
+  carry concrete 200 in @20,46 --name iron-chest
+  when made recycler >= 8
+  game --file out/cargo_f3.lua hub=swallow trip=3 as=t3
+]
+[ # the pipes she has are enough for the works; the silo maker's follow
+  when time >= 1376m
+  game --file lua/cargo_less.lua hub=swallow pipe=37
+  when time >= 1406m
+  game --file out/cargo_f2.lua hub=swallow trip=4 as=t4
+  carry processing-unit 60 in @14,47 --name iron-chest
+]
 end +900m
