@@ -1,12 +1,14 @@
 # Run 21: rocket speedrun (least game time to the first launch, Space Age on)
 
-## What stands (24 Dec 2026, 23:20 UTC)
+## What stands (25 Dec 2026, 00:10 UTC)
 **No launch from real items yet.** Best real play so far (folder p1): blue packs from 0:56, 60/min at 1:09.
 
 ### Played from the kit, real items only
 - Automation 6:18; electric drills 8:46; copper mine ~15:30; red packs from 26-30 min; `save rg` at 32:00; engine 0:37; steel row north 0:46; chemical science known 0:52; blue row pasted 0:53.
 - A play with the older plan got processing units (107 by 1:36), 1,700 concrete, 239 electric engines, 10 low density structures and 1 rocket fuel, then stopped short of 6 fast inserters at 1:53, and lost its western mines to biters at 1:56 (616 entities).
 - The northern guard (16 turrets, 10 magazines each) has held every attack since: 520 kills, no loss there.
+
+- **Folder p1, plan oil3 (edited): the last study (rocket silo) ended at 2:07:00**, with 201 electric engines, 1,010 concrete, 52 low density structures and 51 fuel made by 1:50. The silo's bench had all but 80 processing units: only 180 were made, for want of sulfur. Then biters cut the power and 1,797 entities were lost. It is being replayed from its checkpoint at 1:00 with the sulfur and more rounds.
 
 ### Bench only (free items, techs given)
 - The launch: a silo with its goods, a platform asked for (`game --file ../fk/library/platform.lua create name=P`), the starter pack in a provider chest. Robots bring the pack and the game launches by itself: `rockets_launched` = 1. The script's `launch` word is not needed.
@@ -42,6 +44,13 @@
 - Robots fly 3.6 tiles/s, 50 tiles from the mall to the north: 28 s an item. The spider with its ten robots is worth more than the rest together there.
 - With `CK=1` a changed plan resumes from the last checkpoint before the change: late fixes cost seconds.
 - `carry` gives up when the network lacks the item: gate it with `when have ITEM >= N`.
+
+- **Two carries of one item to one chest inside 20 s merge**: 3 x 45 sulfur arrived as 90, and processing units stopped at 180. Give each 90 s.
+- Sulfur left alone fills its belt and eats the gas of the red circuits: it is let through in portions of fifty.
+- Ceilings: three wells give 810 gas/min with basic oil, 1,755 with advanced and cracking, 2,457 with modules in the pumps. Iron north 1,240-1,400/min. With this layout the last study cannot end before about 1:43.
+- Everything the rocket wants gets a stop at its number: 268 low density structures and 2,457 magazines were made once, out of the studies' copper and iron.
+- A new `[ ]` block in a plan counts as started at the play's start, so it throws every checkpoint away. Edit later lines of standing blocks.
+- A play that has ended goes on in the same planner with a plan without `from` (`tail.py`).
 
 ## Next
 1. The first real launch (p1), then the plan's own (p2).
