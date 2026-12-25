@@ -166,3 +166,8 @@ Traps
 - The whole base as a page of its own book: a daughter base where the scanners find four ores. `tissue.py` is the step before it.
 - A tape written by the base: combinators that choose the order of the pages by what is short, as the tissue does with its plots.
 - A platform that eats asteroids to grow: one raft of 64 foundation takes some 6400 ore, 300 chunks and more. Far too slow with a few collectors.
+- The seeker as a road builder: its tip already sees ore under an eye; there it could plant a mining tile instead of the next piece, and the belt behind it is the way home.
+- The tissue with its own light: `solar.py` as a seventh plot, laid when the batteries run low; its bench draws from a free source so far.
+- Every mining tile a `nomad`: in the main run a quarter of the drills stood on dug-out ground by minute 440, and nobody took them away.
+- Heredity with change: a page is copied exactly. If the deployer filled in a parametrised blueprint from its wires, a child could be a little different from
+  its parent (a longer wait, another ore), and the rivals of `rivals.py` could be left to find the good number themselves.
