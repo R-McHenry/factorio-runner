@@ -59,6 +59,10 @@ recipes and research. No item is made by script. No bench game has given the run
 | 37:11 | **the ship Magpie complete**: 444 tiles, nine guns, two thrusters, seven panels, a dozen rockets, all cargo hand-carried by construction robots (`boot56`) |
 | 37:54 | **planet-discovery-fulgora** researched; the base whole, one loss in half an hour |
 | 38:28-38:33 | **the Magpie flies to Vulcanus and back**: 1,500 rounds at departure, 1,074 over Vulcanus, 413 on return; 28 of 446 floor tiles and a flank with two guns lost (`boot52`, save b52) |
+| 38:40-39:30 | 30 new robots; the eastern iron field rebuilt, 1,000 ore a minute again; plastic and blue science running (`boot58`) |
+| 40:33 | **planet-discovery-gleba** researched: Vulcanus, Fulgora and Gleba are all open |
+| 41:10-42:07 | the network joined again by two new ports; about 20 things lost in the hour, nothing missing |
+| 42:07-42:13 | **the Magpie flies to Gleba and back**: 1,500 rounds and 400 plates at departure, 996 over Gleba, 538 on return; 273 of 446 floor tiles left (`boot52.py gleba,nauvis`, save b64). A first try with 1,386 rounds and no plates was lost on the way home and taken back |
 
 The run goes back to a save whenever a play fails (about a dozen times by now, mostly around the copper field and its nests): the clock is that of the line that was kept.
 
