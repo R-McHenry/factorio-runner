@@ -1,12 +1,13 @@
 fkp 3 g_raid
-w 0 copper P_112_11 P_112_12
 w 0 copper P_100_12 P_104_12
 w 0 copper P_100_4 P_104_4
 w 0 copper P_100_4 P_96_4
+w 0 copper P_104_12 P_108_12
 w 0 copper P_104_4 P_108_4
 w 0 copper P_109_-12 P_109_-8
-w 0 copper P_112_12 P_116_12
 w 0 copper P_116_12 P_120_12
+w 0 copper P_108_12 P_112_11
+w 0 copper P_112_11 P_116_12
 w 0 copper P_109_-3 P_109_-8
 w 0 copper P_110_-22 P_110_-27
 w 0 copper P_110_-22 P_112_-17
@@ -22,7 +23,6 @@ w 0 copper P_108_4 P_109_-3
 w 0 copper P_100_12 P_100_4
 w 0 copper P_102_-27 P_110_-27
 w 0 copper P_102_-27 P_94_-27
-w 0 copper P_104_12 P_112_12
 w 0 copper P_110_-27 P_118_-27
 w 0 copper P_118_-27 P_126_-27
 e k1 gun-turret 1,1
@@ -55,9 +55,9 @@ e P_96_4 medium-electric-pole 96,4
 e P_100_4 medium-electric-pole 100,4
 e P_104_4 medium-electric-pole 104,4
 e P_108_4 medium-electric-pole 108,4
-e P_100_12 medium-electric-pole 100,12
 e P_120_12 medium-electric-pole 120,12
 e P_112_11 medium-electric-pole 112,11
 e P_116_12 medium-electric-pole 116,12
+e P_108_12 medium-electric-pole 108,12
+e P_100_12 medium-electric-pole 100,12
 e P_104_12 medium-electric-pole 104,12
-e P_112_12 medium-electric-pole 112,12

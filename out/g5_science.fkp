@@ -1,12 +1,13 @@
 fkp 3 g5_science
-w 0 copper P_112_11 P_112_12
 w 0 copper P_100_12 P_104_12
 w 0 copper P_100_4 P_104_4
 w 0 copper P_100_4 P_96_4
+w 0 copper P_104_12 P_108_12
 w 0 copper P_104_4 P_108_4
 w 0 copper P_109_-12 P_109_-8
-w 0 copper P_112_12 P_116_12
 w 0 copper P_116_12 P_120_12
+w 0 copper P_108_12 P_112_11
+w 0 copper P_112_11 P_116_12
 w 0 copper P_109_-3 P_109_-8
 w 0 copper P_110_-22 P_110_-27
 w 0 copper P_110_-22 P_112_-17
@@ -22,7 +23,6 @@ w 0 copper P_108_4 P_109_-3
 w 0 copper P_100_12 P_100_4
 w 0 copper P_102_-27 P_110_-27
 w 0 copper P_102_-27 P_94_-27
-w 0 copper P_104_12 P_112_12
 w 0 copper P_110_-27 P_118_-27
 w 0 copper P_118_-27 P_126_-27
 e k1 solar-panel 92,-24
@@ -103,7 +103,7 @@ e P_105_-17 medium-electric-pole 105,-17
 e k71 assembling-machine-2 96,6 recipe=yumako-processing
 e k72 inserter 95,4
 e k73 requester-chest 95,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e k74 inserter 97,4 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"yumako-mash"},"constant":200,"comparator":"<"}'
+e k74 inserter 97,4 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"yumako-mash"},"constant":400,"comparator":"<"}'
 e k75 passive-provider-chest 97,3 bar=8
 e P_96_4 medium-electric-pole 96,4
 e k77 assembling-machine-2 100,6 recipe=jellynut-processing
@@ -114,47 +114,46 @@ e k81 passive-provider-chest 101,3 bar=8
 e P_100_4 medium-electric-pole 100,4
 e k83 assembling-machine-2 104,6 recipe=nutrients-from-spoilage
 e k84 inserter 103,4
-e k85 requester-chest 103,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"spoilage","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k85 requester-chest 103,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4000,"index":1,"name":"spoilage","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e k86 inserter 105,4 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"nutrients"},"constant":60,"comparator":"<"}'
 e k87 passive-provider-chest 105,3 bar=8
 e P_104_4 medium-electric-pole 104,4
 e k89 assembling-machine-2 108,6 recipe=biochamber
 e k90 inserter 107,4
-e k91 requester-chest 107,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"nutrients","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","count":2,"index":5,"name":"landfill","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k91 requester-chest 107,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"nutrients","quality":"normal"},{"comparator":"=","count":1,"index":4,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","count":2,"index":5,"name":"landfill","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e k92 inserter 109,4 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"biochamber"},"constant":1,"comparator":"<"}'
 e k93 passive-provider-chest 109,3 bar=8
 e P_108_4 medium-electric-pole 108,4
-e k95 requester-chest 92,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8000,"index":1,"name":"spoilage","quality":"normal"}],"index":1}]}'
-e k96 biochamber 100,14 recipe=nutrients-from-yumako-mash
-e k97 inserter 99,12
-e k98 requester-chest 99,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e k99 inserter 101,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"nutrients"},"constant":200,"comparator":"<"}'
-e k100 passive-provider-chest 101,11 bar=8
-e P_100_12 medium-electric-pole 100,12
-e k102 biochamber 120,14 S recipe=pentapod-egg
-e k103 inserter 119,12
-e k104 requester-chest 119,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e k105 inserter 121,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pentapod-egg"},"constant":20,"comparator":"<"}'
-e k106 passive-provider-chest 121,11 bar=8
+e k95 biochamber 120,14 S recipe=pentapod-egg
+e k96 inserter 119,12
+e k97 requester-chest 119,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k98 inserter 121,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"pentapod-egg"},"constant":20,"comparator":"<"}'
+e k99 passive-provider-chest 121,11 bar=8
 e P_120_12 medium-electric-pole 120,12
 e P_112_11 medium-electric-pole 112,11
 e P_116_12 medium-electric-pole 116,12
-e k110 offshore-pump 127,16 E
-e k111 pipe 126,16
-e k112 pipe 125,16
-e k113 pipe 124,16
-e k114 pipe 123,16
-e k115 pipe 122,16
-e k116 pipe 121,16
+e P_108_12 medium-electric-pole 108,12
+e k104 offshore-pump 127,16 E
+e k105 pipe 126,16
+e k106 pipe 125,16
+e k107 pipe 124,16
+e k108 pipe 123,16
+e k109 pipe 122,16
+e k110 pipe 121,16
+e k111 biochamber 100,14 recipe=nutrients-from-yumako-mash
+e k112 inserter 99,12
+e k113 requester-chest 99,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k114 inserter 101,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"nutrients"},"constant":200,"comparator":"<"}'
+e k115 passive-provider-chest 101,11 bar=8
+e P_100_12 medium-electric-pole 100,12
 e k117 biochamber 104,14 recipe=bioflux
 e k118 inserter 103,12
 e k119 requester-chest 103,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako-mash","quality":"normal"},{"comparator":"=","count":48,"index":2,"name":"jelly","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e k120 inserter 105,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"bioflux"},"constant":200,"comparator":"<"}'
 e k121 passive-provider-chest 105,11 bar=8
 e P_104_12 medium-electric-pole 104,12
-e k123 biochamber 112,14 recipe=agricultural-science-pack
-e k124 inserter 111,12
-e k125 requester-chest 111,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"bioflux","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
-e k126 inserter 113,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"agricultural-science-pack"},"constant":2000,"comparator":"<"}'
-e k127 passive-provider-chest 113,11 bar=8
-e P_112_12 medium-electric-pole 112,12
+e k123 biochamber 108,14 recipe=agricultural-science-pack
+e k124 inserter 107,12
+e k125 requester-chest 107,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"bioflux","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"pentapod-egg","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"nutrients","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k126 inserter 109,12 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"agricultural-science-pack"},"constant":2000,"comparator":"<"}'
+e k127 passive-provider-chest 109,11 bar=8
