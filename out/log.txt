@@ -10969,3 +10969,205 @@ requester-chest asks {min = 60, value = {comparator = "=", name = "space-science
 56:41:00  bench 0: pipe -> medium-electric-pole, up to 22
 56:42:20  quad 2: 4 machines -> iron-gear-wheel, up to 562
 56:42:20  bench 0: medium-electric-pole -> pipe, up to 378
+56:47:00  quad 0: 4 machines -> medium-electric-pole, up to 22
+56:47:00  quad 1: 4 machines -> iron-stick, up to 14
+56:47:40  quad 0: 4 machines -> iron-gear-wheel, up to 609
+56:47:40  quad 1: 4 machines -> pipe, up to 417
+56:48:20  trains: set to automatic 0 cars of broken ones taken away 4
+56:51:40  trains: set to automatic 0 cars of broken ones taken away 4
+56:51:40  lay a train at (130, 29, 4) import 0 entities 3 ghosts 3 revived 0 bad 0
+56:51:40  a new train for the fleet
+56:53:40  quad 0: 4 machines -> iron-stick, up to 10
+56:53:40  quad 1: 4 machines -> iron-gear-wheel, up to 545
+56:54:20  quad 0: 4 machines -> pipe, up to 339
+56:54:20  quad 2: 4 machines -> medium-electric-pole, up to 22
+56:54:20  bench 0: pipe -> iron-gear-wheel, up to 546
+56:55:00  quad 2: 4 machines -> iron-gear-wheel, up to 528
+56:55:00  trains: set to automatic 0 cars of broken ones taken away 3
+55:43:00  after Fuel to a Depot 0
+55:43:00  halved 8
+{{compare_type = "or", type = "full"}}
+{{allows_unloading = true, created_by_interrupt = false, station = "Load", temporary = false, wait_conditions = {{compare_type = "or", type = "full"}, {compare_type = "or", ticks = 3600, type = "inactivity"}}}, {allows_unloading = true, created_by_interrupt = false, station = "Depot", temporary = false, wait_conditions = {{compare_type = "or", ticks = 120, type = "inactivity"}}}}
+steel 124.5,27.5 -8000
+55:43:00  carbonic-asteroid-crushing en true
+carbonic-asteroid-crushing
+oxide-asteroid-crushing en true
+oxide-asteroid-crushing
+cargo-landing-pad asks {import_from = "[LuaSpaceLocationPrototype: nauvis (planet)]", min = 400, value = {comparator = "=", name = "space-science-pack", quality = "normal", type = "item"}}
+requester-chest asks {min = 60, value = {comparator = "=", name = "space-science-pack", quality = "normal", type = "item"}}
+55:43:40  lay the southern line over the strip nobody reaches import 0 entities 3 ghosts 3 revived 0 bad 0
+55:43:40  lay side door import 0 entities 2 ghosts 2 revived 0 bad 0
+55:43:40  lay fire before the southeastern nest import 0 entities 35 ghosts 35 revived 0 bad 0
+55:43:40  quad 0: 4 machines -> pipe, up to 190
+55:43:40  quad 1: 4 machines -> pipe, up to 190
+55:43:40  quad 2: 4 machines -> pipe, up to 190
+55:43:40  bench 0: engine-unit -> pipe, up to 190
+55:44:20  quad 0: 4 machines -> engine-unit, up to 48
+55:44:20  quad 1: 4 machines -> engine-unit, up to 48
+55:44:20  quad 2: 4 machines -> engine-unit, up to 48
+55:44:20  bench 0: pipe -> engine-unit, up to 48
+55:46:20  quad 0: 4 machines -> pipe, up to 99
+55:46:20  quad 1: 4 machines -> pipe, up to 99
+55:46:20  quad 2: 4 machines -> pipe, up to 99
+55:46:20  bench 0: engine-unit -> pipe, up to 99
+55:47:00  quad 0: 4 machines -> flamethrower-turret, up to 12
+55:47:00  quad 1: 4 machines -> flamethrower-turret, up to 12
+55:47:00  quad 2: 4 machines -> flamethrower-turret, up to 12
+55:47:00  bench 0: pipe -> flamethrower-turret, up to 12
+55:53:00  quad 0: 4 machines -> pipe, up to 189
+55:53:00  quad 1: 4 machines -> iron-gear-wheel, up to 183
+55:53:00  quad 2: 4 machines -> pipe, up to 189
+55:53:00  bench 0: flamethrower-turret -> iron-gear-wheel, up to 183
+55:53:40  quad 1: 4 machines -> engine-unit, up to 47
+55:53:40  bench 0: iron-gear-wheel -> flamethrower-turret, up to 12
+55:55:40  quad 0: 4 machines -> engine-unit, up to 47
+55:55:40  quad 2: 4 machines -> engine-unit, up to 47
+55:57:40  quad 0: 4 machines -> pipe, up to 99
+55:57:40  quad 1: 4 machines -> pipe, up to 99
+55:57:40  quad 2: 4 machines -> pipe, up to 99
+55:59:00  quad 0: 4 machines -> flamethrower-turret, up to 12
+55:59:00  quad 1: 4 machines -> flamethrower-turret, up to 12
+55:59:00  quad 2: 4 machines -> flamethrower-turret, up to 12
+55:59:40  bench 0: flamethrower-turret -> engine-unit, up to 48
+56:05:00  quad 0: 4 machines -> pipe, up to 109
+56:05:00  quad 1: 4 machines -> iron-gear-wheel, up to 103
+56:05:00  quad 2: 4 machines -> pipe, up to 109
+56:05:40  quad 0: 4 machines -> flamethrower-turret, up to 11
+56:05:40  quad 1: 4 machines -> flamethrower-turret, up to 11
+56:06:20  quad 2: 4 machines -> engine-unit, up to 28
+56:06:20  bench 0: engine-unit -> pipe, up to 108
+55:43:00  after Fuel to a Depot 0
+55:43:00  halved 8
+{{compare_type = "or", type = "full"}}
+{{allows_unloading = true, created_by_interrupt = false, station = "Load", temporary = false, wait_conditions = {{compare_type = "or", type = "full"}, {compare_type = "or", ticks = 3600, type = "inactivity"}}}, {allows_unloading = true, created_by_interrupt = false, station = "Depot", temporary = false, wait_conditions = {{compare_type = "or", ticks = 120, type = "inactivity"}}}}
+steel 124.5,27.5 -8000
+55:43:00  carbonic-asteroid-crushing en true
+carbonic-asteroid-crushing
+oxide-asteroid-crushing en true
+oxide-asteroid-crushing
+cargo-landing-pad asks {import_from = "[LuaSpaceLocationPrototype: nauvis (planet)]", min = 400, value = {comparator = "=", name = "space-science-pack", quality = "normal", type = "item"}}
+requester-chest asks {min = 60, value = {comparator = "=", name = "space-science-pack", quality = "normal", type = "item"}}
+55:43:40  lay the southern line over the strip nobody reaches import 0 entities 3 ghosts 3 revived 0 bad 0
+55:43:40  lay side door import 0 entities 2 ghosts 2 revived 0 bad 0
+55:43:40  lay fire before the southeastern nest import 0 entities 30 ghosts 30 revived 0 bad 0
+55:43:40  quad 0: 4 machines -> pipe, up to 128
+55:43:40  quad 1: 4 machines -> pipe, up to 128
+55:43:40  quad 2: 4 machines -> pipe, up to 128
+55:43:40  bench 0: engine-unit -> pipe, up to 128
+55:44:20  quad 0: 4 machines -> engine-unit, up to 33
+55:44:20  quad 1: 4 machines -> engine-unit, up to 33
+55:44:20  quad 2: 4 machines -> engine-unit, up to 33
+55:44:20  bench 0: pipe -> engine-unit, up to 33
+55:45:40  quad 0: 4 machines -> pipe, up to 67
+55:45:40  quad 1: 4 machines -> pipe, up to 67
+55:45:40  quad 2: 4 machines -> pipe, up to 67
+55:45:40  bench 0: engine-unit -> pipe, up to 67
+55:46:20  quad 0: 4 machines -> flamethrower-turret, up to 9
+55:46:20  quad 1: 4 machines -> engine-unit, up to 32
+55:46:20  quad 2: 4 machines -> flamethrower-turret, up to 9
+55:52:20  quad 0: 4 machines -> engine-unit, up to 8
+56:24:20  GAVE UP fire before the southeastern nest needs {} ghosts {'_': 290, 'laser-turret': 24, 'medium-electric-pole': 32, 'gun-turret': 47, 'electric-mining-drill': 8, 'transport-belt': 114, 'pipe-to-ground': 18, 'stone-furnace': 29, 'spidertron': 1, 'pipe': 4, 'flamethrower-turret': 6, 'inserter': 4, 'splitter': 1, 'underground-belt': 2, 'construction-robot': 11}
+56:24:20  saved s22a0
+56:24:20  lay the southern gaps import 0 entities 8 ghosts 8 revived 0 bad 0
+56:24:20  lay fire up the eastern side import 0 entities 35 ghosts 35 revived 0 bad 0
+56:24:20  lay the second home row import 0 entities 53 ghosts 52 revived 0 bad 0
+56:24:20  lay walls import 0 entities 636 ghosts 636 revived 0 bad 0
+56:24:20  lay a roboport at 332,52 import 0 entities 6 ghosts 4 revived 0 bad 0
+56:24:20    REFUSED by the ground: 1 [('medium-electric-pole', 333.5, 35.5, 0)]
+56:24:20  lay the pole between import 0 entities 3 ghosts 2 revived 0 bad 0
+56:24:20  quad 0: 4 machines -> stone-wall, up to 642
+56:24:20  quad 1: 4 machines -> iron-gear-wheel, up to 552
+56:24:20  quad 2: 4 machines -> electronic-circuit, up to 245
+56:24:20  bench 0: pipe -> pipe, up to 223
+56:25:00  bench 0: pipe -> flamethrower-turret, up to 20
+56:27:40  quad 2: 4 machines -> transport-belt, up to 150
+56:28:20  bench 0: flamethrower-turret -> electronic-circuit, up to 244
+56:29:40  quad 2: 4 machines -> medium-electric-pole, up to 33
+56:31:40  quad 1: 4 machines -> electric-mining-drill, up to 17
+56:34:20  bench 0: electronic-circuit -> iron-gear-wheel, up to 348
+56:35:40  quad 2: 4 machines -> electronic-circuit, up to 265
+56:37:40  quad 1: 4 machines -> pipe, up to 359
+56:38:20  quad 1: 4 machines -> pipe, up to 403
+56:38:20  quad 2: 4 machines -> engine-unit, up to 92
+56:39:40  quad 1: 4 machines -> flamethrower-turret, up to 21
+55:43:00  after Fuel to a Depot 0
+55:43:00  halved 8
+{{compare_type = "or", type = "full"}}
+{{allows_unloading = true, created_by_interrupt = false, station = "Load", temporary = false, wait_conditions = {{compare_type = "or", type = "full"}, {compare_type = "or", ticks = 3600, type = "inactivity"}}}, {allows_unloading = true, created_by_interrupt = false, station = "Depot", temporary = false, wait_conditions = {{compare_type = "or", ticks = 120, type = "inactivity"}}}}
+steel 124.5,27.5 -8000
+55:43:00  carbonic-asteroid-crushing en true
+carbonic-asteroid-crushing
+oxide-asteroid-crushing en true
+oxide-asteroid-crushing
+cargo-landing-pad asks {import_from = "[LuaSpaceLocationPrototype: nauvis (planet)]", min = 400, value = {comparator = "=", name = "space-science-pack", quality = "normal", type = "item"}}
+requester-chest asks {min = 60, value = {comparator = "=", name = "space-science-pack", quality = "normal", type = "item"}}
+55:43:40  lay the southern line over the strip nobody reaches import 0 entities 3 ghosts 3 revived 0 bad 0
+55:43:40  lay side door import 0 entities 2 ghosts 2 revived 0 bad 0
+55:43:40  lay fire before the southeastern nest import 0 entities 30 ghosts 30 revived 0 bad 0
+55:43:40  quad 0: 4 machines -> pipe, up to 128
+55:43:40  quad 1: 4 machines -> medium-electric-pole, up to 29
+55:43:40  quad 2: 4 machines -> pipe, up to 128
+55:43:40  bench 0: engine-unit -> pipe, up to 128
+55:44:20  quad 0: 4 machines -> engine-unit, up to 33
+55:44:20  quad 2: 4 machines -> iron-stick, up to 102
+55:44:20  bench 0: pipe -> engine-unit, up to 33
+55:45:40  quad 1: 4 machines -> pipe, up to 149
+55:45:40  quad 2: 4 machines -> pipe-to-ground, up to 20
+55:46:20  quad 2: 4 machines -> pipe, up to 102
+55:47:00  quad 1: 4 machines -> flamethrower-turret, up to 9
+55:47:00  quad 2: 4 machines -> flamethrower-turret, up to 9
+55:50:20  quad 0: 4 machines -> pipe, up to 104
+55:50:20  bench 0: engine-unit -> pipe, up to 104
+55:53:00  quad 1: 4 machines -> pipe, up to 44
+55:53:00  quad 2: 4 machines -> pipe, up to 44
+55:54:20  quad 0: 4 machines -> engine-unit, up to 8
+55:54:20  quad 1: 4 machines -> engine-unit, up to 8
+55:55:00  quad 0: 4 machines -> engine-unit, up to 12
+55:55:00  quad 1: 4 machines -> engine-unit, up to 12
+55:55:40  quad 0: 4 machines -> flamethrower-turret, up to 6
+55:56:20  quad 2: 4 machines -> engine-unit, up to 18
+55:56:20  bench 0: pipe -> engine-unit, up to 18
+55:59:00  quad 0: 4 machines -> pipe, up to 4
+56:01:00  ok: fire before the southeastern nest
+56:01:00  saved s22a0
+56:01:00  lay the southern gaps import 0 entities 8 ghosts 8 revived 0 bad 0
+56:01:00  lay fire up the eastern side import 0 entities 35 ghosts 35 revived 0 bad 0
+56:01:00  lay the second home row import 0 entities 53 ghosts 52 revived 0 bad 0
+56:01:00  lay walls import 0 entities 635 ghosts 635 revived 0 bad 0
+56:01:00  lay a roboport at 332,52 import 0 entities 6 ghosts 4 revived 0 bad 0
+56:01:00    REFUSED by the ground: 1 [('medium-electric-pole', 333.5, 35.5, 0)]
+56:01:00  lay the pole between import 0 entities 3 ghosts 2 revived 0 bad 0
+56:01:00  bench 0: engine-unit -> engine-unit, up to 92
+56:01:00  quad 0: 4 machines -> pipe, up to 290
+56:01:00  quad 1: 4 machines -> stone-wall, up to 642
+56:01:00  quad 2: 4 machines -> iron-gear-wheel, up to 662
+56:02:20  quad 0: 4 machines -> flamethrower-turret, up to 23
+56:08:20  quad 0: 4 machines -> pipe, up to 283
+56:08:20  bench 0: engine-unit -> electronic-circuit, up to 265
+56:13:00  quad 0: 4 machines -> pipe, up to 438
+56:13:00  quad 1: 4 machines -> engine-unit, up to 112
+56:13:00  quad 2: 4 machines -> stone-wall, up to 643
+56:14:20  quad 0: 4 machines -> flamethrower-turret, up to 25
+56:14:20  bench 0: electronic-circuit -> iron-gear-wheel, up to 831
+56:19:00  quad 1: 4 machines -> stone-wall, up to 643
+56:19:00  quad 2: 4 machines -> pipe, up to 445
+56:20:20  quad 0: 4 machines -> iron-gear-wheel, up to 790
+56:20:20  bench 0: iron-gear-wheel -> electronic-circuit, up to 264
+56:25:00  quad 1: 4 machines -> engine-unit, up to 113
+56:25:00  quad 2: 4 machines -> stone-wall, up to 642
+56:26:20  bench 0: electronic-circuit -> pipe, up to 503
+56:29:00  after Fuel to a Depot 0
+56:29:00  lay the second home row import 0 entities 0 ghosts 0 revived 0 bad 0
+56:29:00  lay walls import 0 entities 2 ghosts 2 revived 0 bad 0
+56:29:00  lay the southern gaps import 0 entities 0 ghosts 0 revived 0 bad 0
+56:29:00  quad 0: 4 machines -> stone-wall, up to 642
+56:29:00  quad 1: 4 machines -> flamethrower-turret, up to 9
+56:29:00  quad 2: 4 machines -> electric-mining-drill, up to 17
+56:29:00  bench 0: pipe -> iron-stick, up to 122
+56:30:20  bench 0: iron-stick -> engine-unit, up to 33
+56:33:40  quad 1: 4 machines -> medium-electric-pole, up to 33
+56:33:40  quad 2: 4 machines -> transport-belt, up to 52
+56:33:40  bench 0: engine-unit -> stone-wall, up to 642
+56:34:20  quad 2: 4 machines -> iron-stick, up to 90
+56:35:00  quad 2: 4 machines -> stone-wall, up to 642
+56:35:40  quad 1: 4 machines -> stone-wall, up to 642

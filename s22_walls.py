@@ -6,21 +6,18 @@ import s16_space
 def ghosts_at(r, box, *k): return {i: n for i, n in bill_of_ghosts(r, *box).items() if any(q in i for q in k)}
 HOUSE = (-75, -90, 345, 95)
 def anew(r, sp, w, g):
-    """Fire before the nest in the southeast first (it struck at 56:05), then the southern gaps, then everything else that was broken at 55:43."""
-    r.say(lab_lua(r, "_x")); r.say(lab_lua(r, "_n")); south_pipe(r); let_go(r); r.lay(side_door(r), "side door")
-    E = ring_e(r); near = {k for k in E.e if k[1] <= 300 and k[2] > 70}; r.lay(patch(E, near), "fire before the southeastern nest")
-    look = post(r, sp, w, g); w.only = True; w.later = (); w.want = {}; w.farx = 345
-    def hook(): look(); let_go(r)
+    """The timetable, orbit, the pipe, light; then the southern gaps, home iron and walls. Nothing in the east but poles: turrets set up dry beside a camp of thirty died before the crude came (56:05)."""
+    r.say(lab_lua(r, "_x")); r.say(lab_lua(r, "_n")); south_pipe(r); r.lay(side_door(r), "side door"); S, _, _ = mine_h(r); r.lay(S, "the second home row"); r.lay(walls(r), "walls")
+    home22(r, sp, w, g)
+def home22(r, sp, w, g):
+    r.lua("for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost',area={{215,60},{345,95}}}) do local n=e.ghost_name if n=='flamethrower-turret' or n:find('pipe') then e.destroy() end end rcon.print(1)"); let_go(r)
+    S, _, _ = mine_h(r); r.lay(patch(S, lost(r, S)), "the second home row"); W_ = walls(r); r.lay(W_, "walls") if W_.e else None; F = ring21(r) if False else None
+    H = Sheet2(); [H.put("flamethrower-turret", x, 76.5, 8) for x in (37, 39, 81, 83, 109, 111, 137, 139)]; r.lay(patch(H, lost(r, H)), "the southern gaps")
+    look = post(r, sp, w, g); w.only = True; w.later = (); w.farx = 345; w.want = {"repair-pack": 100}; IN = (-75, -90, 240, 95)
     def ok():
-        b = ghosts_at(r, (185, 70, 345, 95), "pipe", "flame"); w.first = b or {}; return not b
-    w.until(ok, "fire before the southeastern nest", limit=40 * MIN, hook=hook); r.save("s22a0")
-    r.lay(patch(E, [k for k in E.e if k not in near]), "fire up the eastern side"); S, _, _ = mine_h(r); r.lay(S, "the second home row"); r.lay(walls(r), "walls"); laser_post(r, 332, 52, port=True)
-    S2 = Sheet2(); p = S2.put(MP, 333.5, 27.5); q = S2.tile(MP, 329, 35); t = S2.put(MP, 331.5, 43.5); S2.wire(p, q); S2.wire(q, t); r.lay(S2, "the pole between")
-    w.want = {"repair-pack": 100}
-    def ok():
-        w.first = {**ghosts_at(r, HOUSE, "pipe", "flame", "pole", "belt"), "electric-mining-drill": 14, "medium-electric-pole": 30, "stone-wall": 640, "roboport": 1}
-        return not ghosts_at(r, HOUSE, "pipe", "flame", "pole")
-    w.until(ok, "the ring closed and the poles up", limit=60 * MIN, hook=hook); r.save("s22a")
+        w.first = {**ghosts_at(r, IN, "pipe", "flame", "belt"), "electric-mining-drill": 14, "medium-electric-pole": 30, "stone-wall": 640}
+        return not ghosts_at(r, IN, "pipe", "flame", "pole")
+    w.until(ok, "the house is closed", limit=60 * MIN, hook=lambda: (look(), let_go(r))); r.save("s22a")
 def lab_lua(r, name): return r.lua(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lab", name + ".lua")).read())
 def walls(r):
     """Two rows of stone from the northwest round the southwest corner and along the south, twelve tiles before the turrets: who chews stone stands in the fire."""
@@ -59,7 +56,7 @@ FORT = [(-54, 74), (-40, 84), (8, 84), (60, 82), (-56, 34), (-56, 10), (100, 82)
 def ring_e(r):
     """The southern line goes on round the copper smelter: under it (y 75) and up its east side (x 322)."""
     no = power.taken(r, 185, -20, 345, 95); own = {(x, 75) for x in range(186, 194)}; S = Sheet2()
-    beads(S, no - own, (191, 75), [(322, 75), (322, 2)], {0: [250, 276, 291, 308], 1: [60, 40, 12]}, n=3, east=True); return S
+    beads(S, no - own, (191, 75), [(322, 75), (322, 2)], {0: [276, 291, 308], 1: [60, 40, 12]}, n=3, east=True); return S
 def east22(r, sp, w, g):
     """57:00 of the first try: the nest at (290,100) took the copper smelter and fifty builders while the west got its lasers."""
     S = ring_e(r); r.say("fire east", S.bill()); r.lay(S, "fire round the copper smelter"); look = post(r, sp, w, g); w.only = True; w.later = (); w.farx = 345; w.want = {"repair-pack": 60}
@@ -87,6 +84,7 @@ def forts(r, sp, w, g):
     w.until(ok, "walls and lasers", limit=90 * MIN, hook=hook); w.first = {}; w.only = False; r.save("s22b")
 if __name__ == "__main__":
     r, sp, w, g = begin21(sys.argv[1]); a = sys.argv[2]
+    if a == "home": home22(r, sp, w, g); a = "grow"
     if a == "all": anew(r, sp, w, g); a = "grow"
     if a == "east": east22(r, sp, w, g); a = "grow"
     if a == "grow": grow(r, sp, w, g); a = "forts"

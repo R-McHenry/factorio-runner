@@ -1,0 +1,4 @@
+local s=game.surfaces.nauvis local o={} for _,e in pairs(s.find_entities_filtered{force='enemy',type='unit',area={{170,-60},{420,95}}}) do o[#o+1]=e.name:sub(1,10)..math.floor(e.position.x)..','..math.floor(e.position.y) end local n=#o o={n..' foes '..table.concat(o,' ',1,math.min(n,40))}
+local c={} for _,e in pairs(s.find_entities_filtered{force='player',area={{240,-20},{345,95}}}) do if e.type=='entity-ghost' then local k='G '..e.ghost_name c[k]=(c[k] or 0)+1 end end o[#o+1]=serpent.line(c)
+o[#o+1]=' flames' for _,e in pairs(s.find_entities_filtered{name='flamethrower-turret',area={{220,-20},{345,95}}}) do o[#o+1]=math.floor(e.position.x)..','..math.floor(e.position.y)..'='..math.floor(e.get_fluid_count()) end
+o[#o+1]=' trains '..#game.train_manager.get_trains{} rcon.print(table.concat(o,'\n')) 
