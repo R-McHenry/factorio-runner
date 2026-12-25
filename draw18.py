@@ -107,3 +107,9 @@ ls = Layer(W, "ldssteel")               # steel for the structure makers by robo
 for x in (196, 197):
     ls.put("fast-inserter", x, 61, "S"); ls.put("requester-chest", x, 62, **want(steel_plate=200))
 ls.write()
+cf = Layer(W, "copperfly")             # copper for the eastern cable makers by robot: the west's plates backed up while eight makers in the east starved
+for x in (193, 194, 195, 200):
+    cf.put("fast-inserter", x, -14, "N"); cf.put("requester-chest", x, -15, **want(copper_plate=400))
+for x in (112, 113, 114):
+    cf.put("fast-inserter", x, 26, "N"); cf.put("passive-provider-chest", x, 27)
+cf.put("medium-electric-pole", 113, 28); cf.write()

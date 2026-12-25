@@ -1,0 +1,17 @@
+fkp 3 copperfly
+inst b literal origin 0,0 rot 0
+e b/1 fast-inserter 193,-14
+e b/2 requester-chest 193,-15 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":400}]}]}'
+e b/3 fast-inserter 194,-14
+e b/4 requester-chest 194,-15 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":400}]}]}'
+e b/5 fast-inserter 195,-14
+e b/6 requester-chest 195,-15 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":400}]}]}'
+e b/7 fast-inserter 200,-14
+e b/8 requester-chest 200,-15 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"copper-plate","quality":"normal","comparator":"=","count":400}]}]}'
+e b/9 fast-inserter 112,26
+e b/10 passive-provider-chest 112,27
+e b/11 fast-inserter 113,26
+e b/12 passive-provider-chest 113,27
+e b/13 fast-inserter 114,26
+e b/14 passive-provider-chest 114,27
+e b/15 medium-electric-pole 113,28
