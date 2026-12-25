@@ -33,7 +33,7 @@ def lack(g, b):
     """what of the (moved) drawing does not stand yet, by item"""
     k = ",".join(f"{{'{e['name']}',{e['position']['x']},{e['position']['y']}}}" for e in b.ents)
     return g.lua(f"local o={{x=0}} for _,p in pairs{{{k}}} do if not {V}.find_entity(p[1],{{p[2],p[3]}}) then o[p[1]]=(o[p[1]] or 0)+1 end end rcon.print(helpers.table_to_json(o))", js=True)
-def vlay(g, b, rows=(5, 15), **new):
+def vlay(g, b, rows=(0, 5, 15), **new):
     """paste over what stands there, keep the targets, order out the columns the drawing no longer holds"""
     X, Y = SITE; at_ = lambda r: f"{V}.find_entity('constant-combinator',{{{TX+X},{r+.5+Y}}})"
     old = {r: g.lua(f"local o={{x=0}} local k={at_(r)} if k then for _,f in pairs(k.get_or_create_control_behavior().get_section(1).filters) do if f.value then o[f.value.name]=f.min end end end rcon.print(helpers.table_to_json(o))", js=True) for r in rows}

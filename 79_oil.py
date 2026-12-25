@@ -71,9 +71,18 @@ if __name__ == "__main__":
         up(("storage-chest", 2.5, 11.5), ("storage-chest", 3.5, 11.5)); hand(g, F_, "casting-steel", FC); fit(g, "fast-inserter", 2); hand(g, A_, None, AC); print(aboard(fast_inserter=2, storage_chest=2))
         h = at(oil()).part(lambda x, y, n: (n == "decider-combinator" and -4 < x < -2 and -13 < y < -11) or (n in ("fast-inserter", "storage-chest") and -5 < x < -2 and -20.6 < y < -16.4)); print(len(h.ents), paste_on(g, "vulcanus", h), L.ghosts(g, 100)); flush(g); hand(g, F_, None, FC); flush(g)
     if "brick" in sys.argv:
-        fit(g, "stone-furnace", 1); hand(g, A_, None, AC); print(aboard(stone_furnace=1, inserter=2, storage_chest=0)); h = BP(); E(h, "inserter", 13, 15, 12); E(h, "stone-furnace", 14, 15, w=2, h=2); E(h, "inserter", 16, 15, 12); E(h, "steel-chest", 17, 15)
+        hand(g, A_, None, AC); print(aboard(stone_furnace=1, inserter=2, steel_chest=1)); h = BP(); E(h, "inserter", 13, 15, 12); E(h, "stone-furnace", 14, 15, w=2, h=2); E(h, "inserter", 14, 14, 8); E(h, "steel-chest", 14, 13)
         E(h, "requester-chest", 12, 15, **req({**{f"{k}-science-pack": 10 for k in ("automation", "logistic", "chemical", "space", "metallurgic")}, "stone": 50, "coal": 10})); print(paste_on(g, "vulcanus", at(h)), L.ghosts(g, 100))
     if "parts" in sys.argv:
         vset(g, 15, steel_plate=200, pipe=200, iron_gear_wheel=100)
-        for i, n in (("iron-stick", 48), ("medium-electric-pole", 13), ("engine-unit", 12), ("pump", 12), ("pipe-to-ground", 8), ("storage-tank", 5), ("electronic-circuit", 160), ("decider-combinator", 14), ("constant-combinator", 1), ("inserter", 6), ("fast-inserter", 2)): fit(g, i, n)
+        for i, n in (("iron-stick", 48), ("medium-electric-pole", 13), ("engine-unit", 12), ("pump", 12), ("pipe-to-ground", 8), ("storage-tank", 5), ("electronic-circuit", 160), ("decider-combinator", 14), ("constant-combinator", 1), ("inserter", 6), ("fast-inserter", 4), ("stone-furnace", 1), ("steel-chest", 1)): fit(g, i, n)
         hand(g, A_, None, AC)
+    if "refinery" in sys.argv:
+        print("brick", g.until(f"{V}.find_entity('steel-chest',{{{14.5+SITE[0]},{13.5+SITE[1]}}}).get_item_count('stone-brick')>=10", 900, 5, "brick")); up(("steel-chest", 14.5, 13.5)); L.calm(g, 60); h = BP(); E(h, "steel-chest", 14, 13); paste_on(g, "vulcanus", at(h)); L.ghosts(g, 60)
+        fit(g, "oil-refinery", 1); hand(g, A_, None, AC)
+    if "lay" in sys.argv:
+        up(("chemical-plant", -9.5, .5), ("requester-chest", -12.5, .5), ("fast-inserter", -11.5, .5), ("fast-inserter", -7.5, .5), ("storage-chest", -6.5, .5), ("requester-chest", 12.5, 15.5)); L.calm(g, 100)
+        need = lack(g, b); need.pop("x"); need["requester-chest"] = 2; need["pipe"] += 4; print(need, aboard(**{k.replace("-", "_"): v for k, v in need.items()}), L.trunk(g)); L.clear(g, b)
+        hand(g, F_, None, FC); hand(g, A_, None, AC); vlay(g, b, r0={"steam": 20000, "water": 10000, "light-oil": 8000, "petroleum-gas": 8000, "plastic-bar": 200, "sulfur": 50}, r5={"advanced-circuit": 100})
+        for p in ((-14, -34), (-22, -36), (-22, -44), (-14, -44), (-6, -46), (0, -46), (-4, -40), (-6, -24), S9.HOME): L.walk(g, *p); g.run(8); L.calm(g, 100)
+        flush(g); print(g.clock(), lack(g, b))
