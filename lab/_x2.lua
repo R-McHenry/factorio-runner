@@ -1,0 +1,1 @@
+local n=0 for _,c in pairs(game.surfaces.nauvis.find_entities_filtered{name='arithmetic-combinator',force='player'}) do local b=c.get_control_behavior() local p=b.parameters if p.second_constant==2000 or p.second_constant==-2000 then p.second_constant=p.second_constant/2 b.parameters=p n=n+1 end end rcon.print('halved '..n)

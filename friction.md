@@ -20,3 +20,9 @@
 
 - `W.carry(..., "in")` returns no finding when the item reaches the entity and is then taken out again by an inserter; that is right, but a line saying "delivered" on the next `see` would have saved half an hour.
 - `lay` refuses `inserter` where a `fast-inserter` stands (4 of a quad's hands) though the drawing would be met by either; an option "or better" would help when a workshop is laid over its remains.
+
+- `W.carry` to a rocket silo: a second order silently takes the place of the first one, only the last item gets aboard. An answer "this silo already has an order" would have saved a launch.
+- `lay` says REFUSED only for what the ground refuses at once. A ghost that no roboport can ever reach (two tiles between two construction areas) is reported as laid; a warning "outside every robot's reach" would have
+  saved the southern ring, and with it about ten game hours.
+- `fk` has no check "which containers stand outside every logistic area": two provider chests with 2,000 circuits stood unseen for twenty hours.
+- A half-diagonal rail covers tiles its position does not show ((223,-77) from a rail at (223,-79)); my own obstacle map missed it. A function "what covers this tile" for rails would help.

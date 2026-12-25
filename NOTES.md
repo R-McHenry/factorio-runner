@@ -28,7 +28,13 @@ I can still take" on the radar wire, a Load opens only when a full load waits AN
 | 17 | `s17_order.py s15a` | 38:49 | depot yard, laser posts, big stands, the silo (`s17f`). It calls the pieces in `s15_silo.py` and `s16_space.py` |
 | 18 | `s18_oil.py s17f` | 41:29 | seven far wells (980%) piped 470 tiles home; both refineries now run flat out: 1,900 crude a minute instead of 430 |
 | 19 | `s19_power.py` (below) | 43:40 | builders back in their ports, solid fuel from light oil for the boilers, **coal by train** (`Drop coal` and `Fuel` on one track) |
-| 20 | `s20_ship.py live starter` | 46:51 | landing pad, starter pack, first rocket: the platform "Ring" is in orbit; 50 foundations followed (`s17h0`, about 47:00) |
+| 20 | `s20_ship.py live starter` | 46:51 (given up) | landing pad, starter pack, first rocket: the platform "Ring" is in orbit; 50 foundations followed (`s17h0`, about 47:00) |
+| 21 | `s21_fire.py s19f all`, then `ring`, `ports`, `whole`, `ship` | 45:57 to 55:43 | flamethrower turrets in a crude pipe round three sides, roboports eastward, platform "Ring" in orbit at 53:52 and whole at 55:43 (`s17h2`) |
+| 22 | `s22_walls.py s17h2 all`, `s22c0 energy`, `s22e0 wells`, `s22c bridge`, `live forts` | 55:43 to 62:17 and on | the last hours a second time, in the right order: see "Hours 55 to 62". `logistic-system` learned with space science at 56:22, production and utility science from 60:00 |
+
+**The line of saves that counts:** `s15a` > `s17a..f` > `s18a..d` (41:29) > `s19a, b, c, g, e, f` (43:40) > `s21_fire.py` `s21m` > `s21a` (45:57) > `s21c` (50:48) > `s21d` (52:29) > `s17g`
+(53:52) > `s17h0, 1, 2` (55:43) > `s22_walls.py`: `s22a` (55:57) > `s22b0` (56:19) > `s22c0` (59:12) > `s22e0` (60:11) > `s22c` (60:15) > `s22k2` (61:00) > on. Everything else in these files
+was tried and given up: the platform of 46:51 (house fell 49:55), the eastern mine rebuilt at 55:58 to 62:20 (`s21e..k`), and four other orders of the hours after 55:43.
 
 Stage 19 is a chain of small steps, each `python s19_power.py SAVE STEP`: `s18d split`, `s19a solid`, `s19b staff`, `live parts`, `s19c coal`
 (from there it goes back to the save `s19c`, on purpose), then `_r.py`'s one-off repair of the fuel chest (now in the drawing), save `s20a`, `live shop` (two more
@@ -117,3 +123,22 @@ Nothing is created. Nothing is drawn on ground that has not been seen: the spide
 - **What the spider carries counts as stock.** The network said 29 pipes, all in its trunk, so the bench made none and thirteen gaps stayed open.
 - The far wells hang on one line of big poles: one pole gone (189,138) stops seven jacks. Eight guns stand there now.
 - The eastern iron mine fell at about 45:10 with 1,300 rockets in store. An hour later there was not a plate made.
+
+### Hours 55 to 62, and what they cost
+What a game really did, in the saves named above. The first try of these hours ended dark at 61:30; so did four others. What the last one does differently:
+- **The timetable.** `Load` waited for "full"; with 8,000 plates as a trainload, 7,437 steel lay an hour under the threshold and two trains stood for ever half laden at mines that had died. Now every
+  train leaves full *or after a minute without new cargo*, and one trainload is 4,000 of anything (later 2,000, then 1,000, to bring in what dead stations still held). It is one change in one shared
+  timetable, and five trains started at once: iron 900 a minute, 7,400 steel home in twenty minutes. The Load's threshold must never exceed what the mine can still give.
+- **Close the ring before anything else.** One pipe piece at (85,75) lay in the two tiles between two roboports' reach. Eight flame turrets behind it were dry for ten hours, and that is where they came in.
+- **An outpost costs more than it gives once its attackers outnumber its fire.** Every try to mend the eastern iron mine and the copper smelter ate 45 to 70 builders, one flight after another, and then nothing
+  at home was mended either. `cut` draws a border at x 255: the outer roboports are lifted, nothing beyond is drawn again, trains use what stands until it falls.
+- **Turrets set up dry beside a camp die before the crude comes.** Fire creeps: pipe first, each group within thirty tiles of the last.
+- **Walls ate builders too**: they fly out to mend stone in front of the biters. Broken stone is now left, and no repair packs are made.
+- **A blackout without an enemy** (three times, 60:30 to 62:00): the wells had run down from 980% to 240%, then one big pole at (181,233) fell outside every roboport. Now: roboports down the line, two poles
+  where there was one, the last corner of the home coal on the boilers' belt, 60 panels, and no more lasers (160 of them draw ten megawatts).
+- **Carriers were lifting copper cable.** A cell of two cable machines and one circuit machine round robot-fed chests (`cells.py`) took circuits from none to 2,000 in store and *a third off the power bill*,
+  because 170 robots stopped flying cable.
+- **Chests that stood full unseen**: the works' lines ended in two chests with 1,084 circuits and 1,000 advanced circuits, outside every roboport's orange square. One roboport at (107,-32) joined them.
+- **Research picks what packs there are** (`choose`): in a fixed queue eighteen labs waited hours for a pack nobody had.
+- **A recipe set on "all assembling machines" also hits crushers** (their type is the same): that cost the platform its first hour. Set by name.
+- **No builder in the air, hundreds in store**: an order to a port needs a builder to carry it out. A requester that asks and is told to forget sends them to the hangar's filtered chest (`wake`).
