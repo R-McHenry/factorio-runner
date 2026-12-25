@@ -4,7 +4,7 @@ Water has the plant's west port. Steam, light oil, gas, heavy oil and acid share
 import sys, importlib; sys.path[:0] = ["challenge/lib", "challenge"]
 M = importlib.import_module("78_grow"); from vulcan import *; import vulcan; globals().update({k: getattr(M, k) for k in ("V", "SP", "L", "S9", "P7", "hand", "fit", "vlay", "lack", "ptg", "F_", "A_", "FC", "AC", "fluid", "flush")})
 st = lambda n, v: cond(n, ">=", v, R)
-CHEM2 = [("acid-neutralisation", 1, 10), ("steam-condensation", 1, 1, [st("steam", 29000)]), ("plastic-bar", 1, 10, [st("petroleum-gas", 300)]), ("sulfur", 1, 10, [st("petroleum-gas", 300), st("water", 300)]), ("light-oil-cracking", 1, 1, [st("light-oil", 300), st("water", 300)]), ("heavy-oil-cracking", 1, 1, [st("heavy-oil", 300), st("water", 300)])]
+CHEM2 = [("acid-neutralisation", 1, 10), ("steam-condensation", 1, 1, [st("steam", 29000)]), ("plastic-bar", 1, 10, [st("petroleum-gas", 1500)]), ("sulfur", 1, 10, [st("petroleum-gas", 1500), st("water", 300)]), ("light-oil-cracking", 1, 1, [st("light-oil", 1500), st("water", 300)]), ("heavy-oil-cracking", 1, 1, [st("heavy-oil", 300), st("water", 300)])]
 def oil(am2=M.AM22, chem=CHEM2, found=M.FOUND2):
     keep = vulcan.CHEM, Brain.crafter; cr = Brain.crafter
     def crafter(s, c, recipes, speed, targets, *a, **k):
@@ -32,7 +32,7 @@ def oil(am2=M.AM22, chem=CHEM2, found=M.FOUND2):
     z = [B.valve((x+.5, -17), 8, f, d, h) for f, x, d, h in (("steam", -21, (-20, -15), 2500), ("light-oil", -17, (-16, -15), 61), ("petroleum-gas", -13, (-12, -15), 61), ("heavy-oil", -9, (-9, -15), 81))]+[B.valve((-7, -15.5), 12, "sulfuric-acid", (-7, -15), 250)]
     for i in (0, 4):      # a thousand a run: no beat, the pump runs while the box has room
         k = next(e for e in b.ents if e["entity_number"] == z[i])["control_behavior"]["decider_conditions"]; k["conditions"] = [c for c in k["conditions"][:4] if c["first_signal"]["name"] != "signal-T"]
-        if i == 4: k["conditions"].append(cond("signal-C", "<", 28, G))      # one or two runs a turn, 10,000 steam each: with both tanks full the rest of the steam stood in the outgoing bus and barred the light oil
+        if i == 4: k["conditions"].append(cond("signal-C", "<", 900, G))      # one or two runs a turn, 10,000 steam each: with both tanks full the rest of the steam stood in the outgoing bus and barred the light oil
     for e in b.ents:      # open for what the recipe takes (green), not for what the machine holds (red): its own steam opened the steam valve and barred the acid (249h)
         if e["entity_number"] in z:
             for k in e["control_behavior"]["decider_conditions"]["conditions"]:
