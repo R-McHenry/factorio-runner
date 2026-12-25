@@ -53,7 +53,8 @@ From then on nothing was created by script: robots built the pad, silos lifted t
   **Lost at 21.9 %, my mistake**: I lowered the sulfur limit to 600 with 1000 in store. The crusher that gives both then stands still until sulfur is used, sulfur is only used with coal, coal needs carbon: a deadlock. It had lost next to nothing until then.
 - **REAL attempt 18** (`.game/real18`, `log/real18.txt`): **ARRIVED**, see the result above.
 - **REAL attempt 19** (`.game/real19`, `log/real19.txt`): the same load, slower (290 from 30 %, 250 from 55 %, 235 from 80 %). **Lost at 92.4 %**: spare stack hands used up, the works lost their arms one by one.
-- **REAL attempts 20 and 21** (`log/real20.txt`, `log/real21.txt`): 150 spare stack hands; 20 flies full throttle to 60 %, 320 to 80 %, 300 to the end; 21 full throttle all the way. Flying.
+- **REAL attempts 20 to 23**: never left the pad. My edit of the spares also changed the "how many fit one rocket" number of the stack hands to 120, and a silo waits for ever for a load that does not fit. About ten minutes of the job lost.
+- **REAL attempts 24 and 25** (`log/real24.txt`, `log/real25.txt`): 120 spare stack hands, last leg from tick ~176,000 (49 min). 24 flies full throttle to 60 %, 320 to 80 %, 300 to the end; 25 full throttle all the way. Flying.
 - Speed of both is steered by hand (by script, every 30 s of game time) through the pumps' circuit limit, `real.py fly`.
 
 ## The plan
