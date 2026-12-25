@@ -20,7 +20,7 @@ def grown(found=FOUND2, am2=AM22):
     b.ents = [e for e in b.ents if e["entity_number"] not in dead]
     pipes(b, [(-10, 23), (-10, 25), (-32, 25)]); E(b, "pipe", -8, 20)
     ptg(b, -12, 23, 0); ptg(b, -12, 26, 8); pipes(b, [(-12, 27), (-8, 27), (-8, 23)])
-    B = Brain(b); z1 = B.valve((-6, 20.5), 12, "molten-copper", (-6, 21), 30); z2 = B.valve((-7.5, 22), 0, "molten-iron", (-5, 21), 45); t = B.pulse(-4, 21, -4, 23)
+    B = Brain(b); z1 = B.valve((-6, 20.5), 12, "molten-copper", (-6, 21), 45); z2 = B.valve((-7.5, 22), 0, "molten-iron", (-5, 21), 61); t = B.pulse(-4, 21, -4, 23)
     for e in b.ents:      # they feed for the first half of a turn only: the hand at the foundry's out side is slower than its casting, and 40 iron left in the door barred the copper for the rest of the day (244h)
         if e["entity_number"] in (z1, z2):
             for k in e["control_behavior"]["decider_conditions"]["conditions"]:
