@@ -1,92 +1,92 @@
 fkp 3 rf8
-w 0 copper ports6/6715 rf8/7336
-w 0 copper rf8/7336 rf8/7337
-w 0 copper rf8/7336 rf8/7340
-w 0 copper rf8/7336 rf8/7338
-w 0 copper rf8/7337 rf8/7339
-w 0 copper rf8/7337 rf8/7338
-w 0 copper rf8/7338 rf8/7340
-w 0 copper rf8/7338 rf8/7339
+w 0 copper ports6/6715 rf8/7330
+w 0 copper rf8/7330 rf8/7334
+w 0 copper rf8/7330 rf8/7332
+w 0 copper rf8/7330 rf8/7331
+w 0 copper rf8/7331 rf8/7333
+w 0 copper rf8/7331 rf8/7332
+w 0 copper rf8/7332 rf8/7334
+w 0 copper rf8/7332 rf8/7333
 e ports6/6715 medium-electric-pole 95,-21
-e rf8/7259 assembling-machine-2 87,-9 S recipe=rocket-fuel
-e rf8/7260 requester-chest 86,-12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
-e rf8/7261 inserter 86,-11
-e rf8/7262 inserter 88,-11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
-e rf8/7263 passive-provider-chest 88,-12
-e rf8/7264 assembling-machine-2 87,-5 recipe=rocket-fuel
-e rf8/7265 requester-chest 86,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
-e rf8/7266 inserter 86,-3 S
-e rf8/7267 inserter 88,-3 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
-e rf8/7268 passive-provider-chest 88,-2
-e rf8/7269 assembling-machine-2 91,-9 S recipe=rocket-fuel
-e rf8/7270 requester-chest 90,-12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
-e rf8/7271 inserter 90,-11
-e rf8/7272 inserter 92,-11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
-e rf8/7273 passive-provider-chest 92,-12
-e rf8/7274 assembling-machine-2 91,-5 recipe=rocket-fuel
-e rf8/7275 requester-chest 90,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
-e rf8/7276 inserter 90,-3 S
-e rf8/7277 inserter 92,-3 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
-e rf8/7278 passive-provider-chest 92,-2
-e rf8/7279 assembling-machine-2 95,-9 S recipe=rocket-fuel
-e rf8/7280 requester-chest 94,-12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
-e rf8/7281 inserter 94,-11
-e rf8/7282 inserter 96,-11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
-e rf8/7283 passive-provider-chest 96,-12
-e rf8/7284 assembling-machine-2 95,-5 recipe=rocket-fuel
-e rf8/7285 requester-chest 94,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
-e rf8/7286 inserter 94,-3 S
-e rf8/7287 inserter 96,-3 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
-e rf8/7288 passive-provider-chest 96,-2
-e rf8/7289 assembling-machine-2 99,-9 S recipe=rocket-fuel
-e rf8/7290 requester-chest 98,-12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
-e rf8/7291 inserter 98,-11
-e rf8/7292 inserter 100,-11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
-e rf8/7293 passive-provider-chest 100,-12
-e rf8/7294 assembling-machine-2 99,-5 recipe=rocket-fuel
-e rf8/7295 requester-chest 98,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
-e rf8/7296 inserter 98,-3 S
-e rf8/7297 inserter 100,-3 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
-e rf8/7298 passive-provider-chest 100,-2
-e rf8/7299 pipe 87,-7
-e rf8/7300 pipe 88,-7
-e rf8/7301 pipe 89,-7
-e rf8/7302 pipe 90,-7
-e rf8/7303 pipe 91,-7
-e rf8/7304 pipe 92,-7
-e rf8/7305 pipe 93,-7
-e rf8/7306 pipe 94,-7
-e rf8/7307 pipe 95,-7
-e rf8/7308 pipe 96,-7
-e rf8/7309 pipe 97,-7
-e rf8/7310 pipe 98,-7
-e rf8/7311 pipe 99,-7
-e rf8/7312 pipe 101,-29
-e rf8/7313 pipe 102,-29
-e rf8/7314 pipe 103,-29
-e rf8/7315 pipe 103,-30
-e rf8/7316 pipe 104,-30
-e rf8/7317 pipe 105,-30
-e rf8/7318 pipe 106,-30
-e rf8/7319 pipe 107,-30
-e rf8/7320 pipe-to-ground 107,-29
-e rf8/7321 pipe-to-ground 107,-23 S
-e rf8/7322 pipe-to-ground 107,-22
-e rf8/7323 pipe-to-ground 107,-12 S
-e rf8/7324 pipe 107,-11
-e rf8/7325 pipe 107,-10
-e rf8/7326 pipe 107,-9
-e rf8/7327 pipe 107,-8
-e rf8/7328 pipe 107,-7
-e rf8/7329 pipe 106,-7
-e rf8/7330 pipe 105,-7
-e rf8/7331 pipe 104,-7
-e rf8/7332 pipe 103,-7
-e rf8/7333 pipe 102,-7
-e rf8/7334 pipe 101,-7
-e rf8/7335 pipe 100,-7
-e rf8/7336 medium-electric-pole 95,-13
-e rf8/7337 medium-electric-pole 89,-9
-e rf8/7338 medium-electric-pole 97,-6
-e rf8/7339 medium-electric-pole 89,-6
-e rf8/7340 medium-electric-pole 97,-8
+e rf8/7253 assembling-machine-2 87,-9 S recipe=rocket-fuel
+e rf8/7254 requester-chest 86,-12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e rf8/7255 inserter 86,-11
+e rf8/7256 inserter 88,-11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e rf8/7257 passive-provider-chest 88,-12
+e rf8/7258 assembling-machine-2 87,-5 recipe=rocket-fuel
+e rf8/7259 requester-chest 86,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e rf8/7260 inserter 86,-3 S
+e rf8/7261 inserter 88,-3 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e rf8/7262 passive-provider-chest 88,-2
+e rf8/7263 assembling-machine-2 91,-9 S recipe=rocket-fuel
+e rf8/7264 requester-chest 90,-12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e rf8/7265 inserter 90,-11
+e rf8/7266 inserter 92,-11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e rf8/7267 passive-provider-chest 92,-12
+e rf8/7268 assembling-machine-2 91,-5 recipe=rocket-fuel
+e rf8/7269 requester-chest 90,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e rf8/7270 inserter 90,-3 S
+e rf8/7271 inserter 92,-3 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e rf8/7272 passive-provider-chest 92,-2
+e rf8/7273 assembling-machine-2 95,-9 S recipe=rocket-fuel
+e rf8/7274 requester-chest 94,-12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e rf8/7275 inserter 94,-11
+e rf8/7276 inserter 96,-11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e rf8/7277 passive-provider-chest 96,-12
+e rf8/7278 assembling-machine-2 95,-5 recipe=rocket-fuel
+e rf8/7279 requester-chest 94,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e rf8/7280 inserter 94,-3 S
+e rf8/7281 inserter 96,-3 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e rf8/7282 passive-provider-chest 96,-2
+e rf8/7283 assembling-machine-2 99,-9 S recipe=rocket-fuel
+e rf8/7284 requester-chest 98,-12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e rf8/7285 inserter 98,-11
+e rf8/7286 inserter 100,-11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e rf8/7287 passive-provider-chest 100,-12
+e rf8/7288 assembling-machine-2 99,-5 recipe=rocket-fuel
+e rf8/7289 requester-chest 98,-2 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e rf8/7290 inserter 98,-3 S
+e rf8/7291 inserter 100,-3 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e rf8/7292 passive-provider-chest 100,-2
+e rf8/7293 pipe 87,-7
+e rf8/7294 pipe 88,-7
+e rf8/7295 pipe 89,-7
+e rf8/7296 pipe 90,-7
+e rf8/7297 pipe 91,-7
+e rf8/7298 pipe 92,-7
+e rf8/7299 pipe 93,-7
+e rf8/7300 pipe 94,-7
+e rf8/7301 pipe 95,-7
+e rf8/7302 pipe 96,-7
+e rf8/7303 pipe 97,-7
+e rf8/7304 pipe 98,-7
+e rf8/7305 pipe 99,-7
+e rf8/7306 pipe 101,-29
+e rf8/7307 pipe 102,-29
+e rf8/7308 pipe 103,-29
+e rf8/7309 pipe 103,-30
+e rf8/7310 pipe 104,-30
+e rf8/7311 pipe 105,-30
+e rf8/7312 pipe 106,-30
+e rf8/7313 pipe 107,-30
+e rf8/7314 pipe-to-ground 107,-29
+e rf8/7315 pipe-to-ground 107,-23 S
+e rf8/7316 pipe-to-ground 107,-22
+e rf8/7317 pipe-to-ground 107,-12 S
+e rf8/7318 pipe 107,-11
+e rf8/7319 pipe 107,-10
+e rf8/7320 pipe 107,-9
+e rf8/7321 pipe 107,-8
+e rf8/7322 pipe 107,-7
+e rf8/7323 pipe 106,-7
+e rf8/7324 pipe 105,-7
+e rf8/7325 pipe 104,-7
+e rf8/7326 pipe 103,-7
+e rf8/7327 pipe 102,-7
+e rf8/7328 pipe 101,-7
+e rf8/7329 pipe 100,-7
+e rf8/7330 medium-electric-pole 95,-13
+e rf8/7331 medium-electric-pole 89,-9
+e rf8/7332 medium-electric-pole 97,-6
+e rf8/7333 medium-electric-pole 89,-6
+e rf8/7334 medium-electric-pole 97,-8

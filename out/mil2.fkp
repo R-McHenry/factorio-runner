@@ -1,32 +1,32 @@
 fkp 3 mil2
-w 0 copper mil2/7437 mil2/7438
-w 0 copper mil2/7437 rf8/7340
-w 0 copper mil2/7437 mil2/7439
-w 0 copper mil2/7437 rf8/7338
-w 0 copper mil2/7438 mil2/7440
-e rf8/7338 medium-electric-pole 97,-6
-e rf8/7340 medium-electric-pole 97,-8
-e mil2/7417 requester-chest 84,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e mil2/7418 fast-inserter 85,3 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e mil2/7419 assembling-machine-2 87,3 recipe=firearm-magazine
-e mil2/7420 fast-inserter 89,3 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"firearm-magazine","type":"item"}}'
-e mil2/7421 passive-provider-chest 90,3
-e mil2/7422 requester-chest 93,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e mil2/7423 fast-inserter 94,3 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e mil2/7424 assembling-machine-2 96,3 recipe=firearm-magazine
-e mil2/7425 fast-inserter 98,3 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"firearm-magazine","type":"item"}}'
-e mil2/7426 passive-provider-chest 99,3
-e mil2/7427 requester-chest 102,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"steel-plate","quality":"normal"}],"index":1}]}'
-e mil2/7428 fast-inserter 103,3 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":3,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
-e mil2/7429 assembling-machine-2 105,3 recipe=piercing-rounds-magazine
-e mil2/7430 fast-inserter 107,3 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
-e mil2/7431 passive-provider-chest 108,3
-e mil2/7432 requester-chest 84,7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"steel-plate","quality":"normal"}],"index":1}]}'
-e mil2/7433 fast-inserter 85,7 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":3,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
-e mil2/7434 assembling-machine-2 87,7 recipe=piercing-rounds-magazine
-e mil2/7435 fast-inserter 89,7 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
-e mil2/7436 passive-provider-chest 90,7
-e mil2/7437 medium-electric-pole 97,0
-e mil2/7438 medium-electric-pole 91,4
-e mil2/7439 medium-electric-pole 104,0
-e mil2/7440 medium-electric-pole 88,5
+w 0 copper mil2/7431 rf8/7334
+w 0 copper mil2/7431 mil2/7433
+w 0 copper mil2/7431 mil2/7432
+w 0 copper mil2/7431 rf8/7332
+w 0 copper mil2/7432 mil2/7434
+e rf8/7332 medium-electric-pole 97,-6
+e rf8/7334 medium-electric-pole 97,-8
+e mil2/7411 requester-chest 84,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e mil2/7412 fast-inserter 85,3 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e mil2/7413 assembling-machine-2 87,3 recipe=firearm-magazine
+e mil2/7414 fast-inserter 89,3 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e mil2/7415 passive-provider-chest 90,3
+e mil2/7416 requester-chest 93,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e mil2/7417 fast-inserter 94,3 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e mil2/7418 assembling-machine-2 96,3 recipe=firearm-magazine
+e mil2/7419 fast-inserter 98,3 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e mil2/7420 passive-provider-chest 99,3
+e mil2/7421 requester-chest 102,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e mil2/7422 fast-inserter 103,3 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":3,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e mil2/7423 assembling-machine-2 105,3 recipe=piercing-rounds-magazine
+e mil2/7424 fast-inserter 107,3 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e mil2/7425 passive-provider-chest 108,3
+e mil2/7426 requester-chest 84,7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e mil2/7427 fast-inserter 85,7 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":3,"name":"firearm-magazine","quality":"normal"}]' use_filters=true
+e mil2/7428 assembling-machine-2 87,7 recipe=piercing-rounds-magazine
+e mil2/7429 fast-inserter 89,7 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e mil2/7430 passive-provider-chest 90,7
+e mil2/7431 medium-electric-pole 97,0
+e mil2/7432 medium-electric-pole 91,4
+e mil2/7433 medium-electric-pole 104,0
+e mil2/7434 medium-electric-pole 88,5

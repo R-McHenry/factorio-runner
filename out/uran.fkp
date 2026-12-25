@@ -1,17 +1,17 @@
 fkp 3 uran
-w 0 copper uport/7401 uran/7414
-w 0 copper uran/7414 uran/7415
-w 0 copper uran/7415 uran/7416
-e uport/7401 big-electric-pole 406,103
-e uran/7405 requester-chest 424,96 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"sulfuric-acid-barrel","quality":"normal"}],"index":1}]}'
-e uran/7406 inserter 424,97
-e uran/7407 assembling-machine-2 424,99 recipe=empty-sulfuric-acid-barrel
-e uran/7408 pipe 424,101
-e uran/7409 pipe 424,102
-e uran/7410 electric-mining-drill 424,104 S
-e uran/7411 passive-provider-chest 424,106
-e uran/7412 inserter 426,99 W
-e uran/7413 passive-provider-chest 427,99
-e uran/7414 medium-electric-pole 414,103
-e uran/7415 medium-electric-pole 420,103
-e uran/7416 medium-electric-pole 426,100
+w 0 copper uport/7395 uran/7408
+w 0 copper uran/7408 uran/7409
+w 0 copper uran/7409 uran/7410
+e uport/7395 big-electric-pole 406,103
+e uran/7399 requester-chest 424,96 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"sulfuric-acid-barrel","quality":"normal"}],"index":1}]}'
+e uran/7400 inserter 424,97
+e uran/7401 assembling-machine-2 424,99 recipe=empty-sulfuric-acid-barrel
+e uran/7402 pipe 424,101
+e uran/7403 pipe 424,102
+e uran/7404 electric-mining-drill 424,104 S
+e uran/7405 passive-provider-chest 424,106
+e uran/7406 inserter 426,99 W
+e uran/7407 passive-provider-chest 427,99
+e uran/7408 medium-electric-pole 414,103
+e uran/7409 medium-electric-pole 420,103
+e uran/7410 medium-electric-pole 426,100

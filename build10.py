@@ -282,7 +282,7 @@ for y in (-142, -133, -124):
         W.add(g, 'requester-chest', x, y, **reqs(iron_plate=200)); hand(g, x, y + 1, 'N', 'fast-inserter'); W.add(g, 'electric-furnace', x, y + 3); hand(g, x, y + 5, 'N', **limit('steel-plate', 4000)); W.add(g, 'passive-provider-chest', x, y + 6); _n += 1
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('steel4', _n, W.unpowered(g))
 g = 'stone3'      # drills on the ore left between the worked-out ones (their nine drills were taken up): places picked off the live map
-for x, y, d in ((63, -14, 'N'), (65, -10, 'E'), (67, -16, 'E'), (69, -10, 'N'), (60, -11, 'E'), (71, -16, 'E')):
+for x, y, d in ((63, -14, 'N'), (65, -10, 'E'), (60, -11, 'E')):
     W.rm(x - 1, y - 1, x + 1, y + 1); W.rm(x + 2 * D[d][0], y + 2 * D[d][1], x + 2 * D[d][0], y + 2 * D[d][1])
     W.add(g, 'electric-mining-drill', x, y, d); W.add(g, 'passive-provider-chest', x + 2 * D[d][0], y + 2 * D[d][1])
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('stone3', W.unpowered(g))

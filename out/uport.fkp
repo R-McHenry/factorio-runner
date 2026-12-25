@@ -1,28 +1,28 @@
 fkp 3 uport
-w 0 copper iron2p/3647 uport/7394
+w 0 copper iron2p/3647 uport/7388
+w 0 copper uport/7388 uport/7389
+w 0 copper uport/7389 uport/7396
+w 0 copper uport/7389 uport/7390
+w 0 copper uport/7390 uport/7391
+w 0 copper uport/7391 uport/7397
+w 0 copper uport/7391 uport/7392
+w 0 copper uport/7392 uport/7393
+w 0 copper uport/7393 uport/7398
+w 0 copper uport/7393 uport/7394
 w 0 copper uport/7394 uport/7395
-w 0 copper uport/7395 uport/7396
-w 0 copper uport/7395 uport/7402
-w 0 copper uport/7396 uport/7397
-w 0 copper uport/7397 uport/7398
-w 0 copper uport/7397 uport/7403
-w 0 copper uport/7398 uport/7399
-w 0 copper uport/7399 uport/7404
-w 0 copper uport/7399 uport/7400
-w 0 copper uport/7400 uport/7401
 e iron2p/3647 big-electric-pole 270,-38
-e uport/7390 roboport 298,-1
-e uport/7391 roboport 339,37
-e uport/7392 roboport 380,75
-e uport/7393 roboport 409,102
-e uport/7394 big-electric-pole 287,-20
-e uport/7395 big-electric-pole 304,-3
-e uport/7396 big-electric-pole 322,15
-e uport/7397 big-electric-pole 339,32
-e uport/7398 big-electric-pole 356,50
-e uport/7399 big-electric-pole 373,68
-e uport/7400 big-electric-pole 390,85
-e uport/7401 big-electric-pole 406,103
-e uport/7402 medium-electric-pole 302,-3
-e uport/7403 medium-electric-pole 337,32
-e uport/7404 medium-electric-pole 375,70
+e uport/7384 roboport 298,-1
+e uport/7385 roboport 339,37
+e uport/7386 roboport 380,75
+e uport/7387 roboport 409,102
+e uport/7388 big-electric-pole 287,-20
+e uport/7389 big-electric-pole 304,-3
+e uport/7390 big-electric-pole 322,15
+e uport/7391 big-electric-pole 339,32
+e uport/7392 big-electric-pole 356,50
+e uport/7393 big-electric-pole 373,68
+e uport/7394 big-electric-pole 390,85
+e uport/7395 big-electric-pole 406,103
+e uport/7396 medium-electric-pole 302,-3
+e uport/7397 medium-electric-pole 337,32
+e uport/7398 medium-electric-pole 375,70
