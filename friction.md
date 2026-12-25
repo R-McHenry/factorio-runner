@@ -14,4 +14,5 @@
 - `fk sim` status and stop are one word for two things: `sim stop` ends the play, and with no play running stops the planner.
 - `sim play` resumes before the first changed line's block **began waiting**: editing a `when` that has been pending since the start replays everything (three times on 24 December, about a minute of
   clock each). New blocks at the end that begin with `when time >= N` resume at once.
-- The same rewind comes from a new block whose first wait is already true when the play resumes: put the time well ahead of the clock.
+- The same rewind comes from a new block whose first wait is already true when the play resumes: put the time well ahead of the clock,
+  and put it after every other statement (even one before the last `on` lines replays the whole plan).
