@@ -1,0 +1,5 @@
+local o={} local n=0
+for _,c in pairs(game.surfaces.nauvis.find_entities_filtered{name='arithmetic-combinator',force='player'}) do local b=c.get_control_behavior() local p=b.parameters if p.second_constant==8000 or p.second_constant==-8000 then p.second_constant=p.second_constant/2 b.parameters=p n=n+1 end end o[#o+1]='halved '..n
+for _,t in pairs(game.train_manager.get_trains{}) do if t.group=='Cargo' then local s=t.get_schedule() local w=s.get_wait_conditions and s.get_wait_conditions({schedule_index=1}) o[#o+1]=serpent.line(w) if w and #w==1 then s.add_wait_condition({schedule_index=1},2,'inactivity') s.change_wait_condition({schedule_index=1},2,{type='inactivity',compare_type='or',ticks=3600}) end o[#o+1]=serpent.line(s.get_records()) break end end
+for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='constant-combinator',force='player'}) do local q=e.get_control_behavior().get_section(1).get_slot(1) if q.value and q.value.name=='steel-plate' then o[#o+1]='steel '..e.position.x..','..e.position.y..' '..q.min end end
+rcon.print(table.concat(o,'\n'))

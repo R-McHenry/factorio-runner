@@ -1,0 +1,2 @@
+local o={} for _,s in pairs(game.surfaces.nauvis.find_entities_filtered{type='train-stop'}) do o[#o+1]=s.backer_name..' '..s.position.x..','..s.position.y..' lim '..tostring(s.trains_limit)..' cnt '..s.trains_count
+ for _,c in pairs(game.surfaces.nauvis.find_entities_filtered{type={'decider-combinator','arithmetic-combinator'},position=s.position,radius=12}) do o[#o+1]='   '..c.name:sub(1,5)..c.position.x..','..c.position.y..' '..serpent.line(c.get_control_behavior().parameters):sub(1,420) end end rcon.print(table.concat(o,'\n'))

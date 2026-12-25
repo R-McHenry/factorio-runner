@@ -1,0 +1,4 @@
+local o={} local t=prototypes.entity['tank'] o[#o+1]='grid '..tostring(t.grid_prototype and t.grid_prototype.name..' '..t.grid_prototype.width..'x'..t.grid_prototype.height) o[#o+1]='remote '..tostring(pcall(function() return t.allow_remote_driving end) and t.allow_remote_driving) o[#o+1]='hp '..t.get_max_health()
+local f=game.forces.player o[#o+1]='fish '..game.surfaces.nauvis.count_entities_filtered{type='fish'}
+for _,n in pairs{'tank','cannon-shell','explosive-cannon-shell','uranium-cannon-shell','personal-laser-defense-equipment','fission-reactor-equipment','energy-shield-mk2-equipment','exoskeleton-equipment','rocket-turret','artillery-turret','battery-mk2-equipment'} do local r=f.recipes[n] local i={} if r then for _,x in pairs(r.ingredients) do i[#i+1]=x.amount..x.name end end o[#o+1]=n..' '..tostring(r and r.enabled)..' '..table.concat(i,' ') end
+rcon.print(table.concat(o,'\n'))

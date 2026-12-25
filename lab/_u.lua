@@ -1,0 +1,6 @@
+local s=game.surfaces.nauvis local o={} local c={}
+for _,e in pairs(s.find_entities_filtered{force='enemy',area={{230,-330},{640,130}},type={'unit-spawner','turret'}}) do local k=e.type:sub(1,4)..' '..math.floor(e.position.x/32)*32 ..','..math.floor(e.position.y/32)*32 c[k]=(c[k] or 0)+1 end for k,v in pairs(c) do o[#o+1]=k..':'..v end
+o[#o+1]='\nFE' local c={} for _,e in pairs(s.find_entities_filtered{name='iron-ore',area={{430,-260},{640,20}}}) do local k=math.floor(e.position.x/16)*16 ..','..math.floor(e.position.y/16)*16 c[k]=(c[k] or 0)+e.amount end for k,v in pairs(c) do o[#o+1]=k..'='..math.floor(v/1000) end
+o[#o+1]='\nOURS' local c={} for _,e in pairs(s.find_entities_filtered{force='player',area={{430,-260},{640,40}}}) do local k=(e.type=='entity-ghost' and 'G ' or '')..(e.type=='entity-ghost' and e.ghost_name or e.name) local q=c[k] or {n=0,x0=9999,x1=-9999,y0=9999,y1=-9999} q.n=q.n+1 q.x0=math.min(q.x0,e.position.x) q.x1=math.max(q.x1,e.position.x) q.y0=math.min(q.y0,e.position.y) q.y1=math.max(q.y1,e.position.y) c[k]=q end for k,q in pairs(c) do o[#o+1]=k..' '..q.n..' ['..q.x0..'..'..q.x1..' '..q.y0..'..'..q.y1..']' end
+o[#o+1]='evo '..game.forces.enemy.get_evolution_factor(s)
+rcon.print(table.concat(o,' '))

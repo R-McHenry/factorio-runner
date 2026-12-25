@@ -141,7 +141,7 @@ LOAD_F = "Load fluid"
 def load_name(item): return LOAD_F if item in FLUIDS else LOAD
 def drop_name(item): return f"Drop [{'fluid' if item in FLUIDS else 'item'}={item}]"
 STACK = {"iron-ore": 50, "copper-ore": 50, "coal": 50, "stone": 50, "iron-plate": 100, "copper-plate": 100, "steel-plate": 100}
-def trainload(item): return 50000 * (CARS - 1) if item in FLUIDS else STACK.get(item, 100) * 40 * (CARS - 1)
+def trainload(item): return 50000 * (CARS - 1) if item in FLUIDS else 2000 * (CARS - 1)       # one size for ore and plate since 58:13: at 8000 for plates, 7437 steel lay an hour under the threshold
 
 class Frame:
     """Local places beside a nose: a tiles back from the nose, b tiles to the right of the track's middle (tile centres)."""
@@ -245,7 +245,7 @@ def cargo_schedule(group="Cargo"):
     """Cargo and Tank trains keep the same timetable; only the wildcard and the name of the pickup differ."""
     LOAD, PARAM = (LOAD_F, PARAM_F) if group == "Tank" else (globals()["LOAD"], globals()["PARAM"])
     return {"group": group, "records": [
-        {"station": LOAD, "wait_conditions": [{"compare_type": "or", "type": "full"}]},
+        {"station": LOAD, "wait_conditions": [{"compare_type": "or", "type": "full"}, {"compare_type": "or", "type": "inactivity", "ticks": 3600}]},
         {"station": DEPOT, "wait_conditions": [{"compare_type": "or", "type": "inactivity", "ticks": 120}]}],
         "interrupts": [{"name": "Deliver fluid" if group == "Tank" else "Deliver", "conditions": [{"compare_type": "or", "type": "fluid_count" if group == "Tank" else "item_count", "condition": {"first_signal": sig(PARAM), "comparator": ">", "constant": 0}}],
                         "targets": [{"station": f"Drop [virtual-signal={PARAM}]", "wait_conditions": [{"compare_type": "or", "type": "empty"}]}], "inside_interrupt": False},

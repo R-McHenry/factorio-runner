@@ -1,0 +1,4 @@
+local s=game.surfaces.nauvis local o={} for _,e in pairs(s.find_entities_filtered{force='enemy',type={'unit-spawner','turret'},area={{225,-175},{375,0}}}) do o[#o+1]=e.name:sub(1,12)..' '..math.floor(e.position.x)..','..math.floor(e.position.y) end
+o[#o+1]='\nRES' for n,t in pairs(game.forces.player.technologies) do if n:find('damage') or n:find('flamm') or n:find('laser') or n:find('shooting') or n:find('robot') or n:find('mining') then if t.researched or t.level>1 then o[#o+1]=n..'='..t.level..(t.researched and '' or '-') end end end
+o[#o+1]='\nOPEN' for n,t in pairs(game.forces.player.technologies) do if not t.researched and t.enabled then local ok=true for _,p in pairs(t.prerequisites) do ok=ok and p.researched end if ok then local i={} for _,x in pairs(t.research_unit_ingredients) do i[#i+1]=x.name:sub(1,3) end o[#o+1]=n..':'..t.research_unit_count..':'..table.concat(i,'+') end end end
+rcon.print(table.concat(o,' ; '))

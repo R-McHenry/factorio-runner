@@ -10240,3 +10240,34 @@
 57:51:40  bench 0: electronic-circuit -> iron-gear-wheel, up to 508
 57:52:20  quad 0: 4 machines -> advanced-circuit, up to 93
 57:52:20  quad 1: 4 machines -> pipe, up to 289
+57:53:00  quad 0: 4 machines -> engine-unit, up to 68
+57:53:00  quad 2: 4 machines -> roboport, up to 5
+57:57:40  bench 0: iron-gear-wheel -> advanced-circuit, up to 93
+57:58:20  quad 1: 4 machines -> copper-cable, up to 1373
+57:59:00  quad 0: 4 machines -> iron-gear-wheel, up to 468
+57:59:00  quad 2: 4 machines -> pipe, up to 186
+57:59:40  quad 1: 4 machines -> flamethrower-turret, up to 24
+57:59:40  quad 2: 4 machines -> roboport, up to 5
+57:59:40  bench 0: advanced-circuit -> flamethrower-turret, up to 24
+58:03:40  GAVE UP the eastern flames have oil needs {'flamethrower-turret': 21, 'iron-gear-wheel': 626, 'engine-unit': 105, 'pipe': 426, 'roboport': 2, 'advanced-circuit': 90, 'copper-cable': 1441, 'electronic-circuit': 369, 'assembling-machine-2': 3, 'arithmetic-combinator': 5, 'constant-combinator': 1, 'piercing-rounds-magazine': 103, 'firearm-magazine': 66, 'repair-pack': 60, 'construction-robot': 19} ghosts {'_': 137, 'laser-turret': 30, 'gun-turret': 47, 'pipe-to-ground': 2, 'assembling-machine-2': 3, 'arithmetic-combinator': 5, 'flamethrower-turret': 11, 'pipe': 3, 'roboport': 1, 'transport-belt': 29, 'medium-electric-pole': 4, 'constant-combinator': 1, 'electric-mining-drill': 1, 'piercing-rounds-magazine': 103, 'coal': 918}
+58:03:40  saved s21h
+58:03:40  lay town 1 import 0 entities 29 ghosts 22 revived 0 bad 0
+58:03:40    REFUSED by the ground: 7 [('electric-mining-drill', 281.5, -47.5, 0), ('electric-mining-drill', 299.5, -60.5, 8), ('electric-mining-drill', 299.5, -47.5, 0), ('electric-mining-drill', 302.5, -60.5, 8), ('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+58:03:40  lay town 2 import 0 entities 0 ghosts 0 revived 0 bad 0
+58:03:40  quad 1: 4 machines -> advanced-circuit, up to 93
+58:05:00  quad 0: 4 machines -> copper-cable, up to 1725
+58:05:40  quad 1: 4 machines -> iron-gear-wheel, up to 513
+58:05:40  quad 2: 4 machines -> pipe, up to 209
+58:05:40  bench 0: flamethrower-turret -> copper-cable, up to 1032
+58:06:20  quad 1: 4 machines -> electronic-circuit, up to 314
+58:06:20  quad 2: 4 machines -> electronic-circuit, up to 314
+58:09:40  quad 1: 4 machines -> assembling-machine-2, up to 7
+58:09:40  quad 2: 4 machines -> copper-cable, up to 573
+58:10:20  quad 1: 4 machines -> electronic-circuit, up to 233
+58:11:00  quad 1: 4 machines -> copper-cable, up to 492
+58:11:40  quad 1: 4 machines -> arithmetic-combinator, up to 13
+58:11:40  quad 2: 4 machines -> constant-combinator, up to 5
+58:11:40  bench 0: copper-cable -> engine-unit, up to 108
+58:12:20  quad 2: 4 machines -> copper-cable, up to 637
+58:13:40  ok: the iron mine is whole
+58:13:40  saved s21i
