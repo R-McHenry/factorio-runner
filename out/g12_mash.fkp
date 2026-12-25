@@ -1,0 +1,77 @@
+fkp 3 g12_mash
+w 0 copper P_104_12 P_106_9
+w 0 copper P_106_9 P_108_12
+w 0 copper P_100_12 P_104_12
+w 0 copper P_100_4 P_104_4
+w 0 copper P_100_4 P_96_4
+w 0 copper P_104_4 P_108_4
+w 0 copper P_108_4 P_112_4
+w 0 copper P_109_-12 P_109_-8
+w 0 copper P_116_12 P_120_12
+w 0 copper P_92_4 P_96_4
+w 0 copper P_108_12 P_112_11
+w 0 copper P_112_11 P_116_12
+w 0 copper P_109_-3 P_109_-8
+w 0 copper P_110_-22 P_110_-27
+w 0 copper P_104_4 P_106_9
+w 0 copper P_110_-22 P_112_-17
+w 0 copper P_109_-12 P_112_-17
+w 0 copper P_102_-27 P_102_-33
+w 0 copper P_110_-27 P_110_-33
+w 0 copper P_118_-27 P_118_-33
+w 0 copper P_126_-27 P_126_-33
+w 0 copper P_94_-27 P_94_-33
+w 0 copper P_105_-17 P_109_-12
+w 0 copper P_-12_214 P_-19_214
+w 0 copper P_-19_214 P_-26_214
+w 0 copper P_112_-17 P_119_-17
+w 0 copper P_108_4 P_109_-3
+w 0 copper P_102_-27 P_110_-27
+w 0 copper P_102_-27 P_94_-27
+w 0 copper P_110_-27 P_118_-27
+w 0 copper P_118_-27 P_126_-27
+w 0 copper P_-19_214 P_-21_222
+e k1 assembling-machine-2 92,6 items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]' recipe=yumako-processing
+e k2 inserter 91,4
+e k3 requester-chest 91,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k4 inserter 93,4 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"yumako-mash"},"constant":90,"comparator":"<"}'
+e k5 passive-provider-chest 93,3 bar=8
+e P_92_4 medium-electric-pole 92,4
+e k7 assembling-machine-2 112,6 items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]' recipe=yumako-processing
+e k8 inserter 111,4
+e k9 requester-chest 111,3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"yumako","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e k10 inserter 113,4 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"name":"yumako-mash"},"constant":90,"comparator":"<"}'
+e k11 passive-provider-chest 113,3 bar=8
+e P_112_4 medium-electric-pole 112,4
+e P_109_-3 big-electric-pole 109,-3
+e P_109_-8 medium-electric-pole 109,-8
+e P_109_-12 medium-electric-pole 109,-12
+e P_112_-17 medium-electric-pole 112,-17
+e P_105_-17 medium-electric-pole 105,-17
+e P_94_-27 medium-electric-pole 94,-27
+e P_94_-33 medium-electric-pole 94,-33
+e P_102_-27 medium-electric-pole 102,-27
+e P_102_-33 medium-electric-pole 102,-33
+e P_110_-27 medium-electric-pole 110,-27
+e P_110_-33 medium-electric-pole 110,-33
+e P_118_-27 medium-electric-pole 118,-27
+e P_118_-33 medium-electric-pole 118,-33
+e P_126_-27 medium-electric-pole 126,-27
+e P_126_-33 medium-electric-pole 126,-33
+e P_110_-22 medium-electric-pole 110,-22
+e P_119_-17 medium-electric-pole 119,-17
+e P_96_4 medium-electric-pole 96,4
+e P_100_4 medium-electric-pole 100,4
+e P_104_4 medium-electric-pole 104,4
+e P_106_9 medium-electric-pole 106,9
+e P_108_4 medium-electric-pole 108,4
+e P_120_12 medium-electric-pole 120,12
+e P_112_11 medium-electric-pole 112,11
+e P_116_12 medium-electric-pole 116,12
+e P_108_12 medium-electric-pole 108,12
+e P_100_12 medium-electric-pole 100,12
+e P_104_12 medium-electric-pole 104,12
+e P_-21_222 medium-electric-pole -21,222
+e P_-19_214 medium-electric-pole -19,214
+e P_-26_214 medium-electric-pole -26,214
+e P_-12_214 medium-electric-pole -12,214

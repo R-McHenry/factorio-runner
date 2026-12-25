@@ -65,6 +65,9 @@ if __name__ == "__main__":
     H = Lay("g11_guard2")
     for x, y in ((117, -23), (106, -21), (127, 3), (127, 10), (90, 10), (88, -3), (98, 18), (126, -20)): H.tl("gun-turret", x, y)
     H.write()
+    M = Lay("g12_mash")  # two more mills for the farm's fruit
+    for x in (92, 112): unit(M, x, 6, A2, "yumako-processing", {"yumako": 60}, "yumako-mash", 90)
+    M.write()
     R = Lay("g_raid")
     for x in range(3):
         for y in range(3): R.tl("gun-turret", 2 * x, 2 * y)
