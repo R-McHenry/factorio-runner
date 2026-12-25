@@ -1,4 +1,4 @@
-# from b73: the base again, robots that carry two first. Rounds first, the red circuit benches and the eastern iron back, then research goes on
+# from b76m (46:32; first written from b73): the base again, robots that carry two first. Rounds first, the red circuit benches and the eastern iron back, then research goes on
 LIB3=True; s_=open('boot65.py').read(); exec(s_[:s_.index("adv=lambda e:")])
 DROP=near; EXTRA={}; auto=stoke if False else (lambda:st()); Q=['utility-science-pack','productivity-module','railway','production-science-pack','speed-module','bulk-inserter','circuit-network','explosives','toolbelt','gate','lamp','heavy-armor','automobilism','stronger-explosives-1','quality-module','efficiency-module-2','landing-pad-unloading-bay']
 def queue(): g.lua("f.research_queue={"+','.join(f"'{t}'" for t in [q for q in Q if not g.done(q)][:7])+"}")

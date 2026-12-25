@@ -31,7 +31,7 @@ Evolution is 0.62 and the guns fire plain magazines. No landing was made on any 
 - `bench.py`: the workshop (assemblers fed by item requests), `raise_stage` (make what is missing, order, wait), `Study` (research list).
 - `raid.py` (nests by blocks of guns), `dark.py` (poles for what has no power), `launch.py` (silo and cargo), `ship.py` (station and ship).
 - `boot*.py`: the play itself, in order: `boot boot1 boot2 boot3 boot4 ...`; each loads nothing and saves a state (`b1`..).
-- Rebuild: `python -m fk sim start --kickoff --folder .game/main`, then the boot scripts in order; each reads parts of earlier ones, so keep them all. From hour 32 the kept line is boot36, 41, 45, 44, 46, 47, 56, 57, 52 (vulcanus), 58, 59, 60, 63, 52 (gleba), 65, 69, 70, 72, 52 (fulgora), 74 to 77, 80, 81, 82, 83 (to its first save), 84 (to its fifth). Scripts with other numbers were tried and dropped. The game is not repeatable to the tick: a replay needs the same looking and reloading. About four minutes of real time to blue science.
+- Rebuild: `python -m fk sim start --kickoff --folder .game/main`, then the boot scripts in order; each reads parts of earlier ones, so keep them all. From hour 32 the kept line is boot36, 41, 45, 44, 46, 47, 56, 57, 52 (vulcanus), 58, 59, 60, 63, 52 (gleba), 65, 69, 70, 72, 52 (fulgora), 76 (to its save at 46:32, b76m), 80, 81, 82, 83 (to its first save), 84 (to its fifth). Scripts with other numbers were tried and dropped. The game is not repeatable to the tick: a replay needs the same looking and reloading. About four minutes of real time to blue science.
 - `data/`: the ground (from a survey), recipes, technologies, sizes, read from the game.
 
 ## What stands (played, in the real run)
