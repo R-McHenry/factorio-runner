@@ -53,6 +53,16 @@ def north():
     for c in ((5, 39), (5, 45), (5, 53), (1, 60)): L.pole(*c, tag="far.line")
     for c in ((-2, 40), (9, 46), (-1, 52), (-4, 68), (8, 53)): L.put("lightning-rod", *c, tag="far.rod")
 north()
+def crumbs():
+    """What is left round the ring, four more drills: two on the scrap belt's end, one inside the ring on a recycler of its own, one south of it by a short belt."""
+    on = dict(ring="gold", wired=True, circuit_enabled=True, circuit_read_resources=False, circuit_condition=cond("signal-T", "<", FULL, "virtual"))
+    L.put("electric-mining-drill", 6, 79, "S", tag="far.crumb"); L.put("electric-mining-drill", 14, 81, "W", tag="far.crumb")
+    for x in range(12, 9, -1): L.put("transport-belt", x, 81, "W", tag="far.crumb")
+    L.put("electric-mining-drill", 16, 90, "E", tag="far.crumb", **on); L.put("recycler", 19, 91, "N", tag="far.crumb")
+    L.put("electric-mining-drill", 11, 102, "N", tag="far.crumb", **on)
+    for x in (11, 10): L.put("transport-belt", x, 100, "W", tag="far.crumb")
+    L.put("transport-belt", 9, 100, "N", tag="far.crumb"); L.put("fast-inserter", 9, 99, "S", tag="far.crumb"); L.pole(13, 100, tag="far.line")
+crumbs()
 def void(side, u):
     """Hands on u..u+2, told by the guard's wire what is over; a recycler lying above them; three belts bring what is left back."""
     for k in range(3):
@@ -90,7 +100,7 @@ total = L.put("arithmetic-combinator", 40, 91, tag="gold.guard", arithmetic_cond
 G.pole(38, 89)
 # out of the ring, into the robots' stock
 k0 = 0
-for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "processing-unit", 400), (35, "firearm-magazine", 1500), (37, "lightning-rod", 30), (38, "rocket-silo", 1), (39, "holmium-plate", 100)): G.tap(no, u, it, n)
+for u, it, n in ((40, "electromagnetic-science-pack", 2000), (41, "electromagnetic-plant", 5), (34, "processing-unit", 400), (35, "firearm-magazine", 1500), (37, "lightning-rod", 30), (38, "rocket-silo", 1), (39, "low-density-structure", 400)): G.tap(no, u, it, n)
 G.pole(36, YT - 1); G.pole(42, YT - 1)
 # the yard north of the ring: accumulators, twelve to a pole; ports, the landing pad
 for i, x in enumerate((2, 11, 20)):
