@@ -290,6 +290,8 @@ def tape(r, pages, minutes, seen=0, laid=0):
     # the lap gives the bench of the blue packs away: what needs them then stands still and is dropped
     r.every(10, lambda: g.lua("""local F=game.forces.player local t=F.current_research if t and game.tick>60*3600 then for _,i in pairs(t.research_unit_ingredients) do if i.name=='chemical-science-pack' and F.get_item_production_statistics('nauvis').get_flow_count{name=i.name,category='input',precision_index=defines.flow_precision_index.ten_minutes}==0
       then local l=game.surfaces.nauvis.find_entities_filtered{name='lab'} local w=0 for _,q in pairs(l) do if q.status==defines.entity_status.missing_science_packs then w=w+1 end end if w>#l/2 then while F.current_research do F.cancel_current_research() end end end end end rcon.print(1)"""))
+    # a save every game hour, for the lap has none of its own (h1, h2, ...)
+    r.every(60, lambda: g.g.save(f"h{int(g.g.tick() // 216000)}"))
     tape = len(program.steps()[2])        # behind it the lap, and the territory's pages
     last, left = g.g.tick(), tape - laid
     while g.g.tick() < minutes * 3600:
