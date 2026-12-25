@@ -18,7 +18,7 @@ Added at one each: assembler 2, steel furnace (9h), pumpjack, refinery, chemical
 **Raised:** pumps to 11 between 27h and 29h12. The stall was seen on the bench first, not waited for in the real run: with one plant and one assembler 2, the refinery jams on whichever oil is not used, and a second fluid cannot reach a port that holds the first. Three valves and a one-way door at the plant, four and a door at assembler 2, two at the plant's outlets.
 From the kit, standing at the start: six solar panels, two accumulators (to come down to one each).
 
-### Standing at 319h, per surface
+### Standing at 326h28 (the end of this run), per surface
 | Surface | One each of | More than one (raised after a stall, dates in the log) |
 |---|---|---|
 | Vulcanus (alive) | foundry, assemblers 1, 2, 3, chemical plant, refinery, stone furnace, lab, roboport, rocket silo, beacon, steam turbine, offshore pump, pumpjack, big mining drill, spidertron (the only one of the run) | 2 electric drills (calcite), 13 solar panels at the base and 6 at the mines |
@@ -28,7 +28,8 @@ From the kit, standing at the start: six solar panels, two accumulators (to come
 Science made in the real game: red, green, blue, purple, military, space, metallurgic, yellow. On Vulcanus alone, out of lava, coal, calcite and acid: red, green, blue, purple, yellow (299h on, one list, no swapping).
 
 ### What comes next
-1. Let step 81 run (`python challenge/81_on.py main` from the toolkit's folder; the spidertron must be at home first): research-speed-5 (500 purple), then mining-productivity-3 or steel-plate-productivity.
+The saves are not in this repository (`.game/main` is lost with its machine): the scripts in the order under Rebuild are the way back.
+1. Let step 81 run (`python challenge/81_on.py main` from the toolkit's folder; the spidertron must be at home first): the study queue is empty: mining-productivity-3 or steel-plate-productivity (purple) next. Green packs are the brake: belts and inserters rank last on assembler 2's list; order 100 and 80 of them.
 2. A second rocket (50 of 50 parts) stands ready. A platform over Vulcanus must have a gun and rounds in its first load; the science station (about 750 kg) might fit one mixed load, which the game's own requests do not make: not tried.
 3. 1,100 space packs lie at Nauvis' pad and 2,800 in Orbit's hub. A ship back to Nauvis would open every study that needs space science, and bring copper home.
 4. Watch the calcite (29,000 under each drill) and the coal (131,000 in reach): nothing reports a dry drill.
@@ -112,6 +113,7 @@ The log above is the first game's. The second replays its steps with what they t
 - 313h30 red circuits 2 -> 218 in an hour with assembler 3: green, red, plastic and packs all flow at once for the first time.
 - 318h30 (step 94) Vulcanus' beacon (the only one there) with two speed modules, between assembler 2 (1.05 -> 1.5) and the foundry (-> 4).
 - By 319h30 logistics-3 studied (300 purple packs); research-speed-5 at 13 % by 319h35.
+- **By 326h28 research-speed-5 studied (500 purple packs in seven hours); 98 studies in all.** Last save: s101 (326h28), spidertron at home, study queue empty. Packs made on Vulcanus in all (game's own count at 325h06): red 2,133, green 2,051, blue 1,636, purple 1,251, yellow 225, metallurgic 504.
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
