@@ -10,7 +10,7 @@ DROP=far; EXTRA={'iron-plate':2000}; auto=Auto(); sent.clear()
 def auto2(): auto(); hush()
 def total(q): return int(g.lua(f"rcon.print(f.get_entity_count('{q}'))"))
 adv=lambda e:e['n']=='assembling-machine-1' and 139<e['x']<160 and 6<e['y']<11
-DROP=lambda e:far(e) or adv(e); hush(); EXTRA={'iron-plate':1300}; auto=Auto(); sent.clear(); WANT=int(os.environ.get('MAGS','1450'))
+DROP=lambda e:near(e) or adv(e); EXTRA={'iron-plate':1300}; auto=Auto(); sent.clear(); WANT=int(os.environ.get('MAGS','1450'))
 g.lua("for _,e in pairs(s.find_entities_filtered{name='assembling-machine-1',area={{139,6},{160,11}},force=f}) do e.order_deconstruction(f) end f.research_queue={'physical-projectile-damage-3','weapon-shooting-speed-3'}")
 o.tiles(W); o.build(W); o.wire(W); info('start',need())
 def works():
