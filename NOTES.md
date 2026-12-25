@@ -90,7 +90,22 @@ See the log at the end; "stands" means built by robots in the played save, "draw
 | o24 (from 42h01) | 43h00 | a raid of thirty over scattered stands: o23's last 25 minutes thrown away, a dense block of turrets round the silo instead |
 | o24now | 44h40 | a second drill row on the eastern iron, **the rust ring fed from the east** (its field is dug out), the blue ring's ore limits turned round: iron plates from 360 to **660 a minute**; five southern wells at last joined to their pipe; 52 rockets, the spidertron in the ship's hold |
 
-## Fulgora: rehearsed on copies of the real save, not yet flown in the real game
+| o25 (from o25go) | 47h10 | **the freighter reaches Fulgora and the spidertron lands** (real game, no gift); 28 rods, sun, port, pad within the hour; vault taken apart, recycling studied. Played twice: the first start fell back, all three collectors full of ice and carbon, no metal, no oxidizer; the middle one now takes metal only |
+| o25now | 53h | Fulgora's ring on scrap: holmium, EM plants, supercapacitors; **the first electromagnetic packs at ~52h15**, about 50 by 53h40; ring makes its own silo (lacks 30 electric engines) |
+| o25now | 53h30 | the first freighter stands over Fulgora out of rounds, its guns lost one by one; a **second freighter** complete over Nauvis; 81 rockets; 24,500 white packs; 80 studies |
+
+## Fulgora: what the ground taught after landing (real game)
+
+- The routed oil pump was refused without a word that mattered ("1 piece the game refuses"): cliffs. No heavy oil, so no fuel, no electrolyte, for five hours.
+  `lua/pumpat.lua` lists where a pump may stand; it now stands at (-211,2) and crosses under the light-oil run.
+- The scrap under the ring was gone after 25,000 pieces: eleven of fourteen drills dry at hour 52. `far()` in `make_fulgora.py`: five recyclers mouth to mouth with
+  one belt, three drills each, on the 108k field 25 tiles north-east; what they give (never scrap) joins the ring at a gate. The 46.8M field at (-50,-110) lies
+  across deep oil.
+- `fk paste` of `ship.fkp` lays floor into the collectors' mouths and then drops the collectors in silence. `lua/untile.lua`, then `lua/ghc3.lua`.
+- Rockets eat every processing unit, so utility packs stop: never leave a study that needs them at the head of the queue (hours lost at damage-7).
+- PU makers saw too few circuits: a limit is a density, and density x belt speed is what passes a hand. 100 circuits on 624 slots is 72 a minute; at 220 the makers were full.
+
+## Fulgora: rehearsals on copies of the real save
 
 - Benches `b10` (all free) and `f1`, `f2`, `f3` (a copy of the real save, the cargo still missing given free). They are not the real run.
 - Each save has its own Fulgora: the ground of one bench is worth nothing in another game. `read_fulgora.py` read the real one out of a copy that had been

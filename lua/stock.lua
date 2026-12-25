@@ -1,0 +1,3 @@
+-- what the robots' network holds of given items (all of them without a name). ARGS SURFACE ITEM ...
+local t={} for _,w in pairs(game.forces.player.logistic_networks[ARGS.words[1]] or {}) do for _,q in pairs(w.get_contents()) do t[q.name]=(t[q.name] or 0)+q.count end end
+local o={} if #ARGS.words>1 then for i=2,#ARGS.words do o[#o+1]=ARGS.words[i].." "..(t[ARGS.words[i]] or 0) end else for k,v in pairs(t) do o[#o+1]=k.." "..v end table.sort(o) end rcon.print(table.concat(o,", "))

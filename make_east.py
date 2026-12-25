@@ -27,7 +27,7 @@ for i in range(5):
         for a in (-3, 0, 3):
             for b in (-3, 0, 3):
                 if a or b: L.put("solar-panel", x + a, y + b, tag="sun")
-EG = (L.put("transport-belt", -9, 92, "N", tag="east.gate", circuit_enabled=True, circuit_condition=cond("iron-ore", "<", 23)), (-9, 91))
+EG = (L.put("transport-belt", -9, 92, "N", tag="east.gate", circuit_enabled=True, circuit_condition=cond("iron-ore", "<", 17)), (-9, 91))
 def gates_all():
     m = sys.modules.get("make_field") or sys.modules["__main__"]; extra = [(getattr(m, n), r) for n, r in (("CG", K), ("IG", R), ("UG", U)) if hasattr(m, n)]
     rings = [B, R, B] + [r for _, r in extra]; GATES.append(EG); GATES.extend(g for g, _ in extra); gates(rings)

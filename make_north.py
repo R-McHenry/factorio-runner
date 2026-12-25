@@ -23,7 +23,7 @@ belts([(-17, N1), (-17, N1 + 1)], "S"); belts([(-17, N2), (-18, N2)], "W")
 L.put("splitter", -19, N2, "W", tag="north.belt")
 belts([(x, N2) for x in range(-20, -24, -1)], "W"); dive(-24, N2, "W", (-1, 0)); belts([(x, N2) for x in range(-27, -50, -1)], "W")
 belts([(-20, y) for y in range(N2 + 1, 22)], "S"); belts([(x, 22) for x in range(-20, -33, -1)], "W"); belts([(-33, 22)], "S")
-GATES = [(L.put("transport-belt", -50, N2, "W", tag="north.gate", circuit_enabled=True, circuit_condition=cond("copper-ore", "<", 25)), (-51, N2 + 1)),
+GATES = [(L.put("transport-belt", -50, N2, "W", tag="north.gate", circuit_enabled=True, circuit_condition=cond("copper-ore", "<", 42)), (-51, N2 + 1)),
          (L.put("transport-belt", -33, 23, "W", tag="north.gate", circuit_enabled=True, circuit_condition=cond("copper-ore", "<", 5)), (-34, 24))]
 third_row()
 def top_row():
