@@ -1,0 +1,2 @@
+-- gun turrets of a box ordered up: ARGS x0= y0= x1= y1= do=no only counts
+local k=ARGS.kv local n=0 local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='gun-turret',force='player',area={{k.x0,k.y0},{k.x1,k.y1}}}) do n=n+1 o[#o+1]=e.position.x..','..e.position.y..'='..e.get_inventory(1).get_item_count() if k['do']~='no' then e.order_deconstruction(game.forces.player) end end rcon.print(n..' '..table.concat(o,' '))
