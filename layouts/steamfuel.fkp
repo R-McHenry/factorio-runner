@@ -1,0 +1,11 @@
+fkp 3 steamfuel
+inst b literal origin 0,0 rot 0
+w 0 copper b/7 b/8
+e b/1 fast-inserter 64,84 E
+e b/2 requester-chest 65,84 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":150}]}]}'
+e b/3 fast-inserter 64,85 E
+e b/4 requester-chest 65,85 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":150}]}]}'
+e b/5 fast-inserter 64,87 E
+e b/6 requester-chest 65,87 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":150}]}]}'
+e b/7 medium-electric-pole 59,90
+e b/8 medium-electric-pole 65,86

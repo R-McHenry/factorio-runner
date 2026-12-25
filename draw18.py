@@ -128,3 +128,12 @@ fu.put("medium-electric-pole", 229, 127); fu.write()
 pc = Layer(W, "plasticcoal")           # coal for plastic by robot when the boilers take the belt's
 for y in (97, 98): pc.put("fast-inserter", 206, y, "E"); pc.put("requester-chest", 207, y, **want(coal=200))
 pc.put("medium-electric-pole", 206, 99); pc.write()
+sf = Layer(W, "steamfuel")             # surplus solid fuel burns under the boilers: at night they had no coal, and plastic none either
+for y in (84, 85, 87): sf.put("fast-inserter", 64, y, "E"); sf.put("requester-chest", 65, y, **want(solid_fuel=150))
+sf.put("medium-electric-pole", 59, 90); sf.put("medium-electric-pole", 65, 86); sf.write()
+cc = Layer(W, "coalcross")             # the southern coal row ran dry at 21h40 and with it every furnace and plastic plant in the east: hands from the northern row onto the southern belt
+for x in range(36, 56):                 # the drills drawn here are spent and gone
+    for y in range(51, 57): W.occ.pop((x, y), None)
+for x in (43, 44, 45): cc.put("fast-inserter", x, 51, "N")
+cc.path([(45, 52), (42, 52), (42, 56)]); cc.put("transport-belt", 42, 56, "S", force=True)
+cc.put("fast-inserter", 38, 51, "N", **below("coal", 600)); cc.put("passive-provider-chest", 38, 52); cc.write()
