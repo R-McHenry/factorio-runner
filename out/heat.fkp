@@ -1,5 +1,5 @@
 fkp 3 heat
 e heat0 heating-tower 80,73
-e heat1 inserter 78,73 E
+e heat1 inserter 78,73 W
 e heat2 requester-chest 77,73 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"=","count":100}]}]}'
 e heat3 medium-electric-pole 78,74

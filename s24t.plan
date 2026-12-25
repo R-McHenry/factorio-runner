@@ -4367,11 +4367,17 @@ on rpd repeat 2m when time >= 1m do paste out/orbd.fkp @0,0 ghosts on platform-1
   request @75,119 requester-chest iron-plate=30
 ]
 on shp repeat 1m when time >= 15s do game --file lua/ship.lua cruise=25
+game --file lua/turn.lua at=78,73 dir=12
+game --file lua/heatwire.lua T=700
+on hea repeat 30m when time >= 1m do game --file lua/heatwire.lua T=700
 [ # utility science
   at +5s
   game --file lua/front.lua utility-science-pack
 ]
 [ # robot frames
+  at +10s
+  request @64,55 requester-chest stone=1
+  when have electronic-circuit >= 250
   when have steel-plate >= 5 and have iron-gear-wheel >= 5 and have pipe >= 5
   when robots construction idle >= 15
   decon 49,95,49,95
@@ -4455,7 +4461,10 @@ on shp repeat 1m when time >= 15s do game --file lua/ship.lua cruise=25
   h88: paste fast-inserter @49,95 E ghosts
   when built h88
   when have flying-robot-frame >= 50
+  request @64,55 requester-chest electronic-circuit=100 advanced-circuit=20 iron-plate=20 sulfur=20 copper-plate=100 steel-plate=20 plastic-bar=30
   when research utility-science-pack
+  when have processing-unit >= 100
+  when have low-density-structure >= 150
   when have processing-unit >= 100 and have low-density-structure >= 150 and have flying-robot-frame >= 50
   when robots construction idle >= 15
   decon 49,95,49,95
