@@ -1,0 +1,3 @@
+-- every pipe, underground pipe and pump in a box with its way, its fluid and what it joins: on= box=
+local s=game.surfaces[ARGS.kv.on]; local x0,y0,x1,y1=ARGS.kv.box:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)")
+for _,e in pairs(s.find_entities_filtered{area={{x0,y0},{x1,y1}},force="player"}) do if #e.fluidbox>0 then local t={} for i=1,#e.fluidbox do local f=e.fluidbox[i] local c={} for _,n in pairs(e.fluidbox.get_connections(i)) do c[#c+1]=n.owner.name.."@"..n.owner.position.x..","..n.owner.position.y end t[#t+1]="["..(f and (f.name.." "..math.floor(f.amount)) or "-").." : "..table.concat(c," ").."]" end rcon.print(e.name.."@"..e.position.x..","..e.position.y.." d"..e.direction.." "..table.concat(t," ")) end end

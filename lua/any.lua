@@ -1,0 +1,1 @@
+local x0,y0,x1,y1=ARGS.kv.box:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") for _,e in pairs(game.surfaces[ARGS.kv.on].find_entities({{x0,y0},{x1,y1}})) do if e.force.name~="player" then rcon.print(e.name.." "..e.type.." "..serpent.line(e.bounding_box)) end end
