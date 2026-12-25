@@ -1,0 +1,1 @@
+for _,s in pairs(game.surfaces) do for _,z in pairs(s.find_entities_filtered{name='rocket-silo'}) do local i=z.get_inventory(defines.inventory.rocket_silo_attached_cargo_unit) rcon.print(s.name..' '..z.position.x..','..z.position.y..' parts '..z.rocket_parts..' rocket '..tostring(i and #i>0)) end end

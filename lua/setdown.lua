@@ -1,0 +1,2 @@
+-- the spidertron sets ITEMs (words) of its trunk down into the robots' chests, as a hand would: ARGS surface=S words
+local s=game.surfaces[ARGS.kv.surface] local e=s.find_entities_filtered{name='spidertron'}[1] local net=s.find_logistic_network_by_position(e.position,'player') local T=e.get_inventory(defines.inventory.spider_trunk) for _,n in ipairs(ARGS.words) do local c=T.get_item_count(n) if c>0 then local g=net.insert{name=n,count=c} if g>0 then T.remove{name=n,count=g} end rcon.print(n..' '..g) end end
