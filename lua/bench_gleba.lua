@@ -1,0 +1,8 @@
+-- BENCH ONLY: our own Gleba: a map of cells STEP tiles R chunks out: ~ water, m marsh/wet, . land; Y yumako soil, J jelly soil, E nest; then stromatolites, plants, nests and stone near the landing spot
+local s=game.surfaces.gleba or game.planets.gleba.create_surface() local R,Z=tonumber(ARGS.words[1] or 8),tonumber(ARGS.words[2] or 8)
+s.request_to_generate_chunks({0,0},R) s.force_generate_chunk_requests()
+local near={} for _,e in pairs(s.find_entities_filtered{type="unit-spawner"}) do near[math.floor(e.position.x/Z)..","..math.floor(e.position.y/Z)]=true end
+local m={} for y=-R*32,R*32-1,Z do local r={} for x=-R*32,R*32-1,Z do local t=s.get_tile(x+Z/2,y+Z/2).name local c=t:find("water") and "~" or t:find("deep") and "~" or t:find("lake") and "m" or t:find("yumako") and "Y" or t:find("jelly") and "J" or t:find("wet") and "w" or "." if near[math.floor(x/Z)..","..math.floor(y/Z)] then c="E" end r[#r+1]=c end m[#m+1]=string.format("%5d ",y)..table.concat(r) end rcon.print(table.concat(m,"\n"))
+local n={} for _,e in pairs(s.find_entities_filtered{type={"plant","simple-entity","unit-spawner","resource","turret","tree"}}) do local d=math.sqrt(e.position.x^2+e.position.y^2) local q=n[e.name] or {n=0,near=1e9} q.n=q.n+1 if d<q.near then q.near=d q.x=e.position.x q.y=e.position.y end if d<96 then q.k=(q.k or 0)+1 end n[e.name]=q end
+for k,q in pairs(n) do rcon.print(k.." "..q.n.." within96 "..(q.k or 0).." nearest "..math.floor(q.near).." at "..math.floor(q.x)..","..math.floor(q.y)) end
+local tn={} for _,t in pairs(s.find_tiles_filtered{area={{-96,-96},{96,96}}}) do tn[t.name]=(tn[t.name] or 0)+1 end rcon.print(serpent.line(tn)) rcon.print("spawn "..serpent.line(game.forces.player.get_spawn_position(s)))

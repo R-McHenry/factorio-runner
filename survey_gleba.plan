@@ -1,0 +1,7 @@
+# BENCH: a look round our own Gleba
+from start
+[ game --file lua/bench_gleba.lua 9 8
+  at +10s
+  stop
+]
+end 1h
