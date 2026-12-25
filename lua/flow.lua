@@ -1,0 +1,6 @@
+-- what the last ten minutes made and used of the given items, per minute; furnaces by what they smelt and status; drills by ore and status. ARGS x ITEM ...
+local st=game.forces.player.get_item_production_statistics("nauvis") local n={} for k,v in pairs(defines.entity_status) do n[v]=k end
+for i=2,#ARGS.words do local w=ARGS.words[i] rcon.print(w.." made "..math.floor(st.get_flow_count{name=w,category="input",precision_index=defines.flow_precision_index.ten_minutes}).." used "..math.floor(st.get_flow_count{name=w,category="output",precision_index=defines.flow_precision_index.ten_minutes})) end
+local s=game.surfaces.nauvis local f={}
+for _,e in pairs(s.find_entities_filtered{type="furnace",force="player"}) do local r=e.get_recipe() or e.previous_recipe if r and r.name then r=type(r.name)=="string" and r.name or r.name.name end local k=e.name.." "..tostring(r).." "..(n[e.status] or "?") f[k]=(f[k] or 0)+1 end rcon.print(serpent.line(f)) f={}
+for _,e in pairs(s.find_entities_filtered{type="mining-drill",force="player"}) do local t=e.mining_target local k=(t and t.name or "none").." "..(n[e.status] or "?")..(e.position.x>200 and " east" or e.position.y< -200 and " north" or e.position.x< -100 and " west" or " home") f[k]=(f[k] or 0)+1 end rcon.print(serpent.line(f))

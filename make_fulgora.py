@@ -131,11 +131,12 @@ if __name__ == "__main__":
             if not f.warning: print(f.code, f.where, f.msg[:200])
         write_layout(r.layout, raw)
     L.take_in(raw, "gfluid")
-    # cliffs stand where the routed pump would (16,115): it stands on the open shore in the west instead, by four pipes to the same net
+    # cliffs stand where the routed pump would (16,115): it stands on the open shore in the west instead, under the light net's run to the heavy one
     old = next(k for k in L.e if L.e[k]["name"] == "offshore-pump"); e = L.e[old]; pump = dict(e); L.e.pop(old)
     for c in [c for c, k in L.at.items() if k == old]: del L.at[c]
     L.put("offshore-pump", -7, 112, pump["d"], tag="gfluid")
-    for y in (108, 109, 110, 111): L.put("pipe", -7, y, tag="gfluid")
+    for c in ((-7, 111), (-6, 111), (-5, 111), (-5, 101), (-6, 101), (-7, 101), (-8, 101)): L.put("pipe", *c, tag="gfluid")
+    L.put("pipe-to-ground", -5, 110, "S", tag="gfluid"); L.put("pipe-to-ground", -5, 102, "N", tag="gfluid")
     print(rods(), "rods"); L.wire_up(); L.even(G); L.even(Z); L.powered()
     rd = next(L.at[c] for c, _ in G.path if L.e[L.at[c]]["wired"])
     L.w += [f"w 0 red {rd} {total}#in", f"w 0 green {rd} {neg}#in", f"w 0 red {total}#out {L.at[38, 89]}"]

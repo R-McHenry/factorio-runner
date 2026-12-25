@@ -1,0 +1,3 @@
+-- the wrong four pipes marked for the robots to take (a player's deconstruct), and what they hold; then where a pipe can stand in row Y. ARGS x
+local s=game.surfaces.fulgora for y=-2,1 do for _,e in pairs(s.find_entities_filtered{name={"pipe","entity-ghost"},area={{-211,y},{-210,y+1}}}) do rcon.print(y.." "..serpent.line(e.type=="pipe" and e.get_fluid_contents() or {})) e.order_deconstruction("player") end end
+for y=-2,5 do local l={} for x=-216,-186 do l[#l+1]=s.can_place_entity{name="pipe",position={x+.5,y+.5},force="player",build_check_type=defines.build_check_type.manual} and "." or "X" end rcon.print(string.format("%3d ",y)..table.concat(l)) end
