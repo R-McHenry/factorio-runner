@@ -35,16 +35,7 @@ on e2 repeat 20s when have electronic-circuit >= 60 do game --file lua/stack.lua
 on e3 repeat 20s when have electronic-circuit >= 60 do game --file lua/stack.lua at=29,-43 item=electronic-circuit n=40
 on e4 repeat 20s when have electronic-circuit >= 60 do game --file lua/stack.lua at=34,-43 item=electronic-circuit n=40
 on g1 repeat 15s when have firearm-magazine >= 1 do game --file lua/fill.lua at=0,20 per=20
-[ when research planet-discovery-vulcanus
-  save vulcanus_known
-]
 [ at 18h
   save h1800
-  at 19h
-  save h1900
-  at 20h
-  save h2000
-  at 21h
-  save h2100
 ]
-end 21h0m10s
+end 18h0m10s

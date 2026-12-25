@@ -49,7 +49,7 @@ See the bottom of this file for the latest state.
 | 9:39 / 9:58 | `p11_space` (h930) | landing pad stands / the first space packs, made in orbit, are in the labs |
 | 12:00 | `p12_beyond` (h1000) | 310 space packs, five launches; physical damage 4 and refined flammables 2 known; 258 turrets, nothing in ruins |
 | 12:30 | first try of `p13_ship` | **the whole base dark**: the reactor full of spent cells. Played again from 12:00 with a hand that takes them out |
-| 14:00 | `p13_ship` (h1200) | the second pack maker and the ship's floor (268) stand; about 1,000 space packs an hour |
+| 14:00 | `p13_ship` (h1200) | the second pack maker and the ship's floor (268) stand; about 1,600 space packs an hour |
 | 16:10 | `p16_copper` (h1600) | **space-platform-thruster known; the thruster made at 16:11 and mounted, its fuel full at 16:26**; new copper corner: 88 to 215 ore a minute |
 @@REST2@@
 

@@ -1,0 +1,35 @@
+# The last 78 packs of the study: the copper left goes into green packs' inserters, not into blue packs; then the ship leaves for Vulcanus
+from h1900
+[ at +2s
+  decon 16,27,16,27        # the mall's order: 200 cables and 60 plates go back into stock
+  decon 50,-36,50,-36      # no more low density structures for now: 40 plates of copper each
+]
+on react repeat 2m when made gun-turret >= 1 do game --file lua/spent.lua a=1
+on go repeat 60s when research planet-discovery-vulcanus and made thruster >= 1 do game --file lua/leave.lua name=Firstlight to=vulcanus
+on v repeat 1m when made thruster >= 1 do game --file lua/ship.lua a=1
+on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
+on keep repeat 20s when research space-science-pack do game --file lua/queue.lua to=weapon-shooting-speed-4,space-platform-thruster,planet-discovery-vulcanus,refined-flammables-2,physical-projectile-damage-4,planet-discovery-vulcanus,physical-projectile-damage-5,refined-flammables-3,mining-productivity-1
+on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=0,30 keep=40
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
+on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
+on o repeat 1m when made rocket-silo >= 1 do game --file lua/orbit.lua a=1
+on pad repeat 20s when made cargo-landing-pad >= 1 do game --file lua/pad.lua at=30,-20
+on tr repeat 15m when made crusher >= 1 do game --file lua/trace.lua at=-139,83
+on study repeat 5m when made gun-turret >= 1 do game --file lua/study.lua a=1
+on chem repeat 10m when made gun-turret >= 1 do game --file lua/chem.lua a=1
+on cu repeat 30m when made gun-turret >= 1 do game --file lua/copper.lua a=1
+on sil repeat 5m when made thruster >= 1 do game --file lua/shipneed.lua a=1
+on c1 repeat 10s when have copper-plate >= 30 do game --file lua/stack.lua at=-1,-1 item=copper-plate n=30
+on c2 repeat 10s when have copper-plate >= 60 do game --file lua/stack.lua at=-1,-9 item=copper-plate n=30
+on c3 repeat 10s when have copper-cable >= 30 do game --file lua/stack.lua at=-1,-5 item=copper-cable n=100
+on c4 repeat 10s when have electronic-circuit >= 5 do game --file lua/stack.lua at=37,31 item=electronic-circuit n=30
+[ when research planet-discovery-vulcanus
+  save vulcanus_known
+]
+[ at 20h
+  save h2000
+  at 21h
+  save h2100
+]
+end 21h0m10s

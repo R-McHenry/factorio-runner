@@ -1,0 +1,2 @@
+-- The hub's two hands to the ship's guns take plain magazines.   rounds.lua item=firearm-magazine
+for _,p in pairs(game.forces.player.platforms) do local s=p.surface if s then for _,x in pairs{1.5,-1.5} do for _,h in pairs(s.find_entities_filtered{position={x,-4.5},radius=.4}) do if h.name=="inserter" or (h.name=="entity-ghost" and h.ghost_name=="inserter") then local f=h.get_filter(1) f=type(f)=="table" and f.name or f if f=="piercing-rounds-magazine" then h.set_filter(1,ARGS.kv.item) rcon.print("R2 hand turned "..x) end end end end end end
