@@ -1,0 +1,4 @@
+fkp 3 rctap2
+inst s module origin 0,0 rot 0 box -300,-300,300,300
+e s/m0 inserter 42,-50 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":25,"first_signal":{"name":"advanced-circuit","type":"item"}}' use_filters=true
+e s/m1 passive-provider-chest 42,-49

@@ -17,8 +17,16 @@ warn "opening 1a76842b76c0"
   c3: paste out/coal3.fkp @0,0 ghosts
   when built p4
   st: paste out/steel.fkp @0,0 ghosts
+  gn: paste out/gearnorth.fkp @0,0 ghosts
   t0: paste out/taps0.fkp @0,0 ghosts
   l2: paste out/labs2.fkp @0,0 ghosts
+  when built gn
+  remove 24,36,24,36
+  remove 26,36,26,36
+  remove 27,36,27,36
+  remove 29,36,29,36
+  remove 30,36,30,36
+  remove 32,36,32,36
   at +15s
   when robots construction idle >= 13
   cu1: paste out/copper1.fkp @0,0 ghosts
@@ -98,13 +106,25 @@ warn "opening 1a76842b76c0"
 ]
 [ # every upgrade given out: the bench of second-tier assemblers makes the first speed modules, for the pumps
   when research speed-module and have assembling-machine-2 >= 4
-  paste out/rctap.fkp @0,0 ghosts
+  paste out/rctap2.fkp @0,0 ghosts
   request @50,-4 requester-chest advanced-circuit=15 electronic-circuit=15
   recipe @51,-1 assembling-machine-2 speed-module
   remove 50,-3,51,-3
   at +10s
   paste out/t51m.fkp @0,0 force
   when made speed-module >= 22
+  request @50,-4 requester-chest steel-plate=20 electronic-circuit=10 iron-gear-wheel=10 assembling-machine-1=8
+  recipe @51,-1 assembling-machine-2 assembling-machine-2
+  remove 50,-3,51,-3
+  at +10s
+  paste out/t51a.fkp @0,0 force
+  when made assembling-machine-2 >= 108      # a second round: the engines' benches
+  request @50,-4 requester-chest advanced-circuit=15 electronic-circuit=15
+  recipe @51,-1 assembling-machine-2 speed-module
+  remove 50,-3,51,-3
+  at +10s
+  paste out/t51m.fkp @0,0 force
+  when made speed-module >= 56
   request @50,-4 requester-chest steel-plate=20 electronic-circuit=10 iron-gear-wheel=10 assembling-machine-1=8
   recipe @51,-1 assembling-machine-2 assembling-machine-2
   remove 50,-3,51,-3
@@ -118,567 +138,567 @@ warn "opening 1a76842b76c0"
 [ # second-tier assemblers and speed modules, given out as they are made
   when research automation-2 and made assembling-machine-2 >= 3
   at +1s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +20s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
   at +30s
-  game --file up.lua keep=0
+  game --file up7.lua keep=0
 ]
 [ # something to study while the wells go up
   when research oil-gathering

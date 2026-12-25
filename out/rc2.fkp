@@ -4,3 +4,4 @@ e s/m0 assembling-machine-1 44,-54 recipe=advanced-circuit
 e s/m1 inserter 43,-56
 e s/m2 long-handed-inserter 44,-56 filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"plastic-bar","quality":"normal"}]' use_filters=true
 e s/m3 inserter 44,-52
+e s/m4 small-electric-pole 45,-56
