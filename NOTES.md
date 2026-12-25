@@ -32,6 +32,9 @@
 | (void) | 53h to 59h | a first round trip and the Vulcanus research. **Does not count:** `supply.lua` launched six rockets from Gleba to the hub while the ship lay at Nauvis, which the scripted launch accepts and the game itself does not. The crossing of s15 is clean (no launch on the way). Replayed from 51h41m with the script mended |
 | s16 | 55h18m | clean replay: ship at Nauvis again by 52h30m, 14 guns; it stocked itself to 1,787 magazines from its own ore (9 a minute, no rocket). **planet-discovery-vulcanus researched**, 1,000 of each pack; its 880 space packs had come down before the ship left Gleba |
 | s17 | 55h37m | **the ship is over Vulcanus**, 14 of 14 guns, hub unharmed, 983 magazines on arrival. No rocket was launched while it was away (checked in the play's record) |
+| s18 | 60h12m | from s16: Vulcanus and straight back to Nauvis; 740 space packs made in that orbit in 1.2 hours; to Gleba and back; **planet-discovery-fulgora researched** (accumulators first) |
+| s19 | 61h32m | **the ship over Fulgora**, 14 guns, hub unharmed, 621 magazines on arrival. Six crossings since s16, no gun lost, no rocket launched while it was away |
+| s20 | 61h28m | (replay from 61h18m, `s19.plan`) a heating tower at the reactor burns rocket fuel, so the last 9 uranium cells are a reserve; Fulgora and straight back to Nauvis with 1,750 magazines |
 
 The flight was replayed five times from q3; what each lacked is under "learned". The last one waited until 750 processing
 units and light structures and 600 rocket fuel lay in store, and carried spare collectors and assemblers.
@@ -98,7 +101,8 @@ off, so the count of biochambers is fixed.
   The last run (`arm=700`, 1,500 plates kept, slow crossing) **arrived whole: 14 guns, 241 magazines loaded, 400 in the hub**.
 
 ## Next
-- `s18.plan` from s16: Vulcanus and straight back (its orbit costs 100 magazines in two minutes), 740 space packs made at Nauvis, to Gleba, Fulgora's discovery, the voyage there.
-- Three guns, spare parts and packs up by rocket at the next call at Gleba; then a landing (a pad and robots dropped from the hub).
+- All three inner planets have been reached by the ship; none has been landed on. A landing needs hands on the ground: only the spider
+  carries robots, and the jellynut farm lives by its rounds. A belt or a robot bridge to the farm (270,-103) would free it.
+- Robots are the base's ceiling (50). Batteries and robot frames would give more of them, and utility packs.
 - To replay from nothing: `replay.sh` holds the chain of plans, saves and settings. It has not been run from end to end in one go
   (about an hour of machine time); each link was played in the real game, some from hourly saves, as its comments say.

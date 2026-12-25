@@ -14,3 +14,4 @@ draw B13=s11; play s13                                                # requeste
 draw B15=s15a; play s15                                               # built, stocked, off to Nauvis. An hour in (s15k), before it leaves, is where s16 goes on
 draw; play s16                                                        # from s15k: Nauvis, the harbour, Vulcanus' discovery (s16), Vulcanus (s17)
 draw B18=s16; play s18                                                # Vulcanus and back, 740 packs, Gleba, Fulgora's discovery (s18), Fulgora
+draw B18=s16 B19=s18w; play s19                                        # from an hourly save an hour after s18 (s18w), before the ship leaves for Fulgora: the tower at the reactor, Fulgora and back

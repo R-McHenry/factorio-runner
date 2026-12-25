@@ -229,6 +229,11 @@ def stage18(hours, save, tech="planet-discovery-fulgora", surface="platform-1"):
     voyage = lambda k, what, cond="time >= 15s": f"on tr{k} repeat 10s when {cond} do " + G(f"ship.lua trip={k} {what} {fly}").strip()
     o += [voyage(2, "go=vulcanus from=nauvis mags=1500"), voyage(3, "go=nauvis from=vulcanus mags=0"), voyage(4, "go=gleba from=nauvis packs=740 have=space-science-pack:740 mags=1500"), voyage(5, "go=nauvis from=gleba none=space-science-pack mags=300"), voyage(6, "go=fulgora from=nauvis mags=1500", "research " + tech)]
     return o + [end, ""]
+def stage19(hours, save, surface="platform-1"):      # power without uranium; Fulgora and straight back with a full load; rocket parts again
+    o = [l for l in stage18(hours, save, "planet-discovery-fulgora", surface) if not l.startswith("on tr") and "front.lua" not in l]; end = o[-2]; o = o[:-2]
+    o += block("a heating tower at the reactor", paste("heat", "he"), ["  when built he", G("heatwire.lua T=700"), "  at +10m", G("heatwire.lua T=700"), "  save s20"]) + block("research goes on", ["  at +5s", G("front.lua weapon-shooting-speed-1 weapon-shooting-speed-2 research-speed-1 research-speed-2 mining-productivity-1")])
+    fly = "cruise=25 fill=20 rounds=180"
+    return o + ["on tr6 repeat 10s when time >= 15s do " + G(f"ship.lua trip=6 go=fulgora from=nauvis mags=1750 {fly}").strip(), "on tr7 repeat 10s when time >= 15s do " + G("ship.lua trip=7 go=nauvis from=fulgora cruise=25 fill=20 rounds=100").strip(), end, ""]
 def stage12(hours, save, tech="space-platform-thruster"):      # requester chests can be made once logistic-system is in: the blue bench and the labs get theirs back; the platform keeps flying
     o = ["from " + save]
     for b in stage10(hours):
@@ -249,6 +254,7 @@ open(os.path.join(HERE, "s10b.plan"), "w").write("\n".join(stage10b(H10, *B10)))
 open(os.path.join(HERE, "s10c.plan"), "w").write("\n".join(stage10c(H10, "r3")))
 open(os.path.join(HERE, "s12.plan"), "w").write("\n".join(stage12(H10, os.environ.get("B12", "m2"))))
 open(os.path.join(HERE, "s18.plan"), "w").write("\n".join(stage18(H10, os.environ.get("B18", "s16"))))
+open(os.path.join(HERE, "s19.plan"), "w").write("\n".join(stage19(H10, os.environ.get("B19", "s18w"))))
 open(os.path.join(HERE, "s16.plan"), "w").write("\n".join(stage16(H10, os.environ.get("B16", "s15k"), "B16" in os.environ)))
 open(os.path.join(HERE, "s15.plan"), "w").write("\n".join(stage15(H10, os.environ.get("B15", "s14b"))))
 open(os.path.join(HERE, "p7.plan"), "w").write("\n".join(stage15(5, "bs15")))
