@@ -92,14 +92,14 @@ KINDS = {"space-science-pack": ["speed-module-2", "productivity-module-2", "plan
          "military-science-pack": ["laser-weapons-damage-3", "laser-shooting-speed-3", "laser-weapons-damage-4", "laser-shooting-speed-4"],
          "production-science-pack": ["inserter-capacity-bonus-5", "logistics-3", "steel-plate-productivity", "automation-3", "braking-force-4"],
          "utility-science-pack": ["military-4", "physical-projectile-damage-6", "weapon-shooting-speed-6", "stronger-explosives-4"]}
-LIKE = ["research-speed-6", "worker-robots-speed-5", "laser-weapons-damage-4", "laser-shooting-speed-4", "military-4", "physical-projectile-damage-6", "stronger-explosives-4", "weapon-shooting-speed-6",
-        "steel-plate-productivity", "braking-force-4", "mining-productivity-3", "mining-productivity-4", "laser-weapons-damage-5", "laser-shooting-speed-5", "quality-module", "efficiency-module", "personal-roboport-equipment"]
+LIKE = ["steel-plate-productivity", "braking-force-4", "mining-productivity-3", "research-speed-6", "worker-robots-speed-5", "laser-weapons-damage-4", "laser-shooting-speed-4", "military-4", "physical-projectile-damage-6", "stronger-explosives-4", "weapon-shooting-speed-6",
+        "mining-productivity-4", "laser-weapons-damage-5", "laser-shooting-speed-5", "quality-module", "efficiency-module", "personal-roboport-equipment"]
 def juggle():
     """red, green and blue are plentiful, the other packs are not: a technology is worth the scarcest pack it needs that lies in the store; the current one stays while that is over 30"""
     r = jl("""local st={} for _,k in pairs{'military-science-pack','production-science-pack','utility-science-pack','space-science-pack'} do local n=0 for _,w in pairs(F.logistic_networks.nauvis) do n=n+math.max(0,w.get_item_count(k)) end st[k]=n end
       local function worth(t) local m=100 local rare=false for _,i in pairs(t.research_unit_ingredients) do if st[i.name] then m=rare and math.min(m,st[i.name]) or st[i.name] rare=true end end return rare and m or 45 end
-      local now=F.current_research if now and worth(now)>30 and #F.research_queue>2 then R={'-'} return end
+      local now=F.current_research if now and worth(now)>30 and #F.research_queue>2 then R={'-'} else
       local L={} for i,n in ipairs({"""+",".join(f"'{t}'" for t in LIKE)+"""}) do local t=F.technologies[n] if t and not t.researched and t.enabled then local ok=true for _,p in pairs(t.prerequisites) do if not p.researched then ok=false end end if ok then L[#L+1]={n,worth(t)-i*.01} end end end
-      table.sort(L,function(a,b) return a[2]>b[2] end) local q={} for i=1,math.min(7,#L) do q[i]=L[i][1] end F.research_queue=q R={q[1],L[1][2],st}""")
+      table.sort(L,function(a,b) return a[2]>b[2] end) local q={} for i=1,math.min(7,#L) do q[i]=L[i][1] end F.research_queue=q R={q[1] or '-',L[1] and L[1][2] or 0,st} end""")
     if r and r[0] != "-": print("  research", r)
 def round34(): round33(); juggle()
