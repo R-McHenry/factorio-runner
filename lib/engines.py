@@ -20,3 +20,5 @@ if sys.argv[1]=='blue':      # blue belts at a machine that has lubricant; elect
     mall.request(g,(31,-48),{'steel-plate':20,'battery':60,'electronic-circuit':40,'engine-unit':20,'electric-engine-unit':10,'fast-transport-belt':40,'iron-gear-wheel':300}); print(recipe(g,28,-48,'express-transport-belt',200))
 if sys.argv[1]=='bluesplit':
     mall.request(g,(31,-48),{'steel-plate':20,'battery':60,'electronic-circuit':40,'engine-unit':20,'electric-engine-unit':10,'fast-splitter':3,'iron-gear-wheel':50,'advanced-circuit':40}); print(recipe(g,28,-48,'express-splitter',3))
+if sys.argv[1]=='builders':      # building robots from the frames in stock (the machine at (17,-43) on construction-robot); 'yellow' takes the frames out of the chest again
+    mall.request(g,(17,-40),{'iron-plate':20,'copper-plate':20,'electronic-circuit':60,'engine-unit':10,'steel-plate':10,'battery':30,'electric-engine-unit':10,'advanced-circuit':10,'flying-robot-frame':50}); print(recipe(g,17,-43,'construction-robot',400))
