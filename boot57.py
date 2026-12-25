@@ -1,7 +1,7 @@
 # from b57z9: blue packs by hand-carried circuits, the plastic plants again, more plates up, then the flight: the wide wings' ghosts off, fast hand for the round maker, the northern field's lasers on the base's north side, then all as in b49
 SV='b57'; LIB5=True; exec(open('boot49.py').read()); exec(open('posts.py').read()); SWAP=False
 DROP=lambda e:(e['y']<-104 and e['n']!='small-electric-pole') or (e['y']<-30 and e['x']>262 and e['n']!='gun-turret')      # the far fields took every robot for their belts; 14,000 iron and 6,000 copper lie in store
-EXTRA={'iron-plate':1900}; auto=Auto(); st.st=Study(g,['planet-discovery-gleba','planet-discovery-fulgora'],('automation','logistic','chemical','space')); st()
+EXTRA={'iron-plate':int(os.environ.get('PLATES','1900'))}; auto=Auto(); st.st=Study(g,['planet-discovery-gleba','planet-discovery-fulgora'],('automation','logistic','chemical','space')); st()
 def aboard(): return {k:v for k,v in o.hold().items() if k in('firearm-magazine','iron-plate','iron-ore')}
 def lay(places):
     '''lasers ordered, not waited for'''
@@ -19,12 +19,12 @@ def blue(n):
     return len(L),have
 g.say('blue',blue(18)); cp=[e for e in miss() if e['n']=='chemical-plant']; g.say('plastic',len(cp),g.build(cp)); sent['iron-plate']=0
 FLY="p.schedule={current=1,records={{station='vulcanus',wait_conditions={{type='time',compare_type='and',ticks=600}}},{station='nauvis',wait_conditions={{type='time',compare_type='and',ticks=600}}}}} p.paused=false"
-flown=0
+flown=0; MAGS=int(os.environ.get('MAGS','1300'))
 k=0
 while True:
     n=wants(); lack,m=fix(); S=g.stock(); k+=1
     A=aboard(); rounds=A.get('firearm-magazine',0)+A.get('iron-plate',0)/4
-    if not need() and not flown and A.get('firearm-magazine',0)>=1300: o.wire(W); g.save('b57fly'); break
+    if not need() and not flown and A.get('firearm-magazine',0)>=MAGS: o.wire(W); g.save('b57fly'); break
     if lack.get('assembling-machine-2') or lack.get('small-electric-pole'): shop.make({i:lack.get(i,0) for i in('assembling-machine-2','passive-provider-chest','small-electric-pole')},idle=auto,limit=90); lack,m=fix(); S=g.stock()
     eu=sum(max(0,n.get(i,0)-S.get(i,0))*q for i,q in(('asteroid-collector',8),('crusher',10),('thruster',5)))
     w_=Counter({i:min(v,50) for i,v in n.items() if i not in EXTRA}); w_.update({q:min(v,20) for q,v in lack.items() if q not in('rocket-silo','cargo-landing-pad') and not (q=='roboport' and S.get('advanced-circuit',0)<45)})
