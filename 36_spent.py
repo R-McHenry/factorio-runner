@@ -6,7 +6,7 @@ def spent(hand="inserter"): b = BP(); E(b, hand, -15, -13, 4); E(b, "passive-pro
 def heat(g): return g.lua("local e=S.find_entity('nuclear-reactor',{-11.5,-13.5}) local r=S.find_entity('roboport',{8,8}) rcon.print(math.floor(e.temperature)..' ghosts '..S.count_entities_filtered{name='entity-ghost'}..' day '..string.format('%.2f',S.daytime)..' roboport '..math.floor(r.energy/1e6)..'MJ spent '..e.get_burnt_result_inventory().get_item_count())")
 if __name__ == "__main__":
     g = Game(sys.argv[1]); g.studies = False
-    if g.lua("rcon.print(#F.logistic_networks)") == "0":
+    if g.lua("rcon.print(S.find_entity('roboport',{8,8}).status==defines.entity_status.no_power and 1 or 0)") == "1":
         spid(g, "go", "-4,3"); g.run(20); g.lua("S.find_entity('inserter',{-13.5,17.5}).order_deconstruction(F)"); print("hand taken up", g.until("not S.find_entity('inserter',{-13.5,17.5})", 300, 5), flush=True)
     g.paste(spent())
     for k in range(60):

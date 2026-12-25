@@ -3,11 +3,11 @@ import sys; sys.path.insert(0, 'challenge/lib')
 from brain import *
 def iron_line(b): belt(b, [(-14, 87), (-14, 80)]); poles(b, [(-12, 76), (-10, 84), (-18, 84)], links=[((-12, 76), (-10, 84)), ((-10, 84), (-18, 84))])
 def iron_east(b): belt(b, [(-8, 83), (-8, 65), (-13, 65)]); poles(b, [(-12, 71), (-4, 70), (-4, 77)], links=[((-12, 71), (-4, 70)), ((-4, 70), (-4, 77))])      # 98h: a branch through the untouched east
-def copper_line(b): belt(b, [(-54, 30), (-46, 30)]); poles(b, [(-44, 31), (-46, 31), (-53, 31)], links=[((-44, 31), (-46, 31)), ((-46, 31), (-53, 31))])
+def copper_line(b): belt(b, [(-51, 37), (-35, 37), (-35, 31)]); poles(b, [(-37, 31), (-41, 36), (-48, 36)], links=[((-37, 31), (-41, 36)), ((-41, 36), (-48, 36))])      # 120h: the band in the south
 def coal_line(b): belt(b, [(48, 62), (48, 51)]); poles(b, [(50, 50), (52, 54), (44, 54), (46, 60)], links=[((50, 50), (52, 54)), ((52, 54), (44, 54)), ((44, 54), (46, 60))])      # 116h: three of four coal drills had run dry, and with them all power
 FIELDS = {"coal": ("{{36,44},{62,66}}", "50,46", coal_line, [(49, 51, 12), (49, 54, 12), (49, 57, 12), (45, 55, 4), (49, 60, 12), (45, 51, 4)]),
           "iron": ("{{-50,60},{0,95}}", "-9,76", iron_east, [(x, y, d) for y in (66, 69, 72, 75, 78, 81) for x, d in ((-11, 4), (-7, 12))]+[(-13, 82, 12), (-13, 85, 12), (-17, 72, 4), (-17, 75, 4)]),
-          "copper": ("{{-64,16},{-30,45}}", "-45,37", copper_line, [(-49, 27, 8), (-52, 27, 8), (-52, 31, 0), (-49, 31, 0), (-55, 27, 8), (-55, 31, 0)])}
+          "copper": ("{{-64,16},{-30,45}}", "-45,37", copper_line, [(-47, 34, 8), (-44, 34, 8), (-40, 34, 8), (-47, 38, 0), (-43, 38, 0), (-40, 38, 0), (-51, 34, 8)])}
 MIN = 2500
 WEST = ("{{-170,60},{-120,100}}", "-146,84", [(-148, 77, 8), (-148, 81, 0), (-145, 77, 8), (-145, 81, 0), (-151, 77, 8), (-151, 81, 0)])      # step 48: where the home field's dry drills go
 def ore(g, x, y): return int(g.lua(f"local o=0 if S.can_place_entity{{name='electric-mining-drill',position={{{x+1.5},{y+1.5}}},force=F,build_check_type=defines.build_check_type.blueprint_ghost}} and not S.find_entity('electric-mining-drill',{{{x+1.5},{y+1.5}}}) then for _,e in pairs(S.find_entities_filtered{{type='resource',area={{{{{x-.9},{y-.9}}},{{{x+3.9},{y+3.9}}}}}}}) do o=o+e.amount end end rcon.print(o)"))
@@ -16,7 +16,7 @@ def move(g, field, extra=0):
     area, place, line, spots = FIELDS[field]; dry = f"for _,e in pairs(S.find_entities_filtered{{name='electric-mining-drill',area={area}}}) do if e.status==defines.entity_status.no_minable_resources"
     n = int(g.lua(f"local n=0 {dry} then n=n+1 end end rcon.print(n)"))+extra
     if not n: return
-    if extra == 0 and g.lua("rcon.print(#F.logistic_networks)") == "0": print("  !! no power"); return
+    if extra == 0 and g.lua("rcon.print(S.find_entity('roboport',{8,8}).status==defines.entity_status.no_power and 1 or 0)") == "1": print("  !! no power"); return
     # the richest free spots, each at least a drill's length from the last chosen: two neighbours eat the same ground
     west = field == "iron" and g.lua("rcon.print(tostring(S.find_entity('transport-belt',{-147.5,80.5})~=nil))") == "true"
     if west: spots = WEST[2]
