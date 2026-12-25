@@ -10,7 +10,7 @@ A rail city-block megabase, played by robots and build commands alone (no charac
 - Space Age on, Nauvis. The toolkit's starter kit, unchanged.
 - Benches (`lib/bench.py`, surface `flat` of `.game/raillab`) are **free**: ghosts are revived there from nothing. None of that is in the real game.
 
-## What stands (84.5 game hours at the close; all of this was seen in the real game)
+## What stands (85 game hours; all of this was seen in the real game)
 1. **Seed base** (`seed/s01 .. s25`), near spawn: robots, robot frames, electric engines, solid and rocket fuel, concrete.
 2. **City** of 5 x 5 blocks (`city.py` PLAN), one-way streets every 96 tiles from x=137, y=-95, and a **north column** of two blocks. One locomotive, two wagons; about 69 trains, 40 depots.
    Rows from the north, columns from the west:
@@ -41,9 +41,12 @@ A rail city-block megabase, played by robots and build commands alone (no charac
 13. **More coal** (`seed/s64.py`: 38 single drills) and a fourth stack of boilers (`seed/s66.py go 216`): 128 boilers, 230 MW built.
 14. **Platform Star** works again: its hub had filled with carbon and ore, so packs had nowhere to go. The landing pad now asks for the surplus too (`s52.py ... ask`).
 
+15. **West stone field** (`seed/s68.py`, 85 h): 4.7 million at x -84..-54, y 259..287. Five roboports and big poles lead to it from the city's edge, 54 drills on provider chests. The seed's field is nearly spent (300,000 left).
+16. **Stock limits in the purple works** (`lib/purplebal.py`): cells counted from the recipe, each output hand stops at a stock of its item, so surplus parts no longer eat circuits and stone.
+
 Measured in the real game (ten-minute windows of the game's own statistics, best seen, not all at once): red 117 a minute, green 105, blue 147, purple 136, yellow 87. Space: 614 packs landed by 66 h and about a hundred at 81 h, after the hub was cleared; no rate was measured (24 a minute is the free bench's figure, not the real game's).
 Labs used 222 a minute of each of four colours for one window and 182 in another, both out of stock; the lasting pace is set by purple, 32 to 108 a minute in the last hours (rails, electric furnaces, bricks and modules take turns at being short).
-Iron plates 5,300, copper plates 3,250, coal 5,350, stone 1,640, plastic 1,094, red circuits 669, engines 176, power 225 MW, about 1,110 building and 2,160 cargo robots.
+Iron plates 5,300, copper plates 3,250, coal 5,350, stone 2,160, plastic 1,094, red circuits 669, engines 176, power 225 MW, about 1,110 building and 2,160 cargo robots.
 Research done since 74 h: physical damage 6, refined flammables 4, weapon speed 6, laser damage 5, braking force 7, mining productivity levels to 10 (11 a third done), steel productivity to 6 (7 begun).
 At the labs lie 13,000 yellow and 29,000 blue packs for want of purple.
 
@@ -96,8 +99,8 @@ Ten-minute rates at the close: red 110, green 99, blue 113, purple 48, yellow 21
 - Robots finish a short ghost list; `defend.py` lays defence by priority (`defence.json`) a little at a time.
 
 ## Rebuild
-`python challenge/start.py .game/main 1`, `seed/s01 .. s66` in order (`s60 more` twice, `s66 go 216`), then `step.py yard`, `step.py ports`, `step.py block i j` for each block, `step.py go LINE i j SIDE` for each train.
-What was changed at machines by hand afterwards has its script: `lib/morefurn.py`, `lib/morerail.py`, `lib/engback.py`, `lib/engines.py`; the requests of the station chests are in `requests.json` (`lib/balance.py ask`).
+`python challenge/start.py .game/main 1`, `seed/s01 .. s68` in order (`s60 more` twice, `s66 go 216`), then `step.py yard`, `step.py ports`, `step.py block i j` for each block, `step.py go LINE i j SIDE` for each train.
+What was changed at machines by hand afterwards has its script: `lib/morefurn.py`, `lib/morerail.py`, `lib/purplebal.py` (this one alone gives the final cells), `lib/engback.py`, `lib/engines.py`; the requests of the station chests are in `requests.json` (`lib/balance.py ask`).
 Each round: `KEEP=1 ARMS=all bash dl.sh ROUNDS WIDTH` (workshops, defence, lasers, modules, magazines, trains, coal, save). `lib/reach.py` after every robot-fed build: it lists the chests no roboport reaches.
 The whole was never rebuilt from these files in one go; each script ran once in the real game, in this order, against what stood then.
 
