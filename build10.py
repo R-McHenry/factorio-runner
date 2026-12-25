@@ -165,3 +165,22 @@ for k in range(12):
         hand(g, x, -112 + s_, a); W.add(g, 'electric-furnace', x, -112 + 3 * s_); hand(g, x, -112 + 5 * s_, a, **limit('iron-plate', 12000)); W.add(g, 'passive-provider-chest', x, -112 + 6 * s_)
 W.autopole(g); W.connect(g); W.flush(); trim(g)
 print({k: dict(__import__('collections').Counter(W.ents[e]['name'] for e in W.groups[k])) for k in ('fe5p', 'fe5')}, W.unpowered('fe5'))
+g = 'lakeport'; W.add(g, 'roboport', 398, -196); W.autopole(g); W.connect(g); W.flush(); trim(g); print('lakeport', [(W.ents[k]['name'], W.ents[k]['x'], W.ents[k]['y']) for k in W.groups[g]])
+g = 'cu5'      # a second row on the eastern copper: joins the belt at 512,-150 from the north, so each row has a lane
+W.belt(g, [(554, -152), (512, -152), (512, -151)])
+for k in range(8):
+    x = 531 + 3 * k; W.add(g, 'electric-mining-drill', x, -154, 'S')
+    if all((x + q, -149) not in W.occ for q in (-1, 0, 1)): W.add(g, 'electric-mining-drill', x, -150, 'N')
+W.autopole(g); W.connect(g); W.flush(); trim(g)
+g = 'sci4'      # gears, inserters: what red and green waited for
+_c = [('iron-gear-wheel', 2000, dict(iron_plate=200))] * 3 + [('inserter', 400, dict(electronic_circuit=50, iron_gear_wheel=50, iron_plate=50))] * 2 + [('automation-science-pack', 1000, dict(copper_plate=50, iron_gear_wheel=50))] * 3
+for i, (rc, n, r) in enumerate(_c): cell(g, 137 + 9 * (i % 5), (-68, -23)[i // 5], rc, rc, n, **r)
+W.autopole(g); W.connect(g); W.flush(); trim(g)
+g = 'eeu2'      # electric engines, for robot frames and yellow packs: two more on the lubricant pipe
+for x in (28, 33):
+    W.add(g, A2, x, -58, 'N', recipe='electric-engine-unit'); W.add(g, 'requester-chest', x, -55, **reqs(engine_unit=20, electronic_circuit=40)); hand(g, x, -56, 'S'); hand(g, x + 1, -56, 'N', **limit('electric-engine-unit', 400)); W.add(g, 'passive-provider-chest', x + 1, -55)
+W.autopole(g); W.connect(g); W.flush(); trim(g)
+g = 'sci5'
+_u = dict(processing_unit=10, low_density_structure=15, flying_robot_frame=5)
+for x, y, rc, n, r in ((164, -23, 'utility-science-pack', 1000, _u), (173, -23, 'utility-science-pack', 1000, _u), (137, -19, 'utility-science-pack', 1000, _u), (146, -19, 'flying-robot-frame', 100, dict(steel_plate=20, battery=20, electronic_circuit=30, electric_engine_unit=10))): cell(g, x, y, rc, rc, n, **r)
+W.autopole(g); W.connect(g); W.flush(); trim(g)

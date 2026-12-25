@@ -1,0 +1,80 @@
+fkp 3 sci4
+w 0 copper oil2/3320 sci4/6670
+w 0 copper oil2/3320 sci4/6664
+w 0 copper oil2/3320 sci4/6673
+w 0 copper sci2/5574 sci4/6664
+w 0 copper sci2/5579 sci4/6666
+w 0 copper sci2/5585 sci4/6666
+w 0 copper sci3/5708 sci4/6665
+w 0 copper sci3/5709 sci4/6669
+w 0 copper sci3/5710 sci4/6668
+w 0 copper sci3/5711 sci4/6671
+w 0 copper sci3/5711 sci4/6667
+w 0 copper sci3/5712 sci4/6667
+w 0 copper sci3/5718 sci4/6672
+w 0 copper sci3/5718 sci4/6669
+w 0 copper sci4/6664 sci4/6670
+w 0 copper sci4/6664 sci4/6673
+w 0 copper sci4/6665 sci4/6668
+w 0 copper sci4/6667 sci4/6671
+w 0 copper sci4/6669 sci4/6672
+e oil2/3320 big-electric-pole 154,-21
+e sci2/5574 medium-electric-pole 153,-28
+e sci2/5579 medium-electric-pole 144,-30
+e sci2/5585 medium-electric-pole 141,-29
+e sci3/5708 medium-electric-pole 153,-61
+e sci3/5709 medium-electric-pole 144,-61
+e sci3/5710 medium-electric-pole 162,-61
+e sci3/5711 medium-electric-pole 171,-61
+e sci3/5712 medium-electric-pole 175,-62
+e sci3/5718 medium-electric-pole 141,-62
+e sci4/6624 requester-chest 137,-68 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e sci4/6625 fast-inserter 138,-68 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e sci4/6626 assembling-machine-2 140,-68 recipe=iron-gear-wheel
+e sci4/6627 fast-inserter 142,-68 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e sci4/6628 passive-provider-chest 143,-68
+e sci4/6629 requester-chest 146,-68 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e sci4/6630 fast-inserter 147,-68 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e sci4/6631 assembling-machine-2 149,-68 recipe=iron-gear-wheel
+e sci4/6632 fast-inserter 151,-68 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e sci4/6633 passive-provider-chest 152,-68
+e sci4/6634 requester-chest 155,-68 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e sci4/6635 fast-inserter 156,-68 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e sci4/6636 assembling-machine-2 158,-68 recipe=iron-gear-wheel
+e sci4/6637 fast-inserter 160,-68 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e sci4/6638 passive-provider-chest 161,-68
+e sci4/6639 requester-chest 164,-68 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e sci4/6640 fast-inserter 165,-68 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e sci4/6641 assembling-machine-2 167,-68 recipe=inserter
+e sci4/6642 fast-inserter 169,-68 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"inserter","type":"item"}}'
+e sci4/6643 passive-provider-chest 170,-68
+e sci4/6644 requester-chest 173,-68 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e sci4/6645 fast-inserter 174,-68 W filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e sci4/6646 assembling-machine-2 176,-68 recipe=inserter
+e sci4/6647 fast-inserter 178,-68 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"inserter","type":"item"}}'
+e sci4/6648 passive-provider-chest 179,-68
+e sci4/6649 requester-chest 137,-23 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
+e sci4/6650 fast-inserter 138,-23 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e sci4/6651 assembling-machine-2 140,-23 recipe=automation-science-pack
+e sci4/6652 fast-inserter 142,-23 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e sci4/6653 passive-provider-chest 143,-23
+e sci4/6654 requester-chest 146,-23 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
+e sci4/6655 fast-inserter 147,-23 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e sci4/6656 assembling-machine-2 149,-23 recipe=automation-science-pack
+e sci4/6657 fast-inserter 151,-23 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e sci4/6658 passive-provider-chest 152,-23
+e sci4/6659 requester-chest 155,-23 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
+e sci4/6660 fast-inserter 156,-23 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
+e sci4/6661 assembling-machine-2 158,-23 recipe=automation-science-pack
+e sci4/6662 fast-inserter 160,-23 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e sci4/6663 passive-provider-chest 161,-23
+e sci4/6664 medium-electric-pole 154,-23
+e sci4/6665 medium-electric-pole 153,-65
+e sci4/6666 medium-electric-pole 141,-25
+e sci4/6667 medium-electric-pole 175,-66
+e sci4/6668 medium-electric-pole 162,-65
+e sci4/6669 medium-electric-pole 144,-65
+e sci4/6670 medium-electric-pole 150,-21
+e sci4/6671 medium-electric-pole 171,-65
+e sci4/6672 medium-electric-pole 141,-66
+e sci4/6673 medium-electric-pole 157,-21

@@ -1,0 +1,11 @@
+fkp 3 lakeport
+w 0 copper coale/5464 lakeport/6560
+w 0 copper lakeport/6560 lakeport/6561
+w 0 copper lakeport/6561 lakeport/6562
+w 0 copper lakeport/6562 lakeport/6563
+e coale/5464 medium-electric-pole 399,-161
+e lakeport/6559 roboport 398,-196
+e lakeport/6560 medium-electric-pole 399,-169
+e lakeport/6561 medium-electric-pole 399,-177
+e lakeport/6562 medium-electric-pole 399,-185
+e lakeport/6563 medium-electric-pole 399,-192
