@@ -1,0 +1,52 @@
+"""The western shuttle: the station kit a third time, on a railway of its own. 364,000 iron ore at (-157..-142, 72..86), a hundred tiles west of the wall.
+One straight track, one train with an engine at each end (needs no loop, no junction, no signal), the kit's Load and Drop without their cabinet of combinators
+(one source, one customer: nothing to decide). The ore leaves on the home mine's second belt. Three roboports carry the building, four gun crosses fed by robots guard it.
+  python west.py bench   draws it on a free bench     python west.py lay   ghosts in the real game     python west.py train   the rolling stock, after the track stands"""
+from s22_walls import *
+from railkit import *
+from parts import mine
+B = "big-electric-pole"
+Y, WEST, EAST = 77, -138, -34
+def want(**kw): return {"request_filters": {"sections": [{"index": 1, "filters": [{"index": 1, "name": k.replace("_", "-"), "quality": "normal", "comparator": "=", "count": n} for k, n in kw.items()]}]}}
+def plain(S):
+    """The kit without its cabinet: stops keep a limit of one train."""
+    gone = [k for k in S.e if k[0] in ("arithmetic-combinator", "decider-combinator", "constant-combinator", "radar")]
+    for k in gone: del S.e[k]
+    for k in S.e:
+        if k[0] == "train-stop": S.e[k].pop("control_behavior", None)
+    S.wires = [w for w in S.wires if w[0] in S.e and w[2] in S.e and w[1] == COPPER]
+def cross(S, x, y, py):
+    """Four guns round one requester chest; robots bring the magazines."""
+    S.tile("requester-chest", x, y, **want(piercing_rounds_magazine=20))
+    for dx, dy, d, tx, ty in ((0, -1, 8, 0, -3), (0, 1, 0, 0, 2), (-1, 0, 4, -3, 0), (1, 0, 12, 2, 0)): S.tile("inserter", x + dx, y + dy, d); S.tile("gun-turret", x + tx, y + ty)
+    return S.tile(MP, x + 1, y + py)
+def shuttle():
+    S = Sheet2(); t = Turtle(S, WEST, Y, 4); lane(t, EAST - WEST, signals=False)
+    station(S, (EAST, Y, 4), "iron-ore", "drop", radar=False, chest="iron-chest"); a, z = station(S, (WEST, Y, 12), "iron-ore", "load", radar=False, chest="iron-chest", belt_dir=8); plain(S)
+    F = Frame(S, (EAST, Y, 4))
+    for at in (4.5, 24.5): F.put("fast-inserter", at, 1.5, 4); x, y = F.at(at, 2.5); S.put("requester-chest", x, y, 0, **want(coal=50))      # both engines take coal at the Drop, from the robots
+    S.belt((-57, 82), (-57, 84), (-36, 84), (-36, 82), (-33, 82))
+    p1 = mine(S, -157, 76, 2); p2 = mine(S, -157, 83, 2); S.belt((-157, 76), (-140, 76), (-140, 72), (-131, 72)); S.belt((-157, 83), (-141, 83), (-141, 77)); S.wire(p1[-1], p2[-1])
+    home = S.put(MP, -40.5, 83.5); m = S.tile(MP, -47, 88); b0 = S.put(B, -45, 87); S.wire(home, m); S.wire(m, b0); S.tile("roboport", -52, 86); last = b0
+    for x, y in ((-72, 87), (-97, 87), (-125, 86)): b = S.put(B, x, y); S.wire(last, b); last = b
+    S.put("roboport", -94, 87); S.put("roboport", -128, 86)
+    P = lambda x, y: next(k for k in S.e if k[0] == MP and abs(k[1] - x) < .1 and abs(k[2] - y) < .1)
+    a = S.tile(MP, -128, 81); S.wire(last, a); S.wire(a, P(-124.5, 74.5)); c = S.tile(MP, -139, 74); S.wire(P(-131.5, 74.5), c); S.wire(c, p1[-1])
+    S.wire(cross(S, -150, 68, 1), p1[1]); S.wire(cross(S, -128, 66, 1), P(-124.5, 74.5)); S.wire(cross(S, -150, 90, -1), p2[1]); S.wire(cross(S, -128, 92, -1), last)
+    d = [k for k in S.e if k[0] == MP and k[2] == 79.5 and k[1] > -60]; S.wire(d[0], S.tile(MP, -39, 82) if False else home) if False else None
+    q = min(d, key=lambda k: -k[1]); n = S.tile(MP, -38, 81); S.wire(q, n); S.wire(n, home); return S
+def rolling():
+    S = Sheet2(); ids = []
+    for i, n in enumerate(("locomotive", "cargo-wagon", "cargo-wagon", "locomotive")):
+        ids.append(S.put(n, EAST - 3 - 7 * i, Y, 0, orientation=.25 if i < 3 else .75, **({"items": [{"id": {"name": "coal"}, "items": {"in_inventory": [{"inventory": 1, "stack": 0, "count": 20}]}}]} if n == "locomotive" else {})))
+    S.trains.append(([ids[0], ids[3]], {"group": "West", "records": [
+        {"station": LOAD, "wait_conditions": [{"compare_type": "or", "type": "full"}, {"compare_type": "or", "type": "inactivity", "ticks": 1800}]},
+        {"station": drop_name("iron-ore"), "wait_conditions": [{"compare_type": "or", "type": "empty"}]}]})); return S
+if __name__ == "__main__":
+    a = sys.argv[1]; S = shuttle(); print(S.bill()); from run import clashes; print("clashes", clashes(S))
+    if a == "lay":
+        r = Run(log=False)
+        r.lua("for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost',area={{-60,76},{-34,88}}}) do e.destroy() end rcon.print(1)")
+        print(r.decon(-63, 76, -62, 77, ["stone-wall"])); r.lay(S, "the western shuttle")
+    if a == "train":
+        r = Run(log=False); r.lay(rolling(), "a train with two heads")
