@@ -19,8 +19,8 @@ s9.whole = whole
 if __name__ == "__main__":
     g = Game(sys.argv[1]); learn(g); b = whole(); c = s9.s7.count(b); print(c)
     if len(sys.argv) > 2:
-        targets(g, 10, production_science_pack=30, rail=300, electric_furnace=12, productivity_module=12); Hand(g).research("automation-3", "worker-robots-storage-2", "research-speed-4")
-        g.until("F.technologies['automation-3'].researched", 200000, 60, "assembler 3 known"); print("known", g.clock(), flush=True)
+        Hand(g).research("automation-3", "worker-robots-storage-2", "research-speed-4")
+        g.until("F.technologies['automation-3'].researched", 200000, 60, "assembler 3 known"); targets(g, 10, production_science_pack=0, rail=0, electric_furnace=0, productivity_module=0); print("known", g.clock(), flush=True)
         have = int(g.lua("rcon.print(S.count_entities_filtered{name='decider-combinator'})")); need = c["decider-combinator"]-have+2
         targets(g, 5, decider_combinator=need, constant_combinator=3); targets(g, 10, speed_module=4, assembling_machine_2=0)
         print("parts", need, bring(g, {"decider-combinator": need-2}, 14400), g.clock(), flush=True)
