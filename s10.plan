@@ -169,6 +169,14 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   decon -12,41,-7,41
   request @28,8 requester-chest automation-science-pack=12 logistic-science-pack=12 chemical-science-pack=12 space-science-pack=12 military-science-pack=12 utility-science-pack=12 production-science-pack=12
   paste out/spent.fkp @0,0 ghosts force
+  paste out/stone4.fkp @0,0 ghosts force
+  decon 27,28,27,28
+  recipe @25,29 assembling-machine-2 repair-pack
+  at +8s
+  paste fast-inserter @27,28 E ghosts
+  at +1m
+  paste fast-inserter @27,28 E ghosts
+  paste out/repair.fkp @0,0 ghosts force
 ]
 [ when done ship
   request @18,28 requester-chest copper-plate=40 iron-plate=60 battery=20

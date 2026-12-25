@@ -15,6 +15,11 @@ if __name__=="__main__":
     for x in (-12,-11,-10,-8,-7,-6): l.hand(x,41,"N",kind="fast-inserter",limit=("iron-plate",2500))
     l.raw()
     # the reactor had stood still since about 17 h: fifty spent cells filled its slot for them
+    # the home stone drill ran dry; walls for military packs need bricks. And repair packs: builders then mend turrets by themselves
+    l=L("stone4"); l.add("passive-provider-chest",70,-15)
+    for x,y,d in ((68,-15,"E"),(72,-15,"W"),(70,-17,"S"),(70,-13,"N")): l.add("electric-mining-drill",x,y,d)
+    l.pole(68,-17); l.save()
+    l=L("repair"); l.hand(24,27,"S",limit=("repair-pack",150)); l.raw()
     l=L("spent"); l.hand(-15,-12,"E",only=["depleted-uranium-fuel-cell"]); l.add("steel-chest",-16,-12); l.raw()
     l=L("depoteast2"); l.hand(203,-63,"W",only=["firearm-magazine","gun-turret","transport-belt","big-electric-pole","medium-electric-pole"]); l.raw()
     l=L("eastfix"); l.add("roboport",154,-66); l.raw()
@@ -77,6 +82,9 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   decon -12,41,-7,41
   request @28,8 requester-chest automation-science-pack=12 logistic-science-pack=12 chemical-science-pack=12 space-science-pack=12 military-science-pack=12 utility-science-pack=12 production-science-pack=12
   paste out/spent.fkp @0,0 ghosts force
+  paste out/stone4.fkp @0,0 ghosts force
+  {{swap(28,28,"W","assembling-machine-2","repair-pack",kind="fast-inserter")}}
+  paste out/repair.fkp @0,0 ghosts force
 ]
 [ when done ship
   {{mk('accumulator',39)}}
