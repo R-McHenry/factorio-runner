@@ -11,3 +11,4 @@ L=lack(); print("  ",{k:v for k,v in L.items() if not k.split()[1] in("0","50","
 print("  ",flows()); print("  ",far_ghosts()[:8],clusters(110))
 print("  odd trains",jl("R={} for _,t in pairs(game.train_manager.get_trains{surface=S}) do if t.manual_mode or #t.carriages<4 or t.state==2 then R[#R+1]={t.group,#t.carriages,t.state,t.front_stock.position.x,t.front_stock.position.y} end end"),{k:v.get('coal') for k,v in goods().items() if v and v.get('coal')},hungry(12))
 print('  fed', feed_low(6, 40))
+from s41_coal_swap import rails_first; print('  rails missing', rails_first())

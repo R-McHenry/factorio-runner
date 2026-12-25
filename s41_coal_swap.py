@@ -163,3 +163,12 @@ def feed_low(low_rocket=4, low_coal=25):
       for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=3}}) do q.destroy() end
       local L={{}} for i=1,#f do if not f[i].valid_for_read and #L<2 then L[#L+1]={{inventory=1,stack=i-1,count=50}} end end
       if #L>0 then S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='coal'}},items={{in_inventory=L}}}}}}}} n=n+1 end end end end end P(n)""")
+def rails_first():
+    """while a piece of railway is missing where the robots reach, purple science gets no rails"""
+    n = jl("R=0 for _,e in pairs(S.find_entities_filtered{name='entity-ghost'}) do if (e.ghost_type:find('rail') and not e.ghost_type:find('signal')) and #S.find_logistic_networks_by_construction_area(e.position,F)>0 then R=R+1 end end") or 0
+    purple_rails(0 if n else 60); return n
+def home_goods_stop():
+    """the post of the stop `Home goods` was razed without leaving a ghost: every train for it said `no path`. The dead `Old Cu mine` stop gives a new one"""
+    if jl("R=0 for _,s in pairs(game.train_manager.get_train_stops{surface=S}) do if s.backer_name=='Home goods' then R=1 end end"): return "stands"
+    p = Plan("home goods stop"); p.raw("train-stop", 267, 9, 0, station="Home goods", manual_trains_limit=1); p.place(poles=False)
+    if stock("train-stop")["train-stop"] < 1: lua("for _,e in pairs(S.find_entities_filtered{type='train-stop'}) do if e.backer_name=='Old Cu mine' then e.order_deconstruction(F) end end P(1)")

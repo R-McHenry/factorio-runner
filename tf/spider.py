@@ -1,5 +1,6 @@
 """The kit's spidertron: ask(items) sets its requests, go(points) walks it, build(points) walks a line of ghosts and stays at each until they stand."""
 from bp import *
+import math
 SP = "local s=S.find_entities_filtered{name='spidertron',force=F}[1] "
 def ask(**items):
     items = {k.replace("_", "-"): v for k, v in items.items()}
@@ -10,7 +11,25 @@ def pos(): return jl(SP + "R={s.position.x,s.position.y,#s.autopilot_destination
 def fire(on):
     """automatic launchers. Off inside the base: explosive rockets hit our own buildings and robots too"""
     return lua(SP + f"s.vehicle_automatic_targeting_parameters={{auto_target_without_gunner={str(on).lower()},auto_target_with_gunner={str(on).lower()}}} P(s.vehicle_automatic_targeting_parameters.auto_target_without_gunner)")
+def _clear(a, b, nests, gap=48):
+    """does the straight walk a-b keep `gap` tiles from every nest (nests close to either end do not count)"""
+    dx, dy = b[0]-a[0], b[1]-a[1]; l2 = dx*dx+dy*dy or 1
+    for nx, ny in nests:
+        t = max(0, min(1, ((nx-a[0])*dx+(ny-a[1])*dy)/l2))
+        if math.hypot(a[0]+t*dx-nx, a[1]+t*dy-ny) < gap: return False
+    return True
+def detour(a, b):
+    """one point between a and b that leads round the nests; the spidertron died at minute 3231 walking straight through one"""
+    N_ = jl("R={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type={'unit-spawner','turret'},force='enemy'}) do R[#R+1]={e.position.x,e.position.y} end") or []
+    N_ = [n for n in N_ if math.hypot(n[0]-a[0], n[1]-a[1]) > 62 and math.hypot(n[0]-b[0], n[1]-b[1]) > 62]
+    if _clear(a, b, N_): return []
+    d = math.hypot(b[0]-a[0], b[1]-a[1]) or 1; ux, uy = -(b[1]-a[1])/d, (b[0]-a[0])/d; C = [(36, 26)]
+    for f in (.3, .5, .7):
+        for k in (60, 100, 150, 210): C += [(a[0]+f*(b[0]-a[0])+s*k*ux, a[1]+f*(b[1]-a[1])+s*k*uy) for s in (1, -1)]
+    C = [c for c in C if _clear(a, c, N_) and _clear(c, b, N_)]
+    return [min(C, key=lambda c: math.hypot(c[0]-a[0], c[1]-a[1])+math.hypot(c[0]-b[0], c[1]-b[1]))] if C else [(36, 26)]
 def go(*pts, maxmin=4):
+    if len(pts) == 1: p_ = pos(); pts = tuple((round(x), round(y)) for x, y in detour(p_[:2], pts[0]))+tuple(pts)
     x, y = pts[-1]; p0 = pos(); home = lambda x, y: -30 < x < 100 and -30 < y < 60
     fire(not (home(x, y) or home(p0[0], p0[1])))
     wait_robots(20)

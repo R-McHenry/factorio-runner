@@ -62,7 +62,9 @@ def grid_add(name="energy-shield-equipment", spots=((0,4),(2,4),(4,4),(6,4),(8,4
     return lua(SP+"local n=0 "+" ".join(f"if s.grid.put{{name='{name}',position={{{x},{y}}},ghost=true}} then n=n+1 end" for x, y in spots)+" P('ghosts',n)")
 def retreat(home=(36, 26)):
     """walks off at once, launchers on, without waiting for robots; the launchers go quiet near home"""
-    fire(True); lua(SP+f"s.autopilot_destination={{{home[0]},{home[1]}}}")
+    from spider import detour
+    p0 = pos()[:2]; W_ = [c for c in detour(p0, home) if tuple(c) != tuple(home)]+[home]
+    fire(True); lua(SP+"s.autopilot_destination=nil "+" ".join(f"s.add_autopilot_destination({{{x:.0f},{y:.0f}}})" for x, y in W_))
     for i in range(240):
         run(60); x, y, k = pos()
         if -30 < x < 100 and -30 < y < 60: fire(False)
@@ -71,6 +73,7 @@ import war, s30_more_ore
 def siege(nx, ny, sx, sy, r=30, keep_off=33, low=2000, maxmin=3, spare=6):
     """as war.siege, but looks every second, and leaves early: a spidertron at 2000 health is 1000 from dead with 40 biters on it.
     While many biters are near and its shields are down it walks back the way it came and shoots them first"""
+    if math.hypot(pos()[0]-nx, pos()[1]-ny) > 110: go((round(sx), round(sy)))      # there by a way that keeps off other nests
     fire(True); k = 0; t0 = tick(); last = None; still = 0
     while tick()-t0 < maxmin*3600:
         N = nests(nx-r, ny-r, nx+r, ny+r); h, a, x, y = arms_left(); U = len(units(x-22, y-22, x+22, y+22))
