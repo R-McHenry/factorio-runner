@@ -65,7 +65,11 @@ recipes and research. No item is made by script. No bench game has given the run
 | 42:07-42:13 | **the Magpie flies to Gleba and back**: 1,500 rounds and 400 plates at departure, 996 over Gleba, 538 on return; 273 of 446 floor tiles left (`boot52.py gleba,nauvis`, save b64). A first try with 1,386 rounds and no plates was lost on the way home and taken back |
 | 42:20-45:50 | the ship mended (174 tiles, eight guns, seven panels: seven rockets). The rocket works' belts ran bare, so steel, green and red circuits went into its benches by hand (`boot65`, `works()`) |
 | 45:51-45:58 | **the Magpie flies to Fulgora and back**: 1,443 rounds at departure, 881 over Fulgora, 138 on return, 444 of 446 floor tiles left (save b73). All three inner planets visited and left again |
-| 46:32-47:05 | with the iron field on: utility science pack, productivity module, railway, production science pack, speed module, bulk inserter, circuit network, explosives, toolbelt, gate, lamp, heavy armour, automobilism, stronger explosives 1, quality module begun (`boot78`, saves b78w-z) |
+| 46:32-46:53 | with the iron field on, eleven studies and more: utility science, productivity module, railway, production science, speed module, bulk inserter, circuit network, explosives, toolbelt, gate, lamp, heavy armour (`boot80` = `boot78` run again, saves b80n1-n14). The first run of this stretch (`boot78`) lost the silo at 47:20 and was dropped; `boot79` lost turbines and was dropped too |
+| 46:53-47:15 | 83 technologies, silo, reactor and 21 labs whole; but the labs stood still for want of green packs and the workshop made nothing (reason below) |
+| 47:20-47:35 | **a second workshop of nine plain benches beside the iron chests** at (31-42, 30-44) (`boot81`, `boot82`): 150 magazines in three minutes, where the old one made none; red and green packs from it, carried to the labs by construction robots |
+| 47:42 | automobilism; 47:50 stronger explosives 1; about 48:00 modular armour (`boot82/83/84`) |
+| 47:47-48:01 | **four roboports rebuilt and the eastern iron field back** (`boot84`): iron plates in store from 2,700 to 6,800, 1,100 magazines |
 
 The run goes back to a save whenever a play fails (about a dozen times by now, mostly around the copper field and its nests): the clock is that of the line that was kept.
 
@@ -111,3 +115,8 @@ The run goes back to a save whenever a play fails (about a dozen times by now, m
 - A repair loop and a rocket want the same turrets. What the ship needs last has to be set aside first (`boot72` stops all else for five minutes).
 - A study that wants a pack the base does not make by itself (military) stood at the head of the queue for an hour and 237 blue packs lay idle on the belt. What the belts feed goes first.
 - `worker-robots-storage-1` is researched, yet each robot still brings only two plates over 120 tiles: the workshop has no iron of its own. A tap from the bus into a chest beside it is the first thing to build next.
+- **All 55 robots spent hours on one errand** (seen at 47:15, by listing every robot's order): 125 tiles from the plate chests to the workshop, two plates a trip, 80 seconds. The benches belong beside the plates. Moving nine of them there took ten minutes of game and should have been done thirty hours earlier.
+- **Orders outlive their job.** When the workshop gave a job up, its deliveries stayed in the robots' queue and starved the next one: cancel the item-request proxies first.
+- `fix()` clears every ghost that is not in the drawing: anything new has to be entered in the drawing (`w.put`) as well, or it vanishes.
+- One lost pipe at (-23,-31), with no spare in store, drained every boiler within minutes (47:31, line dropped). Spare pipes come first in the list now.
+- Without its four roboports the iron field cannot be mended: its drills, belts and poles lay in store the whole time. Ports before guns.
