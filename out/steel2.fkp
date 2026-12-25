@@ -26,27 +26,35 @@ e a23 inserter -18,52 E
 e a24 steel-furnace -19,52
 e a25 long-handed-inserter -21,51 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
 e a26 inserter -21,52 E
-e a27 storage-chest -22,52
-e a28 inserter -18,50 E
-e a29 steel-furnace -19,50
-e a30 long-handed-inserter -21,49 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
-e a31 inserter -21,50 E
-e a32 passive-provider-chest -22,50
-e a33 inserter -18,47 E
-e a34 steel-furnace -19,47
-e a35 long-handed-inserter -21,46 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
-e a36 inserter -21,47 E
-e a37 storage-chest -22,47
-e a38 inserter -18,45 E
-e a39 steel-furnace -19,45
-e a40 long-handed-inserter -21,44 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
-e a41 inserter -21,45 E
-e a42 passive-provider-chest -22,45
-e a43 inserter -18,43 E
-e a44 steel-furnace -19,43
-e a45 long-handed-inserter -21,42 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
-e a46 inserter -21,43 E
-e a47 storage-chest -22,43
-e a48 medium-electric-pole -21,48
-e a49 medium-electric-pole -21,41
-e a50 medium-electric-pole -21,53
+e a27 inserter -18,50 E
+e a28 steel-furnace -19,50
+e a29 long-handed-inserter -21,49 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
+e a30 inserter -21,50 E
+e a31 inserter -18,47 E
+e a32 steel-furnace -19,47
+e a33 long-handed-inserter -21,46 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
+e a34 inserter -21,47 E
+e a35 inserter -18,45 E
+e a36 steel-furnace -19,45
+e a37 long-handed-inserter -21,44 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
+e a38 inserter -21,45 E
+e a39 inserter -18,43 E
+e a40 steel-furnace -19,43
+e a41 long-handed-inserter -21,42 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
+e a42 inserter -21,43 E
+e a43 transport-belt -22,43 S
+e a44 transport-belt -22,44 S
+e a45 transport-belt -22,45 S
+e a46 transport-belt -22,46 S
+e a47 transport-belt -22,47 S
+e a48 transport-belt -22,48 S
+e a49 transport-belt -22,49 S
+e a50 transport-belt -22,50 S
+e a51 transport-belt -22,51 S
+e a52 transport-belt -22,52 S
+e a53 transport-belt -22,53 S
+e a54 inserter -22,54
+e a55 storage-chest -22,55
+e a56 medium-electric-pole -21,48
+e a57 medium-electric-pole -21,41
+e a58 medium-electric-pole -21,53

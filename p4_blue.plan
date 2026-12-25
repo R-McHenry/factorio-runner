@@ -182,13 +182,13 @@ from h145
 ]
 [ when made steel-furnace >= 17        # a second steel works, fed by the new iron works' west row
   at +60s
-  when have steel-furnace >= 5 and have transport-belt >= 23 and have long-handed-inserter >= 5
+  when research plastics and have steel-furnace >= 5 and have transport-belt >= 33 and have long-handed-inserter >= 5
   paste out/steel2.fkp @0,0 ghosts
   game --file lua/poles.lua
   save steel2
 ]
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=advanced-material-processing,military-science-pack,sulfur-processing,plastics,flammables,flamethrower,advanced-circuit,chemical-science-pack,military-science-pack,physical-projectile-damage-2,weapon-shooting-speed-2,physical-projectile-damage-3,research-speed-1,research-speed-2,weapon-shooting-speed-3,battery,concrete
-on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
 on up repeat 30s when have assembling-machine-2 >= 6 do game --file lua/upg.lua box=26,20,63,36 from=assembling-machine-1 to=assembling-machine-2 keep=26
 on up2 repeat 30s when have assembling-machine-2 >= 10 do game --file lua/upg.lua box=5,-56,42,-14 from=assembling-machine-1 to=assembling-machine-2 keep=26

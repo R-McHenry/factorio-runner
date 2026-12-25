@@ -106,7 +106,7 @@ from h315
 on conv repeat 20s when made chemical-plant >= 5 do game --file lua/conv.lua
 on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=worker-robots-storage-1,physical-projectile-damage-3,logistic-robotics,worker-robots-speed-2,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4,low-density-structure,processing-unit,rocket-fuel,advanced-material-processing-2,rocket-silo,construction-robotics,worker-robots-speed-2
-on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=7 to=13
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
 on up3 repeat 30s when have assembling-machine-2 >= 1 do game --file lua/upg.lua box=-9,-12,30,35 from=assembling-machine-1 to=assembling-machine-2 keep=8
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
