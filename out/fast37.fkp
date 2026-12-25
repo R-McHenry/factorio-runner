@@ -1,0 +1,4 @@
+fkp 3 fast37
+e fuel25 assembling-machine-2 -6,65 S recipe=rocket-fuel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e fuel213 assembling-machine-2 -6,69 recipe=rocket-fuel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e qfuel8 assembling-machine-2 -5,49 S recipe=rocket-fuel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
