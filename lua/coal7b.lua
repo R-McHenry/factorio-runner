@@ -1,0 +1,4 @@
+-- coal7b: the coal belt x=53 enters its underground at (53,48) head-on by way of x=54 (from the side only one lane went in, and the new drill fills the other); step 1 clears, step 2 lays
+local s=game.surfaces.nauvis if ARGS.words[1]=="1" then for _,q in pairs{{55.5,49.5},{53.5,50.5},{53.5,49.5}} do for _,e in pairs(s.find_entities_filtered{position=q,radius=.4,type={"transport-belt","mining-drill"}}) do e.order_deconstruction("player") end end
+else for _,q in pairs{{53,50,4},{54,50,0},{54,49,0},{54,48,12}} do local g=s.create_entity{name="entity-ghost",inner_name="transport-belt",position={q[1]+.5,q[2]+.5},direction=q[3],force="player"} rcon.print(tostring(g and g.valid)) end end
+local e=s.find_entities_filtered{type="mining-drill",position={52.5,61.5},radius=.6}[1] local b=e.get_control_behavior() rcon.print(serpent.line(b.circuit_condition).." log "..tostring(b.connect_to_logistic_network).." net "..serpent.line(e.get_signals and e.get_signals(1) or {}))

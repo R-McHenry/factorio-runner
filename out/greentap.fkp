@@ -1,0 +1,5 @@
+fkp 3 greentap
+e w/greentap0 fast-inserter -19,37 S use_filters=true filters=logistic-science-pack connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"logistic-science-pack"},"comparator":"<","constant":600}'
+e w/greentap1 passive-provider-chest -19,36
+e w/greentap2 fast-inserter 33,37 S use_filters=true filters=logistic-science-pack connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"logistic-science-pack"},"comparator":"<","constant":600}'
+e w/greentap3 passive-provider-chest 33,36

@@ -1,0 +1,4 @@
+-- tapmake X Y ITEM N: a tap from a loop to the store: a fast hand at X,Y (picks south, drops north) taking ITEM while the store holds under N, its chest at X,Y-1
+local w=ARGS.words local s=game.surfaces.nauvis local x,y=tonumber(w[1])+.5,tonumber(w[2])+.5 
+local g=s.create_entity{name="entity-ghost",inner_name="fast-inserter",position={x,y},direction=8,force="player"} g.use_filters=true g.set_filter(1,w[3]) local b=g.get_or_create_control_behavior() b.connect_to_logistic_network=true b.logistic_condition={first_signal={type="item",name=w[3]},comparator="<",constant=tonumber(w[4])}
+local c=s.create_entity{name="entity-ghost",inner_name="storage-chest",position={x,y-1},force="player"} c.storage_filter={name=w[3],quality="normal"} rcon.print(tostring(g and g.valid).." "..tostring(c and c.valid))
