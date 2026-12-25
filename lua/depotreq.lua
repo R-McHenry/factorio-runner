@@ -1,0 +1,2 @@
+-- depotreq X0 Y0 X1 Y1 on|off: the requesters of a depot in the box ask or rest (off once filled, or two depots trade the same rounds for ever)
+local w=ARGS.words local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name="requester-chest",area={{tonumber(w[1]),tonumber(w[2])},{tonumber(w[3]),tonumber(w[4])}}}) do for _,q in pairs(e.get_logistic_sections().sections) do q.active=w[5]=="on" n=n+1 end end rcon.print(n.." sections "..w[5])

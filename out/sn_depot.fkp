@@ -1,0 +1,10 @@
+fkp 3 sn_depot
+e w/sn_depot0 substation 135,128
+e w/sn_depot1 substation 141,112
+w 3 copper w/sn_depot0 w/sn_depot1
+e w/sn_depot2 requester-chest 128,126 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"firearm-magazine","count":300,"comparator":"=","quality":"normal"},{"index":2,"name":"gun-turret","count":20,"comparator":"=","quality":"normal"}]}]}'
+e w/sn_depot3 fast-inserter 128,127 N
+e w/sn_depot4 storage-chest 128,128
+e w/sn_depot5 requester-chest 131,126 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"firearm-magazine","count":300,"comparator":"=","quality":"normal"},{"index":2,"name":"gun-turret","count":20,"comparator":"=","quality":"normal"}]}]}'
+e w/sn_depot6 fast-inserter 131,127 N
+e w/sn_depot7 storage-chest 131,128
