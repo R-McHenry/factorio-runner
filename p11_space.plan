@@ -12,6 +12,17 @@ from h930
   at +10s
   paste out/plastic_hand.fkp @0,0 ghosts
 ]
+[ at +2s                                 # steel enough for a long while: its furnaces get no more plates
+  decon 19,34,19,34
+  decon 19,36,19,36
+  decon 19,38,19,38
+  decon 19,41,19,41
+  decon 19,43,19,43
+  decon 19,45,19,45
+  decon 19,48,19,48
+  decon 19,50,19,50
+  decon 19,52,19,52
+]
 [ at +2s                                 # pipes for the broken fire line, then repair packs
   decon 22,3,22,3
   decon 24,2,24,2
@@ -30,27 +41,31 @@ from h930
   decon 14,24,14,24
   decon 15,27,15,27
   recipe @16,24 assembling-machine-2 cargo-landing-pad
-  request @16,27 requester-chest iron-plate=60 steel-plate=60 concrete=200 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 processing-unit=10
+  request @16,27 requester-chest iron-plate=60 steel-plate=60 concrete=200 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 processing-unit=10 engine-unit=10
   at +8s
   paste out/m1n_cargo-landing-pad.fkp @0,0 ghosts
   when made cargo-landing-pad >= 1
   save pad_made
 ]
-on askhub repeat 60s when made crusher >= 2 do game --file lua/ask_hub.lua name=Firstlight item=iron-plate n=200
+on askhub repeat 60s when made crusher >= 2 do game --file lua/ask_hub.lua name=Firstlight item=iron-plate n=500 load=300
 on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1300 full=110 fit=1700
 on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
 on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
-on keep repeat 20s when research space-science-pack do game --file lua/queue.lua to=space-platform-thruster
+on keep repeat 20s when research space-science-pack do game --file lua/queue.lua to=refined-flammables-2,physical-projectile-damage-4,space-platform-thruster
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=0,30 keep=40
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
 on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
 on o repeat 1m when made rocket-silo >= 1 do game --file lua/orbit.lua a=1
 on pad repeat 20s when made cargo-landing-pad >= 1 do game --file lua/pad.lua at=30,-20
-on tr repeat 5m when made crusher >= 1 do game --file lua/trace.lua at=-139,83
+on tr repeat 15m when made crusher >= 1 do game --file lua/trace.lua at=-139,83
 [ at 10h
   save h1000
   at 10h30m
   save h1030
+  at 11h
+  save h1100
+  at 11h30m
+  save h1130
 ]
-end 10h30m10s
+end 11h30m10s
