@@ -575,4 +575,13 @@ on walk2 repeat 30s when time >= 1264m do game --file lua/walk2.lua
   when time >= 1520m
   game --file out/cargo_nauvis.lua pad=-118,45 trip=em as=packs
 ]
+[ # home again: the circuit cells back on (processing units stood at none a minute), the coal mine's lost guns asked for
+  when time >= 1534m
+  game --file lua/asks.lua on -11,123 -22,132 -9,57
+  paste out/guard_coal.fkp @0,0 ghosts
+]
+[ # the highway's gap closed: robots reach the coal mine
+  when time >= 1552m
+  gap: paste out/way_coal_gap.fkp @0,0 ghosts
+]
 end +900m

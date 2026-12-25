@@ -1,0 +1,6 @@
+fkp 3 way_coal_gap
+inst m literal origin 1,-327 rot 0 box 0,0,7,3
+e m/e1 small-electric-pole 1,-326
+e m/e2 medium-electric-pole 4,-326
+e m/e3 roboport 7,-325
+w 0 copper m/e1 m/e2
