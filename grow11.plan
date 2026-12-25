@@ -565,4 +565,10 @@ on walk2 repeat 30s when time >= 1264m do game --file lua/walk2.lua
   at +4m
   recipe @-181,-53 assembling-machine-2 electromagnetic-plant on fulgora
 ]
+[ # rounds for both legs: Fulgora's sky gives her no metal. The store's 600 go up, she leaves with 1350 and comes back as soon as the packs are aboard
+  when time >= 1427m
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<1 nauvis:firearm-magazine>1350,ice>100,carbon>60 fulgora:carbon>60,electromagnetic-science-pack>199
+  game --file out/cargo_f5.lua hub=swallow trip=3 as=rounds
+  game --file lua/mincut.lua hub=swallow firearm-magazine=100
+]
 end +900m

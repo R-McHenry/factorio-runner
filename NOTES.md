@@ -121,4 +121,17 @@ an hour and a half earlier. The voyage waits for that highway.
 - An ice melter was missing from the works after the first paste, neither standing nor a ghost, and the whole holmium chain stood dry; pasting the works again put it in.
 - 23h38, first telling: a fourth blackout. The coal mine was hit again and its trickle did not keep the boilers. The ship, with no rounds from home, was eaten down from 220 platform tiles to 74.
   Stepped back to 23h36: 279 rocket fuel in store now go to the boilers through a requester on the coal belt's empty lane, 8 more iron drills came down.
-- A round trip Nauvis-Fulgora costs about 1,270 rounds; she makes 12 a minute. She leaves with 850 and waits at Fulgora for 750 and 200 packs.
+- A round trip Nauvis-Fulgora costs about 1,270 rounds; she makes 12 a minute. Leaving with 850 was too few (next section).
+
+### The end of this job (25 December, 01:20)
+Three tellings of the last hour were played; the plan as committed (`grow11.plan`) is the last one.
+- Telling with a departure at 850 rounds: the freighter reached Fulgora with 144 and lost ground there, 13 a minute (no metal asteroids in that sky). **34 electromagnetic packs were made by 24h11,
+  90 by 24h20.** It was stepped back to 23h36 because she would have been lost with the packs.
+- Last telling: she leaves at 1,350. RESULT_LINE
+- Home is a shell of what it was: 24 iron drills, no labs (all 31 were taken down to save power), processing units at 0 a minute, so the silo stands at 31 of 50 parts.
+
+**What comes next**
+1. Power at home first: burner inserters at the 14 boilers, a second guard and repair stock at the coal mine (40,-420), then the uranium patch at 330,-320 for fuel cells (the reactors stand cold).
+2. Why the processing units stopped (the cells at -11,123, -22,132 and -9,57 were switched off and on again several times: `lua/asks.lua`), then the iron drills (`out/mine_iron2.fkp`) and the labs.
+3. Rounds for the ship: Fulgora has iron plates in store; an assembler there and its own silo can load her for the way home. Rocket fuel is the scarce part there (63 were sent, one rocket takes about 45).
+4. Packs home every trip, then the techs they open; Vulcanus is the next planet.
