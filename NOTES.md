@@ -29,6 +29,7 @@
 | `works` | grow7, second telling | 3h54 | weapon studies first, guards doubled, processing units, structures, concrete, second iron and copper lines, home's first stands |
 | `rocket` | grow8 | - | the silo and its first rocket |
 | `white` | grow9, 9b | about 10h | the first platform (`porch`), white science coming down: 32 labs on four colours |
+| `ship` | grow11 | 19h08 | the freighter Swallow whole over Nauvis (908 floor, 16 guns), weapon studies at level 4, both ore mines on robot highways, about 200 carriers and 100 builders, 238 guns; kept in `saves/` |
 | `mid3` | grow10 | 15h18 | second steel, logistic system, both robot yards standing but dark; `/tmp/saves` only, not named by a plan |
 
 ## What is under way (second job, from 24 December 23:04)
@@ -56,6 +57,15 @@ Fifty carriers served 26 yard cells 90 tiles away, all asking at once, and nothi
 the first robots. A stale order for 2,237 cables had also held every carrier (`lua/cancel.lua`). A frame takes 2 batteries: 70 make 35, and a plan waiting for 36 waits for ever.
 The first yard's west half lay outside every robot network (its port, -37,114, was a ghost with no port in store): ports come before robots. And a first telling lost the iron mine at 15h50
 (26 of 28 guns, half the belts) while the home ring took every gun, so the present telling (from 15h18 again) puts the iron highway and 40 bench-made guns first.
+
+### What grow11 taught (played, 15h18 to 19h10)
+- **Order**: ports, furnaces, repair packs (25 red packs of study first), guns, chests; floor last. The other order lost the iron mine, twice.
+- The spider's own requests, out at a mine but inside the highway's network, took half the carriers: it asks at home only now (`crawl.lua`).
+- Builders carry two magazines a flight, 400 tiles: a drill, an electric furnace and a maker at the iron mine press them on the spot (`mine_rounds`).
+- The second steel works' feed belt ran on into its output: 9,500 coal in the steel chests and 24 furnaces idle for hours. One belt cell taken out gave 90 steel a minute (`make_steelfix.py`).
+- Two hands between two labs, one of them unfiltered, passed purple and yellow back and forth for ever; filtered, 20 labs worked instead of 8 (`labhands.lua`).
+- A floor drawing pasted over floor still waiting doubles the ghosts, and the hub asks for both (`dedupe.lua`).
+- A chest that is shot loses what it holds: the ship's parts were lost once with the bench's chest. Guns stand southeast of the benches since.
 
 ## How to look
 - `python look.py grow6 1`: the last look a play recorded, and what it did. `now.sh` loads the newest state into a second game, `lk.sh lua/idle.lua` asks it why machines stand.
