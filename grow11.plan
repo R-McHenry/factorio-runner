@@ -274,7 +274,7 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   game --file out/cargo_f4.lua hub=swallow trip=3 as=t3
   when built fsilo
   game --file out/cargo_nauvis.lua hub=swallow trip=em as=packs
-  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1000,ice>100,carbon>60 fulgora:carbon>60,electromagnetic-science-pack>199
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>650,ice>100,carbon>60 fulgora:carbon>60,electromagnetic-science-pack>199
   game --file out/cargo_nauvis.lua pad=-118,45 trip=em as=packs
 ]
 [ when made logistic-robot >= 90
@@ -549,5 +549,15 @@ on walk2 repeat 30s when time >= 1264m do game --file lua/walk2.lua
 [ # the rehearsal flew with 800 rounds
   when time >= 1386m
   game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1000,ice>100,carbon>60 fulgora:quiet>60,carbon>60
+]
+[ # Fulgora has plates: the silo's pipes are made there, no flight for them; the ship goes back empty and waits for the packs
+  when time >= 1416m
+  recipe @-185,-53 assembling-machine-2 pipe on fulgora
+  game --file out/cargo_f4.lua hub=swallow trip=0 as=t3
+  game --file out/cargo_nauvis.lua hub=swallow trip=em as=packs
+  game --file lua/cargo_less.lua hub=swallow fast-inserter=3 repair-pack=0 gun-turret=26 iron-plate=890 pipe=0
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>650,ice>100,carbon>60 fulgora:carbon>60,electromagnetic-science-pack>199
+  at +12m
+  recipe @-185,-53 assembling-machine-2 iron-stick on fulgora
 ]
 end +900m
