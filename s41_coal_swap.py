@@ -71,3 +71,20 @@ def fuel_rule():
       for _,i in pairs(I) do if i.name=='fuel' then local has=false for _,c in pairs(i.conditions) do if c.type=='specific_destination_not_full' then has=true end end
         if not has then i.conditions[#i.conditions+1]={type='specific_destination_not_full',compare_type='and',station=i.targets[1].station} ch=true end elseif i.name=='wait' and not i.inside_interrupt then i.inside_interrupt=true ch=true end end
       if ch then s.set_interrupts(I) n=n+1 end end P(n)""")
+def battery_two():
+    """batteries hold back lasers, frames and with them yellow science: a second plant under the acid pipe, and the four beacons a raid took"""
+    p = Plan("second battery maker")
+    p.add("chemical-plant", 42, -11, 0, recipe="battery"); p.chest(40, -10, "requester-chest", req={"iron-plate": 100, "copper-plate": 100})
+    p.ins(41, -10, E, "fast-inserter"); p.ins(45, -10, E, "fast-inserter"); p.add("storage-chest", 46, -10)
+    for x, y in ((42, -17), (45, -17), (39, -18)): p.add("beacon", x-1, y-1)
+    return p
+def steel_train():
+    """a new steel train on the stop `Oil goods` (143), which the robots reach, with rocket fuel, after a raid cut the old one in two at the blue works"""
+    from s28_more_trains import train
+    p = Plan("train Steel"); train(p, dict(c=143, side="n", end=8), "steel-plate", "Steel", "Home goods", group="Steel")
+    for e in p.ents:
+        for i in e.get("items", []): i["id"]["name"] = "rocket-fuel"; i["items"]["in_inventory"][0]["count"] = 10
+    return p
+def steel_train_go():
+    print(go_group("Steel", "steel-plate"))
+    return calls("Steel", [("Steel", {"steel-plate": 1500}, 90), ("Home goods", "empty", 40), ("Blue works goods", "empty", 30), ("West oil", "empty", 30)], "Steel")
