@@ -4,10 +4,10 @@ from cluster import *; from g import *; import sys, json, time
 CITY = [(178, 54), (190, 54)]      # s38.py: the workshops stand in the city, by the rail-fed stores; the other groups' requester chests went to the forward depots and the yellow block
 around = lambda x, y: [(x+3, y), (x, y-3), (x-3, y), (x, y+3)]
 SHOPS = {c: around(*c) for c in CITY}
-FIXED = {(166, 54): {'iron-plate': 200, 'copper-plate': 60, 'steel-plate': 120, 'iron-gear-wheel': 80, 'pipe': 80},
-         (202, 54): {'iron-gear-wheel': 600, 'transport-belt': 200, 'iron-plate': 600}}   # the second makes red belts now (it was the magazine works: firearm 80, copper 200, steel 60, iron 100); what the machines that never change need
+FIXED = {(166, 54): {'iron-plate': 200, 'copper-plate': 60, 'steel-plate': 120, 'iron-gear-wheel': 80, 'pipe': 80, 'engine-unit': 15},
+         (202, 54): {'firearm-magazine': 100, 'copper-plate': 300, 'steel-plate': 100, 'iron-plate': 200}}   # the second is the magazine works (it made red belts for a while: iron-gear-wheel 600, transport-belt 200, iron-plate 600); what the machines that never change need
 RUN = {(169, 54): ('engine-unit', 300), (166, 51): ('iron-gear-wheel', 2500), (163, 54): ('copper-cable', 1500), (166, 57): ('flamethrower-turret', 80)}
-RUN.update({(202, 57): ('iron-gear-wheel', 4000), (205, 54): ('fast-transport-belt', 2500), (202, 51): ('fast-transport-belt', 2500), (199, 54): ('iron-gear-wheel', 4000)})
+RUN.update({(202, 57): ('firearm-magazine', 1500), (205, 54): ('piercing-rounds-magazine', 6000), (202, 51): ('piercing-rounds-magazine', 6000), (199, 54): ('piercing-rounds-magazine', 6000)})
 SHOPS[(166, 54)] = []; SHOPS[(202, 54)] = []
 F = 'challenge/mall.json'
 def recipes(g, items):
