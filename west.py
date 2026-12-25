@@ -43,6 +43,18 @@ def rolling():
     S.trains.append(([ids[0], ids[3]], {"group": "West", "records": [
         {"station": LOAD, "wait_conditions": [{"compare_type": "or", "type": "full"}, {"compare_type": "or", "type": "inactivity", "ticks": 1800}]},
         {"station": drop_name("iron-ore"), "wait_conditions": [{"compare_type": "or", "type": "empty"}]}]})); return S
+POSTS = [((-140, 93), (-149, 89)), ((-157, 90), (-149, 89)), ((-156, 70), (-149, 69)), ((-140, 69), (-149, 69)), ((-118, 92), (-127, 91))]
+def arm(r, n=30):
+    """The first mine out here fell within half an hour: guns without rounds, big biters at evolution .74, thirty-six builders lost mending it. Laser turrets need no rounds;
+    there was no steel for new ones, so the ones of the home ring that have killed least move out here."""
+    import time
+    L = r.js("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='laser-turret',force='player',area={{-75,-120},{150,105}}}) do o[#o+1]={e.kills,e.position.x,e.position.y} end return o"); L.sort(); r.say("lasers", len(L), "kills of the least", [k[0] for k in L[:n:6]])
+    r.lua("for _,p in pairs{" + ",".join(f"{{{x},{y}}}" for _, x, y in L[:n]) + "} do for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{name='laser-turret',position=p,radius=.3}) do e.order_deconstruction('player') end end rcon.print(1)")
+    S = Sheet2()
+    for (x, y), (px, py) in POSTS:
+        for i in range(3): S.tile("laser-turret", x - 3 + 2 * i, y - 3); S.tile("laser-turret", x - 3 + 2 * i, y)
+        S.wire(S.tile(MP, x - 1, y - 1), S.tile(MP, px, py))
+    print("clashes", clashes(S)); r.lay(S, "thirty lasers round the western mine")
 L_AIR, D_AIR = [(-129.5, 74.5), (-126.5, 74.5), (-122.5, 74.5), (-119.5, 74.5)], [(-42.5, 79.5), (-45.5, 79.5), (-49.5, 79.5), (-52.5, 79.5)]
 def air(r):
     """Before there are wagons: four chests of the Load become provider chests, four of the Drop requester chests, and the carriers do the train's work between the same two stations."""
@@ -61,3 +73,5 @@ if __name__ == "__main__":
     if a == "train":
         r = Run(log=False); r.lay(rolling(), "a train with two heads")
     if a == "air": air(Run(log=False))
+    if a == "arm": arm(Run(log=False))
+    if a == "all": r = Run(log=False); arm(r); air(r)
