@@ -1,0 +1,3 @@
+-- sends the spider to a nest: x= y= (it stands 14 tiles off, on the side of the camp) ; breeding cell back to eggs
+local s=game.surfaces.gleba local sp=s.find_entities_filtered{name="spidertron"}[1] local x,y=tonumber(ARGS.kv.x),tonumber(ARGS.kv.y) local d=(x*x+y*y)^.5 local ax,ay=math.floor(x-x/d*14.5),math.floor(y-y/d*14.5)
+storage.gr={k=7,n=0,z=0,nest={x,y,ax,ay}} local L=sp.get_logistic_sections() while L.sections_count>0 do L.remove_section(1) end local c=L.add_section() c.set_slot(1,{value={type="item",name="gun-turret",quality="normal",comparator="="},min=0}) sp.autopilot_destination=nil sp.add_autopilot_destination{ax,ay} rcon.print("off to "..ax..","..ay)

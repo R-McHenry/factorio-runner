@@ -38,8 +38,8 @@ elseif G.k==5 then local _,l=gather("jellystem",0) if l==0 then G.z=G.z+1 end if
 elseif G.k==6 then if near(12,9) or G.n>60 then if G.z==0 then slots(sp,{{"yumako",0,0},{"jellynut",0,0},{"spoilage",0,0},{"yumako-seed",0,0},{"jellynut-seed",0,0}})
    if not chamber(12) then for _,g in pairs(s.find_entities_filtered{name="entity-ghost",ghost_name="biochamber"}) do g.destroy() end cell(12,"nutrients-from-yumako-mash") wire(18,12,6,16) end end G.z=G.z+1
   if (has("yumako")==0 and has("spoilage")==0 and has("jellynut")==0 and G.z>8) or G.z>90 then slots(sp,{}) if G.only then nxt(20) else go(-142,240) nxt(7) end end end
-elseif G.k==7 then if near(-142,240) or G.n>60 then G.g1=siege(-155,247) nxt(8) end
-elseif G.k==8 then fight(-155,247,8,72,-117) if G.k==9 then chest(20,0,{{"spoilage",200},{"nutrients",20},{"landfill",2},{"iron-plate",60},{"electronic-circuit",20}}) end
+elseif G.k==7 then local n=G.nest or {-155,247,-142,240} if near(n[3],n[4]) or G.n>60 then G.g1=siege(n[1],n[2]) nxt(8) end
+elseif G.k==8 then local n=G.nest or {-155,247} if G.nest then fight(n[1],n[2],8,12,9) if G.k==9 then nxt(21) end else fight(-155,247,8,72,-117) end if G.k==9 then chest(20,0,{{"spoilage",200},{"nutrients",20},{"landfill",2},{"iron-plate",60},{"electronic-circuit",20}}) end
 elseif G.k==9 then if near(72,-117) or G.n>90 then G.g2=siege(85,-127) nxt(10) end
 elseif G.k==10 then fight(85,-127,10,12,9)
 elseif G.k==11 then if near(12,9) or G.n>60 then G.home=has("pentapod-egg") slots(sp,{{"pentapod-egg",0,0},{"spoilage",0,0}})
@@ -48,4 +48,8 @@ elseif G.k==12 then if chamber(12) then cell(28,"pentapod-egg",defines.direction
 elseif G.k==13 then if chamber(28) then cell(4,"bioflux") chest(1,20,{{"yumako-mash",60},{"jelly",48},{"nutrients",10}})
   chest(20,0,{{"spoilage",50},{"nutrients",20},{"landfill",2},{"iron-plate",60},{"electronic-circuit",20},{"yumako",20},{"jellynut",20}}) nxt(14) end
 elseif G.k==14 then if not G.more and stock("pentapod-egg")>=4 then G.more=true chest(20,0,{{"spoilage",50},{"nutrients",20},{"landfill",2},{"iron-plate",60},{"electronic-circuit",20},{"pentapod-egg",1},{"yumako",20},{"jellynut",20}}) end if chamber(4) and game.forces.player.recipes["agricultural-science-pack"].enabled then cell(20,"agricultural-science-pack") chest(17,20,{{"pentapod-egg",4},{"bioflux",20},{"nutrients",10}}) nxt(15) end end
+if G.k==21 and (near(12,9) or G.n>60) then G.home=has("pentapod-egg") slots(sp,{{"pentapod-egg",0,0},{"spoilage",0,0}}) chest(25,20,{{"pentapod-egg",math.max(1,G.home)},{"nutrients",60}}) nxt(22)
+elseif G.k==22 and stock("pentapod-egg")>=3 and G.n>12 then chest(25,20,{{"pentapod-egg",1},{"nutrients",60}}) chest(20,0,{{"nutrients",20},{"landfill",2},{"iron-plate",60},{"electronic-circuit",20},{"pentapod-egg",1},{"yumako",20},{"jellynut",20}})
+ if game.forces.player.recipes["agricultural-science-pack"].enabled then cell(20,"agricultural-science-pack") chest(17,20,{{"pentapod-egg",3},{"bioflux",20},{"nutrients",10}}) end nxt(23)
+elseif G.k==23 and chamber(20) and not chamber(4) and G.n>12 then cell(4,"bioflux") chest(1,20,{{"yumako-mash",60},{"jelly",48},{"nutrients",10}}) nxt(24) end
 if G.k>=11 then arm(22,18,18) end
