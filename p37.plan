@@ -1,0 +1,13 @@
+# On from p36a (saved by hand at 160.5h) with a spidertron that flies round every enemy, more power, and more mash
+from p36a
+on helm1 repeat 5m when time < 400h do game --file lua/helm.lua name=wren -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on helm2 repeat 5m when time < 400h do game --file lua/helm.lua name=robin -2,-9 -2,-5 0,-9 1,-5 -4,-5 4,-3 -5,-3 -5,1 -3,10
+on bow repeat 1m when time < 400h do game --file lua/bow.lua
+on way repeat 1m when time < 400h do game --file lua/where.lua
+on backr repeat 1m when time < 400h do game --file lua/away.lua name=robin from=gleba to=nauvis low=1000
+on backw repeat 1m when time < 400h do game --file lua/away.lua name=wren from=gleba to=nauvis low=1000
+paste out/g6_power.fkp @0,0 ghosts force on gleba
+request @98,-8 cargo-landing-pad assembling-machine-2=8 requester-chest=8 landfill=8 efficiency-module=16 piercing-rounds-magazine=200 automation-science-pack=500 logistic-science-pack=500 chemical-science-pack=500 space-science-pack=500 gun-turret=16 firearm-magazine=600 repair-pack=60 iron-plate=100 electronic-circuit=40 inserter=30 accumulator=30 solar-panel=20 on gleba
+on walk repeat 1m when time < 400h do game --file lua/gwalk.lua x=112 y=2 yumako=600 jellynut=250 low=60 eggs=6 maker=107.5,3.5
+on foe repeat 3m when time < 400h do game --file lua/foes.lua
+end +3000m

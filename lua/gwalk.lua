@@ -5,7 +5,11 @@ if e.get_health_ratio()<.5 and not e.autopilot_destination then local r=storage.
 local home=math.abs(P.x-hx)<8 and math.abs(P.y-hy)<8
 if storage.ghold then return end
 local function say(t) rcon.print(string.format('%s (%d,%d; yumako %d jellynut %d eggs %d turrets %d mags %d)',t,P.x,P.y,T.get_item_count('yumako'),T.get_item_count('jellynut'),T.get_item_count('pentapod-egg'),T.get_item_count('gun-turret'),T.get_item_count('firearm-magazine'))) end
-local function go(x,y,why) e.autopilot_destination={x,y} G.still=0 say(why..' to '..math.floor(x)..','..math.floor(y)) end
+-- the way goes round every enemy unit and nest by 60 tiles, else they follow it home: a medium stomper (8000 health) alone tramples the whole plant
+local U for _,u in pairs(s.find_entities_filtered{type={'unit','spider-unit','unit-spawner'},force='enemy'}) do U=U or {} U[#U+1]=u.position end U=U or {}
+local function clear(a,b,z) local dx,dy=b.x-a.x,b.y-a.y local l=dx*dx+dy*dy local m=1e9 for _,n in pairs(U) do if (n.x-z.x)^2+(n.y-z.y)^2>60*60 and (n.x-P.x)^2+(n.y-P.y)^2>60*60 then local u=l>0 and math.max(0,math.min(1,((n.x-a.x)*dx+(n.y-a.y)*dy)/l)) or 0 m=math.min(m,(a.x+u*dx-n.x)^2+(a.y+u*dy-n.y)^2) end end return m>=60*60,m end
+local function path(x,y) local A,B={x=P.x,y=P.y},{x=x,y=y} e.autopilot_destination=nil if not clear(A,B,B) then local b,bl for k=0,23 do for r=1,5 do local v={x=(A.x+B.x)/2+r*60*math.cos(k*math.pi/12),y=(A.y+B.y)/2+r*60*math.sin(k*math.pi/12)} if s.get_tile(v.x,v.y).valid and s.get_tile(v.x,v.y).name~='gleba-deep-lake' then local L=math.sqrt((v.x-A.x)^2+(v.y-A.y)^2)+math.sqrt((v.x-B.x)^2+(v.y-B.y)^2) if (not bl or L<bl) and clear(A,v,B) and clear(v,B,B) then b,bl=v,L end end end end if b then e.add_autopilot_destination(b) end end e.add_autopilot_destination(B) end
+local function go(x,y,why) path(x,y) G.still=0 say(why..' to '..math.floor(x)..','..math.floor(y)) end
 if e.autopilot_destination then if math.abs(e.speed)<0.01 then G.still=(G.still or 0)+1 if G.still>=2 then G.still=0 local d=e.autopilot_destination if G.at and (G.at.x-P.x)^2+(G.at.y-P.y)^2<900 then G.sn=(G.sn or 1)+1 else G.sn=1 end G.at={x=P.x,y=P.y} local w=math.min(150,25*G.sn) e.autopilot_destination={P.x+math.random(-w,w),P.y+math.random(-w,w)} e.add_autopilot_destination(d) return say('stuck, goes round') end end return say('walks') end
 local known=function(n) return f.technologies[n].researched end
 local net=s.find_logistic_network_by_position({hx,hy},'player') local function have(n) return net and net.get_item_count(n) or 0 end
@@ -58,6 +62,7 @@ if want=='yumako-tree' and tw then nY=1500 local tp=tw.position if math.abs(P.x-
 local near=s.find_entities_filtered{name=want,position=P,radius=17} local need=want=='yumako-tree' and math.ceil((nY-T.get_item_count('yumako'))/50) or want=='jellystem' and math.ceil((tonumber(kv.jellynut)-T.get_item_count('jellynut'))/50) or 1
 if #near>0 then local m=0 for _,t in pairs(near) do if t.to_be_deconstructed() then m=m+1 end end for _,t in pairs(near) do if m<need and not t.to_be_deconstructed() then t.order_deconstruction(f) m=m+1 end end if m>0 then return say('picks '..m..' '..want) end end
 local N={} for _,n in pairs(s.find_entities_filtered{type={'unit-spawner','turret'}}) do if n.force.name=='enemy' then N[#N+1]=n.position end end
+for _,u in pairs(U) do N[#N+1]=u end
 -- nests an earlier play of the same map scouted (p30), which this one may not have seen yet
 for _,q in pairs{{-97,-354},{267,54},{400,149},{340,-230},{400,285},{-304,-272},{-389,286}} do N[#N+1]={x=q[1],y=q[2]} end
 local function dummy() end

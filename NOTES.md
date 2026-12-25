@@ -42,7 +42,7 @@
 | p16 | the spidertron dropped, pad and port out of its trunk, the whole outpost built in 23 minutes; **military science, the eighth, made on Nauvis**; save `p16a` | 56h53 |
 | p17 | the second freighter, Robin: parts of a silo and science packs for Nauvis | in work |
 
-Rebuild order: p01 .. p11, p12, p12c, p12b, p13, p14, p14b (to its save `p14c`), p14e, p14f, p15, p16, p17.
+Rebuild order: p01 .. p11, p12, p12c, p12b, p13, p14, p14b (to its save `p14c`), p14e, p14f, p15, p16, p17 .. p22; then see "Rebuild order after p22".
 
 ## The second ship, Wren (make_s20.py)
 - Ember burned 25 rounds a minute over Fulgora and the base lifts about 13 (low density structure, 6.5 a minute out of the scrap, is the limit). So Wren catches **metallic** chunks as well, smelts the ore in two electric furnaces and presses her own magazines. On the bench (free goods) she stood 28 minutes over Fulgora without a scratch and made 400 packs.
@@ -79,5 +79,26 @@ The robots' stock of electronic circuits came from the loot and ran out at 40h; 
 ## What scripts do that a player's hand would do (no item is ever made by script)
 There is no player character, so some handling is done by small scripts that only move items which exist: `cargo.lua` packs a mixed rocket out of the robots' chests, `portfill.lua`/`portdraw.lua` put robots into and take them out of roboports, `unload.lua`/`setdown.lua` empty the spidertron's trunk into the robots' network, `bow.lua`/`lee.lua` set crusher recipes and filters and throw surplus overboard, `vwalk.lua`/`gwalk.lua` steer the spidertron. Destroying surplus (overboard, into lava) happens too.
 
-## Gleba: benched, being flown for real now
-`make_g1.py`, `lua/gwalk.lua`: on a free bench with the same map the whole chain ran: fruit by the spidertron, spoilage to nutrients, eggs from two lone small nests (six turrets each, set up and taken down by its robots), biochambers, bioflux, 18 agricultural packs. Not yet done in the real game (this line changes when it is).
+## Gleba and agricultural science (p26 to p37, played for real, 145h on)
+**The tenth science, agricultural, was made in the real game at 151.2h (p31: 48 packs) and used on Gleba itself: `tree-seeding` researched at about 155h (p34), then `carbon-fiber` (500 units) begun.**
+- p27, p27b, p28: Robin's loads, the spidertron back from Vulcanus by way of Nauvis, landed on Gleba at 145h; pad, port, power, processors by its robots; the farming techs open by real harvests.
+- Raids give the first eggs, the breeder does the rest (30 nutrients an egg). Packs spoil in an hour and Gleba has no silo, so three labs stand beside the plant and the other four colours come by ship (p32).
+- `g9_farm` (p34): one agricultural tower on natural yumako soil at (-18.5,221.5), 25 trees, 12 panels, a chest of seeds and one of fruit; the spidertron carries 2,000 and more yumako a trip. Before that the wild groves were picked bare within ten hours: they do not grow again.
+- `lua/gwalk.lua` is the whole foreman there: fruit, seeds, eggs (stale ones thrown out before they hatch), breeder and pack chamber fed in turn, raids, guard.
+
+### What went wrong on Gleba, and what cured it
+| play | what happened | cure |
+|---|---|---|
+| p29 | a shelf of eggs hatched, 31 wrigglers, spidertron dead | eggs over 55 % (beyond two) or 80 % spoiled are thrown away |
+| p30 | grove at 390 tiles beside strafers; spidertron dead, then the whole place trampled | goals no farther than 475, 80 from every nest, also nests only an earlier play has seen |
+| p31 | 23 eggs bred and thrown away, no nutrients for bioflux; one requester chest short stopped the flux chamber without a word | breeder fed only below a stock of eggs; two seed chests given up |
+| p32 | 48 packs spoiled while the labs were on the way; the raid's only egg went into a pack | packs only from the third spare egg on |
+| p33 | hands of the labs the wrong way round (`L.ins` names the side it takes from) | turned |
+| p34 | seeds (ten a slot) filled the mash shelf and stopped the plant | the trunk takes them, for sowing |
+| p34, p35 | ten turrets set by a nest without rounds: dead within a minute | the rounds are in the ghost (`insert_plan`) |
+| p34, p36 | a medium stomper (8,000 health) woken by the flight path follows home and tramples everything, ten turrets or not | the way goes round every enemy unit by 60 tiles; from a raid home by a long loop |
+
+A raid only where nobody stands guard (the walker counts units within 48 tiles).
+
+## Rebuild order after p22
+p22 (save p22b by hand, 88h32), p23 (p23a, 109h36), p24 (p24b p24c p24d, 118h37), p25 (p25a p25b, 133h08), p26 (p26a, 137h13), p27 (p27n, 141h24), p27b (p27c, p27a, 145h35), p28 (p28b, 147h46), p29 (checkpoint at 150.82h as `p29c`), p31 (p31b, 151.6h), p32 (checkpoint 154.21h as `p32s`), p33 (p33a, 154.87h), p34 (p34a 155.35h, p34b, p34c 158.2h), p35 (p35a; checkpoint 160.10h as `p35s`), p36 (p36a, 160.5h), p37 (p37a, renewed by `guard.sh`). p30 is a dead branch. "By hand" means `./fg sim save NAME` while the play runs; `python3 ckpt.py N` lists checkpoints with their hours, `ckpt.py PLAY NAME` makes one a save. The plays also had orders by hand while they ran (ship trips by `lua/hop.lua`, `loads.sh`, `courier.sh`, pastes of g8 to g11, `lua/sp3.lua`, `lua/rq.lua`): a replay needs them at about the same hours.
