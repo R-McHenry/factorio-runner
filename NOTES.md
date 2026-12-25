@@ -34,8 +34,9 @@
 | s17 | 55h37m | **the ship is over Vulcanus**, 14 of 14 guns, hub unharmed, 983 magazines on arrival. No rocket was launched while it was away (checked in the play's record) |
 | s18 | 60h12m | from s16: Vulcanus and straight back to Nauvis; 740 space packs made in that orbit in 1.2 hours; to Gleba and back; **planet-discovery-fulgora researched** (accumulators first) |
 | s19 | 61h32m | **the ship over Fulgora**, 14 guns, hub unharmed, 621 magazines on arrival. Six crossings since s16, no gun lost, no rocket launched while it was away |
-| s20 | 61h28m | (replay from 61h18m, `s19.plan`) a heating tower at the reactor burns rocket fuel, so the last 9 uranium cells are a reserve; A second trip to Fulgora and back cost 9 of 14 guns and a quarter of the hub: that crossing needs more than 1,750 magazines both ways. Play goes on from before it |
+| s20 | 61h28m | (replay from 61h18m, `s19.plan`) a heating tower set at the reactor (its hand was the wrong way round and fed nothing until 64h; the last uranium cells were burnt by then); A second trip to Fulgora and back cost 9 of 14 guns and a quarter of the hub: that crossing needs more than 1,750 magazines both ways. Play goes on from before it |
 | s23 | 63h40m | **production science**: modules, logistics 2, productivity module, railway and the pack itself researched, 75 packs made in the mall (750 rails, 25 electric furnaces, 25 modules), spent on effect-transmission |
+| s24 | 64h29m | battery plant on the acid pipe, robot frames, 12 more logistic robots (62 now); the base runs on rocket fuel alone, core held at about 700 degrees by `heatwire.lua` |
 
 The flight was replayed five times from q3; what each lacked is under "learned". The last one waited until 750 processing
 units and light structures and 600 rocket fuel lay in store, and carried spare collectors and assemblers.
@@ -85,6 +86,10 @@ off, so the count of biochambers is fixed.
   the ship should wait at Nauvis and touch Gleba only to load and unload.
 - The hub has 59 slots and chunks do not stack. It jammed twice at Nauvis (886 ice; 30 metal chunks), and a jammed hub
   makes no magazines. `collect.lua` now stops the collectors' hands, lets idle crushers help, and lays ore out of a full hub.
+- In these layouts the letter of an inserter is the side it takes FROM. Two were drawn the other way round (tower, battery plant).
+- A reading that looks right can have another cause: the tower was warm because the reactor warmed it. Ask what was burnt.
+- Whoever stands beside a shared chest starves with it: with the processors' chest switched off the acid stopped, and with it the batteries.
+- Fulgora's crossing is the dearest: about 880 magazines one way, and 9 guns lost on a round trip with 1,750.
 
 ## Shown on the bench only (goods or technologies given free; `lua/*_bench.lua`)
 - Stage 9 (silo and its workshops) from s7, silo built.
