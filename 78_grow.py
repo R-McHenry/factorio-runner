@@ -21,6 +21,10 @@ def grown(found=FOUND2, am2=AM22):
     pipes(b, [(-10, 23), (-10, 25), (-32, 25)]); E(b, "pipe", -8, 20)
     ptg(b, -12, 23, 0); ptg(b, -12, 26, 8); pipes(b, [(-12, 27), (-8, 27), (-8, 23)])
     B = Brain(b); z1 = B.valve((-6, 20.5), 12, "molten-copper", (-6, 21), 30); z2 = B.valve((-7.5, 22), 0, "molten-iron", (-5, 21), 45); t = B.pulse(-4, 21, -4, 23)
+    for e in b.ents:      # they feed for the first half of a turn only: the hand at the foundry's out side is slower than its casting, and 40 iron left in the door barred the copper for the rest of the day (244h)
+        if e["entity_number"] in (z1, z2):
+            for k in e["control_behavior"]["decider_conditions"]["conditions"]:
+                if k["first_signal"]["name"] == "signal-S": k.update(first_signal=sig("signal-C"), comparator="<", constant=1000)
     p = E(b, "medium-electric-pole", -5, 23); p0 = cell(-9, 20)["entity_number"]; f = next(e for e in b.ents if e["name"] == "foundry"); f["control_behavior"].update(read_contents=True, include_in_crafting=False, read_ingredients=True); q = cell(-13, 15)["entity_number"]
     b.wire(p, 5, p0, 5); b.wire(q, 2, p0, 2); b.wire(p0, 2, z1, 2); b.wire(z1, 2, z2, 2); b.wire(f["entity_number"], 1, z1, 1); b.wire(z1, 1, z2, 1); b.wire(t, 3, z2, 1)
     return b
@@ -39,6 +43,9 @@ def vlay(g, b, rows=(5, 15), **new):
     for r in rows:
         o = {**old[r], **new.get(f"r{r}", {})}
         if o: vset(g, r, **o)
+def flush(g):
+    """the flush button on the foundry's right door, the shared pipe and its two valves: a paste over live valves opens them for a moment and floods the door"""
+    g.lua(f"for _,p in pairs{{{{'pump',-5.5,-15}},{{'pipe',-5.5,-13.5}},{{'pump',-4,-13.5}},{{'pump',-5.5,-12}}}} do local e={V}.find_entity(p[1],{{p[2],p[3]}}) if e then e.clear_fluid_inside() end end")
 def fluid(g, f): return int(float(g.lua(f"local n=0 for _,t in pairs({V}.find_entities_filtered{{name='storage-tank',force=F}}) do n=n+(t.get_fluid_contents()['{f}'] or 0) end rcon.print(math.floor(n))").split()[-1]))
 def cast(g, recipe, item, n, **k):
     if S9.net(g, item)[item] >= n: return
@@ -62,7 +69,7 @@ def door(g, iron):
     hand(g, F_, "casting-steel", FC); g.lua(f"local e={pc(*out_)} if e then e.order_deconstruction(F) end"); print("cut", g.until(f"{pc(*out_)}==nil", 200, 5, "cut")); g.lua(fl)
     b = BP(); E(b, "pipe", *in_); b.add("pump", -9.5, 19, 0, fluid_filter="molten-iron" if iron else "lava"); print(paste_on(g, "vulcanus", at(b)), L.ghosts(g, 100))      # no flush after this: the pipe then belongs to the tank's line, and the button empties all of it (23,000 iron at 240h)
 if __name__ == "__main__":
-    g = Game(sys.argv[1]); know(g); g.studies = False; b = at(grown()); b.check() if hasattr(b, "check") else 0; need = lack(g, b); need.pop("x"); print(need, flush=True)
+    g = Game(sys.argv[1]); know(g); g.studies = False; b = at(grown()); print([e["control_behavior"] for e in b.ents if e["position"] == dict(x=-3.5, y=-12)]); b.check() if hasattr(b, "check") else 0; need = lack(g, b); need.pop("x"); print(need, flush=True)
     if "copper" in sys.argv: hand(g, F_, "molten-copper-from-lava", FC, calcite=20); g.until(f"(function() local n=0 for _,t in pairs({V}.find_entities_filtered{{name='storage-tank',force=F}}) do n=n+(t.get_fluid_contents()['molten-copper'] or 0) end return n>=9000 end)()", 1800, 10, "copper"); print(g.clock(), fluid(g, "molten-copper"))
     if "cable" in sys.argv: spid(g, "requests", "clear", "construction-robot=10:10", "trash=yes"); cast(g, "casting-copper-cable", "copper-cable", 1300)
     if "iron" in sys.argv:
@@ -77,4 +84,4 @@ if __name__ == "__main__":
             g.lua(f"for _,p in pairs{cells} do local e={V}.find_entity('pipe',p) if e then e.order_deconstruction(F) end end"); print("cut", g.until(f"{V}.find_entity('pipe',{{-3.5,-13.5}})==nil and {V}.find_entity('pipe',{{-4.5,-13.5}})==nil and {V}.find_entity('pipe',{{-5.5,-13.5}})==nil", 200, 5, "cut")); g.lua(f"{V}.find_entity('pump',{{-5.5,-15}}).clear_fluid_inside()")
         hand(g, F_, None, FC); hand(g, A_, None, AC); vlay(g, b, r5={"landfill": 100000, "automation-science-pack": 200, "logistic-science-pack": 200, "inserter": 20, "transport-belt": 20, "electronic-circuit": 200}, r15={"molten-copper": 12000, "molten-iron": 12000, "pipe": 50, "iron-gear-wheel": 60, "copper-cable": 400, "copper-plate": 100, "iron-plate": 300, "steel-plate": 100, "metallurgic-science-pack": 0, "tungsten-plate": 0, "big-mining-drill": 0})
         for p in ((-14, -20), (-14, -32), (-24, -18), (-22, -30), S9.HOME): L.walk(g, *p); g.run(8); L.calm(g, 100)
-        print(g.clock(), lack(g, b), g.lua(f"for _,e in pairs({V}.find_entities_filtered{{name='entity-ghost'}}) do rcon.print(e.ghost_name..e.position.x..','..e.position.y) end"))
+        flush(g); print(g.clock(), lack(g, b), g.lua(f"for _,e in pairs({V}.find_entities_filtered{{name='entity-ghost'}}) do rcon.print(e.ghost_name..e.position.x..','..e.position.y) end"))
