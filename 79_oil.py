@@ -4,7 +4,7 @@ Water has the plant's west port. Steam, light oil, gas, heavy oil and acid share
 import sys, importlib; sys.path[:0] = ["challenge/lib", "challenge"]
 M = importlib.import_module("78_grow"); from vulcan import *; import vulcan; globals().update({k: getattr(M, k) for k in ("V", "SP", "L", "S9", "P7", "hand", "fit", "vlay", "lack", "ptg", "F_", "A_", "FC", "AC", "fluid", "flush")})
 st = lambda n, v: cond(n, ">=", v, R)
-CHEM2 = [("acid-neutralisation", 1, 10), ("steam-condensation", 1, 1, [st("steam", 3000)]), ("plastic-bar", 1, 10, [st("petroleum-gas", 300)]), ("sulfur", 1, 10, [st("petroleum-gas", 300), st("water", 300)]), ("light-oil-cracking", 1, 1, [st("light-oil", 300), st("water", 300)]), ("heavy-oil-cracking", 1, 1, [st("heavy-oil", 300), st("water", 300)])]
+CHEM2 = [("acid-neutralisation", 1, 10), ("steam-condensation", 1, 1, [st("steam", 28000)]), ("plastic-bar", 1, 10, [st("petroleum-gas", 300)]), ("sulfur", 1, 10, [st("petroleum-gas", 300), st("water", 300)]), ("light-oil-cracking", 1, 1, [st("light-oil", 300), st("water", 300)]), ("heavy-oil-cracking", 1, 1, [st("heavy-oil", 300), st("water", 300)])]
 def oil(am2=M.AM22, chem=CHEM2, found=M.FOUND2):
     keep = vulcan.CHEM, Brain.crafter; cr = Brain.crafter
     def crafter(s, c, recipes, speed, targets, *a, **k):
@@ -32,6 +32,10 @@ def oil(am2=M.AM22, chem=CHEM2, found=M.FOUND2):
     z = [B.valve((x+.5, -17), 8, f, d, h) for f, x, d, h in (("steam", -21, (-20, -15), 2500), ("light-oil", -17, (-16, -15), 61), ("petroleum-gas", -13, (-12, -15), 61), ("heavy-oil", -9, (-9, -15), 81))]+[B.valve((-7, -15.5), 12, "sulfuric-acid", (-7, -15), 250)]
     for i in (0, 4):      # a thousand a run: no beat, the pump runs while the box has room
         k = next(e for e in b.ents if e["entity_number"] == z[i])["control_behavior"]["decider_conditions"]; k["conditions"] = [c for c in k["conditions"][:4] if c["first_signal"]["name"] != "signal-T"]
+    for e in b.ents:      # open for what the recipe takes (green), not for what the machine holds (red): its own steam opened the steam valve and barred the acid (249h)
+        if e["entity_number"] in z:
+            for k in e["control_behavior"]["decider_conditions"]["conditions"]:
+                if k["comparator"] == ">" and k.get("constant") == 0 and k["first_signal"]["name"] != "signal-W": k["first_signal_networks"] = dict(red=False, green=True)
     pulse = B.pulse(-23, -15, -21, -14); b.wire(pulse, 3, z[0], 1); b.wire(pl, 1, z[0], 1)
     for u, w in zip(z, z[1:]): b.wire(u, 1, w, 1); b.wire(u, 2, w, 2)
     # recipe with the machine's contents on the b poles' red; stock red and parts green on the p poles
@@ -88,12 +92,12 @@ if __name__ == "__main__":
     if "lay" in sys.argv:
         up(("chemical-plant", -9.5, .5), ("requester-chest", -12.5, .5), ("fast-inserter", -11.5, .5), ("fast-inserter", -7.5, .5), ("storage-chest", -6.5, .5), ("requester-chest", 12.5, 15.5)); L.calm(g, 100)
         need = lack(g, b); need.pop("x"); need["requester-chest"] = 2; need["pipe"] += 4; print(need, aboard(**{k.replace("-", "_"): v for k, v in need.items()}), L.trunk(g)); L.clear(g, b)
-        hand(g, F_, None, FC); hand(g, A_, None, AC); vlay(g, b, r0={"steam": 20000, "water": 10000, "light-oil": 8000, "petroleum-gas": 8000, "plastic-bar": 200, "sulfur": 50}, r5={"advanced-circuit": 100})
+        hand(g, F_, None, FC); hand(g, A_, None, AC); vlay(g, b, r0={"steam": 42000, "water": 10000, "light-oil": 8000, "petroleum-gas": 8000, "plastic-bar": 200, "sulfur": 50}, r5={"advanced-circuit": 100})
         for p in ((-14, -34), (-22, -36), (-22, -44), (-14, -44), (-6, -46), (0, -46), (-4, -40), (-6, -24), S9.HOME): L.walk(g, *p); g.run(8); L.calm(g, 100)
         flush(g); print(g.clock(), lack(g, b))
     if "chest" in sys.argv:
         up(("requester-chest", -28.5, -11.5), ("fast-inserter", -27.5, -11.5)); L.calm(g, 60); h = b.part(lambda x, y, n: (n == "requester-chest" and (x, y) == (-20.5, -46.5)) or (n == "fast-inserter" and (x, y) == (-21.5, -46.5)) or (n == "medium-electric-pole" and (x, y) == (-17.5, -45.5)) or n in ("oil-refinery", "medium-electric-pole") and y < -40); print(len(h.ents), aboard(requester_chest=1, fast_inserter=1), paste_on(g, "vulcanus", h)); L.walk(g, -14, -40); L.ghosts(g, 60); g.run(5); L.walk(g, *S9.HOME); P7.ask(g, trash="yes")
-    if "row0" in sys.argv: h = b.part(lambda x, y, n: x < -11.9 and -36.1 < y < -31.4 and "combinator" in n); print(len(h.ents)); old = {"steam": 20000, "water": 10000, "light-oil": 8000, "petroleum-gas": 8000, "plastic-bar": 200, "sulfur": 50}; paste_on(g, "vulcanus", h); vset(g, 0, **{k.replace("-", "_"): v for k, v in old.items()})
-    if "valves" in sys.argv:      # the valves' combinators anew, then the flush button on the plant's two doors and its bus
-        h = b.part(lambda x, y, n: n == "decider-combinator" and x < -3 and -50 < y < -46); print(len(h.ents), paste_on(g, "vulcanus", h))
+    if "row0" in sys.argv: sys.argv.append("valves"); h = b.part(lambda x, y, n: x < -11.9 and -36.1 < y < -31.4 and "combinator" in n); print(len(h.ents)); old = {"steam": 42000, "water": 10000, "light-oil": 8000, "petroleum-gas": 8000, "plastic-bar": 200, "sulfur": 50}; paste_on(g, "vulcanus", h); vset(g, 0, **{k.replace("-", "_"): v for k, v in old.items()})
+    if "valves" in sys.argv or "flush" in sys.argv:      # the valves' combinators anew, then the flush button on the plant's two doors and its bus
+        h = b.part(lambda x, y, n: n == "decider-combinator" and x < -3 and -50 < y < -46); print(len(h.ents), paste_on(g, "vulcanus", h)) if "flush" not in sys.argv else 0; g.run(1)
         g.lua(f"for _,p in pairs{{{{'pump',-24.5,-14}},{{'pipe',-24.5,-15.5}},{{'pump',-7,-15.5}},{{'pump',-20.5,-17}},{{'pump',-16.5,-17}},{{'pump',-12.5,-17}},{{'pump',-8.5,-17}}}} do local e={V}.find_entity(p[1],{{p[2]+{SITE[0]},p[3]+{SITE[1]}}}) if e then e.clear_fluid_inside() end end")
