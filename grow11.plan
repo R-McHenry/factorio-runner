@@ -499,6 +499,7 @@ on up2 repeat 3m when done ready and stands burner-mining-drill < 1 do game --fi
 on walk repeat 30s when time >= 1212m do game --file lua/walk.lua
 [ # repair packs at once; the roboport bench had no advanced circuits; the spider's rule mended
   when time >= 1263m
+  game --file lua/shed.lua 435 -10 60 keep=26
   game --file lua/walkon2.lua on
   recipe @17,46 assembling-machine-2 repair-pack
   carry advanced-circuit 225 in @20,46 --name iron-chest
@@ -507,4 +508,9 @@ on walk repeat 30s when time >= 1212m do game --file lua/walk.lua
   recipe @17,46 assembling-machine-2 roboport
 ]
 on walk2 repeat 30s when time >= 1264m do game --file lua/walk2.lua
+[ # the plant is at its limit: less to feed
+  when time >= 1274m
+  game --file lua/shed.lua 435 -10 70 keep=8 labs=0
+  game --file lua/asks.lua off -11,123 -22,132 -9,57
+]
 end +900m
