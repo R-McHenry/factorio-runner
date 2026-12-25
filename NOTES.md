@@ -29,7 +29,7 @@ Science made in the real game: red, green, blue, purple, military, space, metall
 
 ### What comes next
 The saves are not in this repository (`.game/main` is lost with its machine): the scripts in the order under Rebuild are the way back.
-1. Let step 81 run (`python challenge/81_on.py main` from the toolkit's folder; the spidertron must be at home first): the study queue is empty: mining-productivity-3 or steel-plate-productivity (purple) next. Green packs are the brake: belts and inserters rank last on assembler 2's list; order 100 and 80 of them.
+1. Let step 81 run (`python challenge/81_on.py main` from the toolkit's folder; the spidertron must be at home first): within reach of Vulcanus' five packs: worker-robots-speed-4 (250), worker-robots-storage-3 (450), research-speed-6 (500), then mining-productivity-3. Engine units (10 s each) are the brake of the blue packs.
 2. A second rocket (50 of 50 parts) stands ready. A platform over Vulcanus must have a gun and rounds in its first load; the science station (about 750 kg) might fit one mixed load, which the game's own requests do not make: not tried.
 3. 1,100 space packs lie at Nauvis' pad and 2,800 in Orbit's hub. A ship back to Nauvis would open every study that needs space science, and bring copper home.
 4. Watch the calcite (29,000 under each drill) and the coal (131,000 in reach): nothing reports a dry drill.
@@ -114,6 +114,7 @@ The log above is the first game's. The second replays its steps with what they t
 - 318h30 (step 94) Vulcanus' beacon (the only one there) with two speed modules, between assembler 2 (1.05 -> 1.5) and the foundry (-> 4).
 - By 319h30 logistics-3 studied (300 purple packs); research-speed-5 at 13 % by 319h35.
 - **By 326h28 research-speed-5 studied (500 purple packs in seven hours); 98 studies in all.** Last save: s101 (326h28), spidertron at home, study queue empty. Packs made on Vulcanus in all (game's own count at 325h06): red 2,133, green 2,051, blue 1,636, purple 1,251, yellow 225, metallurgic 504.
+- 326h28 the game taken up again from s101 (a few real minutes only). Queue: inserter-capacity-bonus-3, braking-force-1, worker-robots-speed-4 (yellow). Orders on assembler 2 now: belts 100, inserters 80, engine units 40, so green and blue packs keep pace.
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
