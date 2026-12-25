@@ -124,10 +124,10 @@ def forts(r, sp, w, g):
         look(); let_go2(r); choose(r)
         if r.tick % (4 * MIN) < 50 * SEC: rounds(r, low=6, n=10, area=(165, 220, 205, 262))              # the guns at the wells, since roboports reach them
    
-    home = lambda *k: {i: n for i, n in bill_of_ghosts(r, -75, -90, BORDER, 95).items() if any(q in i for q in k)}
+    home = lambda *k: {i: n for i, n in bill_of_ghosts(r, -75, -90, BORDER, 262).items() if any(q in i for q in k)}
     if len(bill_of_ghosts(r, -75, -90, 120, 95)) and not r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{name={'laser-turret'},area={{52,75},{66,90}}}+game.surfaces.nauvis.count_entities_filtered{ghost_name='laser-turret',area={{52,75},{66,90}}})") != '0': [laser_post(r, x, y) for x, y in EASTWALL + FORT]
     def ok():
-        w.first = {**home("pipe", "flame", "pole", "wall", "belt", "splitter", "solar", "drill", "requester", "provider", "assembling", "inserter", "chemical", "engine"), "medium-electric-pole": 20, "advanced-circuit": 60}
+        w.first = {**home("pipe", "flame", "pole", "wall", "belt", "splitter", "solar", "drill", "requester", "provider", "assembling", "inserter", "chemical", "engine"), "medium-electric-pole": 20, "big-electric-pole": 4, "pumpjack": 1, "advanced-circuit": 60}
         if crew22(r) + r.stock("construction-robot") < 45: w.first = {"construction-robot": 20}                # nothing is built without builders: while they are few they come before everything
         elif r.tick % (4 * MIN) < 160 * SEC and int(r.lua("rcon.print(game.surfaces.nauvis.find_entities_filtered{name='roboport',position={8,8},radius=3}[1].logistic_network.all_logistic_robots)")) < 130: w.first = {"logistic-robot": 24}      # 53 carriers for 32 machines: every bench waited for parts
         if home("requester", "assembling"): w.first = {**home("requester", "assembling", "inserter", "provider", "pole")}                # the circuit cells before all else
