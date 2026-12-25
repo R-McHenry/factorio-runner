@@ -9,7 +9,7 @@ def ship(panels=6, keep=100, chunks=20, speed=20, beat=0):
     """beat: the oxidizer pump lets one tick through (20 units) every `beat` ticks: an even speed. 0: the old throttle by speed, which swung between 0 and 50"""
     b = BP(); B = Brain(b)
     # bow: gun, crusher, collector
-    E(b, "gun-turret", -1, -7, w=2, h=2); E(b, "inserter", -1, -5, 8)
+    E(b, "gun-turret", -1, -7, w=2, h=2); E(b, "inserter", -1, -5, 8, use_filters=True, filters=[dict(index=i+1, name=n, quality="normal", comparator="=") for i, n in enumerate(("piercing-rounds-magazine", "firearm-magazine"))])      # filtered: when the gun was shot away, this hand threw the hub overboard, the spidertron first (189h, replayed)
     cr = E(b, "crusher", -5, -7, 4, w=3, h=2, control_behavior=dict(set_recipe=True)); i1 = E(b, "inserter", -4, -5, 8, use_filters=True, control_behavior=dict(circuit_set_filters=True)); E(b, "inserter", -3, -5, 0)
     co = E(b, "asteroid-collector", 2, -8, 0, w=3, h=3, control_behavior=dict(circuit_set_filters=True)); i2 = E(b, "inserter", 3, -5, 0, use_filters=True, control_behavior=dict(circuit_set_filters=True))
     # stern: plant, its ports, tank, thruster

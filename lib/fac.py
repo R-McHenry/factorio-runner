@@ -53,7 +53,8 @@ planet-discovery-vulcanus planet-discovery-fulgora robotics utility-science-pack
                 s.keeping = True
                 try:
                     import importlib; k = importlib.import_module("40_drills")
-                    for f in k.FIELDS: k.move(s, f)
+                    if s.lua("rcon.print(S.count_entities_filtered{name='spidertron'})") != "0":      # step 68: it may be on Vulcanus
+                        for f in k.FIELDS: k.move(s, f)
                     importlib.import_module("49_chests").chests(s)
                 finally: s.keeping = False
         n = int(sec*60); s.lua(f"game.speed=1000 game.tick_paused=true game.ticks_to_run={n}")
