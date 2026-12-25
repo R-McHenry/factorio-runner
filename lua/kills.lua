@@ -1,0 +1,3 @@
+-- kills and damage by site: guns (16-cell squares) and flame turrets
+local s=game.surfaces.nauvis local g,o={},{} for _,e in pairs(s.find_entities_filtered{name={"gun-turret","flamethrower-turret"},force="player"}) do local k=math.floor(e.position.x/16)*16 ..","..math.floor(e.position.y/16)*16 g[k]=g[k] or {0,0,0,0} local i=e.name=="gun-turret" and 1 or 3 g[k][i]=g[k][i]+1 g[k][i+1]=g[k][i+1]+e.kills end
+local t={} for k,v in pairs(g) do t[#t+1]={v[2]+v[4],k.." guns "..v[1]..":"..v[2]..(v[3]>0 and " fire "..v[3]..":"..v[4] or "")} end table.sort(t,function(a,b) return a[1]>b[1] end) for i=1,math.min(40,#t) do o[#o+1]=t[i][2] end rcon.print(table.concat(o,"; "))
