@@ -7,6 +7,6 @@ set(hand(-4.5,-2.5),"metallic-asteroid-chunk") set(hand(4.5,-2.5),"carbonic-aste
 for _,c in pairs(s.find_entities_filtered{type="asteroid-collector"}) do local side=c.position.x<0 and -4.5 or 4.5 local w={}
  for _,y in pairs{-2.5,-1.5} do local f=hand(side,y).get_filter(1) w[#w+1]=type(f.name)=="string" and f.name or f.name.name end
  for i,n in pairs(w) do c.set_filter(i,n) end rcon.print(side.." catches "..table.concat(w," ")) end
--- chunks do not stack: fifteen of each filled the last slots of a loaded hub and stopped every hand. Three of each are enough.
+-- chunks do not stack: fifteen of each filled the last slots of a loaded hub and stopped every hand. One of each is enough.
 for _,h in pairs(s.find_entities_filtered{type="inserter"}) do local f=h.get_filter(1) local n=f and (type(f.name)=="string" and f.name or f.name.name) local b=h.get_control_behavior()
- if n and n:find("asteroid%-chunk") and h.pickup_target and h.pickup_target.type=="asteroid-collector" and b then local c=b.circuit_condition c.fulfilled=nil c.constant=3 b.circuit_condition=c end end
+ if n and n:find("asteroid%-chunk") and h.pickup_target and h.pickup_target.type=="asteroid-collector" and b then local c=b.circuit_condition c.fulfilled=nil c.constant=1 b.circuit_condition=c end end
