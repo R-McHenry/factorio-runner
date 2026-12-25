@@ -104,9 +104,9 @@ class Brain:
         b.wire(z1, 3, a4, 3); b.wire(i, 1, q, 1)
         if fuel: k = E(b, "constant-combinator", x, c, control_behavior=constant([(FUEL[0], 5)])); b.wire(k, 1, a4, 3)
         p = E(b, "medium-electric-pole", x+2, c); j = E(b, "medium-electric-pole", ox-9, c+2); b.wire(a4, 3, j, 1); b.wire(j, 1, i, 1); b.wire(m["K"], 4, m["pole"], 2); b.wire(m["pole"], 2, j, 2); b.wire(j, 2, p, 2); b.wire(p, 2, z1, 2); b.wire(j, 5, p, 5); b.wire(m["pole"], 5, j, 5)
-        if trunk or Brain.TRUNK:      # ore comes by belt at x -14: a long hand beside the other shares its filter; the chest asks for the same: with ore barred from it, stock that never moves counted as ore at hand and all three furnaces waited for copper that no longer came (63h). `no` can still take ore off its wire
+        if trunk or Brain.TRUNK:      # ore comes by belt at x -14: a long hand beside the other shares its filter; the chest asks for the same: with ore barred from it, stock that never moves counted as ore at hand and all three furnaces waited for copper that no longer came (63h). Barred again at 97h, a quarter of all flights: step 40 now moves dry drills in time
             b.wires.remove([i, 1, q, 1]); lh = E(b, "long-handed-inserter", ox+INS_X, c-1, 12, use_filters=True, control_behavior=dict(circuit_set_filters=True)); b.wire(lh, 1, i, 1)
-            no = E(b, "constant-combinator", ox+INS_X, c+2, control_behavior=constant([("iron-ore", 0), ("copper-ore", 0)])); pas = s.ari(ox+REQ_X, c+2, "signal-each", "+", 0, "signal-each"); b.wire(i, 1, pas, 1); b.wire(no, 2, pas, 2); b.wire(pas, 4, q, 2)
+            no = E(b, "constant-combinator", ox+INS_X, c+2, control_behavior=constant([("iron-ore", -BIG), ("copper-ore", -BIG)])); pas = s.ari(ox+REQ_X, c+2, "signal-each", "+", 0, "signal-each"); b.wire(i, 1, pas, 1); b.wire(no, 2, pas, 2); b.wire(pas, 4, q, 2)
         m["fpole"] = p; return m
 RECIPES = {}
 FUEL = ["coal"]      # step 15 turns the furnaces to solid fuel

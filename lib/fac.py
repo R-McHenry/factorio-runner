@@ -35,7 +35,7 @@ class Game:
     def clock(s): t = s.tick()//60; return f"{t//3600}h{t//60%60:02d}m{t%60:02d}"
     WISH = """automation electric-mining-drill logistic-science-pack steel-processing circuit-network automation-2 advanced-material-processing engine fluid-handling oil-gathering research-speed-1 research-speed-2
 plastics sulfur-processing advanced-circuit chemical-science-pack modules speed-module advanced-oil-processing lubricant processing-unit productivity-module advanced-material-processing-2 fast-inserter worker-robots-speed-2 effect-transmission research-speed-3
-electric-engine battery robotics logistic-robotics railway production-science-pack automation-3 concrete flammables rocket-fuel low-density-structure rocket-silo research-speed-4 bulk-inserter
+electric-engine battery robotics logistic-robotics railway production-science-pack automation-3 concrete flammables rocket-fuel low-density-structure rocket-silo military military-2 weapon-shooting-speed-1 physical-projectile-damage-1 physical-projectile-damage-2 weapon-shooting-speed-2 research-speed-4 bulk-inserter
 mining-productivity-1 mining-productivity-2 space-platform-thruster logistic-system speed-module-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2 electric-energy-accumulators landfill
 planet-discovery-vulcanus planet-discovery-fulgora robotics utility-science-pack planet-discovery-gleba uranium-mining uranium-processing""".split()
     first = []
