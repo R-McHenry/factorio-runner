@@ -42,7 +42,7 @@ class Brain:
         for p, q in zip(ps, ps[1:]): b.wire(p, 5, q, 5)
         # its own clock (signal-C, 1..dwell) and targets, in the pole row
         one = E(b, "constant-combinator", ox-16, c, control_behavior=constant([("signal-C", 1)])); tgt = E(b, "constant-combinator", ox-17, c, control_behavior=constant([(RECIPES.get(k, {}).get("out", k), v) for k, v in targets.items()]))
-        clk = b.add("decider-combinator", ox-18, c+.5, 4, control_behavior=decider([cond("signal-C", "<", dwell_s*60, R)]+([cond("signal-W", ">", 0, G, kind="or")] if hold else []), [out("signal-C", nets=R)]))      # hold: the turn lasts while the machine works
+        clk = b.add("decider-combinator", ox-18, c+.5, 4, control_behavior=decider([cond("signal-C", "<", dwell_s*60, R)]+([cond("signal-W", ">", 0, G, kind="or"), cond("signal-H", ">", 0, G, kind="or")] if hold else []), [out("signal-C", nets=R)]))      # hold: the turn lasts while the machine works
         b.wire(one, 1, clk, 1); b.wire(clk, 3, clk, 1); b.wire(clk, 3, lb, 1); b.wire(clk, 4, la, 2); b.wire(tgt, 2, R1[0], 2)
         if any("signal-G" in str(r[3]) for r in recipes if isinstance(r, tuple) and len(r) > 3):       # the slow clock: signal-G beside the targets
             g1 = E(b, "constant-combinator", ox-23, c, control_behavior=constant([("signal-G", 1)])); g2 = b.add("decider-combinator", ox-24, c+.5, 4, control_behavior=decider([cond("signal-G", "<", PHASES*1200 if dwell_s == 20 else 7900)], [out("signal-G")]))
@@ -54,13 +54,21 @@ class Brain:
             if o in s.rows: b.wire(s.rows[o]["pole"], 1, ps[0], 1); b.wire(s.rows[o]["pole"], 5, ps[0], 5)
         if not smelt:
             f1 = s.dec(ox-15, c+1, [cond("signal-each", ">=", BIG)], [out("signal-each", 1)])
-            f2 = s.dec(ox-16, c+1, [cond("signal-each", "<", BIG, R), cond("signal-each", ">", 0, R)]+([cond("signal-C", "<", dwell_s*54, G)] if hold else []), [out("signal-each", nets=R)])
+            f2 = s.dec(ox-16, c+1, [cond("signal-each", "<", BIG, R), cond("signal-each", ">", 0, R)]+([cond("signal-C", "<", dwell_s*54, G), cond("signal-each", "<", BIG, R, kind="or"), cond("signal-each", ">", 0, R), cond("signal-H", ">", 0, R)] if hold else []), [out("signal-each", nets=R)])
             b.wire(R2[0], 3, f2, 1); b.wire(f2, 1, f1, 1); me.update(recipe=f1, parts=f2)
             if hold: b.wire(la, 2, f2, 2); b.wire(f1, 4, clk, 2)      # no more parts from nine tenths of the turn on: what is begun gets done, nothing is thrown out half made
             if any(RECIPES[x[0] if isinstance(x, tuple) else x]["fl"] for x in recipes):        # signal-S beside the parts: the last seconds before a switch and the first ticks after it, valves shut
                 sh = b.add("decider-combinator", ox-20, c+.5, 4, control_behavior=decider([cond("signal-C", ">", dwell_s*60-360), cond("signal-C", "<", 15, kind="or")], [out("signal-S", 1)]))
                 b.wire(clk, 3, sh, 1); b.wire(sh, 4, f2, 4)
                 cc = b.add("decider-combinator", ox-27, c+.5, 4, control_behavior=decider([cond("signal-C", ">", 0)], [out("signal-C")])); b.wire(sh, 1, cc, 1); b.wire(cc, 4, sh, 4)      # and the clock itself, for the valves' first window
+            # patience: a recipe of fifty parts and more keeps its turn as long as robots and hand need for them (a beacon's eighty never came together in forty seconds: all went back, again and again)
+            fluid = any(RECIPES[x[0] if isinstance(x, tuple) else x]["fl"] for x in recipes); size = lambda n: sum(RECIPES[n]["ing"].values())
+            bigs = [n for n in (x[0] if isinstance(x, tuple) else x for x in recipes) if n in ONES and size(n) >= 50]
+            if hold and bigs:
+                cs = []
+                for n in bigs: cs += [cond(dict(name=n, type="recipe"), ">", 0, R, kind="or"), cond("signal-C", "<", int(60*(60+size(n)/1.4)), G)]
+                pt = b.add("decider-combinator", ox-31 if fluid else ox-20, c+.5, 4, control_behavior=decider(cs[:1] and [dict(cs[0], compare_type="and")]+cs[1:], [out("signal-H", 2*BIG)]))
+                b.wire(R2[13 if fluid else 3], 3, pt, 1); b.wire(pt, 1, pt, 3); b.wire(cc if fluid else clk, 4, pt, 2)
         return me
     def crafter(s, c, recipes, speed, targets, name, dwell_s=20, chest="requester-chest", hand="fast-inserter", reads=False, out_y=0, **kw):
         """a 3x3 crafter at column -10 with its request chest, wired to its block. kw: more entity fields"""

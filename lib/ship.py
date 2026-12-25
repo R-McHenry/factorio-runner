@@ -1,5 +1,5 @@
 """The ship: one thruster, one chemical plant, one crusher, one collector, one gun, one tank (water). Both machines are switched by circuit.
-Plant: a recipe with one product offers it at both of its output ports. Left port: a pump that takes fuel only. Right port: a pump that is off while fuel is made; behind it a short pipe that water
+Plant: a recipe with one product offers it at both of its output ports. Left port: a pump that takes fuel only. Right port: a pump whose filter is set by circuit, water while ice is melted and else oxidizer (a pump only switched off still drinks what stands at its door); behind it a short pipe that water
 (to the tank) and oxidizer (to the thruster) share. Oxidizer may stand still there only while the tank holds water enough to fill the fuel side, so nothing can lock."""
 import itertools
 from space import *
@@ -15,8 +15,9 @@ def ship(panels=6, keep=100, chunks=20, speed=20):
     E(b, "inserter", 0, 4, 0); E(b, "inserter", -1, 4, 8)      # the second takes out what a change of recipe leaves inside: a machine with a leftover takes no new recipe
     pl = E(b, "chemical-plant", -1, 5, w=3, h=3, control_behavior=dict(set_recipe=True)); tk = E(b, "storage-tank", 3, 5, 4, w=3, h=3)
     pipes(b, [(2, 7), (2, 4), (1, 4)]); b.add("pump", -.5, 9, 8, fluid_filter="thruster-fuel"); pipes(b, [(-1, 10), (-4, 10), (-4, 11)])
-    p2 = b.add("pump", 1.5, 9, 8, control_behavior=dict(circuit_enabled=True, circuit_condition=dict(first_signal=sig("signal-V"), comparator=">", constant=0))); pipes(b, [(1, 10), (3, 10)])
-    b.add("pump", 3.5, 9, 0, fluid_filter="water"); p3 = b.add("pump", 5, 10.5, 4, fluid_filter="thruster-oxidizer", control_behavior=dict(circuit_enabled=True, circuit_condition=dict(first_signal=sig("signal-S"), comparator="<", constant=speed)))      # the throttle: the hub's speed reading; pipes(b, [(6, 10), (6, 11)]); E(b, "pipe-to-ground", 5, 11, 4); E(b, "pipe-to-ground", 1, 11, 12)
+    p2 = b.add("pump", 1.5, 9, 8, control_behavior=dict(set_filter=True)); pipes(b, [(1, 10), (3, 10)])
+    # the oxidizer pump is the throttle: it runs while the hub reads less speed than set
+    b.add("pump", 3.5, 9, 0, fluid_filter="water"); p3 = b.add("pump", 5, 10.5, 4, fluid_filter="thruster-oxidizer", control_behavior=dict(circuit_enabled=True, circuit_condition=dict(first_signal=sig("signal-S"), comparator="<", constant=speed))); pipes(b, [(6, 10), (6, 11)]); E(b, "pipe-to-ground", 5, 11, 4); E(b, "pipe-to-ground", 1, 11, 12)
     E(b, "thruster", -3, 11, w=4, h=5)
     # crusher: a turn of twenty seconds for each chunk, need or not; its hand picks only in the first twelve of them, and only what is short, so nothing is left in the hand at a change
     order = list(KINDS); X = -11; T = 1200; turn = lambda k, d: [cond("signal-T", ">", k*T, G), cond("signal-T", "<=", k*T+d, G)]
@@ -38,8 +39,8 @@ def ship(panels=6, keep=100, chunks=20, speed=20):
     w2 = B.dec(-5, 8, [cond("water", ">=", 200, R), cond("signal-C", "<=", 480, G), cond("carbon", ">", 1, R), cond(R_("ice-melting"), "=", 0, R)], [out(R_("thruster-fuel"), 1)])
     w3 = B.dec(-3, 7, [cond("water", ">=", 200, R), cond("signal-C", ">", 480, G), cond("iron-ore", ">", 1, R), cond(R_("ice-melting"), "=", 0, R)], [out(R_("thruster-oxidizer"), 1)])
     b.wire(clk, 4, w2, 2); b.wire(w2, 2, w3, 2); b.wire(w1, 1, w2, 1); b.wire(w2, 1, w3, 1); b.wire(w3, 1, ps, 1); b.wire(ps, 1, tk, 1); b.wire(tk, 1, p3, 1); b.wire(f[2], 1, ps, 1)
-    b.wire(w1, 4, w2, 4); b.wire(w2, 4, w3, 4); b.wire(w3, 4, pl, 2); v = B.dec(0, 8, [cond(R_("ice-melting"), ">", 0, G), cond(R_("thruster-oxidizer"), ">", 0, G, kind="or")], [out("signal-V", 1)])      # one tick behind the plant: opened with it, the pump drew the last fuel into the shared pipe and barred it for ever
-    b.wire(pl, 2, v, 2); b.wire(v, 3, p2, 1); b.wire(w1, 3, w1, 1)
+    b.wire(w1, 4, w2, 4); b.wire(w2, 4, w3, 4); b.wire(w3, 4, pl, 2); v = B.dec(0, 8, [cond(R_("ice-melting"), ">", 0, G)], [out("water", 1)])
+    v2 = B.dec(2, 8, [cond(R_("ice-melting"), "=", 0, G)], [out("thruster-oxidizer", 1)]); b.wire(pl, 2, v, 2); b.wire(v, 2, v2, 2); b.wire(v, 3, v2, 3); b.wire(v2, 3, p2, 1); b.wire(w1, 3, w1, 1)
     for x, y in [(5, -4), (5, -1), (-8, -4), (-8, -1), (8, -4), (8, -1), (-11, -4), (-11, -1)][:panels]: E(b, "solar-panel", x, y, w=3, h=3)
     b.tap = (-2.5, 8)      # the combinator the hub's contents are wired to, on red
     return b
@@ -67,3 +68,6 @@ def lay(g, sf, *boxes):
     return g.lua(f"local s=game.surfaces['{sf}'] local n=0 for _,p in pairs{{{t}}} do if s.get_tile(p[1],p[2]).name=='empty-space' and #s.find_entities_filtered{{type='tile-ghost',area={{{{p[1]+.1,p[2]+.1}},{{p[1]+.9,p[2]+.9}}}}}}==0 then s.create_entity{{name='tile-ghost',inner_name='space-platform-foundation',position={{p[1]+.5,p[2]+.5}},force=F}} n=n+1 end end rcon.print(n)")
 FLOOR = ((-8, -4, 7, 1), (-5, -7, 4, -5), (-11, 5, 7, 6), (-9, 7, 7, 11), (-3, 11, 1, 15), (4, 2, 4, 4), (-5, 2, -5, 4))
 def noghosts(g, sf, limit=600): return g.until(f"game.surfaces['{sf}'].count_entities_filtered{{type={{'tile-ghost','entity-ghost'}}}}==0", limit, 10, "ship built")
+def flush(g, sf):
+    """the flush button on the short pipe behind the plant's right port and its pumps: while the ship is built the pump stands before the combinators that set its filter, and fuel gets in"""
+    g.lua(f"for _,e in pairs(game.surfaces['{sf}'].find_entities_filtered{{name={{'pipe','pump'}},area={{{{1.1,8.1}},{{4.9,10.9}}}}}}) do e.clear_fluid_inside() end")
