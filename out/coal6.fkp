@@ -1,0 +1,10 @@
+fkp 3 coal6
+e w/coal60 transport-belt 59,52 W
+e w/coal61 transport-belt 58,52 W
+e w/coal62 transport-belt 57,52 W
+e w/coal63 transport-belt 56,52 W
+e w/coal64 transport-belt 55,52 W
+e w/coal65 transport-belt 54,52 W
+e w/coal66 electric-mining-drill 58,50 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":3000}'
+e w/coal67 electric-mining-drill 55,54 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":3000}'
+e w/coal68 electric-mining-drill 58,54 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"coal"},"comparator":"<","constant":3000}'

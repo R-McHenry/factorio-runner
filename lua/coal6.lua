@@ -1,0 +1,2 @@
+local s=game.surfaces.nauvis local o="" for _,q in pairs{{"lab",58.5,49.5},{"lab",58.5,55.5},{"electric-mining-drill",55.5,55.5},{"electric-mining-drill",55.5,52.5},{"medium-electric-pole",57.5,52.5}} do local e=s.find_entities_filtered{name=q[1],position={q[2],q[3]},radius=.6}[1] if e then e.order_deconstruction("player") o=o.." "..q[1] end end rcon.print("up:"..o)
+for _,e in pairs(s.find_entities_filtered{area={{56,47},{61,58}},force="player"}) do rcon.print(e.name.." "..e.position.x..","..e.position.y) end
