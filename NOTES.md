@@ -4,8 +4,8 @@
 and free benches that each take one idea further.
 
 **In short.** One book of 41 thousand characters, put into one chest at minute 28, built the base from red packs to robots and 46 to 50 roboports by minute 455 to 500, and
-44 to 64 techs (longest: `m11`, one chest opened by hand). No run has yet held out much longer: `m8` and the last, `m15`, fell to biters, the others to a jam that the next tape mends.
-On benches: 15 designs that copy, heal, upgrade, move or stop themselves; the best to look at first are `outpost.py`, `tissue.py` on four maps, `nomad.py` and `sierpinski.py`.
+44 to 64 techs (most: `m11`, with one chest opened by hand). No run has yet held out much longer: `m8` and the last, `m15`, fell to biters, the others stopped at a jam that a later tape mends.
+On benches: sixteen designs that copy, heal, upgrade, move or stop themselves; the best to look at first are `outpost.py`, `tissue.py` on four maps, `nomad.py` and `sierpinski.py`.
 
 ## What stands
 

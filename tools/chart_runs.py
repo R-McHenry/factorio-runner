@@ -17,7 +17,7 @@ def text(x, y, t, size=12, fill="#666666", a="start", w="normal"):
     s.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{a}" font-weight="{w}">{t}</text>')
 text(20, 28, "Roboports in the main run, by game minute", 17, "#191919", w="600")
 text(20, 48, "Every line is one run in one piece from the starting kit; each tape mends what stopped the one before.", 12)
-text(20, 66, "By hand: two fast arms in m10 at 380, a chest opened in m11 at 455. Not drawn: m12 (as m11, 41 at 455), m13 (cut short).", 12)
+text(20, 66, "By hand: two fast arms in m10 at 380, a chest opened in m11 at 455. Not drawn: m12 (41 at 455) and m13.", 12)
 for v in range(0, int(TOP) + 1, 10):
     s.append(f'<line x1="{X0}" x2="{X0+W}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#e6e6e6"/>'), text(X0 - 8, Y(v) + 4, str(v), 11, a="end")
 for t in range(0, int(END) + 1, 100):
