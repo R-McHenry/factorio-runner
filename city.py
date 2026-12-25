@@ -49,7 +49,7 @@ def split_feed(b, l=57, x0=50, mid=53, yb=87):
 def copper0(i, j):
     b = mine(i, j, 'copper-ore', field('copper-ore'), ns=(36, 44), y0=11, y1=34); store(b, 'W', ['iron-plate', 'copper-plate'], 25)
     store(b, 'S', ['steel-plate']); store(b, 'E', ['electronic-circuit', 'advanced-circuit']); return b
-def steam0(i, j): b = steam(i, j, cols=21); store(b, 'W', ['plastic-bar']); return b
+def steam0(i, j): b = steam(i, j, cols=22); store(b, 'W', ['plastic-bar']); return b
 S_ = dict(furnace='stone-furnace', tier=YELLOW)
 PLAN = {      # (column, row): how the block is made
     (1, 0): ('oil', oil),
