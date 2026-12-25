@@ -63,7 +63,12 @@ What was changed from the standard start: nothing. No item was made by script in
 | 61:05 | dead reactor taken up, a port by the northern sea: **641 of 641 machines gated** |
 | 61:20 | fourth blackout (coal face dug out); coal6 and coal7, 60 panels and some 100 batteries since |
 | 61:35 | six lightning collectors made and standing on Fulgora |
-| 61:55 | 53 of 58 builders lost in three minutes, by repair packs (below) |
+| 61:55 | 53 of 58 builders lost in three minutes, hauling packs over a colony (below) |
+| 62:20 | landing-pad-unloading-bay, then quality-module-2 and explosive-rocketry researched on the packs in store |
+| 62:50 | the eastern gas main closed again after six hours locked: solid fuel, sulfur and blue packs come back |
+| 63:55 | **the southern colony (96..121, 158..185) destroyed**: 8 nests, 12 worms, about 90 guns in three rows |
+| 64:05 | **mining-productivity-3 researched** (2,000 packs, purple among them) |
+| 64:30 | the Kite brings 1,000 red circuits and 800 steel from Fulgora; all 7 southern jacks stand; no ghost left on the map |
 
 47 rockets launched by 50 h, 57 by 56 h, 70 by 59 h, and 9 from Fulgora. Science made: red 22.9k, green 22.4k, blue 14.9k, plus black, white, purple, yellow in smaller lots.
 
@@ -73,7 +78,7 @@ coal60, limits3, guards, of_1..of_5, oil3, of_pipe, of_jacks, of_guard, of_6, pl
 grid1, grid2, grid4, grid3 | (30:21) | east_guard, coal3, solid, sulfur2, sulfur2b, chests, ship.fkp on platform-2 + the hub's wire, sulfur3, speed modules in 11 northern copper drills, lay17, feed, radars, fuel2, fuel3, floor fix |
 Fulgora: yard_f, ring_f, scrap, keep_f, (second flight) keep2, holm | (48:40) solar_0..2, coal5, repairs by re-pasting ncu_belt, ncu_guard, farfast, far_mine, far_guard, far_4, raid1, of_guard, of_pipe, of_jacks.
 (50 h on) solar_3..8 + solar_link, west_cu.py: wcu_bridge, wcu_a, wcu_b (a), wcu_ga, wcu_base; packtap, pierce; erf (rocket fuel in the east, second way into the silo) | wcu_ra0, ra2, ra4, ra5 (the colony), wcu_road_depot, wcu2_port, wcu2_pw, wcu2_g1, wcu2_g2, wcu2_mine, wcu_road |
-Fulgora: flube, fshop, frfuel + lua/frf.lua, fsilo, fsilo_feed (fcirc drawn, not placed). (60:15 on) steelguard, pumpport + lua/retire.lua, coal6 (+ lua/coal6.lua first), solar_12..14, of_pipe again, coal7. (a) wcu_b's two far ports, wcu_mine, wcu_gb/gc/gm belong to the first try, which was lost: do not paste.
+Fulgora: flube, fshop, frfuel + lua/frf.lua, fsilo, fsilo_feed (fcirc drawn, not placed). (60:15 on) steelguard, pumpport + lua/retire.lua, coal6 (+ lua/coal6.lua first), solar_12..14, of_pipe again, coal7 (+ lua/coal7b.lua 1, 2; lua/drillbelt.lua 52 61 52 59 6), gasmain, sn_guard, sn_depot, sn_a, sn_b, sn_c, greentap (by lua/tapmake.lua), solar_15, solar_16; ports by lua/port2.lua: sulfur (88,32), electric furnaces (88,34), packs on ring 3 (51,50..52); lua/port2w.lua: red circuits (45,29). (a) wcu_b's two far ports, wcu_mine, wcu_gb/gc/gm belong to the first try, which was lost: do not paste.
 Do not paste `far_belt` again: it is the old, slower belt, and marks the standing one for a change down.
 
 ## Scripts and plans since then
@@ -119,6 +124,11 @@ Do not paste `far_belt` again: it is the old, slower belt, and marks the standin
 - **Steel ran dry a third time, and this time the cause was looked for**: furnaces full, store empty, three belts gone at (76..78,80), biter corpses beside them. They came through a gap in the guns; `steelguard.py` closes it. Re-pasting twice had only hidden it.
 - **61:20, blackout four**: two of three coal drills had run out while 48k lay under labs and belts. `lua/rich.lua` finds the richest 5x5 squares whatever stands on them; `coal6.py`, `coal7.py` clear the ground and dig there.
 - A battery block pasted over buried pipes: `solar.py` knew the crude line's cells only down to y=98, and the field's crude stopped at (180,108). Its list of cells to keep off is longer now.
-- **Repair packs killed the builders.** For weeks there had been none in the store and nobody noticed. 40 made for the Kite's hub (which they mended, 566 -> 5000) also sent every builder at home to mend belts 400 cells away, across a colony at (-195,195). The bench is at 0 again.
+- **What killed the builders, found at the second guess.** Three chests with 2,500 packs were marked for taking up; every builder at home took three packs and flew to the nearest *empty storage chest with room*: the depots in the far west, straight over the colony at (-195,195). (My first guess was 40 repair packs in the store; they are gated off as well.)
+  Cure: `lua/depotfilter.lua` gives each distant depot chest a magazine filter. And the ammo orders have a gate of their own now: outposts are served only while 40 builders live. 2,250 builders were lost in the whole run.
+- **My own bench had locked the eastern gas**: `erf.py` put a request chest on the buried end of the gas main at (127,22). Crackers stood full, the tank at 2 %, for six hours; `gasmain.py`. A paste over a pipe's end says nothing.
+- Loops fill with what no longer needs them: ring 1 carried 80 rails for ring 2 after ring 2 had its own port, and had no room for walls, rounds and coal, so black packs stopped. A setpoint is to be taken off when its reason goes.
+- Two makers' gates may both be right and the packs still not flow: green makers were shut at a full ring 1 while the labs had none. Loops in series carry little; `lua/tapmake.lua` (loop to store) and `lua/port2.lua` (store to loop) let the robots carry between them.
+- Nests, once more: a first row that only holds, a depot 25 cells behind it (`snest.py`, requests off once full), 20 guns kept back; when the enemy's units are down to a handful, the next row at once. The first try without a depot lost 27 guns for nothing: magazines came 110 cells.
 - The iron line to ring 1 was one full lane of yellow belt with half its furnaces standing: `lua/upline.lua ... go=1` marks a whole line for the fast belt: 460 -> 839 plates a minute.
 - A gate can starve its own source: the hand that keeps `iron < 800` in the store took every plate off ring 4 while the store stood at 0. A tap to the store needs a floor on the ring as well as a ceiling in the store.

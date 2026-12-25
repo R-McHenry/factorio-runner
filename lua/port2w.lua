@@ -1,0 +1,5 @@
+-- port2w X Y ITEM N PX PY: as port2, mirrored: the chest at X+1,Y, the hand at X,Y picks east and drops west onto the loop
+local w=ARGS.words local X,Y,it,N,px,py=tonumber(w[1]),tonumber(w[2]),w[3],tonumber(w[4]),tonumber(w[5]),tonumber(w[6]) local s=game.surfaces.nauvis
+local pole=s.find_entities_filtered{type="electric-pole",position={px+.5,py+.5},radius=.6}[1] rcon.print("pole reads "..it.." "..pole.get_signal({type="item",name=it},1))
+local c=s.create_entity{name="entity-ghost",inner_name="requester-chest",position={X+1.5,Y+.5},force="player"} if c then local x=c.get_logistic_sections().sections[1] or c.get_logistic_sections().add_section() x.set_slot(1,{value={type="item",name=it,quality="normal",comparator="="},min=200}) end
+local g=s.create_entity{name="entity-ghost",inner_name="fast-inserter",position={X+.5,Y+.5},direction=4,force="player"} if g then g.use_filters=true g.set_filter(1,it) local b=g.get_or_create_control_behavior() b.circuit_enable_disable=true b.circuit_condition={first_signal={type="item",name=it},comparator="<",constant=N} rcon.print("wire "..tostring(g.get_wire_connector(1,true).connect_to(pole.get_wire_connector(1,true)))) end
