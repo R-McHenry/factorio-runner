@@ -1,0 +1,2 @@
+-- sets "trash unrequested items" on the requester chests at x,y;x,y (surface=): their contents go to the network's stores
+local s=game.surfaces[ARGS.kv.surface or 'nauvis'] for x,y in ARGS.kv.at:gmatch('(-?[%d.]+),(-?[%d.]+)') do local e=s.find_entities_filtered{name='requester-chest',position={tonumber(x),tonumber(y)}}[1] if e then e.get_logistic_point(defines.logistic_member_index.logistic_container).trash_not_requested=true rcon.print(x..','..y..' set') else rcon.print(x..','..y..' none') end end
