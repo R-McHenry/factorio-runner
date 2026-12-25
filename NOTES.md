@@ -4,7 +4,8 @@
 and free benches that each take one idea further.
 
 **In short.** One book of 41 thousand characters, put into one chest at minute 28, built the base from red packs to robots and 46 to 50 roboports by minute 455 to 500, and
-44 to 64 techs (most: `m11`, with one chest opened by hand). No run has yet held out much longer: `m8` and the last, `m15`, fell to biters, the others stopped at a jam that a later tape mends.
+44 to 64 techs (most: `m11`, with one chest opened by hand). `m8` and `m15` fell to biters, others stopped at a jam that a later tape mends. The last, `m16` (taken up from `m15`'s save at 212), beat off the attack that ended `m15`
+and was still growing at minute 476, when the job ended.
 On benches: sixteen designs that copy, heal, upgrade, move or stop themselves; the best to look at first are `outpost.py`, `tissue.py` on four maps, `nomad.py` and `sierpinski.py`.
 
 ## What stands
@@ -27,7 +28,7 @@ a few combinators, a scanner) and puts one blueprint book into it, 40 thousand c
 | 375 / 442 | 15 / 25 roboports, 130 / 150 logistic robots, of which the kit gave 50 and the base made the rest (`out/map_m7.svg`) | m7 |
 
 `m6` and `m7` were played from the kit to minute 125 or so and then resumed from their own saves whenever the tape was mended, so no one of them
-is a run in one piece with the last tape. **`m8` to `m15` are**: next heading.
+is a run in one piece with the last tape. **`m8` to `m15` are** (`m16` is not): next heading.
 Earlier runs, kept for their curves: `m3` (one piece, first tape: blue packs 145, `construction-robotics` 300, 32 roboports at 410), `m4`.
 
 By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. The page "iron C" answers that in `m8`.
@@ -63,7 +64,10 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
   rows, a roboport and the labs. At 478, where the run ended with the job: 46 roboports, 47 of 99 drills, 31 furnaces, 1 lab, 996 ghosts, no plates in stock. It would not have come back by itself.
 
 - `m16` (`out/m16.log`), **the tape in this folder now**: `m15` taken up again from its own save at page 42 (minute 212), so not in one piece. Seven posts round the home in place of
-  four, three of them in the west; more magazines a lap (320); turret damage and shooting speed right after `logistic-robotics`. At 407: 34 roboports, 43 techs, all 28 home turrets armed with 30 magazines and nothing lost (interim: the hour of the great attack, 450, was still to come).
+  four, three of them in the west; more magazines a lap (320); turret damage and shooting speed right after `logistic-robotics`. At 476,
+  where the job ended with the game still going: 46 roboports, 45 techs, 3911 red and 3462 green packs, all 99 drills and 24 labs standing. The attacks that ended `m15` came
+  from minute 450: 282 small biters killed, 119 by the west and 122 by the oil posts. Lost in all: one roboport, one pole, three robots. The home turrets
+  held more magazines after them than before (`out/map_m16.svg`). What later hours bring was not seen.
 
 ### On free benches (things, research or a map given by script)
 
@@ -151,7 +155,7 @@ What stops growth, in the order it was met
 | main run, at 400 | nothing at all, every stock full: the lap bench's output chest had no slot left for a new kind of thing | twenty slots in place of eight |
 | main run, at 460 | the automatic bench's own output chest, filled by leftovers of its recipe changes | the belts fill the stock only while it is low |
 | main run, at 420 | steel, for want of iron plates: 17 iron furnaces, all of them busy | next: more iron smelters |
-| main run, at 450 | biters: the wider the territory, the more nests it wakes, and all the attacks fall on the first post in their way | next: see below |
+| main run, at 450 | biters: the wider the territory, the more nests it wakes, and all the attacks fall on the first post in their way | three posts there, more magazines, turret research earlier: held (`m16`) |
 | main run, later | red circuits; then the first iron row was dug out | two benches for red circuits; a third row |
 
 Order
@@ -179,7 +183,7 @@ Traps
 
 `python` 3.12 in the toolkit folder, `cd challenge/tools`:
 
-    ./bg.sh m14 1500                    # the last tape
+    ./bg.sh m17 1500                    # the last tape
     ./bg.sh m8 900                      # the main run from the kit; lines in /tmp/m8.log, a row a minute in out/m8.jsonl
     ./bg.sh m8 900 resume p24 25        # from the save at page 24, page 25 next
     python program.py                   # the pages, their bills
@@ -192,9 +196,9 @@ Traps
 
 ## What comes next for the main run
 
-1. A guard that grows with the attacks. Four turrets on each side are right at minute 300 and wrong at 450. The brain exists: `guard.py` counts its own cartridges, and `solar.py`
+1. A guard that grows with the attacks. Four turrets on each side were too few at 450 (`m15`); seven posts held at 476 (`m16`), but their number is fixed. The brain exists: `guard.py` counts its own cartridges, and `solar.py`
    shows how a cell copies itself while something runs low. A post that lays another post beside it whenever its cartridges fell would be both.
-2. Turret damage and shooting speed earlier in `GOALS` (`run.py`).
+2. `m16`'s tape in one piece from the kit: `./bg.sh m17 1500`.
 3. More iron furnaces (301 plates a minute feed everything), then circuits.
 4. Not seen yet in the main run: a mine planted by the territory. The first far iron came under a port's eyes in `m11` and `m15`, when the stock had no poles or deployers left.
 
