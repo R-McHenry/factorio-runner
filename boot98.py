@@ -26,12 +26,12 @@ def west():
     alive=set(g.lua("local o={} for _,p in pairs{"+','.join(f"{{{x},{y}}}" for x,y in A)+"} do if s.find_entity('gun-turret',p) then o[#o+1]=p[1]..','..p[2] end end rcon.print(table.concat(o,';'))").split(';'))
     g.build([e for e in WB if f"{e['x']},{e['y']}" not in alive and g.stock().get('gun-turret',0)>0]); return len(alive-{''})
 DROP=near
-new.make({'automation-science-pack':84,'logistic-science-pack':84},limit=60)
+new.make({'gun-turret':30},limit=150)
 g.say('west guns',west(),'piercing',g.stock().get('piercing-rounds-magazine')); g.save('b98a')
 k=0
 while k<int(os.environ.get('TURNS','12')):
     k+=1; t=g.tick; S=g.stock(); w_={'pipe':20,'roboport':1 if k%2==0 else 0,'splitter':2,'firearm-magazine':150 if k<3 else 300}
-    if k>1: w_.update({'construction-robot':5,'gun-turret':5,'underground-belt':4,'pipe-to-ground':4,'small-electric-pole':30}); g.stock().get('iron-plate',0)>2500 and w_.update({'automation-science-pack':84,'logistic-science-pack':84})
+    if k>1: w_.update({'gun-turret':30,'boiler':1,'piercing-rounds-magazine':100,'underground-belt':4,'pipe-to-ground':4,'small-electric-pole':30}); g.stock().get('iron-plate',0)>2500 and w_.update({'automation-science-pack':84,'logistic-science-pack':84})
     pass
     new.make({q:v for q,v in w_.items() if v},limit=200); S=g.stock()
     for q in('automation-science-pack','logistic-science-pack'):
