@@ -1,0 +1,2 @@
+fkp 3 robo3
+e a requester-chest -22,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"flying-robot-frame","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'

@@ -1,0 +1,2 @@
+fkp 3 robo2
+e a inserter -25,6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"logistic-robot","type":"item"}}'

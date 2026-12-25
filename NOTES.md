@@ -48,6 +48,16 @@ All pastes are ghosts built by robots from stock; packs are paid in labs; rocks 
 | 139.8 h | 100 guns at the border kill **demolisher number three** (30,000 health; three guns lost). The north-east is free (save `free8`) |
 | 141 h | **the east mine**: coal and calcite side by side at 213..280,-275..-240, 321 belts home with a lane of each, 169 more to the refineries |
 | 143 h | sixteen labs at work without a break on packs of seven kinds, 1,800 of each an hour |
+| 146-150 h | night brownout (the old calcite road was dry: `splice` sends the new calcite over to it); **second coal road**, 556 belts |
+| 151 h | its last missing belt, half a tile outside every port, joined by `eport6`; coal from nothing to 9,000 in store |
+| 152.9 h | `p11` reached its written end and saved; `p12` runs on from that save |
+| 155 h | a brownout of my own making: a chest's request list rewritten without the calcite a steam plant ate from it |
+| 156-160 h | idle foundries tapped for the robots (`irontap`, `cabletap`), four plastic plants, bricks: red circuits 6,000 to 9,300 an hour |
+| 161.6 h | **the great coal field**, 3.9 million, at 254..283,-430..-400: eight big drills, 153 belts into the head of the second road, then four more drills for the first road's empty lane |
+| 164 h | the station gave no white for hours: its hold was full of plate. Two hand settings (`lua/hold.lua`) and carbon by rocket: 900 an hour again |
+| 167.5 h | **second oil block**, three refineries with a steam plant of its own |
+| 170-173 h | **second acid field**, eleven geysers of 300-380 % round 300,-10, a main of 180 cells: acid from 210 to over 400 a second. Every pack went up at once |
+| 174-176 h | 38 more engines (seven stood on the coal road and cut it for half an hour; see below); 802 carriers |
 
 ## Played by hand between the plans
 `p11` only keeps the game running and the labs busy; since save `free4` the base is changed live while it plays. To build it again: `python site.py; python station.py; python skip.py; python engines.py; python mods.py`,
@@ -55,6 +65,11 @@ then paste in this order what stands: ... `battery("battle4")` and `battle3` (gu
 `skip2.sh FOLDER NAME` builds the ship from nothing; `parked.fkp` lets its hands touch only plain rounds, `underway.fkp` piercing ones too.
 `swap.sh OLDDIR LAYER` takes up what a redrawn layer no longer has and pastes the new one. `engines.py` names every bench turned over to something else for a while, with the `recipe` line it needs.
 Rockets by hand: `station.sh`, `station2.sh`, `feed.sh` (supplies), `skip.sh` (the ship). After any paste of `pad.fkp`: `fk request @-68,16 cargo-landing-pad space-science-pack=9000`.
+Since 150 h, in this order: `eroad3` (path kept in `eroad3.txt`), `estation3`, `splice`, `eport5`, `eport6`, `plast2`, `irontap`, `cabletap`, `redtap`, `brick3`, `brick4`, `eport7`, `eport8`, `emine3`, `emine4`, `oil4` (with `oilport`, `oil4calc`, `oil4heavy`), `circ3`, `eng3`, `eng4`, `cabletap2`, `pipe2`, `acid5`, `tung2`, `aport1`-`aport3`, `acid6`, `acid6b`, `carb2`, `advs5`, `eng3rd`, `twopoles`, `robo2`, `robo3`; `fast14`-`fast29`. After poles near the wells always `python island.py`.
+`out/` is what stands. `site.py` run again draws `acid6`, `aport1`, `aport2`, `eport5` and `eng3rd` a little differently, because ground data were added after they were built: `git checkout` those five before pasting.
+Small bench turnovers (recipe by hand): -14,-5 steel chest, -17,-2 provider chest, 4,15 fast inserter, -5,18 pump, 1,18 roboport, -41,-2 speed module, -25,8 logistic robot, -58,-40 copper cable.
+The great coal field was found on the scratch copy of the map; nineteen chunks north-east of the real map were made by script for scouting at ~140 h, the rest by the spidertron walking there. No items were made by script.
+
 **Saves gone back to**: `arms` twice (battery 4 was lost with its guns on the animal's ground, then once with guns unloaded; the third try stood). Everything else ran forward.
 
 ## What went wrong, what tends to work
@@ -87,6 +102,12 @@ Rockets by hand: `station.sh`, `station2.sh`, `feed.sh` (supplies), `skip.sh` (t
 - The landing pad fills with chunks as well (52 of 80 slots), and then white packs stop coming down. A chest that asks for chunks and a hand onto the stone belt sends them into the lava.
 - New oil works need their acid and calcite counted first: seven refineries with 2,000 steam/s of turbines on the same wells put the lights out for three hours.
 - Finished logistic robots do nothing in a chest: 42 of them lay there while not one of 184 was free.
+- **Cracking water was the biggest eater of acid**: a condenser turns 1,000 steam into 90 water. Eight crackers took more steam than all turbines. When everything is a little short, look at what the shortest thing is made of: acid stood behind steam, water, gas, plastic, circuits and packs.
+- A layer whose path is searched anew after the ground data changed no longer lies where the real belt lies. Pin the path of what is built, or the next layer is pasted on top of it.
+- Well outlets: facing N at x+1,y-2; S x-1,y+2; W x-2,y-1; E x+2,y+1.
+- A request list set by hand replaces the whole list. Read it first.
+- A line begun beside the buried end of a pipe does not join it.
+- True liquefaction needs a first 25 heavy oil a refinery, and the crackers of a joined block drink it all: take up the pipe to each heavy cracker for a few minutes, then lay it back.
 - After a block is fixed, look for the next one along the same chain: calcite, then coal, then a missing belt tile, then cable, then iron, each hid behind the one before.
 - The first coal field (about 900,000) and the first calcite field (500,000) lasted 140 hours; big drills use up half of what they dig. Productivity modules in refineries, crackers, plastic, silo and hull foundry stretch it.
 

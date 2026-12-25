@@ -17,3 +17,7 @@
 - Belts and pipes drawn under lava are accepted by paste; the pair never joins. A finding on ground with lava in it would have saved an hour.
 - A pole pasted again by itself comes up with no wire, as its layout file asks: easy to miss, since the pole stands.
 - `sim start` on a folder whose planner had been running for long gave `attempt to index global 'storage' (a nil value)` on every platform paste; stop and `start --fresh` cured it.
+- `request` replaces the whole list of a chest and does not print what it dropped: a steam plant lost its calcite that way.
+- `paste` of a layer drawn over a standing belt takes the belt up with only a count in the output; a finding "7 belts of a running road go" would have saved half an hour.
+- A play that ends stops the planner, and the next `game` call only says it "is not running (start it)": the record's `how` line has the reason.
+- A module paste carries the recipe of its layout file: it set a bench that had been turned over by hand back to nothing.
