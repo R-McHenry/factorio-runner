@@ -119,7 +119,8 @@ from h400
   when have space-platform-starter-pack >= 1
   save pack_made
 ]
-on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1300 full=150 fit=2200
+on conv repeat 20s when made chemical-plant >= 5 do game --file lua/conv.lua
+on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1300 full=110 fit=2200
 on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
 on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=construction-robotics,rocket-fuel,concrete,processing-unit,rocket-silo,physical-projectile-damage-3,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4
