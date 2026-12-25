@@ -131,9 +131,10 @@ def side_door(r):
 STEEL = [x for x in range(100, 119, 2)] + [x for x in range(127, 154, 2)]
 def stoke(r, n=10, low=3):
     """The steel furnaces of the opening lost their coal with the home field: robots bring it."""
-    if r.stock("coal") < 60: return
-    dry = r.js(f"local o={{}} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='furnace',force='player',area={{{{98,-1}},{{156,3}}}}}}) do if e.get_item_count('coal')<{low} and game.surfaces.nauvis.count_entities_filtered{{type='item-request-proxy',position=e.position,radius=1}}==0 then o[#o+1]={{e.position.x,e.position.y}} end end return o")
-    for x, y in (dry or [])[:max(0, r.stock("coal") // n)]: r.carry(int(x), int(y), "coal", n)
+    fuel = max(("solid-fuel", "coal"), key=r.stock)
+    if r.stock(fuel) < 60: return
+    dry = r.js(f"local o={{}} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='furnace',force='player',area={{{{98,-1}},{{156,3}}}}}}) do if e.get_item_count('coal')+e.get_item_count('solid-fuel')<{low} and game.surfaces.nauvis.count_entities_filtered{{type='item-request-proxy',position=e.position,radius=1}}==0 then o[#o+1]={{e.position.x,e.position.y}} end end return o")
+    for x, y in (dry or [])[:max(0, r.stock(fuel) // n)]: r.carry(int(x), int(y), fuel, n)
 def reach(r, sp, w, g, x=330, y=52, hook=None):
     """One pole fell at (357,36), outside every roboport, and the copper mine, the steel station and the depots' east were dark for hours, with 7437 steel behind it.
     A port for that stretch: whatever carries the railway's current has to stand within reach of robots."""
