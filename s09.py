@@ -117,5 +117,5 @@ on acid2 repeat 3h when free iron-plate >= 200 and stands requester-chest < 12 d
   save s09
   stop
 ]
-end +600m
+end +6000m
 ''')

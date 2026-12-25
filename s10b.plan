@@ -1,0 +1,116 @@
+# Stage 10b: goods, flight, camp.
+from s10x
+on keep repeat 10m when alert no-research do research quality-module logistic-system construction-robotics gun-turret efficiency-module military military-2 stone-wall military-science-pack productivity-module physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 space-platform-thruster logistics-2 railway planet-discovery-fulgora production-science-pack utility-science-pack physical-projectile-damage-3 weapon-shooting-speed-3 physical-projectile-damage-4 weapon-shooting-speed-4 worker-robots-storage-1 landfill planet-discovery-gleba research-speed-3 research-speed-4 quality-module-2 physical-projectile-damage-5 weapon-shooting-speed-5 automation-3 planet-discovery-vulcanus logistics-3 worker-robots-speed-3 worker-robots-storage-2 mining-productivity-1 mining-productivity-2 inserter-capacity-bonus-1 inserter-capacity-bonus-2
+on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/fort2.lua n=80 low=15
+on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
+on supply repeat 10m when stands rocket-silo >= 1 do game --file lua/supply.lua robots=14 turrets=20
+on dry repeat 3h when stands rocket-silo >= 1 do game --file lua/dry.lua
+on wire repeat 10m when stands rocket-silo >= 1 do game --file lua/hubwire.lua
+on toss repeat 10m when stands rocket-silo >= 1 do game --file lua/toss.lua keep=16
+on homebots repeat 1h when free construction-robot >= 20 do carry construction-robot 10 in @54,-36 --name steel-chest
+on sp repeat 30m when have speed-module >= 6 do game --file lua/modules.lua in=pumpjack item=speed-module n=2
+on q1 repeat 1h when have quality-module >= 50 do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=72,20,84,32
+on q2 repeat 1h when have quality-module >= 55 do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=62,34,74,46
+on board repeat 10m when stands rocket-silo >= 1 do game --file lua/spider.lua board x=50 y=12
+on up repeat 10m when stands rocket-silo >= 1 do game --file lua/spider.lua launch x=50 y=12 platform=swift with=spidertron
+on down repeat 5m when done sail do game --file lua/spider.lua drop platform=swift over=fulgora aboard=construction-robot:50,cargo-landing-pad:1,roboport:2,accumulator:39,lightning-rod:11,medium-electric-pole:50,logistic-robot:30,storage-chest:8,spidertron:1 x=-34 y=-110 construction-robot=50 cargo-landing-pad=1 roboport=2 accumulator=39 lightning-rod=11 medium-electric-pole=50 logistic-robot=30 storage-chest=8
+on land repeat 3m when done sail do game --file spider.lua deploy surface=fulgora x=-34 y=-110 radius=6 label=scout
+on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=recycling entity=fulgoran-ruin-vault x=-41 y=-100 r=9
+[ when stands rocket-silo >= 1
+  paste out/bricks.fkp @0,0 ghosts force
+  request @58,26 requester-chest steel-plate=20 advanced-circuit=10 stone-brick=20
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-gear-wheel=20 electronic-circuit=12 assembling-machine-1=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 assembling-machine-2
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_assembling-machine-2_2.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 2
+  game --file spider.lua go 50,4
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=12 advanced-circuit=10 steel-chest=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 passive-provider-chest
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_passive-provider-chest_26.fkp @0,0 ghosts
+  when have passive-provider-chest >= 26
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=12 advanced-circuit=10 steel-chest=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 requester-chest
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_requester-chest_15.fkp @0,0 ghosts
+  when have requester-chest >= 15
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=20 electronic-circuit=12
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 assembling-machine-1
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_assembling-machine-1_7.fkp @0,0 ghosts
+  when have assembling-machine-1 >= 7
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-gear-wheel=20 electronic-circuit=12 assembling-machine-1=10
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 assembling-machine-2
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_assembling-machine-2_7.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 7
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 pipe
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_pipe_200.fkp @0,0 ghosts
+  when have pipe >= 200
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 iron-gear-wheel=10 pipe=12
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 offshore-pump
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_offshore-pump_1.fkp @0,0 ghosts
+  when have offshore-pump >= 1
+  when research planet-discovery-fulgora
+  when have refined-concrete >= 200 and have electric-engine-unit >= 200 and have transport-belt >= 80
+  paste out/fewfloor.fkp @0,0 ghosts force
+  goods: game --file lua/cargo.lua on=swift list=2 from=nauvis construction-robot=70 cargo-landing-pad=1 roboport=2 accumulator=39 lightning-rod=11 medium-electric-pole=65 logistic-robot=30 storage-chest=8 electric-mining-drill=14 transport-belt=75 fast-inserter=55 passive-provider-chest=26 requester-chest=15 assembling-machine-2=7 chemical-plant=3 pipe=200 offshore-pump=1 refined-concrete=200 electric-engine-unit=200
+  when research physical-projectile-damage-4 and research weapon-shooting-speed-4
+  sail: game --file lua/route.lua name=swift nauvis:spidertron>0,loaded,firearm-magazine>1000 fulgora:spidertron<1,quiet>1800
+  save s10a
+  when arrived scout
+  game --file lua/spider.lua drop platform=swift over=fulgora x=-39 y=-106 spiders=0 requester-chest=1 fast-inserter=1
+  at +1m
+  game --file spider.lua empty x=-36 y=-108 radius=12 unit=scout
+  at +1m
+  game --file spider.lua empty x=-36 y=-108 radius=12 unit=scout
+  at +1m
+  c: paste out/fulgora_camp.fkp @0,0 ghosts force on fulgora
+  at +4m
+  game --file spider.lua go -54,-106 unit=scout
+  at +5m
+  game --file spider.lua go -36,-104 unit=scout
+  at +1m
+  carry logistic-robot 25 in @-26,-100 --name roboport on fulgora
+  at +2m
+  game --file spider.lua requests construction-robot=30 unit=scout
+  game --file spider.lua trash unrequested=yes unit=scout
+  game --file lua/cargo.lua pad=fulgora list=1 construction-robot=20 medium-electric-pole=15 electric-mining-drill=14 transport-belt=75 fast-inserter=55 passive-provider-chest=26 requester-chest=15 assembling-machine-2=7 chemical-plant=3 pipe=200 offshore-pump=1 refined-concrete=200 electric-engine-unit=200
+  scrap: paste out/fulgora_scrap.fkp @0,0 ghosts force on fulgora
+  when research recycling
+  save s10
+  stop
+]
+end +6000m

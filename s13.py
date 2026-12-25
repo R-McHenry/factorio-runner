@@ -84,5 +84,5 @@ on qa repeat 30m when done qs do game --file lua/modules.lua in=assembling-machi
   save s13
   stop
 ]
-end +600m
+end +6000m
 ''',KEEP=KEEP,G2=G2,QN=QN)

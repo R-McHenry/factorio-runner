@@ -143,5 +143,5 @@ on acid2 repeat 3h when free iron-plate >= 200 do carry iron-plate 200 in @42,-2
   save s08
   stop
 ]
-end +600m
+end +6000m
 ''',coll=s.coll_line("station"))

@@ -133,7 +133,7 @@ on land repeat 3m when done sail do game --file spider.lua deploy surface=gleba 
   save s12
   stop
 ]
-end +600m
+end +6000m
 ''',GOODS=GOODS,made=made,KEEP=KEEP,CAMP=CAMP,AB=AB,ON=ON.replace('UNIT','glider'),land=land)
     plan("gland",'''# bench: the landing on Gleba alone (the ship moved there by hand, its hold filled free)
 from bland

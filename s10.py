@@ -104,42 +104,8 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   {{mk('medium-electric-pole',80,copper_cable=40)}}
   {{mk('electric-mining-drill',14)}}
   {{mk('fast-inserter',60)}}
-  {{mk('passive-provider-chest',26)}}
-  {{mk('requester-chest',15)}}
-  {{mk('assembling-machine-1',7)}}
-  {{mk('assembling-machine-2',7)}}
-  {{mk('pipe',200)}}
-  {{mk('offshore-pump',1)}}
-  when research planet-discovery-fulgora
-  when have refined-concrete >= 200 and have electric-engine-unit >= 200 and have transport-belt >= 80
-  paste out/homeguard6.fkp @0,0 ghosts force
-  paste out/fewfloor.fkp @0,0 ghosts force
-  goods: game --file lua/cargo.lua on=swift list=2 from=nauvis {{add(CAMP,LATER)}}
-  when research physical-projectile-damage-4 and research weapon-shooting-speed-4
-  sail: game --file lua/route.lua name=swift nauvis:spidertron>0,loaded,firearm-magazine>1000 fulgora:spidertron<1,quiet>1800
-  save s10a
-  when arrived scout
-  game --file lua/spider.lua drop platform=swift over=fulgora x=-39 y=-106 spiders=0 requester-chest=1 fast-inserter=1
-  at +1m
-  game --file spider.lua empty x=-36 y=-108 radius=12 unit=scout
-  at +1m
-  game --file spider.lua empty x=-36 y=-108 radius=12 unit=scout
-  at +1m
-  c: paste out/fulgora_camp.fkp @0,0 ghosts force on fulgora
-  at +4m
-  game --file spider.lua go -54,-106 unit=scout
-  at +5m
-  game --file spider.lua go -36,-104 unit=scout
-  at +1m
-  carry logistic-robot 25 in @-26,-100 --name roboport on fulgora
-  at +2m
-  game --file spider.lua requests construction-robot=30 unit=scout
-  game --file spider.lua trash unrequested=yes unit=scout
-  game --file lua/cargo.lua pad=fulgora list=1 {{LATER}}
-  scrap: paste out/fulgora_scrap.fkp @0,0 ghosts force on fulgora
-  when research recycling
-  save s10
+  save s10x
   stop
 ]
-end +600m
+end +6000m
 ''',s=s,KEEP=KEEP,CAMP=CAMP,LATER=LATER,AB=AB,add=add)

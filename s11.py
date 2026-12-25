@@ -55,5 +55,5 @@ on back2 repeat 5m when done si do game --file lua/spider.lua launch surface=ful
   save s11
   stop
 ]
-end +600m
+end +6000m
 ''',KEEP=KEEP,NEW=NEW)

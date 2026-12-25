@@ -1,0 +1,14 @@
+fkp 3 bricks
+e bricks/1 electric-mining-drill 66,-21 E
+e bricks/2 electric-furnace 69,-21
+e bricks/3 inserter 71,-21 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
+e bricks/4 passive-provider-chest 72,-21
+e bricks/5 medium-electric-pole 71,-20
+e bricks/6 electric-mining-drill 75,-9 W
+e bricks/7 electric-furnace 72,-9
+e bricks/8 inserter 70,-9 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
+e bricks/9 passive-provider-chest 69,-9
+e bricks/10 medium-electric-pole 73,-11
+e bricks/11 medium-electric-pole 68,-17
+w 0 copper bricks/5 bricks/11
+w 0 copper bricks/10 bricks/11
