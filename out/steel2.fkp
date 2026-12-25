@@ -1,0 +1,52 @@
+fkp 3 steel2
+e a0 transport-belt -14,42
+e a1 transport-belt -14,41
+e a2 transport-belt -14,40 W
+e a3 transport-belt -15,40 W
+e a4 transport-belt -16,40 W
+e a5 transport-belt -17,40 W
+e a6 transport-belt -18,40 W
+e a7 transport-belt -19,40 W
+e a8 transport-belt -20,40 W
+e a9 transport-belt -21,40 W
+e a10 transport-belt -22,40 W
+e a11 transport-belt -23,40 S
+e a12 transport-belt -23,41 S
+e a13 transport-belt -23,42 S
+e a14 transport-belt -23,43 S
+e a15 transport-belt -23,44 S
+e a16 transport-belt -23,45 S
+e a17 transport-belt -23,46 S
+e a18 transport-belt -23,47 S
+e a19 transport-belt -23,48 S
+e a20 transport-belt -23,49 S
+e a21 transport-belt -23,50 S
+e a22 transport-belt -23,51 S
+e a23 inserter -18,52 E
+e a24 steel-furnace -19,52
+e a25 long-handed-inserter -21,51 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
+e a26 inserter -21,52 E
+e a27 storage-chest -22,52
+e a28 inserter -18,50 E
+e a29 steel-furnace -19,50
+e a30 long-handed-inserter -21,49 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
+e a31 inserter -21,50 E
+e a32 passive-provider-chest -22,50
+e a33 inserter -18,47 E
+e a34 steel-furnace -19,47
+e a35 long-handed-inserter -21,46 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
+e a36 inserter -21,47 E
+e a37 storage-chest -22,47
+e a38 inserter -18,45 E
+e a39 steel-furnace -19,45
+e a40 long-handed-inserter -21,44 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
+e a41 inserter -21,45 E
+e a42 passive-provider-chest -22,45
+e a43 inserter -18,43 E
+e a44 steel-furnace -19,43
+e a45 long-handed-inserter -21,42 W use_filters=true filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]'
+e a46 inserter -21,43 E
+e a47 storage-chest -22,43
+e a48 medium-electric-pole -21,48
+e a49 medium-electric-pole -21,41
+e a50 medium-electric-pole -21,53

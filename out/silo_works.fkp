@@ -4,7 +4,7 @@ e a1 chemical-plant 45,-21 S recipe=light-oil-cracking
 e a2 chemical-plant 52,-16 S recipe=heavy-oil-cracking
 e a3 chemical-plant 43,-27 S recipe=lubricant
 e a4 chemical-plant 47,-27 S recipe=solid-fuel-from-light-oil
-e a5 inserter 49,-27 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"solid-fuel","type":"item"}}'
+e a5 inserter 49,-27 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"solid-fuel","type":"item"}}'
 e a6 passive-provider-chest 50,-27
 e a7 requester-chest 53,-34 request_filters='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":8,"index":3,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":30,"index":4,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":80,"index":5,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":12,"index":6,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":7,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
 e a8 inserter 52,-34 E
@@ -39,7 +39,7 @@ e a36 inserter 61,-29 W connect_to_logistic_network=true logistic_condition='{"c
 e a37 passive-provider-chest 62,-29
 e a38 inserter 61,-23 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1100,"first_signal":{"name":"concrete","type":"item"}}'
 e a39 passive-provider-chest 62,-23
-e a40 inserter 62,-24 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"battery","type":"item"}}'
+e a40 inserter 62,-24 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"battery","type":"item"}}'
 e a41 offshore-pump -10,-57 W
 e a42 pipe-to-ground 22,-12 S
 e a43 pipe-to-ground 22,-14

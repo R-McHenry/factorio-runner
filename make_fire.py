@@ -13,7 +13,7 @@ def turn(side, item, limit):
     v.save()
 for a in (("n", "passive-provider-chest", 14), ("n", "chemical-plant", 9), ("n", "gun-turret", 40), ("n", "rocket-silo", 1), ("n", "space-platform-foundation", 80), ("n", "space-platform-starter-pack", 1),
           ("w", "flying-robot-frame", 20), ("w", "construction-robot", 40), ("e", "flamethrower-turret", 6), ("s", "piercing-rounds-magazine", 800)): turn(*a)
-v = Lay("h1n_steel-chest", over=["plant"]); v.ins(22, 3, "N"); v.ins(24, 2, "E", **upto("steel-chest", 14)); v.save()
+for it, lim in (("steel-chest", 14), ("logistic-robot", 10), ("construction-robot", 10)): v = Lay(f"h1n_{it}", over=["plant"]); v.ins(22, 3, "N"); v.ins(24, 2, "E", **upto(it, lim)); v.save()
 P = "passive-provider-chest"
 b = Lay("belt_tap", over=["h3a"]); b.ins(63, 34, "E", **{**filt("transport-belt"), **upto("transport-belt", 200)}); b.add(P, 64, 34); b.cover(near=["block", "block_labs" if os.path.exists(f"{OUT}/block_labs.fkp") else "block"]); b.link(near=["block", "block_labs"]); b.save()
 m = Lay("mags3"); m.add(P, -9, 29); m.save()

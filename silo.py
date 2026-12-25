@@ -62,19 +62,19 @@ if __name__ == "__main__":
     sl = put("chemical-plant", 47, -27, "S", recipe="solid-fuel-from-light-oil")
     P = "passive-provider-chest"
     def chest(x, y, **a): MINE[x, y] = "m"; S.add(P, x, y)
-    ins(49, -27, "E", **upto("solid-fuel", 1500)); chest(50, -27)
+    ins(49, -27, "E", **upto("solid-fuel", 300)); chest(50, -27)
     for x in range(50, 59):
         for y in range(-47, -38): MINE[x, y] = "m"          # the silo's own ground: rocket parts go in by hand from the two chests under it
     MINE[53, -34] = "m"; S.add("requester-chest", 53, -34, request_filters=req(electronic_circuit=80, advanced_circuit=12, engine_unit=8, solid_fuel=30, copper_plate=80, steel_plate=12, plastic_bar=30))
     a = hub(53, -34, W=(A2, "low-density-structure", None), N=(A2, "rocket-fuel", "W"), E=(A2, "processing-unit", "S"), So=(A2, "electric-engine-unit", "W"))
-    ins(50, -36, "N", **upto("low-density-structure", 120)); chest(50, -37); ins(50, -38, "N")
+    ins(50, -36, "N", **upto("low-density-structure", 56)); chest(50, -37); ins(50, -38, "N")
     ins(55, -37, "E", **upto("rocket-fuel", 100))
     ins(56, -36, "N", **upto("processing-unit", 280)); chest(56, -37); ins(56, -38, "N")
     ins(55, -31, "E", **upto("electric-engine-unit", 260)); chest(56, -31)
     MINE[59, -26] = "m"; S.add("requester-chest", 59, -26, request_filters=req(sulfur=20, iron_plate=30, copper_plate=20, iron_ore=10, stone_brick=40, stone=40, coal=10))
     b = hub(59, -26, W=("chemical-plant", "sulfuric-acid", "N"), E=("chemical-plant", "battery", "N"), So=(A2, "concrete", "S"))
     ins(59, -27, "N", **filt("stone", "coal")); put("steel-furnace", 60, -28); ins(61, -29, "E", **upto("stone-brick", 400)); chest(62, -29)
-    ins(61, -23, "E", **upto("concrete", 1100)); chest(62, -23); ins(62, -24, "S", **upto("battery", 300))
+    ins(61, -23, "E", **upto("concrete", 1100)); chest(62, -23); ins(62, -24, "S", **upto("battery", 80))
     pumps = [(c, d) for c, d in pump_places(GROUND) if -20 <= c[0] <= -8 and -60 <= c[1] <= -47 and free(c)]
     print("pumps", pumps[:6])
     w0 = next((c, d) for c, d in sorted(pumps, key=lambda q: -q[0][0]) if d in (0, 12)); c, d = w0

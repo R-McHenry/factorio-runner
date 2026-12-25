@@ -18,3 +18,10 @@ for x in (-11, -14, -17, -21, -24, -27, -30): d.add("electric-mining-drill", x, 
 d.cover(near=["mine_poles", "fe1", "steel"]); d.link(near=["mine_poles", "fe1"]); d.save()
 v = Lay("mall1_sf", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto("steel-furnace", 20)); v.save()
 v = Lay("mall1_p2", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto("piercing-rounds-magazine", 800)); v.save()
+# steel2: the west row's plates go hand to hand into six steel furnaces; the ore belt's end is led west and back north past them for the coal
+s = Lay("steel2", over=["fe2"])
+s.belt((X, 42), (X, 40), (-23, 40), (-23, 51))
+for y in (51, 49, 46, 44, 42):
+    s.ins(-18, y + 1, "W"); s.add("steel-furnace", -19, y + 1); s.ins(-21, y, "E", "long-handed-inserter", **filt("coal")); s.ins(-21, y + 1, "W"); s.add("passive-provider-chest" if y in (49, 44) else "storage-chest", -22, y + 1)
+for y in (48, 41, 53): s.pole(-21, y)
+s.link(near=["fe2", "ports1", "fe1", "mine_poles"]); s.save()
