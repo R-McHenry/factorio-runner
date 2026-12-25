@@ -75,7 +75,7 @@ from rg
   wire @70,-5 small-electric-pole @70,-8 small-electric-pole copper
   wire @24,-3 small-electric-pole @22,-6 small-electric-pole copper
   wire @22,-6 small-electric-pole @24,-9 small-electric-pole copper
-  when have coal >= 200
+  when have coal >= 185
   carry coal 40 in @68,-6
   carry coal 40 in @70,-6
   carry coal 40 in @72,-6
