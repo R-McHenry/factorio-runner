@@ -10610,3 +10610,111 @@
 61:56:20  quad 2: 4 machines -> pipe, up to 123
 61:57:00  quad 2: 4 machines -> flamethrower-turret, up to 9
 61:57:00  bench 0: pipe -> engine-unit, up to 32
+62:01:40  quad 1: 4 machines -> pipe, up to 122
+62:03:00  quad 2: 4 machines -> iron-gear-wheel, up to 123
+62:03:00  bench 0: engine-unit -> pipe, up to 122
+62:03:40  quad 1: 4 machines -> engine-unit, up to 32
+62:03:40  bench 0: pipe -> flamethrower-turret, up to 9
+62:08:20  quad 0: 3 machines -> pipe, up to 117
+62:09:40  quad 1: 4 machines -> medium-electric-pole, up to 17
+62:09:40  bench 0: flamethrower-turret -> pipe, up to 131
+62:13:00  quad 0: 3 machines -> flamethrower-turret, up to 9
+62:13:00  bench 0: pipe -> copper-cable, up to 47
+62:15:00  quad 2: 4 machines -> pipe, up to 91
+62:15:40  quad 1: 4 machines -> iron-stick, up to 99
+62:16:20  quad 1: 4 machines -> medium-electric-pole, up to 30
+62:17:40  quad 1: 4 machines -> iron-gear-wheel, up to 23
+62:17:40  bench 0: copper-cable -> pipe-to-ground, up to 16
+62:19:00  quad 0: 3 machines -> pipe, up to 162
+62:20:20  quad 1: 4 machines -> iron-gear-wheel, up to 116
+62:21:00  quad 2: 4 machines -> iron-stick, up to 86
+62:21:00  bench 0: pipe-to-ground -> copper-cable, up to 45
+62:21:40  quad 0: 3 machines -> engine-unit, up to 32
+62:23:00  bench 0: copper-cable -> copper-cable, up to 78
+62:23:00  quad 2: 4 machines -> iron-stick, up to 154
+62:23:40  quad 0: 3 machines -> iron-gear-wheel, up to 92
+62:23:40  quad 1: 4 machines -> medium-electric-pole, up to 41
+62:23:40  bench 0: copper-cable -> iron-gear-wheel, up to 92
+62:26:20  quad 1: 4 machines -> flamethrower-turret, up to 9
+62:26:20  quad 2: 4 machines -> flamethrower-turret, up to 9
+62:29:40  quad 0: 3 machines -> pipe, up to 152
+62:32:20  quad 1: 4 machines -> copper-cable, up to 15
+62:32:20  quad 2: 4 machines -> pipe, up to 187
+62:33:00  quad 0: 3 machines -> engine-unit, up to 32
+62:33:00  quad 2: 4 machines -> flamethrower-turret, up to 9
+62:33:00  bench 0: iron-gear-wheel -> pipe-to-ground, up to 15
+62:33:40  quad 1: 4 machines -> pipe, up to 147
+62:35:00  bench 0: pipe-to-ground -> iron-gear-wheel, up to 123
+62:39:00  quad 0: 3 machines -> medium-electric-pole, up to 10
+62:39:00  quad 2: 4 machines -> copper-cable, up to 16
+62:39:40  quad 1: 4 machines -> flamethrower-turret, up to 9
+62:41:00  bench 0: iron-gear-wheel -> pipe, up to 177
+62:41:40  GAVE UP fire southeast stands needs {'medium-electric-pole': 7, 'iron-stick': 28, 'copper-cable': 14, 'pipe-to-ground': 10, 'pipe': 174, 'flamethrower-turret': 6, 'iron-gear-wheel': 120, 'engine-unit': 30} ghosts {'_': 1334, 'laser-turret': 34, 'gun-turret': 78, 'flamethrower-turret': 25, 'electric-mining-drill': 66, 'transport-belt': 638, 'inserter': 148, 'stone-furnace': 65, 'medium-electric-pole': 16, 'pipe': 13, 'assembling-machine-2': 20, 'fast-inserter': 14, 'lab': 6, 'rail': 209, 'pipe-to-ground': 26, 'rail-chain-signal': 6, 'fast-underground-belt': 2, 'big-electric-pole': 2, 'roboport': 4, 'steel-chest': 12, 'train-stop': 1, 'rail-signal': 1, 'arithmetic-combinator': 3, 'radar': 1, 'splitter': 2, 'underground-belt': 2, 'piercing-rounds-magazine': 336, 'coal': 148, 'iron-plate': 96}
+62:41:40  saved s21l
+62:41:40  lay town 1 import 0 entities 11 ghosts 1 revived 0 bad 0
+62:41:40    REFUSED by the ground: 7 [('electric-mining-drill', 281.5, -47.5, 0), ('electric-mining-drill', 299.5, -60.5, 8), ('electric-mining-drill', 299.5, -47.5, 0), ('electric-mining-drill', 302.5, -60.5, 8), ('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+62:41:40  lay town 2 import 0 entities 10 ghosts 10 revived 0 bad 0
+62:41:40  quad 1: 4 machines -> iron-gear-wheel, up to 2600
+62:45:00  quad 0: 3 machines -> copper-cable, up to 6999
+62:45:00  quad 2: 4 machines -> transport-belt, up to 1363
+55:43:00  after Fuel to a Depot 0
+55:43:00  halved 8
+{{compare_type = "or", type = "full"}}
+{{allows_unloading = true, created_by_interrupt = false, station = "Load", temporary = false, wait_conditions = {{compare_type = "or", type = "full"}, {compare_type = "or", ticks = 3600, type = "inactivity"}}}, {allows_unloading = true, created_by_interrupt = false, station = "Depot", temporary = false, wait_conditions = {{compare_type = "or", ticks = 120, type = "inactivity"}}}}
+steel 124.5,27.5 -8000
+55:43:00  carbonic-asteroid-crushing en true
+carbonic-asteroid-crushing
+oxide-asteroid-crushing en true
+oxide-asteroid-crushing
+cargo-landing-pad asks {import_from = "[LuaSpaceLocationPrototype: nauvis (planet)]", min = 400, value = {comparator = "=", name = "space-science-pack", quality = "normal", type = "item"}}
+requester-chest asks {min = 60, value = {comparator = "=", name = "space-science-pack", quality = "normal", type = "item"}}
+55:43:40  lay the southern line over the strip nobody reaches import 0 entities 3 ghosts 3 revived 0 bad 0
+55:43:40  lay side door import 0 entities 2 ghosts 2 revived 0 bad 0
+55:43:40  lay the second home row import 0 entities 53 ghosts 52 revived 0 bad 0
+55:43:40  lay walls import 0 entities 637 ghosts 637 revived 0 bad 0
+55:43:40  lay a roboport at 332,52 import 0 entities 6 ghosts 4 revived 0 bad 0
+55:43:40    REFUSED by the ground: 1 [('medium-electric-pole', 333.5, 35.5, 0)]
+55:43:40  quad 0: 4 machines -> stone-wall, up to 639
+55:43:40  quad 1: 4 machines -> electronic-circuit, up to 245
+55:43:40  quad 2: 4 machines -> pipe, up to 164
+55:43:40  bench 0: engine-unit -> medium-electric-pole, up to 33
+55:44:20  quad 1: 4 machines -> engine-unit, up to 43
+55:45:00  bench 0: medium-electric-pole -> electric-mining-drill, up to 17
+55:49:00  quad 1: 4 machines -> flamethrower-turret, up to 11
+55:49:00  quad 2: 4 machines -> electronic-circuit, up to 244
+55:49:40  quad 0: 4 machines -> engine-unit, up to 43
+55:51:00  quad 2: 4 machines -> stone-wall, up to 426
+55:51:00  bench 0: electric-mining-drill -> pipe, up to 163
+55:53:00  quad 0: 4 machines -> iron-stick, up to 123
+55:53:00  quad 1: 4 machines -> electric-mining-drill, up to 16
+55:53:00  bench 0: pipe -> transport-belt, up to 43
+55:54:20  bench 0: transport-belt -> iron-gear-wheel, up to 218
+55:55:00  quad 0: 4 machines -> medium-electric-pole, up to 33
+55:55:00  quad 1: 4 machines -> transport-belt, up to 42
+55:55:40  quad 1: 4 machines -> stone-wall, up to 325
+55:56:20  quad 0: 4 machines -> stone-wall, up to 300
+55:56:20  bench 0: iron-gear-wheel -> stone-wall, up to 300
+55:57:00  ok: the ring closed and the poles up
+55:57:00  saved s22a
+55:57:00  lay lasers at -54,74 import 0 entities 10 ghosts 9 revived 0 bad 0
+55:57:00  lay lasers at -40,84 import 0 entities 8 ghosts 7 revived 0 bad 0
+55:57:00  lay lasers at 8,84 import 0 entities 9 ghosts 8 revived 0 bad 0
+55:57:00  lay lasers at 60,82 import 0 entities 10 ghosts 9 revived 0 bad 0
+55:57:00  lay lasers at -57,34 import 0 entities 8 ghosts 7 revived 0 bad 0
+55:57:00  lay lasers at -56,10 import 0 entities 9 ghosts 8 revived 0 bad 0
+55:57:00  lay lasers at 100,82 import 0 entities 12 ghosts 11 revived 0 bad 0
+55:57:00  quad 2: 4 machines -> electronic-circuit, up to 1521
+56:01:40  quad 1: 4 machines -> laser-turret, up to 67
+56:02:20  quad 0: 4 machines -> copper-cable, up to 3683
+56:06:20  bench 0: stone-wall -> iron-stick, up to 50
+56:07:40  quad 1: 4 machines -> medium-electric-pole, up to 32
+56:07:40  bench 0: iron-stick -> electronic-circuit, up to 1222
+56:08:20  quad 0: 4 machines -> laser-turret, up to 51
+56:08:20  quad 1: 4 machines -> copper-cable, up to 2936
+56:09:00  quad 2: 4 machines -> laser-turret, up to 51
+56:13:40  trains: set to automatic 0 cars of broken ones taken away 2
+56:14:20  quad 0: 4 machines -> copper-cable, up to 3001
+56:14:20  quad 1: 4 machines -> stone-wall, up to 7
+56:15:00  quad 1: 4 machines -> medium-electric-pole, up to 32
+56:15:00  quad 2: 4 machines -> copper-cable, up to 2872
+56:15:40  quad 1: 4 machines -> laser-turret, up to 39
