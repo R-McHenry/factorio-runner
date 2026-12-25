@@ -1,0 +1,60 @@
+fkp 3 qchip3
+e qchip31 requester-chest 16,97 request_filters='{"sections":[{"filters":[{"comparator":"=","count":400,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e qchip32 assembling-machine-2 16,94 recipe=processing-unit
+e qchip33 fast-inserter 16,96 S
+e qchip34 inserter 14,94 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"processing-unit","type":"item"}}'
+e qchip35 assembling-machine-2 13,97 W recipe=processing-unit
+e qchip36 fast-inserter 15,97 E
+e qchip37 inserter 13,95 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"processing-unit","type":"item"}}'
+e qchip38 assembling-machine-2 19,97 E recipe=processing-unit
+e qchip39 fast-inserter 17,97 W
+e qchip310 inserter 19,99 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"processing-unit","type":"item"}}'
+e qchip311 assembling-machine-2 16,100 S recipe=processing-unit
+e qchip312 fast-inserter 16,98
+e qchip313 inserter 18,100 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"processing-unit","type":"item"}}'
+e qchip314 passive-provider-chest 19,100
+e qchip315 passive-provider-chest 13,94
+e qchip316 medium-electric-pole 14,95
+e qchip317 medium-electric-pole 18,99
+e qchip318 pipe 21,102
+e qchip319 pipe 21,101
+e qchip320 pipe 21,100
+e qchip321 pipe 21,99
+e qchip322 pipe 21,98
+e qchip323 pipe 21,97
+e qchip324 pipe 21,96
+e qchip325 pipe 21,95
+e qchip326 pipe 21,94
+e qchip327 pipe 21,93
+e qchip328 pipe 21,92
+e qchip329 pipe 20,92
+e qchip330 pipe 19,92
+e qchip331 pipe 18,92
+e qchip332 pipe 17,92
+e qchip333 pipe 16,92
+e qchip334 pipe 15,92
+e qchip335 pipe 14,92
+e qchip336 pipe 13,92
+e qchip337 pipe 12,92
+e qchip338 pipe 11,92
+e qchip339 pipe 11,93
+e qchip340 pipe 11,94
+e qchip341 pipe 11,95
+e qchip342 pipe 11,96
+e qchip343 pipe 11,97
+e qchip344 pipe 11,98
+e qchip345 pipe 11,99
+e qchip346 pipe 11,100
+e qchip347 pipe 11,101
+e qchip348 pipe 11,102
+e qchip349 pipe 12,102
+e qchip350 pipe 13,102
+e qchip351 pipe 14,102
+e qchip352 pipe 15,102
+e qchip353 pipe 16,102
+e qchip354 medium-electric-pole 22,95
+e carb211 medium-electric-pole 29,95
+w 0 copper qchip317 qchip316
+w 0 copper qchip354 qchip317
+w 0 copper qchip354 carb211
+w 0 copper qchip354 qchip316

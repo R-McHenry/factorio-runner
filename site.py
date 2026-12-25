@@ -902,3 +902,7 @@ for at in ((-50, -45), (-48, -22), (-30, -10), (-20, -30), (-50, 30), (-55, 50),
     if math.dist(P[1:3], c) > 9: polechain(q, tuple(P[1:3]), c)
     q.pole(*c); k += 1; print("    port", at, "->", a, b_, c)
 q.write()
+h = site.layer("qchip3")      # four more processing-unit makers in a ring of acid off the new steam plant's pipe
+hub(h, 16, 97, {"electronic-circuit": 400, "advanced-circuit": 60}, {z: ("assembling-machine-2", "processing-unit", 1000) for z in "NWES"}, hand="fast-inserter")
+h.line("pipe", 21, 102, 21, 92); h.line("pipe", 20, 92, 11, 92); h.line("pipe", 11, 93, 11, 102); h.line("pipe", 12, 102, 16, 102)
+print("    qchip3 poles", polechain(h, (29, 95), (18, 95) if 0 else (22, 95))); h.pole(22, 95); h.write()
