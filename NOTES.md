@@ -18,7 +18,7 @@ Added at one each: assembler 2, steel furnace (9h), pumpjack, refinery, chemical
 **Raised:** pumps to 11 between 27h and 29h12. The stall was seen on the bench first, not waited for in the real run: with one plant and one assembler 2, the refinery jams on whichever oil is not used, and a second fluid cannot reach a port that holds the first. Three valves and a one-way door at the plant, four and a door at assembler 2, two at the plant's outlets.
 From the kit, standing at the start: six solar panels, two accumulators (to come down to one each).
 
-### Standing at 330h06 (the end of this run), per surface
+### Standing at 331h21 (the end of this run), per surface
 | Surface | One each of | More than one (raised after a stall, dates in the log) |
 |---|---|---|
 | Vulcanus (alive) | foundry, assemblers 1, 2, 3, chemical plant, refinery, stone furnace, lab, roboport, rocket silo, beacon, steam turbine, offshore pump, pumpjack, big mining drill, spidertron (the only one of the run) | 2 electric drills (calcite), 13 solar panels at the base and 6 at the mines |
@@ -116,6 +116,7 @@ The log above is the first game's. The second replays its steps with what they t
 - **By 326h28 research-speed-5 studied (500 purple packs in seven hours); 98 studies in all.** Last save: s101 (326h28), spidertron at home, study queue empty. Packs made on Vulcanus in all (game's own count at 325h06): red 2,133, green 2,051, blue 1,636, purple 1,251, yellow 225, metallurgic 504.
 - 326h28 the game taken up again from s101 (a few real minutes only). Queue: inserter-capacity-bonus-3, braking-force-1, worker-robots-speed-4 (yellow). Orders on assembler 2 now: belts 100, inserters 80, engine units 40, so green and blue packs keep pace.
 - **330h06 last save: s102.** inserter-capacity-bonus-3 and braking-force-1 studied (100 studies in all); worker-robots-speed-4 at 31 %. Spidertron at home.
+- 330h07 green packs were at 0: inserters rank below the parts of the yellow packs on assembler 2's list. Orders for frames, processing units, density structure and electric engines cut to 2 to 10: worker-robots-speed-4 went from 31 % to 51 % in half an hour. **331h21m45 last save: s104**; that study done / progress now: false 63 %.
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
