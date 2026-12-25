@@ -4360,9 +4360,9 @@ on rpa repeat 2m when time >= 1m do paste out/orba.fkp @0,0 ghosts on platform-1
 on rpb repeat 2m when time >= 1m do paste out/orbb.fkp @0,0 ghosts on platform-1
 on rpc repeat 2m when time >= 1m do paste out/orbc.fkp @0,0 ghosts on platform-1
 on rpd repeat 2m when time >= 1m do paste out/orbd.fkp @0,0 ghosts on platform-1
-on tr1 repeat 10s when time >= 1m do game --file lua/ship.lua trip=1 go=gleba from=nauvis mags=1200 cruise=25 fill=20 rounds=180
-on tr2 repeat 10s when time >= 10m do game --file lua/ship.lua trip=2 go=nauvis from=gleba none=space-science-pack mags=450 cruise=25 fill=20 rounds=180
-on tr3 repeat 10s when research planet-discovery-vulcanus do game --file lua/ship.lua trip=3 go=vulcanus from=nauvis mags=1200 cruise=25 fill=20 rounds=180
+on tr1 repeat 10s when time >= 1m do game --file lua/ship.lua trip=1 go=gleba from=nauvis mags=2000 cruise=25 fill=20 rounds=180
+on tr2 repeat 10s when time >= 10m do game --file lua/ship.lua trip=2 go=nauvis from=gleba none=space-science-pack mags=400 cruise=25 fill=20 rounds=180
+on tr3 repeat 10s when research planet-discovery-vulcanus do game --file lua/ship.lua trip=3 go=vulcanus from=nauvis mags=2000 cruise=25 fill=20 rounds=180
 [ # parts again once the packs are in
   when research planet-discovery-vulcanus
   save s16
