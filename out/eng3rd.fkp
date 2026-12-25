@@ -1,0 +1,149 @@
+fkp 3 eng3rd
+e eng3rd1 pipe 129,-66
+e eng3rd2 pipe 130,-66
+e eng3rd3 pipe 131,-66
+e eng3rd4 pipe 132,-66
+e eng3rd5 pipe 133,-66
+e eng3rd6 pipe 134,-66
+e eng3rd7 pipe 135,-66
+e eng3rd8 pipe-to-ground 136,-66 W
+e eng3rd9 pipe-to-ground 141,-66 E
+e eng3rd10 pipe 142,-66
+e eng3rd11 pipe 143,-66
+e eng3rd12 pipe 144,-66
+e eng3rd13 pipe 145,-66
+e eng3rd14 pipe 146,-66
+e eng3rd15 pipe 147,-66
+e eng3rd16 pipe 148,-66
+e eng3rd17 pipe 149,-66
+e eng3rd18 pipe 150,-66
+e eng3rd19 pipe 151,-66
+e eng3rd20 pipe-to-ground 152,-66 W
+e eng3rd21 pipe-to-ground 154,-66 E
+e eng3rd22 pipe 155,-66
+e eng3rd23 pipe 156,-66
+e eng3rd24 pipe 157,-66
+e eng3rd25 pipe 158,-66
+e eng3rd26 pipe 159,-66
+e eng3rd27 pipe 160,-66
+e eng3rd28 pipe 161,-66
+e eng3rd29 pipe 162,-66
+e eng3rd30 pipe 163,-66
+e eng3rd31 pipe 164,-66
+e eng3rd32 pipe 165,-66
+e eng3rd33 pipe 166,-66
+e eng3rd34 pipe 167,-66
+e eng3rd35 pipe 168,-66
+e eng3rd36 pipe 169,-66
+e eng3rd37 pipe 170,-66
+e eng3rd38 pipe 171,-66
+e eng3rd39 pipe 172,-66
+e eng3rd40 pipe 173,-66
+e eng3rd41 pipe 174,-66
+e eng3rd42 pipe 175,-66
+e eng3rd43 pipe 176,-66
+e eng3rd44 pipe 177,-66
+e eng3rd45 steam-engine 131,-69
+e eng3rd46 steam-engine 131,-63
+e eng3rd47 steam-engine 131,-74
+e eng3rd48 steam-engine 142,-63
+e eng3rd49 steam-engine 142,-58
+e eng3rd50 steam-engine 149,-69
+e eng3rd51 steam-engine 149,-63
+e eng3rd52 steam-engine 145,-58
+e eng3rd53 steam-engine 149,-58
+e eng3rd54 steam-engine 145,-69
+e eng3rd55 steam-engine 145,-63
+e eng3rd56 steam-engine 156,-58
+e eng3rd57 steam-engine 156,-74
+e eng3rd58 steam-engine 156,-69
+e eng3rd59 steam-engine 156,-63
+e eng3rd60 steam-engine 163,-58
+e eng3rd61 steam-engine 159,-74
+e eng3rd62 steam-engine 163,-74
+e eng3rd63 steam-engine 159,-69
+e eng3rd64 steam-engine 159,-63
+e eng3rd65 steam-engine 163,-69
+e eng3rd66 steam-engine 163,-63
+e eng3rd67 steam-engine 159,-58
+e eng3rd68 steam-engine 170,-74
+e eng3rd69 steam-engine 166,-69
+e eng3rd70 steam-engine 166,-63
+e eng3rd71 steam-engine 170,-69
+e eng3rd72 steam-engine 170,-63
+e eng3rd73 steam-engine 166,-74
+e eng3rd74 steam-engine 166,-58
+e eng3rd75 steam-engine 170,-58
+e eng3rd76 steam-engine 173,-69
+e eng3rd77 steam-engine 173,-63
+e eng3rd78 steam-engine 177,-69
+e eng3rd79 steam-engine 177,-63
+e eng3rd80 steam-engine 177,-58
+e eng3rd81 steam-engine 173,-74
+e eng3rd82 steam-engine 177,-74
+e eng3rd83 medium-electric-pole 133,-65
+e eng3rd84 medium-electric-pole 133,-71
+e eng3rd85 medium-electric-pole 137,-63
+e eng3rd86 medium-electric-pole 140,-61
+e eng3rd87 medium-electric-pole 147,-61
+e eng3rd88 medium-electric-pole 147,-70
+e eng3rd89 medium-electric-pole 147,-71
+e eng3rd90 medium-electric-pole 151,-63
+e eng3rd91 medium-electric-pole 154,-61
+e eng3rd92 medium-electric-pole 154,-70
+e eng3rd93 medium-electric-pole 154,-71
+e eng3rd94 medium-electric-pole 161,-67
+e eng3rd95 medium-electric-pole 161,-61
+e eng3rd96 medium-electric-pole 161,-70
+e eng3rd97 medium-electric-pole 161,-71
+e eng3rd98 medium-electric-pole 168,-67
+e eng3rd99 medium-electric-pole 168,-61
+e eng3rd100 medium-electric-pole 168,-70
+e eng3rd101 medium-electric-pole 168,-71
+e eng3rd102 medium-electric-pole 175,-67
+e eng3rd103 medium-electric-pole 175,-61
+e eng3rd104 medium-electric-pole 175,-70
+e eng3rd105 medium-electric-pole 175,-71
+e eng2nd29 medium-electric-pole 126,-71
+e eng2nd30 medium-electric-pole 126,-61
+e eport42 medium-electric-pole 133,-56
+e eport43 medium-electric-pole 139,-54
+e aport15 medium-electric-pole 174,-58
+e aport16 medium-electric-pole 183,-58
+w 0 copper eng3rd89 eng3rd88
+w 0 copper eng3rd93 eng3rd92
+w 0 copper eng3rd97 eng3rd96
+w 0 copper eng3rd101 eng3rd100
+w 0 copper eng3rd105 eng3rd104
+w 0 copper eng3rd96 eng3rd94
+w 0 copper eng3rd100 eng3rd98
+w 0 copper eng3rd104 eng3rd102
+w 0 copper eng3rd103 aport15
+w 0 copper eng3rd86 eng3rd85
+w 0 copper eng3rd91 eng3rd90
+w 0 copper eng3rd97 eng3rd94
+w 0 copper eng3rd101 eng3rd98
+w 0 copper eng3rd105 eng3rd102
+w 0 copper eng3rd85 eng3rd83
+w 0 copper eng3rd90 eng3rd87
+w 0 copper eng3rd84 eng3rd83
+w 0 copper eng3rd95 eng3rd94
+w 0 copper eng3rd99 eng3rd98
+w 0 copper eng3rd103 eng3rd102
+w 0 copper eng3rd99 aport15
+w 0 copper eng3rd84 eng2nd29
+w 0 copper eng3rd87 eng3rd86
+w 0 copper eng3rd91 eng3rd87
+w 0 copper eng3rd92 eng3rd88
+w 0 copper eng3rd93 eng3rd89
+w 0 copper eng3rd95 eng3rd91
+w 0 copper eng3rd96 eng3rd92
+w 0 copper eng3rd97 eng3rd93
+w 0 copper eng3rd99 eng3rd95
+w 0 copper eng3rd104 eng3rd100
+w 0 copper eng3rd105 eng3rd101
+w 0 copper eng3rd86 eport43
+w 0 copper eng3rd83 eng2nd30
+w 0 copper eng3rd85 eport42
+w 0 copper eng3rd90 eng3rd88
+w 0 copper eng3rd103 aport16

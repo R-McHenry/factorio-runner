@@ -862,3 +862,29 @@ for (x, y), d in W11:
         if c in site.cells: print("    ", c, site.cells[c])
         else: q.add("pipe", *c)
 q.write()
+q = site.layer("carb2")      # carbide in a foundry: four times an assembler's pace and half as much again from the ore
+q.add("foundry", 26, 98, "N", recipe="tungsten-carbide"); q.add("pipe", 25, 101); q.add("pipe", 27, 101)
+for y in (97, 98): q.add("fast-inserter", 29, y, "E"); q.add("requester-chest", 30, y, **requests({"tungsten-ore": 200, "carbon": 100}))
+q.add("fast-inserter", 26, 95, "S", **below("tungsten-carbide", 2000)); q.add("passive-provider-chest", 26, 94); print("    carb2", polechain(q, (28, 109), (29, 95))); q.pole(29, 95); q.write()
+bench("advs5", {z: ("advanced-circuit", 600) for z in "NESW"}, {"electronic-circuit": 100, "plastic-bar": 100, "copper-cable": 200}, near=(-20, 30), hand="fast-inserter")
+t = site.layer("eng3rd"); xs = []      # and as many more engines as the ground takes along the same steam
+bad = ground()
+for c_ in range(133, 190, 7):
+    for x in (c_ - 2, c_ + 2):
+        for dy in (-8, -3, 3, 8):
+            if all((x + i, -66 + dy + j) not in bad and (x + i, -66 + dy + j) not in site.cells for i in (-1, 0, 1) for j in (-2, -1, 0, 1, 2)): xs.append((c_, x, dy))
+print("   engines fit", len(xs), xs[:40], "row", [x for x in range(129, 190) if (x, -66) in bad or (x, -66) in site.cells])
+row = set(range(129, 137)) | set(range(141, 153)) | set(range(154, 178)); fit = {(x, dy) for c_, x, dy in xs if x in row}
+fit = {(x, dy) for x, dy in fit if abs(dy) == 3 or (x, 3 if dy > 0 else -3) in fit}; polecols = {}
+t.line("pipe", 129, -66, 135, -66); t.add("pipe-to-ground", 136, -66, "W"); t.add("pipe-to-ground", 141, -66, "E"); t.line("pipe", 142, -66, 151, -66); t.add("pipe-to-ground", 152, -66, "W"); t.add("pipe-to-ground", 154, -66, "E"); t.line("pipe", 155, -66, 177, -66)
+last_ = (126, -61); n = 0
+for c_ in range(133, 182, 7):
+    E_ = [(x, dy) for x, dy in fit if abs(x - c_) == 2]
+    for x, dy in E_: t.add("steam-engine", x, -66 + dy); n += 1
+for c_ in range(133, 182, 7):
+    for sgn in (5, -5):
+        if any(abs(x - c_) == 2 and dy * sgn > 0 for x, dy in fit):
+            p = (c_, -66 + sgn)
+            if p in bad or p in site.cells: print("     no pole at", p, bad and p in bad, site.cells.get(p)); continue
+            print("     pole", p, polechain(t, last_, p)); t.pole(*p); last_ = p
+print("   engines", n); t.write()

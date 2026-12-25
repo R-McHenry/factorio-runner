@@ -1,0 +1,26 @@
+fkp 3 advs5
+e advs51 requester-chest -50,44 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"copper-cable","quality":"normal"}],"index":1}]}'
+e advs52 assembling-machine-2 -50,41 recipe=advanced-circuit
+e advs53 fast-inserter -50,43 S
+e advs54 fast-inserter -52,41 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e advs55 assembling-machine-2 -47,44 recipe=advanced-circuit
+e advs56 fast-inserter -49,44 W
+e advs57 fast-inserter -47,46 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e advs58 assembling-machine-2 -50,47 recipe=advanced-circuit
+e advs59 fast-inserter -50,45
+e advs510 fast-inserter -48,47 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e advs511 assembling-machine-2 -53,44 recipe=advanced-circuit
+e advs512 fast-inserter -51,44 E
+e advs513 fast-inserter -53,42 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e advs514 passive-provider-chest -47,47
+e advs515 passive-provider-chest -53,41
+e advs516 medium-electric-pole -52,42
+e advs517 medium-electric-pole -48,46
+e ports9 medium-electric-pole -48,50
+e ports10 medium-electric-pole -55,45
+e brick417 medium-electric-pole -45,41
+w 0 copper advs517 ports9
+w 0 copper advs516 ports10
+w 0 copper advs517 advs516
+w 0 copper advs517 brick417
+w 0 copper advs516 brick417
