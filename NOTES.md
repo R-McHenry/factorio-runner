@@ -23,7 +23,7 @@ a few combinators, a scanner) and puts one blueprint book into it, 40 thousand c
 | 375 / 442 | 15 / 25 roboports, 130 / 150 logistic robots, of which the kit gave 50 and the base made the rest (`out/map_m7.svg`) | m7 |
 
 `m6` and `m7` were played from the kit to minute 125 or so and then resumed from their own saves whenever the tape was mended, so no one of them
-is a run in one piece with the last tape. **`m8` to `m11` are**: next heading.
+is a run in one piece with the last tape. **`m8` to `m15` are**: next heading.
 Earlier runs, kept for their curves: `m3` (one piece, first tape: blue packs 145, `construction-robotics` 300, 32 roboports at 410), `m4`.
 
 By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. The page "iron C" answers that in `m8`.
@@ -44,7 +44,15 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
 - `m11` (`out/m11.log`): the two fast hands are in the genome; the copper smelter grows (its probe for "I am long enough" had always looked at the kit's solar panels);
   research skips what needs blue packs when none are made. 20 ports at 335, 30 at 375, 32 at 400: the fastest of all. Then it stood still with every stock full: the
   chest of the lap's bench has eight open slots, and leftovers of six other goods lay in them. No room for a roboport.
-- `m12`, the tape in this folder: twenty slots.
+  I opened that chest by hand at 455: 41 ports at 464, 50 at 500, 64 techs at 515 (`out/map_m11.svg`).
+- `m12` (`out/m12.log`): twenty slots there. 29 ports at 370, 32 at 395, 41 at 455 with 46 techs and nothing touched by hand. By then 523 small biters had come and died before
+  the home guard and nothing of the home was lost, but two of the four posts had fired their last round, and no magazines were being made: the bench that also makes drills and
+  deployers had stopped. Each time the wires change its recipe it throws what it holds into its own output chest: 1801 iron plates, all its slots. Robots never fetched
+  them, for the belt kept the storage chests full.
+- `m13` was stopped early for a wrong number in the steel smelter's probe.
+- `m14`: steel smelter with a second cell. Otherwise as `m12`.
+- `m15`, the tape in this folder: plates and cable go from the belt into the stock only while the whole stock is low, so what lies elsewhere is used first; magazines are a page of the
+  lap, and the guard page after it brings every standing turret ten more (tried on a bench: laying a turret with ammunition over one that stands orders the ammunition).
 
 ### On free benches (things, research or a map given by script)
 
@@ -130,6 +138,7 @@ What stops growth, in the order it was met
 | main run | poles, then packs, then the kit's 50 robots | robot works |
 | main run, at 380 | copper cable, all of it through one slow arm; then circuits, for want of copper | two fast arms: 25 to 34 roboports in 18 minutes |
 | main run, at 400 | nothing at all, every stock full: the lap bench's output chest had no slot left for a new kind of thing | twenty slots in place of eight |
+| main run, at 460 | the automatic bench's own output chest, filled by leftovers of its recipe changes | the belts fill the stock only while it is low |
 | main run, later | red circuits; then the first iron row was dug out | two benches for red circuits; a third row |
 
 Order
