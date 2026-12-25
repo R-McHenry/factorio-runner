@@ -1,0 +1,32 @@
+fkp 3 estation3
+e estation31 transport-belt 62,99 W
+e estation32 transport-belt 61,99 W
+e estation33 transport-belt 60,99 W
+e estation34 transport-belt 59,99 W
+e estation35 transport-belt 58,99 W
+e estation36 transport-belt 57,99 W
+e estation37 inserter 58,98 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation38 passive-provider-chest 58,97
+e estation39 inserter 58,100 filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation310 passive-provider-chest 58,101
+e estation311 inserter 59,98 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation312 passive-provider-chest 59,97
+e estation313 inserter 59,100 filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation314 passive-provider-chest 59,101
+e estation315 inserter 61,98 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation316 passive-provider-chest 61,97
+e estation317 inserter 61,100 filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation318 passive-provider-chest 61,101
+e estation319 inserter 62,98 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation320 passive-provider-chest 62,97
+e estation321 inserter 62,100 filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"coal","type":"item"}}'
+e estation322 passive-provider-chest 62,101
+e estation323 medium-electric-pole 60,98
+e estation324 medium-electric-pole 60,100
+e estation219 medium-electric-pole 60,93
+e estation220 medium-electric-pole 60,95
+w 0 copper estation324 estation323
+w 0 copper estation323 estation220
+w 0 copper estation323 estation219
+w 0 copper estation324 estation220
+w 0 copper estation324 estation219

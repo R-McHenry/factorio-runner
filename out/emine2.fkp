@@ -1,0 +1,27 @@
+fkp 3 emine2
+e emine21 big-mining-drill 230,-306 E
+e emine22 big-mining-drill 236,-306 W
+e emine23 big-mining-drill 230,-301 E
+e emine24 big-mining-drill 236,-301 W
+e emine25 transport-belt 233,-308 S
+e emine26 transport-belt 233,-307 S
+e emine27 transport-belt 233,-306 S
+e emine28 transport-belt 233,-305 S
+e emine29 transport-belt 233,-304 S
+e emine210 transport-belt 233,-303 S
+e emine211 transport-belt 233,-302 S
+e emine212 transport-belt 233,-301 S
+e emine213 transport-belt 233,-300 S
+e emine214 transport-belt 233,-299 S
+e emine215 transport-belt 233,-298 S
+e emine216 transport-belt 233,-297 S
+e emine217 medium-electric-pole 226,-296
+e emine218 medium-electric-pole 226,-300
+e emine219 medium-electric-pole 234,-298
+e emine220 medium-electric-pole 239,-303
+e eport36 medium-electric-pole 222,-288
+w 0 copper emine218 emine217
+w 0 copper emine220 emine219
+w 0 copper emine219 emine217
+w 0 copper emine219 emine218
+w 0 copper emine217 eport36

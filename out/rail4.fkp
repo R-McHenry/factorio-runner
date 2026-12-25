@@ -1,0 +1,27 @@
+fkp 3 rail4
+e rail41 requester-chest -46,17 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"stone","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"iron-stick","quality":"normal"}],"index":1}]}'
+e rail42 assembling-machine-2 -46,14 recipe=rail
+e rail43 fast-inserter -46,16 S
+e rail44 fast-inserter -48,14 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"rail","type":"item"}}'
+e rail45 assembling-machine-2 -43,17 recipe=rail
+e rail46 fast-inserter -45,17 W
+e rail47 fast-inserter -43,19 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"rail","type":"item"}}'
+e rail48 assembling-machine-2 -46,20 recipe=rail
+e rail49 fast-inserter -46,18
+e rail410 fast-inserter -44,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"rail","type":"item"}}'
+e rail411 assembling-machine-2 -49,17 recipe=rail
+e rail412 fast-inserter -47,17 E
+e rail413 fast-inserter -49,15 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"rail","type":"item"}}'
+e rail414 passive-provider-chest -43,20
+e rail415 passive-provider-chest -49,14
+e rail416 medium-electric-pole -48,15
+e rail417 medium-electric-pole -44,19
+e labrows78 medium-electric-pole -55,17
+e labrows80 medium-electric-pole -55,20
+e labq410 medium-electric-pole -39,18
+e advs416 medium-electric-pole -48,26
+w 0 copper rail417 labq410
+w 0 copper rail417 rail416
+w 0 copper rail416 labrows78
+w 0 copper rail417 advs416
+w 0 copper rail416 labrows80

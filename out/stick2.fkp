@@ -1,0 +1,26 @@
+fkp 3 stick2
+e stick21 requester-chest -4,27 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":120,"index":2,"name":"rail","quality":"normal"},{"comparator":"=","count":6,"index":3,"name":"electric-furnace","quality":"normal"},{"comparator":"=","count":6,"index":4,"name":"productivity-module","quality":"normal"}],"index":1}]}'
+e stick22 assembling-machine-2 -4,24 recipe=iron-stick
+e stick23 inserter -4,26 S
+e stick24 inserter -6,24 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"iron-stick","type":"item"}}'
+e stick25 assembling-machine-2 -1,27 recipe=iron-stick
+e stick26 inserter -3,27 W
+e stick27 inserter -1,29 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"iron-stick","type":"item"}}'
+e stick28 assembling-machine-2 -4,30 recipe=production-science-pack
+e stick29 inserter -4,28
+e stick210 inserter -2,30 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e stick211 assembling-machine-2 -7,27 recipe=production-science-pack
+e stick212 inserter -5,27 E
+e stick213 inserter -7,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"production-science-pack","type":"item"}}'
+e stick214 passive-provider-chest -1,30
+e stick215 passive-provider-chest -7,24
+e stick216 medium-electric-pole -6,25
+e stick217 medium-electric-pole -2,29
+e c12 medium-electric-pole -9,23
+e c13 medium-electric-pole -9,32
+e wet47 medium-electric-pole 4,28
+w 0 copper stick216 c12
+w 0 copper stick217 stick216
+w 0 copper stick217 wet47
+w 0 copper stick216 c13
+w 0 copper stick217 c13

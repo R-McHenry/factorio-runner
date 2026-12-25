@@ -732,4 +732,15 @@ for x in (58, 59): v.add("fast-inserter", x, 95, "N", **filters(["coal"]), **bel
 v.add("fast-inserter", 61, 95, "N", **filters(["calcite"]), **below("calcite", 6000)); v.add("passive-provider-chest", 61, 96)
 v.pole(60, 93); v.pole(60, 95); v.write()
 bench("rail4", {z: ("rail", 1200) for z in "NESW"}, {"steel-plate": 60, "stone": 60, "iron-stick": 60}, near=(-30, 0), hand="fast-inserter")
-bench("stick2", {"N": ("iron-stick", 800), "E": ("iron-stick", 800), "S": ("production-science-pack", 400), "W": ("production-science-pack", 400)}, {"iron-plate": 60, "rail": 120, "electric-furnace": 6, "productivity-module": 6}, near=(-30, 10), hand="fast-inserter")
+bench("stick2", {"N": ("iron-stick", 800), "E": ("iron-stick", 800), "S": ("production-science-pack", 400), "W": ("production-science-pack", 400)}, {"iron-plate": 60, "rail": 120, "electric-furnace": 6, "productivity-module": 6}, near=(-30, 10))
+q = site.layer("eport3"); a, b_ = spot(220, -288); print("  port", a, b_); q.add("roboport", a, b_); print("   poles", polechain(q, (231, -246), (a + 2, b_))); q.pole(a + 2, b_); q.write()
+m = site.layer("emine2")      # the patch north of the first: coal on both lanes of a belt of its own
+for y in (-306, -301): m.add("big-mining-drill", 230, y, "E"); m.add("big-mining-drill", 236, y, "W")
+m.belt([(233, -308), (233, -297)]); print("   poles", polechain(m, (a + 2, b_), (226, -300))); m.pole(226, -300); m.pole(234, -298); m.pole(239, -303); m.write()
+q = site.layer("eport4"); a, b_ = spot(137, -54); print("  port", a, b_); q.add("roboport", a, b_); print("   poles", polechain(q, (126, -61), (a + 2, b_))); q.pole(a + 2, b_); q.write()
+v = site.layer("eroad3"); H = hopway(site, (233, -296), (63, 99), first=1, box=(40, -329, 298, 112)); print("  second road", hoproad(v, H), sum(h[0] != "transport-belt" for h in H), H[-1]); v.write()
+v = site.layer("estation3"); v.belt([(62, 99), (57, 99)])
+for x in (58, 59, 61, 62):
+    v.add("inserter", x, 98, "S", **filters(["coal"]), **below("coal", 9000)); v.add("passive-provider-chest", x, 97)
+    v.add("inserter", x, 100, "N", **filters(["coal"]), **below("coal", 9000)); v.add("passive-provider-chest", x, 101)
+v.pole(60, 98); v.pole(60, 100); v.write()
