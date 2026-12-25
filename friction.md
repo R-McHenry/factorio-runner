@@ -4,3 +4,5 @@
 - No toolkit command reports a wire that is longer than its reach; the game drops it in silence. `lib/fac.py BP.check` does it here.
 - `play --folder F PLAN` needed the fix in commit a5f0ae6 on Python 3.12.3.
 - No built-in view of "which recipe did this machine run, second by second"; a recorder on `script.on_nth_tick` over rcon filled the gap and found most faults.
+- `spider.lua deploy` puts the spidertron down with `trash_unrequested` on; within a second its ten robots are in the trash slots and nothing it is told to do happens. It should come down with it off, or ask for its robots itself.
+- `spider.lua drop` says nothing of what a rocket or a hub refuses; a request with a minimum delivery above one rocket's load (rounds: 50) waits for ever without a word.

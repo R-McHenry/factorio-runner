@@ -54,6 +54,12 @@ The log above is the first game's. The second replays its steps with what they t
 - 188h that drill moved to 58,000 ore, beacon taken up (half of all power), coal drill moved (step 67). No limit raised since 163h; drills standing now 15.
 - 189:15 the ship flew to Vulcanus with the spidertron: arrived, but gun, collector and half the ship were shot away, and **the hand that feeds the gun threw the spidertron overboard once the gun was gone**. Game set back to save s67 (189:15, before the flight):
   the hand has a filter now, 440 rounds, and bullet level 4 is studied first.
+- 194h-199h grenades and walls enter assembler 3's list (step 69), bullet damage 4 and shooting speed 4 studied.
+- 199:35 **the ship reached Vulcanus unhurt; 199:54 the base stood; 200:24 metallurgic packs unlocked** (foundry and big drill made on the way). Then two losses in one trip: the spidertron walked after rocks into demolisher ground (x < -96) and died,
+  and the ship, sent home with 202 rounds, was lost. Set back again to s69/s70 (before the flight). Steps 58 and 59 ran through in the real game as on the bench and will be run again; rocks in or beside a territory are now left alone.
+- 202h a cargo bay on the ship (step 71): twenty slots for 1,000 of each pack, so the ship need not come back. (A rocket lifts 50 piercing rounds: ammunition for a way home costs ten rockets.)
+- 203:53 blackout: the pack orders ate 25,000 coal in ten hours, three of four coal drills dry. The spidertron came down again from the ship; step 72 had power back in three minutes.
+- **Raised:** solar panels 2 -> 50 from 204h on (step 73), after that stall. 23,000 coal is the last within reach.
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
@@ -72,7 +78,7 @@ The spidertron stays one: the base's own flies to Vulcanus.
 
 ## Rebuild
 `fk sim start --kickoff --folder .game/main`, then `python challenge/NN_*.py main` in this order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 11 ...
-(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 61 67 (board and launch the spidertron: `spider board`, `launch`) 68 58 59. To step 9 it takes about fifteen minutes.
+(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 68 58 59 70. To step 9 it takes about fifteen minutes.
 
 ## Learned
 - **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.
@@ -102,3 +108,6 @@ The spidertron stays one: the base's own flies to Vulcanus.
 - `pipes(b, [(x, y)])` with one point draws nothing; write the point twice.
 - Lubricant until its pipes are full locks the plant: the last 10 units find no way out and a machine that holds a leftover takes no new recipe (154h). Flush a few of its pipes; stop the batch at 2,900.
 - A condition "stock under target" needs the target on that row's own combinator: solid fuel from gas asked for rocket fuel's target, which only assembler 2's row had, and never ran (found at 163h; `targets(g, 0, rocket_fuel=500)`).
+- A hand that feeds a gun, with no filter, empties the whole hub overboard once the gun is gone.
+- `spider deploy` lands with "trash unrequested" on: all it carries that is not asked for goes to its trash slots at once. Ask first, `trash=no`.
+- A furnace that runs out of fuel with a half-fed load, its hand holding plates, is locked: a coal request straight into its fuel slot frees it.
