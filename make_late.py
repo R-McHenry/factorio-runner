@@ -18,3 +18,6 @@ for it, lim in (("pipe-to-ground", 40),): v = Lay(f"h1n_{it}", over=["plant"]); 
 v = Lay("steel_hands", over=["steel", "steel_b", "steel_d"])
 for y in (34, 36, 38, 41, 43, 45, 48, 50, 52): v.ins(19, y, "W")
 v.save()
+v = Lay("m1n_floor", over=["mall1", "sc_red"]); v.ins(16, 26, "N", "fast-inserter"); v.ins(14, 24, "W", **upto("space-platform-foundation", 130)); v.save()
+for it, lim in (("thruster", 1), ("chemical-plant", 3)): v = Lay(f"m1w_{it}", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto(it, lim)); v.save()
+v = Lay("ore_hand", over=["taps", "steel", "steel_b"]); v.ins(24, 34, "E", **{**filt("iron-ore"), **upto("iron-ore", 400)}); v.save()

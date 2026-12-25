@@ -27,7 +27,5 @@ on tr repeat 15m when made crusher >= 1 do game --file lua/trace.lua at=-139,83
   save h1100
   at 12h
   save h1200
-  at 13h
-  save h1300
 ]
-end 13h0m10s
+end 12h0m10s

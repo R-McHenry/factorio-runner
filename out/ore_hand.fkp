@@ -1,0 +1,2 @@
+fkp 3 ore_hand
+e a0 inserter 24,34 W use_filters=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-ore","type":"item"}}'

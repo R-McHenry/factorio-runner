@@ -3,6 +3,8 @@ from bench_sta
 [ at +2s
   game --file lua/bench_ship.lua a=1
   game --file lua/station2.lua surface=platform-1
+  game --file lua/dump.lua surface=platform-1
+  at +60s
   game --file lua/flight.lua surface=platform-1 step=1
   at +90s
   game --file lua/flight.lua surface=platform-1 step=2
