@@ -41,6 +41,8 @@ if __name__=="__main__":
     l=L("coal5"); l.belt((54,49),(43,49)); l.hand(42,49,"E",kind=F,limit=("coal",2400)); l.add(P,41,49)
     for x,y,d in ((50,47,"S"),(53,47,"S"),(50,51,"N"),(53,51,"N")): l.add("electric-mining-drill",x,y,d)
     l.pole(48,48); l.pole(42,48); l.save()
+    # the west's depot lets poles, belts and ports through as well (one lost big pole had stopped all copper)
+    l=L("depot2"); l.hand(-106,166,"N",only=["firearm-magazine","gun-turret","big-electric-pole","medium-electric-pole","transport-belt"]); l.raw()
     l=L("fuelin"); l.req(49,-40,{"solid-fuel":30}); l.hand(49,-39,"N"); l.raw()
     l=L("silofeed")
     for y,i in ((10,"low-density-structure"),(12,"processing-unit"),(14,"rocket-fuel")): l.req(44,y,{i:50})
@@ -81,6 +83,13 @@ on acid2 repeat 3h when free iron-plate >= 200 and stands requester-chest < 12 d
   carry construction-robot 20 in @54,-36 --name steel-chest
   {{mk('construction-robot',15)}}
   carry construction-robot 15 in @-105,139 --name steel-chest
+  paste out/depot2.fkp @0,0 ghosts force
+  {{mk('big-electric-pole',6)}}
+  carry big-electric-pole 6 in @-105,139 --name steel-chest
+  at +1m
+  {{mk('medium-electric-pole',10,copper_cable=40)}}
+  carry medium-electric-pole 10 in @-105,139 --name steel-chest
+  request @38,-11 requester-chest iron-plate=20 copper-plate=20 steel-plate=10 electronic-circuit=100 advanced-circuit=16 engine-unit=10
   when research logistic-system
   {{mk('iron-stick',300)}}
   {{mk('steel-chest',40)}}

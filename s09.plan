@@ -122,6 +122,29 @@ on acid2 repeat 3h when free iron-plate >= 200 and stands requester-chest < 12 d
   paste out/mk_construction-robot_15.fkp @0,0 ghosts
   when have construction-robot >= 15
   carry construction-robot 15 in @-105,139 --name steel-chest
+  paste out/depot2.fkp @0,0 ghosts force
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=20 iron-stick=32 copper-cable=16
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 big-electric-pole
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_big-electric-pole_6.fkp @0,0 ghosts
+  when have big-electric-pole >= 6
+  carry big-electric-pole 6 in @-105,139 --name steel-chest
+  at +1m
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-stick=16 copper-cable=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 medium-electric-pole
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_medium-electric-pole_10.fkp @0,0 ghosts
+  when have medium-electric-pole >= 10
+  carry medium-electric-pole 10 in @-105,139 --name steel-chest
+  request @38,-11 requester-chest iron-plate=20 copper-plate=20 steel-plate=10 electronic-circuit=100 advanced-circuit=16 engine-unit=10
   when research logistic-system
   request @18,28 requester-chest copper-plate=40 iron-plate=60
   decon 18,29,18,29
