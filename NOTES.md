@@ -167,3 +167,6 @@ Each script holds its functions; the calls were given one at a time from the she
   coal station's chests at (327,-157). The mine keeps a grid of its own (`isolate`), so a
   brownout at home cannot stop the drills. 24 boilers burning, roboports charging. Save "relit2".
 - Tried on the way: loading "auto" at 3366, which was already the dark state. No game time gained.
+- Minute 3384: base on full power again (demand 17-25 MW, supply about 40). 19 gun turrets at the
+  plant loaded with piercing rounds; the raiding group of 18 at (593,-135) and most of its nest
+  at (612,-143) killed. Saves "relit3" to "relit5".
