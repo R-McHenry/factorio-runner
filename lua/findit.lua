@@ -1,0 +1,3 @@
+-- where an item lies, on every surface: item=
+local it=ARGS.kv.item for _,s in pairs(game.surfaces) do for _,e in pairs(s.find_entities_filtered{}) do local ok,m=pcall(function() return e.get_max_inventory_index and e.get_max_inventory_index() or 0 end) if ok and m>0 then for i=1,m do local v=e.get_inventory(i) if v and v.valid and v.get_item_count(it)>0 then rcon.print(s.name.." "..e.name.." "..e.position.x..","..e.position.y.." inv "..i.." has "..v.get_item_count(it)) end end end end end
+for _,s in pairs(game.surfaces) do for _,e in pairs(s.find_entities_filtered{name=it}) do rcon.print("stands "..s.name.." "..e.position.x..","..e.position.y) end end

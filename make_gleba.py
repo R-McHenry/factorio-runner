@@ -5,10 +5,10 @@ from make_isle2 import Draw
 SI = MF.SI
 SPOT = (0, 0)
 first = Draw("ga_"); rest = Draw("gb_"); robots = "use_filters=true filters=" + js([{"index": k + 1, "name": n, "quality": "normal", "comparator": "="} for k, n in enumerate(("logistic-robot", "construction-robot"))])
-KIT = {"cargo-landing-pad": 1, "roboport": 1, "construction-robot": 30, "logistic-robot": 10, "solar-panel": 38, "accumulator": 4, "substation": 4, "assembling-machine-2": 4, "inserter": 30, "requester-chest": 5, "passive-provider-chest": 6, "storage-chest": 2,
-       "iron-plate": 200, "electronic-circuit": 100, "steel-plate": 100, "gun-turret": 40, "piercing-rounds-magazine": 200, "pipe": 60, "offshore-pump": 1}
+KIT = {"roboport": 1, "solar-panel": 34, "accumulator": 10, "substation": 4, "assembling-machine-2": 4, "inserter": 30, "requester-chest": 5, "passive-provider-chest": 6, "storage-chest": 2,
+       "iron-plate": 200, "electronic-circuit": 100, "steel-plate": 100, "gun-turret": 40, "pipe": 60, "offshore-pump": 1}      # made on Fulgora: Vulcanus had run out of coal, and so of rocket fuel
 POD1 = {"cargo-landing-pad": 1, "roboport": 1, "substation": 4, "inserter": 12, "solar-panel": 20, "accumulator": 4, "storage-chest": 2}
-pad = Draw("gc_"); pad.put("p", "cargo-landing-pad", 0, 0, attrs=asks_attr({k: v for k, v in KIT.items() if k not in ("cargo-landing-pad", "gun-turret", "piercing-rounds-magazine", "substation", "accumulator")}))
+pad = Draw("gc_"); pad.put("p", "cargo-landing-pad", 0, 0, attrs=asks_attr({k: v for k, v in {**KIT, "construction-robot": 10}.items() if k not in ("cargo-landing-pad", "gun-turret", "piercing-rounds-magazine", "substation", "accumulator")}))
 first.put("f", "roboport", 7, -2); first.put("f", "inserter", 4, -2, "W", robots)
 for x, y in ((11, -2), (26, -2), (18, 12)): first.put("f", "substation", x, y)
 for x in range(2, 34, 3):
@@ -25,20 +25,19 @@ if __name__ == "__main__":
         l = dr.layout(); f = list(invariant_clash(l)); print(n, f[:3]); save(l, n)
     W = MF.legs2.split(" "); H = MF.HEAD + 14 + 4                  # W[H] is leg 19
     boxed = ",".join(f"{k}>{v}" for k, v in KIT.items())
-    head = W[:H] + [W[H], W[H + 1].replace("!logistic-robot,", ""), W[H + 2], f"vulcanus:!{EM},!{WH},{boxed}:nauvis",      # 19 to 22
-        f"nauvis:{R},{WH}>500,&{EM}>400:fulgora", f"fulgora:{EM}>400,advanced-circuit>600,spidertron>1:nauvis", f"nauvis:{R}:gleba", "gleba:!spidertron,!solar-panel,!roboport,!construction-robot,!inserter:nauvis",      # 23 to 26
-        f"nauvis:{R},{WH}>1500:vulcanus", f"vulcanus:!{EM},!{WH}:nauvis"]      # 27, 28
+    head = W[:H] + [W[H], W[H + 1].replace("!logistic-robot,", ""), W[H + 2], f"vulcanus:!{EM},!{WH}:nauvis",      # 19 to 22
+        f"nauvis:{R},{WH}>300:fulgora", f"fulgora:{EM}>800,advanced-circuit>1800,{boxed},spidertron>1:nauvis", f"nauvis:{R}:vulcanus", f"vulcanus:!{EM},!{WH}:nauvis",      # 23 to 26: Vulcanus had no circuits left for blue packs
+        f"nauvis:{R}:gleba", "gleba:!spidertron,!solar-panel,!roboport,!inserter:nauvis"]      # 27, 28
     more = [w for t in ((29, 1000, 1500), (33, 1000, 1500), (37, 1000, 1500)) for w in (f"nauvis:{R},{WH}>{t[2]},&{EM}>{t[1]}:fulgora", f"fulgora:{EM}>{t[1]}" + "".join(f",{k}>{v}" for k, v in BACK.items()) + ":nauvis", f"nauvis:{R}:vulcanus", f"vulcanus:!{EM},!{WH}:nauvis")]
-    L = " ".join(head + more); run = lambda n, a: f"on {n} repeat 1m when stands lab >= 0 do game --file {a}"; cargo = {EM: 1000, **BACK}; cargo24 = {EM: 400, "advanced-circuit": 600}
+    L = " ".join(head + more); run = lambda n, a: f"on {n} repeat 1m when stands lab >= 0 do game --file {a}"; cargo = {EM: 1000, **BACK}; cargo24 = {EM: 800, "advanced-circuit": 1800, **KIT}
     x, y = SPOT; lx, ly = x - 12, y - 2
     plan = ["# Stage 20 (written by make_gleba.py): the spider to Gleba with a small camp; the ferry goes on.", sys.argv[1] if len(sys.argv) > 1 else "from ferry_19b",
       "on cast repeat 2m when stands lab >= 0 do game --file lua/caster.lua on=vulcanus x=131.5 y=23.5 a=copper-plate b=copper-cable ra=casting-copper rb=casting-copper-cable low=1500",
       f"on legs repeat 1m when stands lab >= 0 do {L}",
       *[run(f"packs{k}", f"lua/topup.lua on=fulgora x={SI[0]} y={SI[1]} platform=raft leg={k} {kv(cargo)}") for k in (20, 30, 34, 38)],
       run("packs24", f"lua/topup.lua on=fulgora x={SI[0]} y={SI[1]} platform=raft leg=24 {kv(cargo24)}"),
-      run("camp", f"lua/topup.lua on=vulcanus x=108 y=26 platform=raft leg=22 {kv(KIT)}"),
-      run("boards", f"lua/spider.lua board unit=isle-spider x={SI[0]} y={SI[1]} ship=raft aboard={','.join(f'{k}:{v}' for k, v in {**cargo24, 'solar-panel': 38}.items())}"), "request @-60,-88 cargo-landing-pad refined-concrete=40 on fulgora",
-      "request @164,24 cargo-landing-pad space-science-pack=2000 carbon=260 plastic-bar=1000 sulfur=300 electromagnetic-science-pack=2000 low-density-structure=400 advanced-circuit=2000 stone=500 on vulcanus",
+      run("boards", f"lua/spider.lua board unit=isle-spider x={SI[0]} y={SI[1]} ship=raft aboard={','.join(f'{k}:{v}' for k, v in cargo24.items())}"), "request @-60,-88 cargo-landing-pad refined-concrete=40 on fulgora",
+      "request @164,24 cargo-landing-pad space-science-pack=2000 plastic-bar=1000 sulfur=300 electromagnetic-science-pack=2000 low-density-structure=400 advanced-circuit=2000 stone=500 on vulcanus",
       "game --file spider.lua requests clear unit=isle-spider", "game --file spider.lua trash unrequested=yes unit=isle-spider", "game --file spider.lua go unit=isle-spider -50,-85",
       f"game --file lua/first_ground.lua planet=gleba x={x} y={y} r=7",
       run("lands", f"lua/spider.lua drop platform=raft over=gleba x={lx} y={ly} construction-robot=10"), run("steps", f"spider.lua deploy surface=gleba x={lx} y={ly} radius=8 label=gleba-spider"),

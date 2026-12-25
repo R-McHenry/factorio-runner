@@ -1,0 +1,1 @@
+for _,e in pairs(game.surfaces[ARGS.kv.on].find_entities_filtered{type="rocket-silo",force="player"}) do local i=e.get_inventory(defines.inventory.rocket_silo_attached_cargo_unit) rcon.print("parts "..e.rocket_parts.." rocket "..(i and "stands: "..serpent.line(i.get_contents()) or "none")) end
