@@ -63,7 +63,7 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
   rows, a roboport and the labs. At 478, where the run ended with the job: 46 roboports, 47 of 99 drills, 31 furnaces, 1 lab, 996 ghosts, no plates in stock. It would not have come back by itself.
 
 - `m16` (`out/m16.log`), **the tape in this folder now**: `m15` taken up again from its own save at page 42 (minute 212), so not in one piece. Seven posts round the home in place of
-  four, three of them in the west; more magazines a lap (320); turret damage and shooting speed right after `logistic-robotics`. RESULT_M16
+  four, three of them in the west; more magazines a lap (320); turret damage and shooting speed right after `logistic-robotics`. At 407: 34 roboports, 43 techs, all 28 home turrets armed with 30 magazines and nothing lost (interim: the hour of the great attack, 450, was still to come).
 
 ### On free benches (things, research or a map given by script)
 
