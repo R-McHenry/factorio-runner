@@ -8,7 +8,7 @@ first = Draw("ga_"); rest = Draw("gb_"); robots = "use_filters=true filters=" + 
 KIT = {"roboport": 1, "solar-panel": 34, "accumulator": 10, "substation": 4, "assembling-machine-2": 4, "inserter": 30, "requester-chest": 5, "passive-provider-chest": 6, "storage-chest": 2,
        "iron-plate": 200, "electronic-circuit": 100, "steel-plate": 100, "gun-turret": 40, "pipe": 60, "offshore-pump": 1}      # made on Fulgora: Vulcanus had run out of coal, and so of rocket fuel
 POD1 = {"cargo-landing-pad": 1, "roboport": 1, "substation": 4, "inserter": 12, "solar-panel": 20, "accumulator": 4, "storage-chest": 2}
-pad = Draw("gc_"); pad.put("p", "cargo-landing-pad", 0, 0, attrs=asks_attr({k: v for k, v in {**KIT, "construction-robot": 10}.items() if k not in ("cargo-landing-pad", "gun-turret", "piercing-rounds-magazine", "substation", "accumulator")}))
+pad = Draw("gc_"); pad.put("p", "cargo-landing-pad", 0, -4, attrs=asks_attr({k: v for k, v in {**KIT, "construction-robot": 10}.items() if k not in ("cargo-landing-pad", "gun-turret", "piercing-rounds-magazine", "substation", "accumulator")}))
 first.put("f", "roboport", 7, -2); first.put("f", "inserter", 4, -2, "W", robots)
 for x, y in ((11, -2), (26, -2), (18, 12)): first.put("f", "substation", x, y)
 for x in range(2, 34, 3):
