@@ -916,3 +916,16 @@ for x in (-23, -22, -18, -17): q.add("fast-inserter", x, -65, "N", **below("iron
 q.line("pipe", -32, -62, -30, -62); q.add("pipe-to-ground", -29, -62, "W"); q.add("pipe-to-ground", -19, -62, "E"); q.line("pipe", -18, -62, -15, -62); q.add("pipe", -15, -63); q.add("pipe-to-ground", -15, -64, "S"); q.add("pipe-to-ground", -15, -74); q.line("pipe", -15, -75, -15, -77); q.line("pipe", -16, -77, -18, -77)
 q.line("pipe", -23, -78, -20, -78); q.add("pipe", -20, -77); q.add("pipe-to-ground", -20, -76, "N"); q.add("pipe-to-ground", -20, -72, "S")      # the iron dives under two small cliffs
 print("    iron3 lava on", pipehop(q, (-17, -78), (-23, -84), box=(-34, -90, 5, -54))); q.write()
+t = site.layer("eng4th"); n = 0      # engines on the second oil block's own steam plant, which stood full
+t.line("pipe", 26, 126, 26, 130); t.line("pipe", 20, 131, 46, 131); last_ = (23, 127) if (23, 127) in site.cells else (29, 121)
+for c_ in (22, 30, 37, 44):
+    got = 0
+    for x in (c_ - 2, c_ + 2):
+        for y in (128, 134):
+            if all((x + i, y + j) not in bad and (x + i, y + j) not in site.cells for i in (-1, 0, 1) for j in range(-2, 3)): t.add("steam-engine", x, y); got += 1
+    n += got
+    for p in ((c_, 129), (c_, 133)):
+        if p in bad or p in site.cells: print("     no pole", p, site.cells.get(p)); continue
+        if math.dist(last_, p) > 9: polechain(t, last_, p)
+        t.pole(*p); last_ = p
+print("   engines 4th", n); t.write()

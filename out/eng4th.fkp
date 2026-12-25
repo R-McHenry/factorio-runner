@@ -1,0 +1,70 @@
+fkp 3 eng4th
+e eng4th1 pipe 26,126
+e eng4th2 pipe 26,127
+e eng4th3 pipe 26,128
+e eng4th4 pipe 26,129
+e eng4th5 pipe 26,130
+e eng4th6 pipe 20,131
+e eng4th7 pipe 21,131
+e eng4th8 pipe 22,131
+e eng4th9 pipe 23,131
+e eng4th10 pipe 24,131
+e eng4th11 pipe 25,131
+e eng4th12 pipe 26,131
+e eng4th13 pipe 27,131
+e eng4th14 pipe 28,131
+e eng4th15 pipe 29,131
+e eng4th16 pipe 30,131
+e eng4th17 pipe 31,131
+e eng4th18 pipe 32,131
+e eng4th19 pipe 33,131
+e eng4th20 pipe 34,131
+e eng4th21 pipe 35,131
+e eng4th22 pipe 36,131
+e eng4th23 pipe 37,131
+e eng4th24 pipe 38,131
+e eng4th25 pipe 39,131
+e eng4th26 pipe 40,131
+e eng4th27 pipe 41,131
+e eng4th28 pipe 42,131
+e eng4th29 pipe 43,131
+e eng4th30 pipe 44,131
+e eng4th31 pipe 45,131
+e eng4th32 pipe 46,131
+e eng4th33 steam-engine 20,134
+e eng4th34 steam-engine 24,134
+e eng4th35 medium-electric-pole 22,129
+e eng4th36 medium-electric-pole 22,133
+e eng4th37 steam-engine 28,128
+e eng4th38 steam-engine 28,134
+e eng4th39 steam-engine 32,128
+e eng4th40 steam-engine 32,134
+e eng4th41 medium-electric-pole 30,129
+e eng4th42 medium-electric-pole 30,133
+e eng4th43 steam-engine 35,128
+e eng4th44 steam-engine 35,134
+e eng4th45 steam-engine 39,128
+e eng4th46 steam-engine 39,134
+e eng4th47 medium-electric-pole 37,129
+e eng4th48 medium-electric-pole 37,133
+e eng4th49 steam-engine 42,128
+e eng4th50 steam-engine 42,134
+e eng4th51 steam-engine 46,128
+e eng4th52 steam-engine 46,134
+e eng4th53 medium-electric-pole 44,129
+e eng4th54 medium-electric-pole 44,133
+e oil4184 medium-electric-pole 17,127
+e oil4185 medium-electric-pole 23,127
+w 0 copper eng4th35 oil4185
+w 0 copper eng4th36 eng4th35
+w 0 copper eng4th42 eng4th41
+w 0 copper eng4th48 eng4th47
+w 0 copper eng4th54 eng4th53
+w 0 copper eng4th35 oil4184
+w 0 copper eng4th36 oil4185
+w 0 copper eng4th47 eng4th41
+w 0 copper eng4th48 eng4th42
+w 0 copper eng4th53 eng4th47
+w 0 copper eng4th54 eng4th48
+w 0 copper eng4th41 oil4185
+w 0 copper eng4th36 oil4184
