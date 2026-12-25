@@ -1,0 +1,5 @@
+-- a red wire from one belt of the ring to its three drills: they dig only while fewer than n of ITEM lie on the whole ring (the belt reads its entire line): n= item=
+local s=game.surfaces.fulgora local b=s.find_entities_filtered{type="transport-belt",position={-56.5,-109.5},radius=0.4}[1] if not b then rcon.print("no belt") return end
+local c=b.get_or_create_control_behavior() c.read_contents=true c.read_contents_mode=defines.control_behavior.transport_belt.content_read_mode.entire_belt_hold
+local id=defines.wire_connector_id.circuit_red local last=b local D=s.find_entities_filtered{name="big-mining-drill",force="player"} table.sort(D,function(p,q) return math.abs(p.position.x+56.5)<math.abs(q.position.x+56.5) end)
+for k,d in ipairs(D) do local from=k==1 and b or D[1] local ok=from.get_wire_connector(id,true).connect_to(d.get_wire_connector(id,true)) local q=d.get_or_create_control_behavior() q.circuit_enable_disable=true q.circuit_condition={first_signal={type="item",name=ARGS.kv.item},comparator="<",constant=tonumber(ARGS.kv.n)} rcon.print(d.position.x.." wired "..tostring(ok).." off "..tostring(q.disabled)) end
