@@ -1,0 +1,109 @@
+fkp 3 charge
+e charge1 roboport -47,-54
+e charge2 medium-electric-pole -45,-54
+e charge3 roboport -43,-22
+e charge4 medium-electric-pole -41,-22
+e charge5 roboport -28,-12
+e charge6 medium-electric-pole -26,-12
+e charge7 roboport -23,-34
+e charge8 medium-electric-pole -21,-34
+e charge9 roboport -49,35
+e charge10 medium-electric-pole -47,35
+e charge11 roboport -55,50
+e charge12 medium-electric-pole -53,50
+e charge13 roboport -34,37
+e charge14 medium-electric-pole -32,37
+e charge15 roboport -12,33
+e charge16 medium-electric-pole -10,33
+e charge17 roboport -5,9
+e charge18 medium-electric-pole -3,9
+e charge19 roboport -18,55
+e charge20 medium-electric-pole -16,55
+e charge21 roboport -5,75
+e charge22 medium-electric-pole -3,75
+e charge23 roboport 9,-50
+e charge24 medium-electric-pole 11,-50
+e charge25 roboport 34,74
+e charge26 medium-electric-pole 36,74
+e charge27 roboport -60,-66
+e charge28 medium-electric-pole -58,-66
+e c13 medium-electric-pole -9,32
+e c14 medium-electric-pole -9,41
+e c15 medium-electric-pole -9,50
+e c16 medium-electric-pole -9,59
+e fnd1117 medium-electric-pole -16,-34
+e fnd1118 medium-electric-pole -20,-37
+e mall317 medium-electric-pole -10,10
+e mall350 medium-electric-pole -4,16
+e ports4 medium-electric-pole -47,-60
+e ports9 medium-electric-pole -48,50
+e ports10 medium-electric-pole -55,45
+e metal2146 medium-electric-pole -38,-53
+e metal2151 medium-electric-pole -49,-48
+e sci:-49,-23 medium-electric-pole -49,-23
+e sci:-46,-24 medium-electric-pole -46,-24
+e circ66 medium-electric-pole 11,-55
+e circ69 medium-electric-pole 17,-53
+e circ105 medium-electric-pole 7,-54
+e fuel216 medium-electric-pole -8,71
+e fuel246 medium-electric-pole -3,71
+e taps9 medium-electric-pole -55,35
+e mil117 medium-electric-pole -3,4
+e prod16 medium-electric-pole -25,-7
+e brick216 medium-electric-pole -13,28
+e advs17 medium-electric-pole -11,77
+e circ271 medium-electric-pole -62,-70
+e circ272 medium-electric-pole -57,-66
+e circ2106 medium-electric-pole -62,-63
+e oil346 medium-electric-pole 39,82
+e blu216 medium-electric-pole -40,-19
+e blu317 medium-electric-pole -26,-19
+e grn216 medium-electric-pole -21,-31
+e red217 medium-electric-pole -30,-7
+e advs317 medium-electric-pole -28,34
+e advs417 medium-electric-pole -44,30
+e link41 medium-electric-pole -31,38
+e blu416 medium-electric-pole -34,42
+e coal642 medium-electric-pole -18,61
+e brick417 medium-electric-pole -45,41
+e advs517 medium-electric-pole -48,46
+w 0 copper charge28 circ272
+w 0 copper charge14 link41
+w 0 copper charge16 c13
+w 0 copper charge8 grn216
+w 0 copper charge4 blu216
+w 0 copper charge8 fnd1118
+w 0 copper charge22 fuel246
+w 0 copper charge8 fnd1117
+w 0 copper charge12 ports9
+w 0 copper charge14 advs317
+w 0 copper charge18 mil117
+w 0 copper charge24 circ66
+w 0 copper charge28 circ2106
+w 0 copper charge6 prod16
+w 0 copper charge4 sci:-46,-24
+w 0 copper charge12 ports10
+w 0 copper charge14 blu416
+w 0 copper charge24 circ105
+w 0 copper charge28 circ271
+w 0 copper charge10 advs417
+w 0 copper charge16 brick216
+w 0 copper charge2 ports4
+w 0 copper charge10 brick417
+w 0 copper charge20 coal642
+w 0 copper charge6 red217
+w 0 copper charge12 advs517
+w 0 copper charge22 fuel216
+w 0 copper charge24 circ69
+w 0 copper charge6 blu317
+w 0 copper charge2 metal2146
+w 0 copper charge18 mall317
+w 0 copper charge18 mall350
+w 0 copper charge2 metal2151
+w 0 copper charge10 taps9
+w 0 copper charge4 sci:-49,-23
+w 0 copper charge16 c14
+w 0 copper charge20 c16
+w 0 copper charge22 advs17
+w 0 copper charge26 oil346
+w 0 copper charge20 c15

@@ -1,15 +1,15 @@
 fkp 3 eport5
-e eport51 roboport 144,-9
+e eport51 roboport 145,-9
 e eport52 medium-electric-pole 139,-45
 e eport53 medium-electric-pole 139,-36
 e eport54 medium-electric-pole 143,-28
 e eport55 medium-electric-pole 143,-19
-e eport56 medium-electric-pole 146,-11
-e eport57 medium-electric-pole 146,-9
+e eport56 medium-electric-pole 147,-11
+e eport57 medium-electric-pole 147,-9
 e eport43 medium-electric-pole 139,-54
 w 0 copper eport57 eport56
-w 0 copper eport56 eport55
 w 0 copper eport54 eport53
+w 0 copper eport56 eport55
 w 0 copper eport52 eport43
 w 0 copper eport53 eport52
 w 0 copper eport55 eport54

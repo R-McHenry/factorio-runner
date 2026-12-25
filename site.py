@@ -892,3 +892,13 @@ for c_ in range(133, 182, 7):
             if p in bad or p in site.cells: print("     no pole at", p, bad and p in bad, site.cells.get(p)); continue
             print("     pole", p, polechain(t, last_, p)); t.pole(*p); last_ = p
 print("   engines", n); t.write()
+q = site.layer("charge"); k = 0      # three hundred carriers stood in line to charge: fourteen more ports in the core, for their sockets
+for at in ((-50, -45), (-48, -22), (-30, -10), (-20, -30), (-50, 30), (-55, 50), (-30, 40), (-10, 30), (-5, 5), (-15, 55), (-5, 75), (10, -50), (35, 75), (-60, -70)):
+    try: a, b_ = spot(*at)
+    except Exception as e: print("    no spot", at, e); continue
+    P = min(site.poles, key=lambda p: math.dist(p[1:3], (a + 2, b_)))
+    q.add("roboport", a, b_); c = next((c for c in ((a + 2, b_), (a + 2, b_ - 1), (a - 3, b_), (a, b_ + 2), (a, b_ - 3)) if c not in site.cells and c not in bad), None)
+    if not c: print("    no pole", a, b_); continue
+    if math.dist(P[1:3], c) > 9: polechain(q, tuple(P[1:3]), c)
+    q.pole(*c); k += 1; print("    port", at, "->", a, b_, c)
+q.write()
