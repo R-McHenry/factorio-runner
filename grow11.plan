@@ -379,4 +379,40 @@ on twice repeat 4m when time >= 1086m do game --file lua/dedupe.lua surface=plat
   recipe @-23,41 assembling-machine-2 low-density-structure
   game --file lua/asks.lua off -32,38 -24,38 -33,114,-23,114
 ]
+on calm repeat 1m when time >= 1138m do game --file lua/cancel.lua 8,8 4,49          # new robots are for the ship now, not for the ports
+[ # Fulgora's cargo: a second landing pad, crushers, robots
+  when time >= 1138m
+  game --file lua/asks.lua on -29,123 -32,123 -22,123 -25,123 -11,123 -32,38
+  recipe @-31,41 assembling-machine-2 space-platform-foundation
+  carry stone-brick 300 in @20,60 --name iron-chest
+  recipe @17,53 assembling-machine-2 cargo-landing-pad
+  carry processing-unit 10 in @14,53 --name iron-chest
+  carry steel-plate 60 in @14,54 --name iron-chest
+  at +3m
+  carry iron-ore 60 in @20,60 --name iron-chest
+  when have concrete >= 200
+  carry concrete 200 in @14,52 --name iron-chest
+  when made cargo-landing-pad >= 3
+  recipe @17,53 assembling-machine-2 crusher
+  carry electric-engine-unit 60 in @20,52 --name iron-chest
+  carry low-density-structure 40 in @20,53 --name iron-chest
+  when made crusher >= 8
+  recipe @17,53 assembling-machine-2 flying-robot-frame
+  carry battery 100 in @14,52 --name iron-chest
+  carry steel-plate 60 in @14,54 --name iron-chest
+  when made flying-robot-frame >= 420
+  recipe @17,53 assembling-machine-2 firearm-magazine
+  carry iron-plate 800 in @14,53 --name iron-chest
+]
+[ # a hundred repair packs for the two holds
+  when time >= 1138m
+  recipe @17,46 assembling-machine-2 repair-pack
+  carry electronic-circuit 200 in @20,46 --name iron-chest
+  carry iron-gear-wheel 200 in @14,46 --name iron-chest
+  when made repair-pack >= 150
+  at +10s
+  recipe @17,46 assembling-machine-2 repair-pack
+  when made repair-pack >= 240
+  recipe @17,46 assembling-machine-2 gun-turret
+]
 end +900m
