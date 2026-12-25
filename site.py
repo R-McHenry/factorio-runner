@@ -748,3 +748,11 @@ site.free(60, 55, 60, 55); v = site.layer("splice")      # the old calcite road 
 v.add("splitter", 60, 55, "S", filter="calcite", output_priority="left"); v.belt([(61, 56), (61, 57)]); v.add("underground-belt", 61, 58, "S", ug="in"); v.add("underground-belt", 61, 61, "S", ug="out"); v.write()
 q = site.layer("eport5"); a, b_ = spot(145, -8); print("  port", a, b_); q.add("roboport", a, b_); print("   poles", polechain(q, (139, -54), (a + 2, b_))); q.pole(a + 2, b_); q.write()
 q = site.layer("eport6"); a, b_ = spot(172, -132); print("  port6", a, b_); q.add("roboport", a, b_); print("   poles", polechain(q, (174, -179), (a + 2, b_))); q.pole(a + 2, b_); q.write()
+site.free(16, 104, 42, 109); q = site.layer("plast2")      # four more plastic plants on the same gas, south-west of the first two
+q.line("pipe", 39, 99, 40, 99); q.line("pipe", 39, 100, 39, 104); q.line("pipe", 19, 105, 39, 105)
+for i, x in enumerate((20, 26, 32, 38)):
+    k = 1 if i % 2 == 0 else -1; q.add("chemical-plant", x, 107, recipe="plastic-bar"); q.add("inserter", x + 2 * k, 107, "E" if k > 0 else "W"); q.add("inserter", x - 2 * k, 107, "E" if k > 0 else "W")
+for x in (23, 35): q.add("requester-chest", x, 107, **requests({"coal": 200}))
+for x in (17, 29, 41): q.add("passive-provider-chest", x, 107)
+for x in (18, 22, 28, 34, 40): q.pole(x, 109)
+q.pole(41, 104); q.write()

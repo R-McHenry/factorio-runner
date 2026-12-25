@@ -1,0 +1,10 @@
+# the second long stretch: runs on from the end of p11, all changes live
+from p11
+[ (
+[ at +9000m
+  save p12
+  stop
+]
+[ on kee1 repeat 1m when alert no-research do research weapon-shooting-speed-4 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 mining-productivity-3 research-speed-4 inserter-capacity-bonus-1 inserter-capacity-bonus-2 worker-robots-speed-3
+] ) ]
+end +9600m

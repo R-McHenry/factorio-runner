@@ -1,0 +1,2 @@
+fkp 3 westcoal
+e w1 requester-chest 8,64 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'

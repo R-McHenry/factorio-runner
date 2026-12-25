@@ -1,0 +1,60 @@
+fkp 3 plast2
+e plast21 pipe 39,99
+e plast22 pipe 40,99
+e plast23 pipe 39,100
+e plast24 pipe 39,101
+e plast25 pipe 39,102
+e plast26 pipe 39,103
+e plast27 pipe 39,104
+e plast28 pipe 19,105
+e plast29 pipe 20,105
+e plast210 pipe 21,105
+e plast211 pipe 22,105
+e plast212 pipe 23,105
+e plast213 pipe 24,105
+e plast214 pipe 25,105
+e plast215 pipe 26,105
+e plast216 pipe 27,105
+e plast217 pipe 28,105
+e plast218 pipe 29,105
+e plast219 pipe 30,105
+e plast220 pipe 31,105
+e plast221 pipe 32,105
+e plast222 pipe 33,105
+e plast223 pipe 34,105
+e plast224 pipe 35,105
+e plast225 pipe 36,105
+e plast226 pipe 37,105
+e plast227 pipe 38,105
+e plast228 pipe 39,105
+e plast229 chemical-plant 20,107 recipe=plastic-bar
+e plast230 inserter 22,107 E
+e plast231 inserter 18,107 E
+e plast232 chemical-plant 26,107 recipe=plastic-bar
+e plast233 inserter 24,107 W
+e plast234 inserter 28,107 W
+e plast235 chemical-plant 32,107 recipe=plastic-bar
+e plast236 inserter 34,107 E
+e plast237 inserter 30,107 E
+e plast238 chemical-plant 38,107 recipe=plastic-bar
+e plast239 inserter 36,107 W
+e plast240 inserter 40,107 W
+e plast241 requester-chest 23,107 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e plast242 requester-chest 35,107 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e plast243 passive-provider-chest 17,107
+e plast244 passive-provider-chest 29,107
+e plast245 passive-provider-chest 41,107
+e plast246 medium-electric-pole 18,109
+e plast247 medium-electric-pole 22,109
+e plast248 medium-electric-pole 28,109
+e plast249 medium-electric-pole 34,109
+e plast250 medium-electric-pole 40,109
+e plast251 medium-electric-pole 41,104
+e oil3217 medium-electric-pole 46,100
+w 0 copper plast247 plast246
+w 0 copper plast251 plast250
+w 0 copper plast248 plast247
+w 0 copper plast249 plast248
+w 0 copper plast250 plast249
+w 0 copper plast251 oil3217
+w 0 copper plast251 plast249
