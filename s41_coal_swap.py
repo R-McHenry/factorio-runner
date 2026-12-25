@@ -50,3 +50,15 @@ def clear_heads(L=LOOPS):
 def lay_loops(L=LOOPS):
     for x, s in L:
         p = fuel_loop(x, s); print(x, standing(p)); p.place(poles=False)
+def robots_out(n=60):
+    """the roboport at (40,30) held 348 idle construction robots and the spidertron none: a filtered hand lifts them into storage while under n lie there"""
+    lua("local e=S.find_entities_filtered{name='requester-chest',position={43.5,29.5}}[1] local c=e.get_logistic_sections().get_section(1) for i=c.filters_count,1,-1 do c.clear_slot(i) end P(1)")
+    p = Plan("robots out"); p.ins(40, 27, N, "fast-inserter", filters=[{"index": 1, "name": "construction-robot", "quality": "normal", "comparator": "="}], use_filters=True)
+    p.add("storage-chest", 40, 26); return p
+def heal_trains():
+    """one train that lost its engine at `Coal mine` stood by hand on the stop; the next train waited for that stop out on the ring, and in ten minutes all 22 stood (minute ~2885).
+    A lost engine comes back, gets fuel, and a train that waits at the coal mine for a full stop is sent on"""
+    from s37_oil_boost import rocket_cart
+    if jl("R=0 for _,t in pairs(game.train_manager.get_trains{surface=S}) do if #t.carriages==3 then R=R+1 end end"):
+        print("  mend trains", mend_trains()); print("  fuel", rocket_cart(10, 12))
+    return jl("local n=0 for _,t in pairs(game.train_manager.get_trains{surface=S}) do if t.state==4 or t.state==3 then n=n+1 end end R=n")
