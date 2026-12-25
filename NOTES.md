@@ -99,6 +99,18 @@ See the log at the end; "stands" means built by robots in the played save, "draw
 
 | o28home | 62h50 | **691 electromagnetic packs landed on Nauvis**, ship whole; 477 magazines were just enough for the way back (the try before, o27, waited too long in orbit and was thrown away); lightning-collector being studied with them |
 
+| o28home2 | ~66h | **lightning-collector studied**; a second trip landed 375 more electromagnetic packs. The ship came home with 73 of 565 floor tiles and 46 pieces lost, no rounds left |
+| after o28home2 | 68h40 | home copper is down to a trickle (about 70 plates a minute from a peak above 250); drills moved under two retired core machines to reach the last ore; rockets go on at about one part a game minute |
+
+### Where it stopped growing, and what comes next
+
+- **Copper ended the run's growth, not science.** The home and north fields are nearly dug out (about 13,000 ore each at 67h). The next field, 8.7M at x -428..-382, y 194..238, lies among about ten nests.
+  Whoever plays this again should take a second copper field before the silo, while evolution is low (it is about 0.62 now), as iron was taken in the east.
+- One rocket costs about 3,000 copper. A trip to Fulgora (nine rockets) is more than the home fields can give now. Fulgora holds 1,276 processing units, 400 structures and 1,500 magazines (67h):
+  flown home they stand in for copper.
+- Fulgora's island scrap is nearly gone too (about 50,000 under the ring's own parts). The 46.8M field lies across deep oil: elevated rail or a second base.
+- Next step in order: freighter to Vulcanus (studied, not yet visited), its copper and tungsten; then copper home by rocket.
+
 ## The trip that works (o28, by hand; the words are in the commit history and here)
 
 1. Over Nauvis: `lua/ask.lua name=ship2 firearm-magazine:900`, leave with 700 or more. Save.
