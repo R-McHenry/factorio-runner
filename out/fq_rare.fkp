@@ -1,0 +1,16 @@
+fkp 3 fq_rare
+e fq_rare/1 medium-electric-pole -39,-86
+e fq_rare/2 requester-chest -44,-83 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-plate","quality":"rare"},{"comparator":"=","count":30,"index":2,"name":"copper-cable","quality":"rare"},{"comparator":"=","count":20,"index":3,"name":"electronic-circuit","quality":"rare"},{"comparator":"=","count":20,"index":4,"name":"advanced-circuit","quality":"rare"}],"index":1}]}'
+e fq_rare/3 assembling-machine-2 -45,-86 recipe=electronic-circuit
+e fq_rare/4 fast-inserter -44,-84 S
+e fq_rare/5 assembling-machine-2 -41,-84 recipe=quality-module
+e fq_rare/6 fast-inserter -43,-83 W
+e fq_rare/7 fast-inserter -43,-85 W
+e fq_rare/8 fast-inserter -40,-82 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"quality-module","type":"item","quality":"rare"}}'
+e fq_rare/9 passive-provider-chest -40,-81
+e fq_rare/10 medium-electric-pole -43,-82
+e fq_rare/11 medium-electric-pole -45,-84
+e fq_rare/12 medium-electric-pole -34,-89
+w 0 copper fq_rare/1 fq_rare/12
+w 0 copper fq_rare/10 fq_rare/1
+w 0 copper fq_rare/11 fq_rare/10

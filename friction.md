@@ -18,3 +18,7 @@
 ## A platform that holds its floor and does not lay it (00:34)
 The Swift had 18 floor-tile ghosts connected to laid floor and 18 foundations in its hub, unpaused, and never laid them; `ghost.revive()` returned nil on each. Pasting them again changed nothing. I did not find the cause.
 Way round: `lua/holdbuild.lua` sets each ghosted tile and takes one foundation out of the hub for it. The machines on that floor were then built by the hub itself. This is a script doing the hub's work, not the hub.
+
+## A recipe with a quality in a layout (01:05)
+`recipe=quality-module:uncommon` in a .fkp: the paste says "0 ghosts built over 19 entities" and names no reason; without `:uncommon` the same file pastes. Set afterwards with `lua/qrecipe.lua`.
+A paste of a whole file over water also only says "0 ghosts built".

@@ -1,0 +1,3 @@
+-- Recipes at a quality, as a player picks it in the machine's window (a layout that names one is refused by the import). ARGS on=SURFACE box=x,y,x2,y2 q=QUALITY; ghosts and machines alike
+local k=ARGS.kv local s=game.surfaces[k.on or "nauvis"] local b={} for v in k.box:gmatch("[^,]+") do b[#b+1]=tonumber(v) end local n,o=0,{}
+for _,e in pairs(s.find_entities_filtered{area={{b[1],b[2]},{b[3],b[4]}},force="player"}) do local g=e.type=="entity-ghost" local ty=g and e.ghost_type or e.type if ty=="assembling-machine" then local r=e.get_recipe() if r then e.set_recipe(r.name,k.q) local a,q=e.get_recipe() n=n+1 o[#o+1]=r.name.."/"..(q and q.name or "?")..(g and " ghost" or "") end end end rcon.print(n.." "..table.concat(o," "))
