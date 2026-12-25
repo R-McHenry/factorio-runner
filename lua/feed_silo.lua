@@ -1,0 +1,5 @@
+-- the parts of one rocket brought into Gleba's silo by the construction robots (an item request on it): n=
+local s=game.surfaces.gleba local e=s.find_entities_filtered{type="rocket-silo",force="player"}[1] if not e then rcon.print("no silo") return end
+local I=defines.inventory.crafter_input local v=e.get_inventory(I) local r=prototypes.recipe["rocket-part"].ingredients local L,o={},{} for i,q in ipairs(r) do local n=tonumber(ARGS.kv.n)-e.rocket_parts-v.get_item_count(q.name) o[#o+1]=q.name.."="..v.get_item_count(q.name) if n>0 then local st=prototypes.item[q.name].stack_size L[#L+1]={id={name=q.name,quality="normal"},items={in_inventory={{inventory=I,stack=i-1,count=math.min(n,st)}}}} end end
+rcon.print("parts "..e.rocket_parts.." status "..tostring(e.status).." in "..table.concat(o," ").." slots "..#v)
+if #s.find_entities_filtered{name="item-request-proxy",position=e.position,radius=1}>0 then rcon.print("robots bring") return end if #L>0 then s.create_entity{name="item-request-proxy",position=e.position,force="player",target=e,modules=L} rcon.print("asked") end
