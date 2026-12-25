@@ -1,0 +1,2 @@
+-- sets the filter of a standing hand: on= at=x,y item=
+local x,y=ARGS.kv.at:match("([^,]+),([^,]+)") for _,e in pairs(game.surfaces[ARGS.kv.on].find_entities_filtered{type="inserter",position={tonumber(x),tonumber(y)},radius=0.4}) do e.use_filters=true for i=1,e.filter_slot_count do e.set_filter(i,nil) end e.set_filter(1,{name=ARGS.kv.item,quality="normal",comparator="="}) rcon.print("takes "..ARGS.kv.item) end

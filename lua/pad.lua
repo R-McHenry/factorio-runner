@@ -1,0 +1,2 @@
+-- the landing pads of a surface: what they ask for and hold: on=
+for _,e in pairs(game.surfaces[ARGS.kv.on].find_entities_filtered{type="cargo-landing-pad",force="player"}) do local o={} for _,p in pairs(e.get_logistic_sections().sections) do for _,f in pairs(p.filters) do if f.value then o[#o+1]=f.value.name.."="..(f.min or 0) end end end rcon.print("asks "..table.concat(o," ")) local h={} for _,i in pairs(e.get_inventory(defines.inventory.cargo_landing_pad_main).get_contents()) do h[#h+1]=i.name.."="..i.count end rcon.print("holds "..table.concat(h," ")) end

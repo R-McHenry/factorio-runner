@@ -1,0 +1,7 @@
+fkp 3 flat
+cover w
+e +w/rf_1 assembling-machine-2 -34,-118 E recipe=rocket-fuel
+e +w/rf_2 requester-chest -37,-118 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":100}]}]}'
+e +w/rf_3 inserter -36,-118 W
+e +w/rf_4 inserter -33,-120 S
+e +w/rf_5 passive-provider-chest -33,-121
