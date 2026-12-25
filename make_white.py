@@ -12,7 +12,7 @@ for p in (-121, -114, -107, -100, -93, -86, -79, -72, -65, -58): W.pole(p, -19);
 W.pole(-54, -19); W.pole(-49, -23); L.pole(-44, -18, tag="line")
 AM2 = "assembling-machine-2"
 HOLD = {"copper-plate": 130, "copper-cable": 30, "electronic-circuit": 220, "sulfur": 10, "steel-plate": 50, "engine-unit": 6, "iron-gear-wheel": 12, "iron-plate": 20, "advanced-circuit": 44, "stone": 8, "pipe": 8, "plastic-bar": 40, "iron-ore": 6, "stone-brick": 20}
-W.limits.update(HOLD)
+W.limits.update(HOLD); W.limits["rail"] = 60
 def wet(u, rec, lim, tag):            # the machine stands in oil.fk; its hands here
     W.hand(*W.place(wn, u - 1, 1), "S", "fast-inserter", items=eats(rec), tag=tag)
     if lim: W.hand(*W.place(wn, u + 1, 1), "N", limit=(rec, lim), tag=tag)
@@ -23,7 +23,7 @@ def dry(u, rec, lim=None, stock=None, chest=False, **k):
     if stock: L.put("passive-provider-chest", *W.place(ws, u + 1, 6), tag="white.goods")
 for i, u in enumerate((-63, -60, -70, -81, -88)): dry(u, "low-density-structure", 30, tag=f"lds{i}")
 W.ask(ws, -77, "battery", 100, 10, tag="ask")        # a silo's maker stood here
-for u, it, n in ((-115, "steel-plate", 50), (-116, "copper-plate", 130), (-118, "electronic-circuit", 220)): W.ask(ws, u, it, 100, n, tag="ask")
+for u, it, n in ((-115, "electric-furnace", 7), (-116, "rail", 60), (-118, "electronic-circuit", 220)): W.ask(ws, u, it, 100, n, tag="ask")
 dry(-74, "space-platform-foundation", 24, stock=100); dry(-84, "space-platform-foundation", stock=100, tag="floor2")
 for u, rec, n in ((-67, "solar-panel", 40), (-91, "crusher", 6), (-98, "construction-robot", 40), (-95, "asteroid-collector", 4), (-105, "accumulator", 40), (-102, "roboport", 4)): dry(u, rec, stock=n)
 # inside: what the purple and yellow packs are made of, and the packs; robots carry those to the core ring
