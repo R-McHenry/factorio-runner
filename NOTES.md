@@ -1,6 +1,6 @@
 # Run 20: base game, no Space Age
 
-**Five rockets launched in the real game on one line of saves, each with a satellite: 17h27 (23:54 UTC), 19h42 (00:33), 23h36 (01:00), about 25h00 (01:06), about 26h08 (01:09). 5000 space packs came down to the pad at (145,88); none can be used yet, since every technology that takes them stands behind mining-productivity-3 (72% at 27h).** The line: h1630 → `keep` to 18h00 → `last` to 20h00 → `end` to 24h30 → `end2`. Launches on `ring` (17h40, 17h53) belong to a line that was given up.
+**Six rockets launched in the real game on one line of saves, each with a satellite: 17h27 (23:54 UTC), 19h42 (00:33), 23h36 (01:00), about 25h00 (01:06), about 26h08 (01:09) and about 27h15 (01:12). 6000 space packs came down to the pad at (145,88); none can be used yet, since every technology that takes them stands behind mining-productivity-3 (72% at 27h).** The line: h1630 → `keep` to 18h00 → `last` to 20h00 → `end` to 24h30 → `end2`. Launches on `ring` (17h40, 17h53) belong to a line that was given up.
 
 Branch `run/20-base-game`. Started 24 December 2026, 19:57 UTC. Goal: 100 rocket parts and a launch, then space science, then growth.
 
@@ -116,7 +116,7 @@ western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home a
 - `end` went dark in the night of 24h45: boilers without fuel, lasers 24 MW, robots 20 MW. `end2` starts at 24h30 with most makers paused by hand (see `sets.sh` for the normal state) and coal flown to the boilers.
 - A requester chest or a logistic condition outside robot cover does nothing and says nothing: `lua/port.lua X,Y BOX` finds a place for a roboport.
 
-- Fifth rocket ~26h08 (01:09 UTC); the sixth stood at 95 parts at ~27h05 (01:12). Its pace: 45 to 70 game minutes a rocket, held by light oil (crude is all used: seven eastern pumpjacks, falling), then plastic, then copper.
+- Fifth rocket ~26h08 (01:09 UTC), sixth ~27h15 (01:12); the seventh stood at 82 of 100 parts at 28h30 (01:16), satellite aboard. Its pace: 45 to 70 game minutes a rocket, held by light oil (crude is all used: seven eastern pumpjacks, falling), then plastic, then copper.
 
 ### Where it stands and what comes next
 1. **Coal by belt** from the north-eastern field to the eastern trunk, the steam plant and the western furnaces. 700 carrier robots fly it now, at 20 MW for the ports, and whatever chest is served last starves (western copper went dark twice).
@@ -125,3 +125,6 @@ western copper (-428..-384, 194..238), its ore along y 101 and 102 to the home a
 4. **Science**: finish mining-productivity-3 (purple packs short of electric furnaces), then mining-productivity-4 is the first use for space packs.
 5. **Defence**: 474 lasers. Thin spots so far were the north-west (-49,-23), the silo's east side and the north line. The evolution is 0.68; big biters come.
 6. Paused by hand on `end2` (undo with `lua/pause.lua off RECIPE`): battery, accumulator, solar-panel, speed-module, repair-pack, utility-science-pack, red/green/blue packs, logistic-robot, light-oil-cracking (two of three), advanced-circuit@W, electronic-circuit@W, pumpjack, flying-robot-frame@E, productivity-module@W.
+
+- Which chest gets the flown coal decides everything: `lua/coalto.lua STEAM WEST TRUNK PLASTIC` shares it out (30 600 300 50 at 28h20, when processors were the brake; `lua/make.lua RECIPE...` shows which maker lacks what).
+- `pucircuits`: circuits by robot onto the processors' belt. More makers are paused by hand since 28h20: steel-plate, iron-gear-wheel, engine-unit, rail, iron-stick, transport-belt, inserter, pipe, production-science-pack, electric-furnace, flying-robot-frame.

@@ -1,0 +1,10 @@
+fkp 3 pucircuits
+inst b literal origin 0,0 rot 0
+e b/1 fast-inserter 208,45
+e b/2 requester-chest 208,44 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":400}]}]}'
+e b/3 fast-inserter 209,45
+e b/4 requester-chest 209,44 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":400}]}]}'
+e b/5 fast-inserter 210,45
+e b/6 requester-chest 210,44 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":400}]}]}'
+e b/7 fast-inserter 211,45
+e b/8 requester-chest 211,44 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"electronic-circuit","quality":"normal","comparator":"=","count":400}]}]}'
