@@ -1,0 +1,1 @@
+local s=game.surfaces.nauvis local o={} for _,e in pairs(s.find_entities_filtered{area={{221,-79},{235,-75}}}) do o[#o+1]=e.name..' '..e.position.x..','..e.position.y..' d'..e.direction..' '..e.force.name end rcon.print(table.concat(o,' ; '))

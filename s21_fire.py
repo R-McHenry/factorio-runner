@@ -41,7 +41,8 @@ def ring_n(r):
     beads(S, no | {c for k in S.e for c in tiles(*k)}, (190, 59), [(215, 59), (215, -72), (150, -72)], {2: [200, 180, 163]}, n=3, north=True); return S
 def ring_m(r):
     """The iron mine: the northern line goes on over it and down its eastern side."""
-    no = power.taken(r, 205, -110, 345, -10); S = Sheet2(); beads(S, no, (216, -72), [(216, -77), (322, -77), (322, -42)], {1: [246, 266, 300], 2: [-62, -46]}, n=3, north=True, east=True); return S
+    own = {(x, y) for x, y in r.js("local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{area={{216,-80},{326,-30}},force='player'}) do local n=e.type=='entity-ghost' and e.ghost_name or e.name if n=='pipe' or n=='pipe-to-ground' or n=='flamethrower-turret' then for x=math.floor(e.bounding_box.left_top.x+.2),math.floor(e.bounding_box.right_bottom.x-.2) do for y=math.floor(e.bounding_box.left_top.y+.2),math.floor(e.bounding_box.right_bottom.y-.2) do o[#o+1]={x,y} end end end end return o")}
+    no = (power.taken(r, 205, -110, 345, -10) - own) | {(x, -77) for x in range(222, 227)}; S = Sheet2(); beads(S, no, (216, -72), [(216, -77), (322, -77), (322, -42)], {1: [246, 266, 300], 2: [-62, -46]}, n=3, north=True, east=True); return S
 def fuel_fix(r):
     """The bay as it is drawn now: s19f still has the one whose hands empty the locomotives."""
     S = coal_drop(); r.decon(121, 34, 122, 36, ["fast-inserter", "inserter", "steel-chest"]); r.decon(120, 36, 120, 36, ["inserter"]); r.decon(123, 35, 123, 35, ["fast-inserter"])
@@ -96,6 +97,28 @@ def mine21(r, sp, w, g):
     left = lambda: {k: v for k, v in bill_of_ghosts(r, -75, -125, 330, 125).items() if k in ("transport-belt", "medium-electric-pole", "pipe", "pipe-to-ground", "flamethrower-turret", "electric-mining-drill", "inserter", "underground-belt", "splitter", "big-electric-pole")}
     def ok(): w.first = left(); return not w.first
     w.until(ok, "the mine is whole and burns", limit=90 * MIN, hook=post(r, sp, w, g)); w.first = {}; w.later = (); r.say("left", left()); r.save("s21e")
+def crew21(r, sp, w, g, n=40):
+    """Forty-six builders fell between the mine's drills and the biters. New ones first, and nothing drawn east of x 312 until the northern flames have oil."""
+    from fk.game import write as W
+    gone = r.lua("local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='entity-ghost',area={{225,-130},{420,-10}}}) do if e.position.x>312 or e.ghost_name=='electric-mining-drill' or e.ghost_name=='gun-turret' or e.ghost_name=='laser-turret' then e.destroy() n=n+1 end end rcon.print(n)"); r.say("drawings taken back", gone)
+    S = Sheet2(); S.tile("pipe-to-ground", 223, -77, 12); r.lay(S, "the pipe that was missing")
+    crew = lambda: int(r.lua("rcon.print(game.surfaces.nauvis.find_entities_filtered{name='roboport',position={8,8},radius=3}[1].logistic_network.all_construction_robots)"))
+    w.want = {"construction-robot": n, "repair-pack": 60}; w.later = {"laser-turret", "gun-turret"}; w.first = {"construction-robot": n}
+    w.until(lambda: crew() >= n, "builders again", limit=80 * MIN, hook=post(r, sp, w, g)); r.say("crew", crew()); w.first = {}
+    r.lay(patch(ring_m(r), lost(r, ring_m(r))), "the eastern flames") if False else None
+    r.save("s21f")
+def mine22(r, sp, w, g):
+    """Flames first; the mine's own drills, belts and hands only once the northern line is full. The guns stay away: there was never enough for them to shoot."""
+    full = lambda x0, y0, x1, y1: int(r.lua(f"local n=0 for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{name='flamethrower-turret',area={{{{{x0},{y0}}},{{{x1},{y1}}}}}}}) do if e.get_fluid_count()>30 then n=n+1 end end rcon.print(n)"))
+    w.want = {"repair-pack": 60, "construction-robot": 20}; w.later = {"laser-turret", "gun-turret"}; look = post(r, sp, w, g)
+    def pipes(): w.first = {k: v for k, v in bill_of_ghosts(r, 195, -125, 345, 95).items() if k in ("pipe", "pipe-to-ground", "flamethrower-turret", "medium-electric-pole", "big-electric-pole", "roboport")}
+    def hook(): pipes(); look()
+    w.until(lambda: full(240, -90, 312, -70) >= 6, "the northern flames have oil", limit=30 * MIN, hook=hook); r.save("s21g")
+    M = ring_m(r); L = [k for k in lost(r, M) if k[1] > 240]; r.lay(patch(M, L), "the eastern flames"); w.until(lambda: full(315, -70, 335, -30) >= 5, "the eastern flames have oil", limit=40 * MIN, hook=hook); r.save("s21h")
+    for n, f in g.sheets.items():
+        if n in ("town 1", "town 2"): S = f(); L = [k for k in lost(r, S) if k[0] not in ("gun-turret", "laser-turret")]; r.lay(patch(S, L), n)
+    def ok(): w.first = {k: v for k, v in bill_of_ghosts(r, 195, -125, 345, 95).items() if "turret" not in k}; return not w.first
+    w.until(ok, "the iron mine is whole", limit=60 * MIN, hook=look); w.first = {}; w.later = (); r.save("s21i")
 def tower(r):
     """Green circuits off the two plate belts beside the benches: a cable machine over a circuit machine, sixty a minute and not one plate carried by air."""
     S = Sheet2(); A = "assembling-machine-2"; S.tile(A, 104, 6, 0, recipe="copper-cable"); S.tile(A, 104, 10, 0, recipe="electronic-circuit")
@@ -128,6 +151,8 @@ if __name__ == "__main__":
     if a == "east": east21(r, sp, w, g); a = "ship"
     if a == "ports": ports(r, sp, w, g); a = "whole"
     if a == "mine": mine21(r, sp, w, g); a = "space"
+    if a == "crew": crew21(r, sp, w, g); a = "space"
+    if a == "mine2": mine22(r, sp, w, g); a = "space"
     if a == "whole": whole(r, sp, w, g); a = "ship"
     if a == "all": fuel_fix(r); tidy(r); shop(r, w); hold(r, sp, w, g); a = "fire"
     if a == "s21a": bay_fix(r); a = "ring"
