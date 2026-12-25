@@ -1,0 +1,28 @@
+fkp 3 stwp
+w 0 copper stw/7342 stwp/7646
+w 0 copper stw2/7381 stwp/7646
+w 0 copper stwp/7646 stwp/7647
+w 0 copper stwp/7646 stwp/7655
+w 0 copper stwp/7647 stwp/7648
+w 0 copper stwp/7648 stwp/7652
+w 0 copper stwp/7648 stwp/7649
+w 0 copper stwp/7649 stwp/7650
+w 0 copper stwp/7650 stwp/7651
+w 0 copper stwp/7650 stwp/7653
+w 0 copper stwp/7651 stwp/7654
+e stw/7342 big-electric-pole -94,-172
+e stw2/7381 medium-electric-pole -109,-188
+e stwp/7642 roboport -124,-196
+e stwp/7643 roboport -170,-204
+e stwp/7644 roboport -214,-212
+e stwp/7645 roboport -250,-214
+e stwp/7646 big-electric-pole -112,-194
+e stwp/7647 big-electric-pole -140,-190
+e stwp/7648 big-electric-pole -168,-195
+e stwp/7649 big-electric-pole -196,-200
+e stwp/7650 big-electric-pole -223,-206
+e stwp/7651 big-electric-pole -242,-204
+e stwp/7652 medium-electric-pole -169,-200
+e stwp/7653 medium-electric-pole -219,-208
+e stwp/7654 medium-electric-pole -246,-210
+e stwp/7655 medium-electric-pole -120,-195

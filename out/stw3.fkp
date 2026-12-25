@@ -1,0 +1,57 @@
+fkp 3 stw3
+w 0 copper stw3/7698 stwp/7650
+w 0 copper stw3/7698 stw3/7699
+w 0 copper stw3/7699 stw3/7700
+w 0 copper stw3/7699 stw3/7702
+w 0 copper stw3/7700 stw3/7702
+w 0 copper stw3/7701 stwp/7653
+w 0 copper stw3/7701 stwp/7650
+e stwp/7650 big-electric-pole -223,-206
+e stwp/7653 medium-electric-pole -219,-208
+e stw3/7656 electric-mining-drill -244,-212
+e stw3/7657 passive-provider-chest -244,-214
+e stw3/7658 electric-mining-drill -241,-217
+e stw3/7659 electric-furnace -241,-220
+e stw3/7660 inserter -241,-222 S
+e stw3/7661 passive-provider-chest -241,-223
+e stw3/7662 electric-mining-drill -240,-207
+e stw3/7663 passive-provider-chest -240,-209
+e stw3/7664 electric-mining-drill -239,-212 E
+e stw3/7665 electric-furnace -236,-212
+e stw3/7666 inserter -234,-212 W
+e stw3/7667 passive-provider-chest -233,-212
+e stw3/7668 electric-mining-drill -236,-221
+e stw3/7669 passive-provider-chest -236,-223
+e stw3/7670 electric-mining-drill -235,-207 E
+e stw3/7671 electric-furnace -232,-207
+e stw3/7672 inserter -230,-207 W
+e stw3/7673 passive-provider-chest -229,-207
+e stw3/7674 electric-mining-drill -234,-216
+e stw3/7675 passive-provider-chest -234,-218
+e stw3/7676 electric-mining-drill -230,-211
+e stw3/7677 electric-furnace -230,-214
+e stw3/7678 inserter -230,-216 S
+e stw3/7679 passive-provider-chest -230,-217
+e stw3/7680 electric-mining-drill -229,-220
+e stw3/7681 passive-provider-chest -229,-222
+e stw3/7682 electric-mining-drill -227,-215 E
+e stw3/7683 electric-furnace -224,-215
+e stw3/7684 inserter -222,-215 W
+e stw3/7685 passive-provider-chest -221,-215
+e stw3/7686 electric-mining-drill -233,-222
+e stw3/7687 passive-provider-chest -233,-224
+e stw3/7688 electric-mining-drill -227,-210 E
+e stw3/7689 electric-furnace -224,-210
+e stw3/7690 inserter -222,-210 W
+e stw3/7691 passive-provider-chest -221,-210
+e stw3/7692 electric-mining-drill -233,-210 W
+e stw3/7693 passive-provider-chest -235,-210
+e stw3/7694 electric-mining-drill -229,-205 E
+e stw3/7695 electric-furnace -226,-205
+e stw3/7696 inserter -224,-205 W
+e stw3/7697 passive-provider-chest -223,-205
+e stw3/7698 medium-electric-pole -231,-209
+e stw3/7699 medium-electric-pole -231,-218
+e stw3/7700 medium-electric-pole -237,-216
+e stw3/7701 medium-electric-pole -220,-212
+e stw3/7702 medium-electric-pole -238,-219
