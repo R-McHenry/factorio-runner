@@ -3,12 +3,12 @@ import sys; sys.path.insert(0, 'challenge/lib')
 from brain import *
 def iron_line(b): belt(b, [(-14, 87), (-14, 80)]); poles(b, [(-12, 76), (-10, 84), (-18, 84)], links=[((-12, 76), (-10, 84)), ((-10, 84), (-18, 84))])
 def iron_east(b): belt(b, [(-8, 83), (-8, 65), (-13, 65)]); poles(b, [(-12, 71), (-4, 70), (-4, 77)], links=[((-12, 71), (-4, 70)), ((-4, 70), (-4, 77))])      # 98h: a branch through the untouched east
-def copper_line(b): belt(b, [(-51, 37), (-35, 37), (-35, 31)]); poles(b, [(-37, 31), (-41, 36), (-48, 36)], links=[((-37, 31), (-41, 36)), ((-41, 36), (-48, 36))])      # 120h: the band in the south
+def copper_line(b): belt(b, [(-51, 21), (-51, 29)]); poles(b, [(-46, 26), (-51, 20), (-55, 27)], links=[((-46, 26), (-51, 20)), ((-51, 20), (-55, 27))])      # 151h: the last rich corner, 20,000
 def coal_line(b): belt(b, [(59, 49), (50, 49)]); poles(b, [(50, 50), (57, 51)], links=[((50, 50), (57, 51))])      # 151h: a branch through the rich middle (the first belt, x 48, had its ground eaten in a day: four of five dry at once, blackout)
 FIELDS = {"coal": ("{{36,44},{62,66}}", "52,42", coal_line, [(50, 46, 8), (53, 46, 8), (52, 50, 0), (55, 50, 0), (56, 46, 8), (58, 50, 0)]),
           "iron": ("{{-50,60},{0,95}}", "-9,76", iron_east, [(x, y, d) for y in (66, 69, 72, 75, 78, 81) for x, d in ((-11, 4), (-7, 12))]+[(-13, 82, 12), (-13, 85, 12), (-17, 72, 4), (-17, 75, 4)]),
-          "copper": ("{{-64,16},{-30,45}}", "-45,37", copper_line, [(-47, 34, 8), (-44, 34, 8), (-40, 34, 8), (-47, 38, 0), (-43, 38, 0), (-40, 38, 0), (-51, 34, 8)])}
-MIN = 2500
+          "copper": ("{{-64,16},{-30,45}}", "-44,28", copper_line, [(-54, 21, 4), (-50, 21, 12), (-54, 24, 4), (-50, 24, 12)])}
+MIN = 1500
 WEST = ("{{-170,60},{-120,100}}", "-146,84", [(-148, 77, 8), (-148, 81, 0), (-145, 77, 8), (-145, 81, 0), (-151, 77, 8), (-151, 81, 0)])      # step 48: where the home field's dry drills go
 def ore(g, x, y): return int(g.lua(f"local o=0 if S.can_place_entity{{name='electric-mining-drill',position={{{x+1.5},{y+1.5}}},force=F,build_check_type=defines.build_check_type.blueprint_ghost}} and not S.find_entity('electric-mining-drill',{{{x+1.5},{y+1.5}}}) then for _,e in pairs(S.find_entities_filtered{{type='resource',area={{{{{x-.9},{y-.9}}},{{{x+3.9},{y+3.9}}}}}}}) do o=o+e.amount end end rcon.print(o)"))
 def move(g, field, extra=0):
