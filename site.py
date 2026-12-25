@@ -951,3 +951,4 @@ for y in (-48, -44):
     if (-13, y) not in site.cells and (-11, y) not in site.cells: q.add("long-handed-inserter", -13, y, "W"); q.add("passive-provider-chest", -11, y)
 for y in (-74, -73): q.add("fast-inserter", -30, y, "W", connect_to_logistic_network="true", logistic_condition=J({"comparator": ">", "constant": 2600, "first_signal": {"name": "stone", "type": "item"}})); q.add("requester-chest", -31, y, **requests({"stone": 800}))
 print("    sink", polechain(q, (-29, -69), (-30, -72))); q.pole(-30, -72); q.write()
+bench("circ4", {z: ("electronic-circuit", 4000) for z in "NESW"}, {"iron-plate": 200, "copper-cable": 600}, near=(-50, -28), hand="fast-inserter")

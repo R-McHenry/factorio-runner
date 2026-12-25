@@ -49,6 +49,7 @@ SETS["fast35"] = [("oil4", f"chemical-plant {k}") for k in ("8,133", "14,133", "
 SETS["fast36"] = every("advs6", "assembling-machine-2") + every("advs7", "assembling-machine-2")
 SETS["mods7"] = every("plast2", "chemical-plant") + every("oil4", "oil-refinery")      # coal is what two belts carry: more out of each
 SETS["fast37"] = [('fuel2', 'assembling-machine-2 -6,65'), ('fuel2', 'assembling-machine-2 -6,69'), ('qfuel', 'assembling-machine-2 -5,49')]
+SETS["fast38"] = every("circ4", "assembling-machine-2")
 for n, L in SETS.items():
     R = []
     for l, k in L:
