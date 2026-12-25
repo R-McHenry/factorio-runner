@@ -4,7 +4,7 @@
 -- the later loads, put on two lines the plan calls anyway
 do local a,L=ARGS.kv,storage.leg or 1 local function set(t) for k in pairs(a) do if prototypes.item[k] then a[k]=nil end end for k,n in pairs(t) do a[k]=n end a.leg=tostring(L) end
  if a.leg=="32" and L==36 then set{["electric-engine-unit"]="200",["solar-panel"]="40"} elseif a.leg=="30" and L==38 then set{["steel-plate"]="1000",["stone-brick"]="500",["processing-unit"]="260",pipe="70",["low-density-structure"]="70",["rocket-fuel"]="70"}
- elseif a.leg=="30" and L==42 then set{["electromagnetic-science-pack"]="700",["advanced-circuit"]="1200",["low-density-structure"]="120",["processing-unit"]="60",["rocket-fuel"]="60",accumulator="50"} elseif a.leg=="32" and L==44 then set{["solar-panel"]="60"} end end
+ elseif a.leg=="30" and L==42 then set{["electromagnetic-science-pack"]="150",["advanced-circuit"]="1000",["low-density-structure"]="51",["rocket-fuel"]="60",accumulator="50"} elseif a.leg=="32" and L==44 then set{["solar-panel"]="60",["processing-unit"]="60"} end end
 if ARGS.kv.leg and (storage.leg or 1)~=tonumber(ARGS.kv.leg) then return end
 -- the wait over Vulcanus at leg 12 cost her the thruster and all spare deck: they ride along
 if ARGS.kv.leg=="12" then ARGS.kv["space-platform-foundation"]="30" ARGS.kv.thruster="1" ARGS.kv.pipe="8" ARGS.kv["pipe-to-ground"]="2" ARGS.kv["solar-panel"]="1" end

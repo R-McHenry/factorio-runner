@@ -1,0 +1,1 @@
+for _,e in pairs(game.surfaces[ARGS.kv.on].find_entities_filtered{name="item-request-proxy"}) do if e.proxy_target and e.proxy_target.type=="rocket-silo" then e.destroy() rcon.print("order taken back") end end
