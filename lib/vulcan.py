@@ -1,7 +1,7 @@
 """The base on Vulcanus: one of each. Three rows as at home: chemical plant (steam from acid, carbon), assembler 2 (carbide, the foundry), foundry (melts ore out of the rocks, plates, packs).
 Local cells; `at` moves the drawing to its site. No lava: volcanic rocks give tungsten, iron and copper ore, and ore melts at 50 for 500 with one calcite."""
 from space import *
-SITE = (36, -68)
+SITE = (2, -34)      # no cliff, no resource under any piece (searched on the bench, same seed)
 CHEM = [("acid-neutralisation", 1, 10), ("carbon", 1, 10)]
 AM2 = ["foundry", ("empty-lubricant-barrel", 1, 1), ("tungsten-carbide", 1, 10)]
 FOUNDRY = ["big-mining-drill", ("metallurgic-science-pack", 1, 4, [cond("molten-copper", ">=", 400, R)]), ("copper-ore-melting", 1, 1), ("iron-ore-melting", 1, 1), ("tungsten-plate", 1, 6, [cond("molten-iron", ">=", 100, R)])]
@@ -18,9 +18,9 @@ def base(foundry=True, lab=True):
             if red: b.wire(P[x, y], 1, t, 1)
         return P[x, y]
     # rows
-    ch = B.crafter(0, CHEM, 1, {"steam": 15000, "carbon": 60}, "chemical-plant", dwell_s=20, direction=8)
-    a2 = B.crafter(5, AM2, .75, {"foundry": 0, "lubricant": 0, "tungsten-carbide": 60}, "assembling-machine-2", dwell_s=30)
-    m = B.row(15, FOUNDRY, 4, {"big-mining-drill": 0, "metallurgic-science-pack": 200, "tungsten-plate": 40, "molten-copper": 4000, "molten-iron": 2000}, dwell_s=30, hold=True); c = 15
+    ch = B.crafter(0, CHEM, 1, {"steam": 0, "carbon": 0}, "chemical-plant", dwell_s=20, direction=8)
+    a2 = B.crafter(5, AM2, .75, {"foundry": 0, "lubricant": 0, "tungsten-carbide": 0}, "assembling-machine-2", dwell_s=30)
+    m = B.row(15, FOUNDRY, 4, {"big-mining-drill": 0, "metallurgic-science-pack": 0, "tungsten-plate": 0, "molten-copper": 0, "molten-iron": 0}, dwell_s=30, hold=True); c = 15
     f = E(b, "foundry", -11, c-2, w=5, h=5, control_behavior=dict(set_recipe=True, **WORK)); q = E(b, "requester-chest", REQ_X, c, **req(circuit=True)); b.wire(m["recipe"], 4, f, 2); b.wire(m["parts"], 4, q, 2)
     E(b, "fast-inserter", INS_X, c, 12); E(b, "fast-inserter", -6, c, 12); E(b, "passive-provider-chest", -5, c)
     # power and the stock line
@@ -42,7 +42,7 @@ def base(foundry=True, lab=True):
     if lab: E(b, "lab", 8, 14, w=3, h=3); E(b, "inserter", 11, 15, 4); E(b, "requester-chest", 12, 15, **req({f"{k}-science-pack": 10 for k in ("automation", "logistic", "chemical", "space", "metallurgic")}))
     pole(12, 13, (7, 12))
     for x, y in ((6, 18), (9, 18), (12, 18), (6, 21), (9, 21), (12, 21)): E(b, "solar-panel", x, y, w=3, h=3)
-    pole(15, 17, (12, 13)); 
+    pole(15, 17, (12, 13)); pole(15, 21, (15, 17)); pole(9, 17, (12, 13)); pole(8, 24, (9, 17))
     return b if foundry else b.part(lambda x, y, n: n != "foundry")
 TX = -16.5
 def vset(g, row, d=SITE, **t):
@@ -55,7 +55,7 @@ def acid(b, x, y):
 def door(g, d=SITE):
     """the flush button on assembler 2's door and the acid pump, before the one foundry is made: acid stands there"""
     g.lua(f"local s=game.surfaces.vulcanus for _,p in pairs{{{{'pipe',-9.5,3.5}},{{'pump',-11,3.5}}}} do local e=s.find_entity(p[1],{{p[2]+{d[0]},p[3]+{d[1]}}}) if e then e.clear_fluid_inside() end end")
-WELL = (73.5, -36.5)      # 247 %, the nearest geyser of standing
+WELL = (80.5, -27.5)      # 368 %; the pipe to it meets no cliff either
 def acidline(d=SITE):
     """world cells: pumpjack on the geyser, its pipe under everything to the base's north, poles beside it"""
     b = BP(); wx, wy = WELL; E(b, "pumpjack", int(wx-1.5), int(wy-1.5), w=3, h=3); X, Y = d[0]+16, d[1]-8
@@ -68,7 +68,7 @@ def acidline(d=SITE):
             E(b, "pipe-to-ground", x0+dx*k, y0+dy*k, D[(-dx, -dy)]); E(b, "pipe-to-ground", x0+dx*(k+m), y0+dy*(k+m), D[(dx, dy)]); k += m+1
     ox, oy = int(wx+.5), int(wy-2.5)      # the well's mouth: one right of its centre, above it
     E(b, "pipe", ox, oy); dive(ox-1, oy, X+1, oy); E(b, "pipe", X, oy); dive(X, oy-1, X, Y+1); E(b, "pipe", X, Y); dive(X-1, Y, d[0]-5, Y)
-    pts = [(d[0]+15, d[1]+17), (X+1, d[1]+25), (X+7, oy-2), (X+15, oy-2), (ox-2, oy-1)]; ids = [E(b, "medium-electric-pole", *p) for p in pts[1:]]
+    pts = [(d[0]+12, d[1]+13), (X+2, oy+3), (X+6, oy-2)]+[(x, oy-2) for x in range(X+14, ox-3, 8)]+[(ox-2, oy-1)]; ids = [E(b, "medium-electric-pole", *p) for p in pts[1:]]
     for u, w in zip(ids, ids[1:]): b.wire(u, 5, w, 5)
     return b, pts
 def join2(a, c, link=None):

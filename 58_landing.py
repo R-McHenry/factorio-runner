@@ -1,8 +1,8 @@
 """Step 58: the landing. The spidertron and all goods come down in pods from the ship's hub over Vulcanus; the spider's ten robots build the base, take ore out of volcanic rocks and calcite out of a drill's chest."""
 import sys; sys.path[:0] = ["challenge/lib", "challenge"]
 from vulcan import *
-SPOT = (58.5, -49.5); V = "game.surfaces.vulcanus"; X, Y = SITE
-EXTRA = {"steel-plate": 50, "electronic-circuit": 30, "refined-concrete": 20, "lubricant-barrel": 1, "electric-mining-drill": 3, "advanced-circuit": 10, "electric-engine-unit": 10, "carbon": 120, "construction-robot": 10, "logistic-robot": 10}
+SPOT = (-19.5, -47.5); V = "game.surfaces.vulcanus"; X, Y = SITE
+EXTRA = {"steel-plate": 50, "electronic-circuit": 30, "refined-concrete": 20, "lubricant-barrel": 1, "electric-mining-drill": 3, "advanced-circuit": 10, "electric-engine-unit": 10, "carbon": 120, "construction-robot": 10, "logistic-robot": 10, "solar-panel": 1, "medium-electric-pole": 2, "steel-chest": 1}
 def cargo(g): n = bill(works()); return {k: n.get(k, 0)+EXTRA.get(k, 0) for k in [*n, *EXTRA]}
 SP = "(function() for _,s in pairs(game.surfaces) do local e=s.find_entities_filtered{name='spidertron'}[1] if e then return e end end end)()"
 def still(g, limit=300): return g.until(f"(function() local e={SP} return e and not e.autopilot_destination end)()", limit, 5, "walk")
@@ -37,7 +37,7 @@ def rocks(g, x, y, r=20):
 def trunk(g): return g.lua(f"local e={SP} local o='' for _,c in pairs(e.get_inventory(defines.inventory.spider_trunk).get_contents()) do o=o..c.name..'='..c.count..' ' end rcon.print(math.floor(e.position.x)..','..math.floor(e.position.y)..' '..o)")
 def build(g):
     b = works(); print("clear", clear(g, b)); print("paste", paste_on(g, "vulcanus", b))
-    for p in ((58, -50), (62, -42), (72, -44), (54, -62), (40, -60), (44, -70), (30, -66), (30, -50), (12, -60), (2, -60), (2, -52), (14, -50), (36, -56)): walk(g, *p); g.run(8); calm(g, 200); print(p, g.clock(), g.lua(f"rcon.print({V}.count_entities_filtered{{type='entity-ghost'}})"), flush=True)
+    for p in [(X+x, Y+y) for x, y in ((-24, -4), (-6, -4), (8, -4), (8, 14), (-8, 14), (-24, 14), (-38, 14), (-38, -2))]+[(24, -38), (44, -34), (62, -34), (78, -34)]+[(X+4, Y+4)]: walk(g, *p); g.run(8); calm(g, 200); print(p, g.clock(), g.lua(f"rcon.print({V}.count_entities_filtered{{type='entity-ghost'}})"), flush=True)
 if __name__ == "__main__":
     g = Game(sys.argv[1]); know(g); g.studies = g.name == "main"; plat = sys.argv[2] if len(sys.argv) > 2 else "Ship"
     down(g, plat, cargo(g)); print(trunk(g)); build(g); print(trunk(g), g.clock())
