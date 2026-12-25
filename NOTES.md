@@ -65,6 +65,7 @@ recipes and research. No item is made by script. No bench game has given the run
 | 42:07-42:13 | **the Magpie flies to Gleba and back**: 1,500 rounds and 400 plates at departure, 996 over Gleba, 538 on return; 273 of 446 floor tiles left (`boot52.py gleba,nauvis`, save b64). A first try with 1,386 rounds and no plates was lost on the way home and taken back |
 | 42:20-45:50 | the ship mended (174 tiles, eight guns, seven panels: seven rockets). The rocket works' belts ran bare, so steel, green and red circuits went into its benches by hand (`boot65`, `works()`) |
 | 45:51-45:58 | **the Magpie flies to Fulgora and back**: 1,443 rounds at departure, 881 over Fulgora, 138 on return, 444 of 446 floor tiles left (save b73). All three inner planets visited and left again |
+| 46:32-47:05 | with the iron field on: utility science pack, productivity module, railway, production science pack, speed module, bulk inserter, circuit network, explosives, toolbelt, gate, lamp, heavy armour, automobilism, stronger explosives 1, quality module begun (`boot78`, saves b78w-z) |
 
 The run goes back to a save whenever a play fails (about a dozen times by now, mostly around the copper field and its nests): the clock is that of the line that was kept.
 
@@ -108,3 +109,5 @@ The run goes back to a save whenever a play fails (about a dozen times by now, m
 - **Firearm rounds fell off the repair loop's list** (`boot65`) and every gun ran dry within half an hour: the silo went (44:55, line given up). Rounds belong in every loop, first.
 - The eastern iron field is both the base's bread and its burden. With it off the base stands whole for hours (pollution falls, attacks stop); with it on, 1,000 ore a minute and a raid every few minutes. 15,000 plates last about three hours of game.
 - A repair loop and a rocket want the same turrets. What the ship needs last has to be set aside first (`boot72` stops all else for five minutes).
+- A study that wants a pack the base does not make by itself (military) stood at the head of the queue for an hour and 237 blue packs lay idle on the belt. What the belts feed goes first.
+- `worker-robots-storage-1` is researched, yet each robot still brings only two plates over 120 tiles: the workshop has no iron of its own. A tap from the bus into a chest beside it is the first thing to build next.
