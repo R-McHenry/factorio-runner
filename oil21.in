@@ -73,6 +73,12 @@ from rg
 [ when research advanced-oil-processing
   paste out/taps0b.fkp @0,0 force
   paste out/feshare.fkp @0,0 ghosts
+  when have assembling-machine-2 >= 1      # the one circuit bench of the green line holds it at sixty a minute
+  upgrade @27,41 assembling-machine-1 assembling-machine-2
+  when have assembling-machine-2 >= 1
+  upgrade @31,41 assembling-machine-1 assembling-machine-2
+  when have assembling-machine-2 >= 1
+  upgrade @23,41 assembling-machine-1 assembling-machine-2
 ]
 [ # every upgrade given out: the bench of second-tier assemblers makes the first speed modules, for the pumps
   when research speed-module and have assembling-machine-2 >= 4
