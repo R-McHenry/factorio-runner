@@ -1,10 +1,11 @@
 """Step 19: assembler 3 in row 15, four speed modules and the beacon's reach: speed 3. It takes the same dry goods as the other two; bulk hands feed it."""
 import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s18 = importlib.import_module("18_storage"); s9 = s18.s9; s13 = importlib.import_module("13_production"); low = s13.low; from brain import *
-AM3 = [low(f"{k}-science-pack") for k in ("automation", "logistic", "chemical", "production")]+["speed-module", "productivity-module", "rocket-silo", "advanced-circuit", "electronic-circuit", "copper-cable", "iron-gear-wheel", "engine-unit", "pipe",
+AM3 = [low(f"{k}-science-pack") for k in ("automation", "logistic", "chemical", "production")]+["speed-module", "productivity-module", "rocket-silo", "cargo-landing-pad", "space-platform-starter-pack", "crusher", "asteroid-collector", "thruster", "space-platform-foundation", "advanced-circuit", "electronic-circuit", "copper-cable", "iron-gear-wheel", "engine-unit", "pipe", "iron-stick", "transport-belt",
        "electric-furnace", "low-density-structure", ("rail", 12, None), "inserter", "bulk-inserter", "decider-combinator", "production-science-pack", "chemical-science-pack", "logistic-science-pack", "automation-science-pack"]
-T3 = {"advanced-circuit": 40, "electronic-circuit": 100, "copper-cable": 200, "iron-gear-wheel": 60, "engine-unit": 20, "pipe": 20, "electric-furnace": 6, "productivity-module": 6, "rail": 240, "inserter": 15,
+T3 = {"advanced-circuit": 40, "electronic-circuit": 100, "copper-cable": 200, "iron-gear-wheel": 60, "engine-unit": 20, "pipe": 20, "iron-stick": 60, "transport-belt": 30, "electric-furnace": 6, "productivity-module": 6, "rail": 240, "inserter": 15,
       "production-science-pack": 10, "chemical-science-pack": 40, "logistic-science-pack": 40, "automation-science-pack": 40}
+s9.AM2[4:4] = ["electric-mining-drill", "medium-electric-pole", "pipe-to-ground"]      # what else assembler 1 made, before it goes up to the platform
 old = s9.whole
 def whole():
     b = old(); B = Brain(b); m = B.crafter(15, AM3, 3, T3, "assembling-machine-3", dwell_s=30, hand="fast-inserter")

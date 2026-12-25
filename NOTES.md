@@ -22,9 +22,22 @@ From the kit, standing at the start: six solar panels, two accumulators (to come
 - 14:00 oil works; 17:56 first blue packs; 24:40 iron drill moved, a second one; 29:12 advanced oil with fluid switching.
 - 0:12 plant built; 0:47 red science; 2:28 iron line; 3:02 circuit network; 3:06 copper line; 5:07 control block runs assembler and furnace.
 
+## Second job: a second game from the kit (the first game's save, 101h, was lost with its machine)
+The log above is the first game's. The second replays its steps with what they taught, in another order; its own log:
+- 0:18 electric drill; 1:57 circuit network; 3:12 control block on assembler 1 and the furnace; 5:30 assembler 2; 11:20 oil; 15:00 blue packs.
+- **Raised:** electric drills 1 -> 2 at 1:57 (copper ore gone); 2 -> 3 at 20:19 (the iron drill's ground mined out, ore falling from 1000 to 360).
+- Planned order: speed modules for assembler 2, plant and lab, purple packs, assembler 3, then silo and platform.
+
+### Only drawn or run on a bench so far (free items)
+- `lib/space.py`, `bench/s1.py`: science platform with one collector, one crusher (recipe by circuit from the hub's stock), one assembler 1, four solar panels: 600 space packs an hour.
+- `bench/s2.py`, `bench/s3.py`: silo, starter pack, platform filled by rockets, packs down to the landing pad: 4 rockets in all.
+
+### How the limit is counted
+One of each over the whole world until space science runs: assembler 1 is taken up from Nauvis and flown to the platform, and so are four of the kit's six solar panels.
+
 ## Rebuild
-`fk sim start --kickoff --folder .game/main`, then `python challenge/01_opening.py main`, `02_red.py`, `03_lines.py`, `05_copper.py`, `06_parts.py`, `06_brain.py` (04 is folded into 03). About ten minutes of real time.
-A replay from the kit has not been done yet; `06_fix.py` was a one-time repair.
+`fk sim start --kickoff --folder .game/main`, then `python challenge/NN_*.py main` in this order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 11 ...
+(04 and 06_fix belong to the first game.) To step 9 it takes about fifteen minutes.
 
 ## Learned
 - **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.

@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s19 = importlib.import_module("19_third"); from brain import *
 def silo():
-    b = BP(); E(b, "rocket-silo", 21, -17, w=9, h=9, recipe="rocket-part"); E(b, "fast-inserter", 28, -8, 8)
+    b = BP(); E(b, "rocket-silo", 21, -17, w=9, h=9, recipe="rocket-part", use_transitional_requests=True); E(b, "fast-inserter", 28, -8, 8)
     E(b, "requester-chest", 28, -7, **req({"processing-unit": 10, "low-density-structure": 10, "rocket-fuel": 10})); return b
 def pad(): b = BP(); E(b, "cargo-landing-pad", 20, 21, w=8, h=8); return b
 if __name__ == "__main__":

@@ -34,5 +34,9 @@ def science(panels=4):
 def join(g, sf, plates=400):
     """the hub's window: read contents, the plates it asks Nauvis for; the wire tool: hub to the crusher's combinators"""
     g.lua(f"""local s=game.surfaces['{sf}'] local h=s.find_entities_filtered{{name='space-platform-hub'}}[1] s.platform.paused=false h.get_or_create_control_behavior().read_contents=true
-local c=s.find_entity('decider-combinator',{{-6.5,-7}}) c.get_wire_connector(defines.wire_connector_id.combinator_input_red,true).connect_to(h.get_wire_connector(defines.wire_connector_id.circuit_red,true))
+local c=s.find_entity('decider-combinator',{{-6.5,-7}}) or s.find_entities_filtered{{name='entity-ghost',position={{-6.5,-7}}}}[1] c.get_wire_connector(defines.wire_connector_id.combinator_input_red,true).connect_to(h.get_wire_connector(defines.wire_connector_id.circuit_red,true))
 local p=h.get_logistic_point(defines.logistic_member_index.space_platform_hub_requester) or h.get_logistic_point()[1] local q for _,c in pairs(p.sections) do if c.is_manual then q=c end end q=q or p.add_section() q.set_slot(1,{{value={{type='item',name='iron-plate',quality='normal'}},min={plates},import_from='nauvis',minimum_delivery_count=100}})""")
+def packs_down(g, n=200):
+    """the landing pad's window: it asks for space packs"""
+    g.lua(f"""local e=S.find_entities_filtered{{name='cargo-landing-pad'}}[1] local p=e.get_logistic_point()[1] for _,x in pairs(e.get_logistic_point()) do if x.mode==defines.logistic_mode.requester or x.mode==defines.logistic_mode.buffer then p=x end end
+local q for _,c in pairs(p.sections) do if c.is_manual then q=c end end q=q or p.add_section() q.set_slot(1,{{value={{type='item',name='space-science-pack',quality='normal'}},min={n}}})""")
