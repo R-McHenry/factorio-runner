@@ -64,8 +64,9 @@ All pastes are ghosts built by robots from stock; packs are paid in labs; rocks 
 | 181-182 h | 54 more engines on three steam plants: 190 MW without the sun |
 | 183-184 h | two more red-circuit benches; surplus stone carried to the lava, so that the copper melter runs |
 | **184.6 h** | per hour: 2,660 red, green and blue packs, 2,000 production, 1,000 utility and military, 900 metallurgic, 900 white; 155 technologies. At 150 h it was 1,360 of the basic ones |
+| 186 h | one more green-circuit bench (`circ4`) and six hands on the east cable foundry (`cabletap3`), because cable stood at nothing in store with 6,000 iron plates beside it. **No gain seen yet**: over the 0.37 h after it, 58,000 green circuits and 230,000 cable an hour, against 61,000 and 233,000 before; three of the four new machines were short of ingredients when looked at |
 
-### Where it stands at the end (184.6 h, save `h182` and the last one named below)
+### Where it stands at the end (184.6 h, last save `h187`, taken at 186.5 h)
 Counted over all labs since the start (the game's own statistics, packs used): red 123,000, green 123,000, blue 116,000, production 58,000, utility 50,000, military 52,000, white 53,000, metallurgic 62,000.
 Coal 80,000 an hour (two yellow roads, full), plastic 28,500, red circuits 12,600, green 61,000, cable 233,000, iron 103,000, steel 16,000. 932 carriers, 46 ports, 191 MW of steam and 524 panels.
 Reached with ships: Nauvis and Fulgora (no landing). Not done: Gleba, a ship that comes home, a settled second planet.
@@ -75,7 +76,8 @@ Reached with ships: Nauvis and Fulgora (no landing). Not done: Gleba, a ship tha
 2. Coal: both roads are full. Fast belts on the second (556 + 153 cells), or a third road; the field gives far more than they carry.
 3. Low density structure and rocket fuel hold the rockets: one hull foundry, three fuel benches.
 4. `mods7` (productivity modules in `plast2`) waits for modules; paste it again when 12 are in store.
-5. A ship with a furnace aboard and 1,000 rounds for the way back; then Gleba.
+5. Cable for the robots: every cable foundry works without pause now and the store is still empty. The next step is another cable foundry on the molten copper, before any more circuit benches.
+6. A ship with a furnace aboard and 1,000 rounds for the way back; then Gleba.
 
 ## Played by hand between the plans
 `p11` only keeps the game running and the labs busy; since save `free4` the base is changed live while it plays. To build it again: `python site.py; python station.py; python skip.py; python engines.py; python mods.py`,
@@ -83,7 +85,7 @@ then paste in this order what stands: ... `battery("battle4")` and `battle3` (gu
 `skip2.sh FOLDER NAME` builds the ship from nothing; `parked.fkp` lets its hands touch only plain rounds, `underway.fkp` piercing ones too.
 `swap.sh OLDDIR LAYER` takes up what a redrawn layer no longer has and pastes the new one. `engines.py` names every bench turned over to something else for a while, with the `recipe` line it needs.
 Rockets by hand: `station.sh`, `station2.sh`, `feed.sh` (supplies), `skip.sh` (the ship). After any paste of `pad.fkp`: `fk request @-68,16 cargo-landing-pad space-science-pack=9000`.
-Since 150 h, in this order: `eroad3` (path kept in `eroad3.txt`), `estation3`, `splice`, `eport5`, `eport6`, `plast2`, `irontap`, `cabletap`, `redtap`, `brick3`, `brick4`, `eport7`, `eport8`, `emine3`, `emine4`, `oil4` (with `oilport`, `oil4calc`, `oil4heavy`), `circ3`, `eng3`, `eng4`, `cabletap2`, `pipe2`, `acid5`, `tung2`, `aport1`-`aport3`, `acid6`, `acid6b`, `carb2`, `advs5`, `eng3rd`, `twopoles`, `robo2`, `robo3`, `charge`, `qchip3`, `iron3`, `eng4th`, `eng5th`, `advs6`, `advs7`, `link7`, `stonesink`; `fast14`-`fast37` (`python mods.py`). After poles near the wells always `python island.py`.
+Since 150 h, in this order: `eroad3` (path kept in `eroad3.txt`), `estation3`, `splice`, `eport5`, `eport6`, `plast2`, `irontap`, `cabletap`, `redtap`, `brick3`, `brick4`, `eport7`, `eport8`, `emine3`, `emine4`, `oil4` (with `oilport`, `oil4calc`, `oil4heavy`), `circ3`, `eng3`, `eng4`, `cabletap2`, `pipe2`, `acid5`, `tung2`, `aport1`-`aport3`, `acid6`, `acid6b`, `carb2`, `advs5`, `eng3rd`, `twopoles`, `robo2`, `robo3`, `charge`, `qchip3`, `iron3`, `eng4th`, `eng5th`, `advs6`, `advs7`, `link7`, `stonesink`, `circ4`, `cabletap3`; `fast14`-`fast38` (`python mods.py`). After poles near the wells always `python island.py`.
 `out/` is what stands. `site.py` run again draws `acid6`, `aport1`, `aport2`, `eport5`, `eng3rd`, `eng4th`, `eng5th`, `advs6` and `advs7` a little differently, because ground data were added after they were built: `git checkout` those nine before pasting.
 Small bench turnovers (recipe by hand): -14,-5 steel chest, -17,-2 provider chest, 4,15 fast inserter, -5,18 pump, 1,18 roboport, -41,-2 speed module, -25,8 logistic robot, -58,-40 copper cable.
 The great coal field was found on the scratch copy of the map; nineteen chunks north-east of the real map were made by script for scouting at ~140 h, the rest by the spidertron walking there. No items were made by script.

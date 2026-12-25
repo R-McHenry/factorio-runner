@@ -1,0 +1,13 @@
+fkp 3 cabletap3
+e cabletap31 fast-inserter 18,-53 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap32 passive-provider-chest 18,-52
+e cabletap33 fast-inserter 22,-53 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap34 passive-provider-chest 22,-52
+e cabletap35 fast-inserter 17,-54 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap36 passive-provider-chest 16,-54
+e cabletap37 fast-inserter 17,-58 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap38 passive-provider-chest 16,-58
+e cabletap39 fast-inserter 23,-54 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap310 passive-provider-chest 24,-54
+e cabletap311 fast-inserter 23,-58 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cabletap312 passive-provider-chest 24,-58

@@ -952,3 +952,6 @@ for y in (-48, -44):
 for y in (-74, -73): q.add("fast-inserter", -30, y, "W", connect_to_logistic_network="true", logistic_condition=J({"comparator": ">", "constant": 2600, "first_signal": {"name": "stone", "type": "item"}})); q.add("requester-chest", -31, y, **requests({"stone": 800}))
 print("    sink", polechain(q, (-29, -69), (-30, -72))); q.pole(-30, -72); q.write()
 bench("circ4", {z: ("electronic-circuit", 4000) for z in "NESW"}, {"iron-plate": 200, "copper-cable": 600}, near=(-50, -28), hand="fast-inserter")
+q = site.layer("cabletap3")      # the east cable foundry stood against two full benches: six hands give the rest to the robots
+for hx, hy, cx, cy, d in ((18, -53, 18, -52, "N"), (22, -53, 22, -52, "N"), (17, -54, 16, -54, "E"), (17, -58, 16, -58, "E"), (23, -54, 24, -54, "W"), (23, -58, 24, -58, "W")): q.add("fast-inserter", hx, hy, d, **below("copper-cable", 9000)); q.add("passive-provider-chest", cx, cy)
+q.write()
