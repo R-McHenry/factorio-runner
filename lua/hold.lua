@@ -1,0 +1,2 @@
+-- the station's hold jammed: its furnace and its ore crusher stop sooner (two hand settings, as in the hand's window)
+for _,pl in pairs(game.forces.player.platforms) do if pl.name=="spark" then for _,q in pairs{{-4.5,1.5,500},{0.5,4.5,60}} do local e=pl.surface.find_entities_filtered{type="inserter",position={q[1],q[2]}}[1] local c=e.get_control_behavior() local k=c.circuit_condition k.constant=q[3] c.circuit_condition=k rcon.print(serpent.line(c.circuit_condition)) end end end

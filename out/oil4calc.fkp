@@ -1,0 +1,12 @@
+fkp 3 oil4calc
+e oil4calc1 requester-chest 35,116 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
+e oil4calc2 long-handed-inserter 35,118
+e oil4calc3 steel-chest 35,120
+e oil4calc4 inserter 34,120 E
+e oil4calc5 medium-electric-pole 34,118
+e plast249 medium-electric-pole 34,109
+e oil4194 medium-electric-pole 34,122
+e oil4195 medium-electric-pole 29,121
+w 0 copper oil4calc5 oil4194
+w 0 copper oil4calc5 oil4195
+w 0 copper oil4calc5 plast249

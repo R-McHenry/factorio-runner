@@ -820,3 +820,6 @@ q = site.layer("cabletap2"); q.pole(-55, -42)      # three long hands took half 
 for y in (-41, -40, -39, -38): q.add("fast-inserter", -55, y, "W", **below("copper-cable", 9000)); q.add("passive-provider-chest", -54, y)
 q.write()
 bench("pipe2", {"N": ("pipe", 1500), "S": ("pipe", 1500), "E": ("iron-gear-wheel", 1500), "W": ("pipe", 1500)}, {"iron-plate": 200}, near=(-25, -10))
+q = site.layer("oil4calc")      # the steam plant's chest stands four cells out of every port's reach: a chest inside it and a long hand
+q.add("requester-chest", 35, 116, **requests({"calcite": 100})); q.add("long-handed-inserter", 35, 118, "N"); q.add("steel-chest", 35, 120); q.add("inserter", 34, 120, "E"); q.pole(34, 118); q.write()
+q = site.layer("oil4heavy"); q.add("pipe", 32, 87); q.write()      # the line began beside a pipe's buried end: joined to the open pipe next to it
