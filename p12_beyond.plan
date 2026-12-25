@@ -1,0 +1,33 @@
+# Beyond the first space packs: a second pack maker in orbit, the studies that want them, defence against the big biters
+from h1000
+[ at +2s                                 # steel again: the plates back up
+  paste out/steel_hands.fkp @0,0 ghosts
+  decon 8,15,8,15                        # the last three of the kit's panels go up too
+  decon 8,19,8,19
+  decon 12,15,12,15
+  decon 12,19,12,19
+  decon 16,15,16,15
+  decon 16,19,16,19
+  at +1m
+  game --file lua/station2.lua surface=platform-1
+]
+on askhub repeat 60s when made crusher >= 2 do game --file lua/ask_hub.lua name=Firstlight item=iron-plate n=500 load=300
+on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=2200 foes=12 full=110 fit=2700
+on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
+on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
+on keep repeat 20s when research space-science-pack do game --file lua/queue.lua to=space-platform-thruster,refined-flammables-2,physical-projectile-damage-4,planet-discovery-vulcanus,physical-projectile-damage-5,refined-flammables-3,mining-productivity-1
+on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=0,30 keep=40
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
+on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
+on o repeat 1m when made rocket-silo >= 1 do game --file lua/orbit.lua a=1
+on pad repeat 20s when made cargo-landing-pad >= 1 do game --file lua/pad.lua at=30,-20
+on tr repeat 15m when made crusher >= 1 do game --file lua/trace.lua at=-139,83
+[ at 11h
+  save h1100
+  at 12h
+  save h1200
+  at 13h
+  save h1300
+]
+end 13h0m10s

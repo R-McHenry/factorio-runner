@@ -15,3 +15,6 @@ v = Lay("m1n_cargo-landing-pad", over=["mall1", "sc_red"]); v.ins(16, 26, "N"); 
 j = Lay("west_join", over=[]); j.add("transport-belt", -140, 82, "S"); j.add("transport-belt", -140, 83, "E"); j.save()          # a belt cannot enter a splitter from its side: the north row runs in from the side of the south one
 v = Lay("plastic_hand", over=["blue", "taps"]); v.ins(40, -34, "S", **upto("plastic-bar", 4000)); v.save()
 for it, lim in (("pipe-to-ground", 40),): v = Lay(f"h1n_{it}", over=["plant"]); v.ins(22, 3, "N"); v.ins(24, 2, "E", **upto(it, lim)); v.save()
+v = Lay("steel_hands", over=["steel", "steel_b", "steel_d"])
+for y in (34, 36, 38, 41, 43, 45, 48, 50, 52): v.ins(19, y, "W")
+v.save()

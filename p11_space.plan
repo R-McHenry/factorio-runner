@@ -61,11 +61,5 @@ on pad repeat 20s when made cargo-landing-pad >= 1 do game --file lua/pad.lua at
 on tr repeat 15m when made crusher >= 1 do game --file lua/trace.lua at=-139,83
 [ at 10h
   save h1000
-  at 10h30m
-  save h1030
-  at 11h
-  save h1100
-  at 11h30m
-  save h1130
 ]
-end 11h30m10s
+end 10h0m10s
