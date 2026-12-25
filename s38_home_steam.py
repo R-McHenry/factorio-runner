@@ -24,3 +24,17 @@ def name_stop():
 def coal4(): return new_train("Coal 4", "coal", "Coal mine", "Home steam", c=-177)
 def coal4_go():
     print(go_group("Coal 4", "coal")); return calls("Coal 4", [("Coal mine", "full", 120), ("Home steam", "empty", 120)], "Coal mine")
+def more_poles():
+    """the poles between the groups; they are built without wires by a blueprint, so tie() joins every pair within reach"""
+    p = Plan("top poles"); poles(p, [(BX+7, Y0-1), (BX+14, Y0-1), (BX-7, Y0-1), (BX-14, Y0-1), (-84, 1), (-84, -5)]); return p
+def tie(box=(-103, -40, -45, 32), reach=9):
+    E_ = jl(f"R={{}} for _,e in pairs(S.find_entities_filtered{{type='electric-pole',area={{{{{box[0]},{box[1]}}},{{{box[2]},{box[3]}}}}}}}) do R[#R+1]={{e.position.x,e.position.y}} end")
+    n = 0
+    for i, a in enumerate(E_):
+        for b in E_[:i]:
+            if math.hypot(a[0]-b[0], a[1]-b[1]) <= reach: n += wire(*a, *b) is True or 0
+    return n, jl(f"R={{}} for _,e in pairs(S.find_entities_filtered{{type='electric-pole',area={{{{{box[0]},{box[1]}}},{{{box[2]},{box[3]}}}}}}}) do local k='n'..e.electric_network_id R[k]=(R[k] or 0)+1 end")
+def station_lasers():
+    """the coal mine's station and the line's pole beside it were razed twice: lasers all round, on the north and west most"""
+    Q = [(312, -176), (312, -168), (312, -160), (316, -152), (320, -186), (328, -186), (336, -180), (344, -172), (344, -160), (326, -148), (336, -186), (306, -172)]
+    ok = [q for q in Q if not standing(laser_posts([q], "t"))]; p = laser_posts(ok, "station lasers"); p.place(); return ok
