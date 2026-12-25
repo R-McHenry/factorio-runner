@@ -1,6 +1,12 @@
-# TEST BENCH, not the run
+# TEST BENCH, not the run: how a station's goods reach the platform, and whether the station works
 from bench_pad
 [ at +2s
-  game --file lua/floor.lua surface=platform-1
+  game --file lua/bench_goods.lua a=1
+  game --file lua/poles.lua
+  game --file lua/station.lua surface=platform-1
+  game --file lua/ask_hub.lua name=P item=iron-plate n=100
+  at +15m
+  save bench_sta
 ]
-end 5h34m55s
+on o repeat 1m when made gun-turret >= 1 do game --file lua/orbit.lua a=1
+end 5h50m

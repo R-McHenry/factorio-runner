@@ -1,0 +1,73 @@
+# The silo made and set, its rocket, the floor and the starter pack, the platform
+from h700
+[ at +2s                                 # steel twice as fast: better furnaces in the first steel works
+  decon 15,27,15,27
+  decon 13,25,13,25
+  recipe @13,27 assembling-machine-2 steel-furnace
+  request @16,27 requester-chest iron-plate=60 steel-plate=60 stone-brick=60 iron-gear-wheel=30 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10
+  at +8s
+  paste out/m1w_steel-furnace.fkp @0,0 ghosts
+  when made steel-furnace >= 35
+  decon 15,27,15,27
+  decon 13,25,13,25
+]
+on upf repeat 10s when made steel-furnace >= 18 and have steel-furnace >= 1 do game --file lua/upg.lua box=17,33,22,53 from=stone-furnace to=steel-furnace
+[ at +2s                                 # circuits are plenty now: processing units again beside the engines
+  paste out/pu_hand.fkp @0,0 ghosts
+  request @53,-34 requester-chest copper-plate=80 steel-plate=20 solid-fuel=30 plastic-bar=40 electronic-circuit=160 advanced-circuit=20 engine-unit=20
+]
+[ when research rocket-silo
+  save silo_known
+  decon 16,26,16,26
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-2 rocket-silo
+  request @16,27 requester-chest iron-plate=60 steel-plate=200 stone-brick=60 concrete=300 processing-unit=100 electric-engine-unit=100 pipe=50 iron-gear-wheel=30 electronic-circuit=20 copper-plate=30 firearm-magazine=20 engine-unit=10
+  at +8s
+  paste out/m1n_rocket-silo.fkp @0,0 ghosts
+  at +20s
+  game --file lua/upg.lua box=16,26,16,26 from=inserter to=fast-inserter
+  when have rocket-silo >= 1
+  save silo_made
+  paste out/silo.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  decon 50,-36,50,-36
+  decon 16,26,16,26
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-2 space-platform-foundation
+  request @16,27 requester-chest iron-plate=120 steel-plate=200 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10 copper-cable=100
+  at +10s
+  paste out/lds_hand.fkp @0,0 ghosts
+  paste out/m1n_space-platform-foundation.fkp @0,0 ghosts
+  at +20s
+  game --file lua/upg.lua box=16,26,16,26 from=inserter to=fast-inserter
+  save silo_stands
+  when have space-platform-foundation >= 60
+  decon 16,26,16,26
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-2 space-platform-starter-pack
+  request @16,27 requester-chest iron-plate=120 steel-plate=60 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10 processing-unit=20 space-platform-foundation=60
+  at +8s
+  paste out/m1n_space-platform-starter-pack.fkp @0,0 ghosts
+  when have space-platform-starter-pack >= 1
+  game --file platform.lua create name=Firstlight
+  save pack_made
+]
+on pack repeat 10s when made space-platform-starter-pack >= 1 and used space-platform-starter-pack < 1 do game --file lua/pack.lua n=1
+on fly repeat 10s when made space-platform-starter-pack >= 1 do game --file platform.lua launch name=Firstlight x=54.5 y=-42.5
+on fill repeat 10s when research rocket-silo and made rocket-silo < 1 do game --file lua/fill.lua at=16,24
+on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1300 full=110 fit=1700
+on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
+on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
+on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=rocket-silo,mining-productivity-1,physical-projectile-damage-4,refined-flammables-2,weapon-shooting-speed-3
+on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=0,30 keep=40
+on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
+on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua
+on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
+[ at 7h30m
+  save h730
+  at 8h
+  save h800
+  at 8h30m
+  save h830
+]
+end 8h30m10s

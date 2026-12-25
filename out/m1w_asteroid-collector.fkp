@@ -1,0 +1,3 @@
+fkp 3 m1w_asteroid-collector
+e a0 inserter 15,27 E
+e a1 inserter 13,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"asteroid-collector","type":"item"}}'

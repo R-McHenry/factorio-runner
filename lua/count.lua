@@ -1,0 +1,3 @@
+-- how many of each name stand, lie in chests, or are ghosts.   count.lua of=a,b
+local s,F=game.surfaces.nauvis,game.forces.player for n in ARGS.kv.of:gmatch("[^,]+") do local c,w=0,"" for _,e in pairs(s.find_entities_filtered{type={"container","logistic-container"},force=F}) do local k=e.get_item_count(n) if k>0 then c=c+k w=w.." "..math.floor(e.position.x)..","..math.floor(e.position.y)..":"..k end end local l="" for i,e in pairs(prototypes.entity[n] and s.find_entities_filtered{name=n,force=F} or {}) do if i<9 then l=l.." "..math.floor(e.position.x)..","..math.floor(e.position.y) end end
+rcon.print(n.." chests "..c..w.." | stand "..(prototypes.entity[n] and s.count_entities_filtered{name=n,force=F} or 0)..l) end

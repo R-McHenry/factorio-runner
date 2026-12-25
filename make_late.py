@@ -5,3 +5,6 @@ s = Lay("stone2", over=[]); s.add("electric-mining-drill", 62, -18, "W"); s.add(
 s.cover(near=["silo_works", "port_ne"]); s.link(near=["silo_works", "port_ne"]); s.save()
 v = Lay("h1s_fast-inserter", over=["plant", "op_frame"]); v.ins(22, 5, "S"); v.ins(20, 7, "W", **upto("fast-inserter", 14)); v.save()
 v = Lay("pu_hand", over=["silo_works"]); v.ins(54, -34, "E", "fast-inserter"); v.save()
+v = Lay("lds_hand", over=["silo_works"]); v.ins(50, -36, "N", **upto("low-density-structure", 200)); v.save()
+v = Lay("m1w_steel-furnace", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto("steel-furnace", 9)); v.save()
+for it, lim in (("asteroid-collector", 2), ("crusher", 2)): v = Lay(f"m1w_{it}", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto(it, lim)); v.save()

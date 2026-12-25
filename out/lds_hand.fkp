@@ -1,0 +1,2 @@
+fkp 3 lds_hand
+e a0 inserter 50,-36 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"low-density-structure","type":"item"}}'
