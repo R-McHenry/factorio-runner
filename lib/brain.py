@@ -93,10 +93,11 @@ class Brain:
         z1 = s.dec(x+4, c-2, [cond("signal-M", "=", 0, R), cond("signal-each", ">", 0, G)], [out("signal-each", nets=G)])
         b.wire(f, 1, a1, 1); b.wire(a1, 1, a2, 1); b.wire(a1, 4, a2, 4); b.wire(a2, 4, a3, 2); b.wire(a3, 2, a4, 2); b.wire(a3, 3, z1, 1)
         b.wire(z1, 3, a4, 3); b.wire(i, 1, q, 1)
-        if fuel: k = E(b, "constant-combinator", x, c, control_behavior=constant([("solid-fuel", 5)])); b.wire(k, 1, a4, 3)
+        if fuel: k = E(b, "constant-combinator", x, c, control_behavior=constant([(FUEL[0], 5)])); b.wire(k, 1, a4, 3)
         p = E(b, "medium-electric-pole", x+2, c); j = E(b, "medium-electric-pole", ox-9, c+2); b.wire(a4, 3, j, 1); b.wire(j, 1, i, 1); b.wire(m["K"], 4, m["pole"], 2); b.wire(m["pole"], 2, j, 2); b.wire(j, 2, p, 2); b.wire(p, 2, z1, 2); b.wire(j, 5, p, 5); b.wire(m["pole"], 5, j, 5)
         m["fpole"] = p; return m
 RECIPES = {}
+FUEL = ["coal"]      # step 15 turns the furnaces to solid fuel
 def learn(g):
     """the recipes as the game has them: parts, seconds, the product counted for the target"""
     r = g.lua("""local o={} for n,r in pairs(prototypes.recipe) do if not r.hidden then local i,f={},{} for _,k in pairs(r.ingredients) do if k.type=='item' then i[k.name]=k.amount else f[k.name]=k.amount end end

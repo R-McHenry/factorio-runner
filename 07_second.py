@@ -1,8 +1,9 @@
 """Step 7: assembler 2 and the steel furnace, each with a control block; the first block makes all of it."""
 import sys; sys.path.insert(0, 'challenge/lib')
 from brain import *
-AM1 = ["iron-gear-wheel", "copper-cable", "electronic-circuit", "iron-stick", "pipe", "constant-combinator", "arithmetic-combinator", "decider-combinator", "medium-electric-pole",
-       "transport-belt", "electric-mining-drill", "assembling-machine-2", "steel-furnace", "pipe-to-ground", "engine-unit", "inserter", "automation-science-pack", "logistic-science-pack"]
+# buildings first: they are asked for by name, and chosen only when every part lies ready, so they hold nothing up; the everyday parts come after
+AM1 = ["steel-furnace", "assembling-machine-2", "electric-mining-drill", "constant-combinator", "arithmetic-combinator", "decider-combinator", "medium-electric-pole", "pipe-to-ground", "transport-belt",
+       "iron-gear-wheel", "copper-cable", "electronic-circuit", "iron-stick", "pipe", "engine-unit", "inserter", "automation-science-pack", "logistic-science-pack"]
 T1 = {"iron-gear-wheel": 40, "copper-cable": 120, "electronic-circuit": 50, "iron-stick": 10, "pipe": 20, "transport-belt": 30, "inserter": 15, "decider-combinator": 2, "constant-combinator": 1, "arithmetic-combinator": 1, "automation-science-pack": 30, "logistic-science-pack": 10}
 AM2 = ["advanced-circuit", "engine-unit", "pump", "pumpjack", "oil-refinery", "chemical-plant", "storage-tank", "electric-furnace", "inserter", "fast-inserter", "chemical-science-pack", "logistic-science-pack", "automation-science-pack"]
 T2 = {"advanced-circuit": 15, "engine-unit": 6, "inserter": 15, "chemical-science-pack": 30, "logistic-science-pack": 30, "automation-science-pack": 20}
@@ -28,9 +29,9 @@ KEYS = "iron-ore copper-ore iron-plate copper-plate steel-plate iron-gear-wheel 
 if __name__ == "__main__":
     g = Game(sys.argv[1] if len(sys.argv) > 1 else "main"); h = Hand(g); learn(g)
     b = BP(); B = rows(b, am2=False); stockwire(b, B); g.paste(b); tidy(g, b); built(g, 1800, "first block, new list")
-    h.research("automation-2", "engine", "fluid-handling", "oil-gathering", "research-speed-1", "research-speed-2")
+    g.lua("while #F.research_queue>0 do F.cancel_current_research() end"); h.research("automation-2", "advanced-material-processing", "engine", "fluid-handling", "oil-gathering", "research-speed-1", "research-speed-2")
     targets(g, 20, stone_brick=10, steel_plate=20); b2 = BP(); B = rows(b2); stockwire(b2, B); n = count(b2)
-    print(n); bring(g, {"steel-plate": 8, "stone-brick": 10}); targets(g, 5, steel_furnace=1); targets(g, 20, stone_brick=0)
+    print(n); bring(g, {"steel-plate": 8, "stone-brick": 10}); targets(g, 20, stone_brick=0)
     g.until("F.technologies['automation-2'].researched", 9000, 30); targets(g, 5, assembling_machine_2=1, decider_combinator=n["decider-combinator"]-int(g.lua("rcon.print(S.count_entities_filtered{name='decider-combinator'})")), constant_combinator=6, arithmetic_combinator=4)
-    g.paste(b2); tidy(g, b2); targets(g, 5, steel_furnace=1, assembling_machine_2=1, decider_combinator=20, constant_combinator=4, arithmetic_combinator=4); targets(g, 20, steel_plate=20); built(g, 14400, "second assembler and steel furnace"); targets(g, 5, steel_furnace=0, assembling_machine_2=0, decider_combinator=2, constant_combinator=1, arithmetic_combinator=1); targets(g, 20, steel_plate=0)
+    g.paste(b2); tidy(g, b2); targets(g, 5, assembling_machine_2=1, decider_combinator=20, constant_combinator=4, arithmetic_combinator=4); targets(g, 20, steel_plate=20); h.known("advanced-material-processing", 20000); targets(g, 5, steel_furnace=1); built(g, 14400, "second assembler and steel furnace"); targets(g, 5, steel_furnace=0, assembling_machine_2=0, decider_combinator=2, constant_combinator=1, arithmetic_combinator=1); targets(g, 20, steel_plate=0)
     upgrade(g, INS_X, 20, "inserter", "fast-inserter"); g.save("s07b"); table(g, 3000, KEYS)

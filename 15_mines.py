@@ -2,6 +2,7 @@
 (the two worn-out ones are taken up). The burner drill on coal moves to fresh ground; furnaces burn solid fuel from now on."""
 import sys; sys.path.insert(0, 'challenge/lib'); sys.path.insert(0, 'challenge')
 import importlib; s14 = importlib.import_module("14_efurnace"); s9 = s14.s9; from brain import *
+FUEL[0] = "solid-fuel"
 def iron(ys=(73, 77, 81), x=-23, top=70):
     b = BP(); belt(b, [(x, max(ys)+1), (x, top), (-15, top)])
     for y in ys:
