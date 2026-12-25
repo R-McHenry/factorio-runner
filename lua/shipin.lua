@@ -1,0 +1,5 @@
+-- what a platform holds inside: fluids of every machine and tank, items on its belts, guns' rounds. ARGS SURFACE
+local s=game.surfaces[ARGS.words[1]] local st={} for k,v in pairs(defines.entity_status) do st[v]=k end
+for _,e in pairs(s.find_entities_filtered{type={"assembling-machine","storage-tank","thruster","furnace"}}) do local r=e.type~="storage-tank" and e.type~="thruster" and e.get_recipe() rcon.print(e.name.." "..e.position.x..","..e.position.y.." "..(st[e.status] or "").." "..(r and r.name or "").." "..serpent.line(e.get_fluid_contents())) end
+local b={} for _,e in pairs(s.find_entities_filtered{type={"transport-belt","underground-belt","splitter"}}) do for i=1,e.get_max_transport_line_index() do for _,c in pairs(e.get_transport_line(i).get_contents()) do b[c.name]=(b[c.name] or 0)+c.count end end end rcon.print("belts "..serpent.line(b))
+local g={} for _,e in pairs(s.find_entities_filtered{type="ammo-turret"}) do g[#g+1]=e.get_item_count() end rcon.print("guns "..table.concat(g," "))
