@@ -412,3 +412,18 @@ for k in range(9):
         try: W.add(g, 'electric-mining-drill', 528 + 3 * k, y, d); _n += 1
         except Clash as e_: print('cu6', e_)
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('cu6', _n, W.unpowered(g))
+g = 'fe6'      # the north iron's richest ground, above the first row: 22 drills, a belt of their own, 24 electric furnaces, a port over them
+W.belt(g, [(138, -319), (178, -319)])
+_n = 0
+for k in range(11):
+    for y, d in ((-321, 'S'), (-317, 'N')):
+        try: W.add(g, 'electric-mining-drill', 139 + 3 * k, y, d); _n += 1
+        except Clash as e_: print('fe6', e_)
+W.rm(178, -319, 178, -319); W.path(g, (178, -319), 'E', (152, -158), 'W', pad=12); W.belt(g, [(151, -158), (114, -158)]); near(g, 'roboport', 125, -148, 4)
+_f = 0
+for k in range(12):
+    x = 115 + 3 * k
+    for s_, a in ((-1, 'S'), (1, 'N')):
+        try: hand(g, x, -158 + s_, a); W.add(g, 'electric-furnace', x, -158 + 3 * s_); hand(g, x, -158 + 5 * s_, a, **limit('iron-plate', 5000)); W.add(g, 'passive-provider-chest', x, -158 + 6 * s_); _f += 1
+        except Clash as e_: print('fe6', e_)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('fe6', _n, _f, dict(__import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g])), W.unpowered(g))

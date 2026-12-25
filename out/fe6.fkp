@@ -1,0 +1,439 @@
+fkp 3 fe6
+w 0 copper fe5/6549 fe6/8168
+w 0 copper fe5/6550 fe6/8167
+w 0 copper fe5/6552 fe6/8166
+w 0 copper fe5/6556 fe6/8175
+w 0 copper fe6/8157 fe6/8158
+w 0 copper fe6/8157 fe6/8159
+w 0 copper fe6/8157 fe6/8177
+w 0 copper fe6/8157 steel4/7238
+w 0 copper fe6/8158 fe6/8177
+w 0 copper fe6/8158 fe6/8169
+w 0 copper fe6/8158 fe6/8165
+w 0 copper fe6/8159 fe6/8172
+w 0 copper fe6/8159 fe6/8173
+w 0 copper fe6/8159 fe6/8163
+w 0 copper fe6/8159 fe6/8160
+w 0 copper fe6/8160 fe6/8162
+w 0 copper fe6/8160 fe6/8172
+w 0 copper fe6/8160 fe6/8161
+w 0 copper fe6/8160 fe6/8171
+w 0 copper fe6/8161 fe6/8170
+w 0 copper fe6/8161 fe6/8176
+w 0 copper fe6/8161 fe6/8162
+w 0 copper fe6/8161 fe6/8164
+w 0 copper fe6/8162 fe6/8176
+w 0 copper fe6/8163 fe6/8171
+w 0 copper fe6/8163 fe6/8169
+w 0 copper fe6/8166 fe6/8175
+w 0 copper fe6/8166 fe6/8167
+w 0 copper fe6/8172 fe6/8173
+w 0 copper fe6/8172 fe6/8174
+w 0 copper fe6/8173 fe6/8174
+e fe5/6549 medium-electric-pole 167,-315
+e fe5/6550 medium-electric-pole 158,-315
+e fe5/6552 medium-electric-pole 149,-315
+e fe5/6556 medium-electric-pole 143,-315
+e steel4/7238 medium-electric-pole 139,-143
+e fe6/7775 transport-belt 138,-319 E
+e fe6/7776 transport-belt 139,-319 E
+e fe6/7777 transport-belt 140,-319 E
+e fe6/7778 transport-belt 141,-319 E
+e fe6/7779 transport-belt 142,-319 E
+e fe6/7780 transport-belt 143,-319 E
+e fe6/7781 transport-belt 144,-319 E
+e fe6/7782 transport-belt 145,-319 E
+e fe6/7783 transport-belt 146,-319 E
+e fe6/7784 transport-belt 147,-319 E
+e fe6/7785 transport-belt 148,-319 E
+e fe6/7786 transport-belt 149,-319 E
+e fe6/7787 transport-belt 150,-319 E
+e fe6/7788 transport-belt 151,-319 E
+e fe6/7789 transport-belt 152,-319 E
+e fe6/7790 transport-belt 153,-319 E
+e fe6/7791 transport-belt 154,-319 E
+e fe6/7792 transport-belt 155,-319 E
+e fe6/7793 transport-belt 156,-319 E
+e fe6/7794 transport-belt 157,-319 E
+e fe6/7795 transport-belt 158,-319 E
+e fe6/7796 transport-belt 159,-319 E
+e fe6/7797 transport-belt 160,-319 E
+e fe6/7798 transport-belt 161,-319 E
+e fe6/7799 transport-belt 162,-319 E
+e fe6/7800 transport-belt 163,-319 E
+e fe6/7801 transport-belt 164,-319 E
+e fe6/7802 transport-belt 165,-319 E
+e fe6/7803 transport-belt 166,-319 E
+e fe6/7804 transport-belt 167,-319 E
+e fe6/7805 transport-belt 168,-319 E
+e fe6/7806 transport-belt 169,-319 E
+e fe6/7807 transport-belt 170,-319 E
+e fe6/7808 transport-belt 171,-319 E
+e fe6/7809 transport-belt 172,-319 E
+e fe6/7810 transport-belt 173,-319 E
+e fe6/7811 transport-belt 174,-319 E
+e fe6/7812 transport-belt 175,-319 E
+e fe6/7813 transport-belt 176,-319 E
+e fe6/7814 transport-belt 177,-319 E
+e fe6/7816 electric-mining-drill 139,-321 S
+e fe6/7817 electric-mining-drill 139,-317
+e fe6/7818 electric-mining-drill 142,-321 S
+e fe6/7819 electric-mining-drill 142,-317
+e fe6/7820 electric-mining-drill 145,-321 S
+e fe6/7821 electric-mining-drill 145,-317
+e fe6/7822 electric-mining-drill 148,-321 S
+e fe6/7823 electric-mining-drill 148,-317
+e fe6/7824 electric-mining-drill 151,-321 S
+e fe6/7825 electric-mining-drill 151,-317
+e fe6/7826 electric-mining-drill 154,-321 S
+e fe6/7827 electric-mining-drill 154,-317
+e fe6/7828 electric-mining-drill 157,-321 S
+e fe6/7829 electric-mining-drill 157,-317
+e fe6/7830 electric-mining-drill 160,-321 S
+e fe6/7831 electric-mining-drill 160,-317
+e fe6/7832 electric-mining-drill 163,-321 S
+e fe6/7833 electric-mining-drill 163,-317
+e fe6/7834 electric-mining-drill 166,-321 S
+e fe6/7835 electric-mining-drill 166,-317
+e fe6/7836 electric-mining-drill 169,-321 S
+e fe6/7837 electric-mining-drill 169,-317
+e fe6/7838 transport-belt 178,-319 S
+e fe6/7839 transport-belt 178,-318 S
+e fe6/7840 transport-belt 178,-317 S
+e fe6/7841 transport-belt 178,-316 S
+e fe6/7842 transport-belt 178,-315 S
+e fe6/7843 transport-belt 178,-314 S
+e fe6/7844 transport-belt 178,-313 S
+e fe6/7845 transport-belt 178,-312 S
+e fe6/7846 transport-belt 178,-311 S
+e fe6/7847 transport-belt 178,-310 S
+e fe6/7848 transport-belt 178,-309 S
+e fe6/7849 transport-belt 178,-308 S
+e fe6/7850 transport-belt 178,-307 S
+e fe6/7851 transport-belt 178,-306 S
+e fe6/7852 transport-belt 178,-305 S
+e fe6/7853 transport-belt 178,-304 S
+e fe6/7854 transport-belt 178,-303 S
+e fe6/7855 transport-belt 178,-302 S
+e fe6/7856 transport-belt 178,-301 S
+e fe6/7857 transport-belt 178,-300 S
+e fe6/7858 transport-belt 178,-299 S
+e fe6/7859 transport-belt 178,-298 S
+e fe6/7860 transport-belt 178,-297 S
+e fe6/7861 transport-belt 178,-296 S
+e fe6/7862 transport-belt 178,-295 S
+e fe6/7863 transport-belt 178,-294 S
+e fe6/7864 transport-belt 178,-293 S
+e fe6/7865 transport-belt 178,-292 S
+e fe6/7866 transport-belt 178,-291 S
+e fe6/7867 transport-belt 178,-290 S
+e fe6/7868 transport-belt 178,-289 S
+e fe6/7869 transport-belt 178,-288 S
+e fe6/7870 transport-belt 178,-287 S
+e fe6/7871 transport-belt 178,-286 S
+e fe6/7872 transport-belt 178,-285 S
+e fe6/7873 transport-belt 178,-284 S
+e fe6/7874 transport-belt 178,-283 S
+e fe6/7875 transport-belt 178,-282 S
+e fe6/7876 transport-belt 178,-281 S
+e fe6/7877 transport-belt 178,-280 S
+e fe6/7878 transport-belt 178,-279 S
+e fe6/7879 transport-belt 178,-278 S
+e fe6/7880 transport-belt 178,-277 S
+e fe6/7881 transport-belt 178,-276 S
+e fe6/7882 transport-belt 178,-275 S
+e fe6/7883 transport-belt 178,-274 S
+e fe6/7884 transport-belt 178,-273 S
+e fe6/7885 transport-belt 178,-272 S
+e fe6/7886 transport-belt 178,-271 S
+e fe6/7887 transport-belt 178,-270 S
+e fe6/7888 transport-belt 178,-269 S
+e fe6/7889 transport-belt 178,-268 S
+e fe6/7890 transport-belt 178,-267 S
+e fe6/7891 transport-belt 178,-266 S
+e fe6/7892 transport-belt 178,-265 S
+e fe6/7893 transport-belt 178,-264 S
+e fe6/7894 transport-belt 178,-263 S
+e fe6/7895 transport-belt 178,-262 S
+e fe6/7896 transport-belt 178,-261 S
+e fe6/7897 transport-belt 178,-260 S
+e fe6/7898 transport-belt 178,-259 S
+e fe6/7899 transport-belt 178,-258 S
+e fe6/7900 transport-belt 178,-257 S
+e fe6/7901 transport-belt 178,-256 S
+e fe6/7902 transport-belt 178,-255 S
+e fe6/7903 transport-belt 178,-254 S
+e fe6/7904 transport-belt 178,-253 S
+e fe6/7905 transport-belt 178,-252 S
+e fe6/7906 transport-belt 178,-251 S
+e fe6/7907 transport-belt 178,-250 S
+e fe6/7908 transport-belt 178,-249 S
+e fe6/7909 transport-belt 178,-248 S
+e fe6/7910 transport-belt 178,-247 S
+e fe6/7911 transport-belt 178,-246 S
+e fe6/7912 transport-belt 178,-245 S
+e fe6/7913 transport-belt 178,-244 S
+e fe6/7914 transport-belt 178,-243 S
+e fe6/7915 transport-belt 178,-242 S
+e fe6/7916 transport-belt 178,-241 S
+e fe6/7917 transport-belt 178,-240 S
+e fe6/7918 transport-belt 178,-239 S
+e fe6/7919 transport-belt 178,-238 S
+e fe6/7920 transport-belt 178,-237 S
+e fe6/7921 transport-belt 178,-236 S
+e fe6/7922 transport-belt 178,-235 S
+e fe6/7923 transport-belt 178,-234 S
+e fe6/7924 transport-belt 178,-233 S
+e fe6/7925 transport-belt 178,-232 S
+e fe6/7926 transport-belt 178,-231 S
+e fe6/7927 transport-belt 178,-230 S
+e fe6/7928 transport-belt 178,-229 S
+e fe6/7929 transport-belt 178,-228 S
+e fe6/7930 transport-belt 178,-227 S
+e fe6/7931 transport-belt 178,-226 S
+e fe6/7932 transport-belt 178,-225 S
+e fe6/7933 transport-belt 178,-224 S
+e fe6/7934 transport-belt 178,-223 W
+e fe6/7935 underground-belt 177,-223 W ug=in
+e fe6/7936 underground-belt 172,-223 W ug=out
+e fe6/7937 transport-belt 171,-223 W
+e fe6/7938 transport-belt 170,-223 W
+e fe6/7939 transport-belt 169,-223 W
+e fe6/7940 transport-belt 168,-223 W
+e fe6/7941 transport-belt 167,-223 W
+e fe6/7942 transport-belt 166,-223 W
+e fe6/7943 transport-belt 165,-223 W
+e fe6/7944 transport-belt 164,-223 W
+e fe6/7945 transport-belt 163,-223 W
+e fe6/7946 transport-belt 162,-223 W
+e fe6/7947 transport-belt 161,-223 W
+e fe6/7948 transport-belt 160,-223 W
+e fe6/7949 transport-belt 159,-223 W
+e fe6/7950 transport-belt 158,-223 W
+e fe6/7951 transport-belt 157,-223 W
+e fe6/7952 transport-belt 156,-223 W
+e fe6/7953 transport-belt 155,-223 W
+e fe6/7954 transport-belt 154,-223 W
+e fe6/7955 transport-belt 153,-223 W
+e fe6/7956 transport-belt 152,-223 S
+e fe6/7957 transport-belt 152,-222 S
+e fe6/7958 transport-belt 152,-221 S
+e fe6/7959 transport-belt 152,-220 S
+e fe6/7960 transport-belt 152,-219 S
+e fe6/7961 transport-belt 152,-218 S
+e fe6/7962 transport-belt 152,-217 S
+e fe6/7963 transport-belt 152,-216 S
+e fe6/7964 transport-belt 152,-215 S
+e fe6/7965 transport-belt 152,-214 S
+e fe6/7966 transport-belt 152,-213 S
+e fe6/7967 transport-belt 152,-212 S
+e fe6/7968 transport-belt 152,-211 S
+e fe6/7969 transport-belt 152,-210 S
+e fe6/7970 transport-belt 152,-209 S
+e fe6/7971 transport-belt 152,-208 S
+e fe6/7972 transport-belt 152,-207 S
+e fe6/7973 transport-belt 152,-206 S
+e fe6/7974 transport-belt 152,-205 S
+e fe6/7975 transport-belt 152,-204 S
+e fe6/7976 transport-belt 152,-203 S
+e fe6/7977 transport-belt 152,-202 S
+e fe6/7978 transport-belt 152,-201 S
+e fe6/7979 transport-belt 152,-200 S
+e fe6/7980 transport-belt 152,-199 S
+e fe6/7981 transport-belt 152,-198 S
+e fe6/7982 transport-belt 152,-197 S
+e fe6/7983 transport-belt 152,-196 S
+e fe6/7984 transport-belt 152,-195 S
+e fe6/7985 transport-belt 152,-194 S
+e fe6/7986 transport-belt 152,-193 S
+e fe6/7987 transport-belt 152,-192 S
+e fe6/7988 transport-belt 152,-191 S
+e fe6/7989 transport-belt 152,-190 S
+e fe6/7990 transport-belt 152,-189 S
+e fe6/7991 transport-belt 152,-188 S
+e fe6/7992 transport-belt 152,-187 S
+e fe6/7993 transport-belt 152,-186 S
+e fe6/7994 transport-belt 152,-185 S
+e fe6/7995 transport-belt 152,-184 S
+e fe6/7996 transport-belt 152,-183 S
+e fe6/7997 transport-belt 152,-182 S
+e fe6/7998 transport-belt 152,-181 S
+e fe6/7999 transport-belt 152,-180 S
+e fe6/8000 transport-belt 152,-179 S
+e fe6/8001 transport-belt 152,-178 S
+e fe6/8002 transport-belt 152,-177 S
+e fe6/8003 transport-belt 152,-176 S
+e fe6/8004 transport-belt 152,-175 S
+e fe6/8005 transport-belt 152,-174 S
+e fe6/8006 transport-belt 152,-173 S
+e fe6/8007 transport-belt 152,-172 S
+e fe6/8008 transport-belt 152,-171 S
+e fe6/8009 transport-belt 152,-170 S
+e fe6/8010 transport-belt 152,-169 S
+e fe6/8011 transport-belt 152,-168 S
+e fe6/8012 transport-belt 152,-167 S
+e fe6/8013 transport-belt 152,-166 S
+e fe6/8014 transport-belt 152,-165 S
+e fe6/8015 transport-belt 152,-164 S
+e fe6/8016 transport-belt 152,-163 S
+e fe6/8017 transport-belt 152,-162 S
+e fe6/8018 transport-belt 152,-161 S
+e fe6/8019 transport-belt 152,-160 S
+e fe6/8020 transport-belt 152,-159 S
+e fe6/8021 transport-belt 152,-158 W
+e fe6/8022 transport-belt 151,-158 W
+e fe6/8023 transport-belt 150,-158 W
+e fe6/8024 transport-belt 149,-158 W
+e fe6/8025 transport-belt 148,-158 W
+e fe6/8026 transport-belt 147,-158 W
+e fe6/8027 transport-belt 146,-158 W
+e fe6/8028 transport-belt 145,-158 W
+e fe6/8029 transport-belt 144,-158 W
+e fe6/8030 transport-belt 143,-158 W
+e fe6/8031 transport-belt 142,-158 W
+e fe6/8032 transport-belt 141,-158 W
+e fe6/8033 transport-belt 140,-158 W
+e fe6/8034 transport-belt 139,-158 W
+e fe6/8035 transport-belt 138,-158 W
+e fe6/8036 transport-belt 137,-158 W
+e fe6/8037 transport-belt 136,-158 W
+e fe6/8038 transport-belt 135,-158 W
+e fe6/8039 transport-belt 134,-158 W
+e fe6/8040 transport-belt 133,-158 W
+e fe6/8041 transport-belt 132,-158 W
+e fe6/8042 transport-belt 131,-158 W
+e fe6/8043 transport-belt 130,-158 W
+e fe6/8044 transport-belt 129,-158 W
+e fe6/8045 transport-belt 128,-158 W
+e fe6/8046 transport-belt 127,-158 W
+e fe6/8047 transport-belt 126,-158 W
+e fe6/8048 transport-belt 125,-158 W
+e fe6/8049 transport-belt 124,-158 W
+e fe6/8050 transport-belt 123,-158 W
+e fe6/8051 transport-belt 122,-158 W
+e fe6/8052 transport-belt 121,-158 W
+e fe6/8053 transport-belt 120,-158 W
+e fe6/8054 transport-belt 119,-158 W
+e fe6/8055 transport-belt 118,-158 W
+e fe6/8056 transport-belt 117,-158 W
+e fe6/8057 transport-belt 116,-158 W
+e fe6/8058 transport-belt 115,-158 W
+e fe6/8059 transport-belt 114,-158 W
+e fe6/8060 roboport 125,-148
+e fe6/8061 inserter 115,-159 S
+e fe6/8062 electric-furnace 115,-161
+e fe6/8063 inserter 115,-163 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8064 passive-provider-chest 115,-164
+e fe6/8065 inserter 115,-157
+e fe6/8066 electric-furnace 115,-155
+e fe6/8067 inserter 115,-153 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8068 passive-provider-chest 115,-152
+e fe6/8069 inserter 118,-159 S
+e fe6/8070 electric-furnace 118,-161
+e fe6/8071 inserter 118,-163 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8072 passive-provider-chest 118,-164
+e fe6/8073 inserter 118,-157
+e fe6/8074 electric-furnace 118,-155
+e fe6/8075 inserter 118,-153 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8076 passive-provider-chest 118,-152
+e fe6/8077 inserter 121,-159 S
+e fe6/8078 electric-furnace 121,-161
+e fe6/8079 inserter 121,-163 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8080 passive-provider-chest 121,-164
+e fe6/8081 inserter 121,-157
+e fe6/8082 electric-furnace 121,-155
+e fe6/8083 inserter 121,-153 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8084 passive-provider-chest 121,-152
+e fe6/8085 inserter 124,-159 S
+e fe6/8086 electric-furnace 124,-161
+e fe6/8087 inserter 124,-163 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8088 passive-provider-chest 124,-164
+e fe6/8089 inserter 124,-157
+e fe6/8090 electric-furnace 124,-155
+e fe6/8091 inserter 124,-153 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8092 passive-provider-chest 124,-152
+e fe6/8093 inserter 127,-159 S
+e fe6/8094 electric-furnace 127,-161
+e fe6/8095 inserter 127,-163 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8096 passive-provider-chest 127,-164
+e fe6/8097 inserter 127,-157
+e fe6/8098 electric-furnace 127,-155
+e fe6/8099 inserter 127,-153 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8100 passive-provider-chest 127,-152
+e fe6/8101 inserter 130,-159 S
+e fe6/8102 electric-furnace 130,-161
+e fe6/8103 inserter 130,-163 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8104 passive-provider-chest 130,-164
+e fe6/8105 inserter 130,-157
+e fe6/8106 electric-furnace 130,-155
+e fe6/8107 inserter 130,-153 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8108 passive-provider-chest 130,-152
+e fe6/8109 inserter 133,-159 S
+e fe6/8110 electric-furnace 133,-161
+e fe6/8111 inserter 133,-163 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8112 passive-provider-chest 133,-164
+e fe6/8113 inserter 133,-157
+e fe6/8114 electric-furnace 133,-155
+e fe6/8115 inserter 133,-153 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8116 passive-provider-chest 133,-152
+e fe6/8117 inserter 136,-159 S
+e fe6/8118 electric-furnace 136,-161
+e fe6/8119 inserter 136,-163 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8120 passive-provider-chest 136,-164
+e fe6/8121 inserter 136,-157
+e fe6/8122 electric-furnace 136,-155
+e fe6/8123 inserter 136,-153 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8124 passive-provider-chest 136,-152
+e fe6/8125 inserter 139,-159 S
+e fe6/8126 electric-furnace 139,-161
+e fe6/8127 inserter 139,-163 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8128 passive-provider-chest 139,-164
+e fe6/8129 inserter 139,-157
+e fe6/8130 electric-furnace 139,-155
+e fe6/8131 inserter 139,-153 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8132 passive-provider-chest 139,-152
+e fe6/8133 inserter 142,-159 S
+e fe6/8134 electric-furnace 142,-161
+e fe6/8135 inserter 142,-163 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8136 passive-provider-chest 142,-164
+e fe6/8137 inserter 142,-157
+e fe6/8138 electric-furnace 142,-155
+e fe6/8139 inserter 142,-153 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8140 passive-provider-chest 142,-152
+e fe6/8141 inserter 145,-159 S
+e fe6/8142 electric-furnace 145,-161
+e fe6/8143 inserter 145,-163 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8144 passive-provider-chest 145,-164
+e fe6/8145 inserter 145,-157
+e fe6/8146 electric-furnace 145,-155
+e fe6/8147 inserter 145,-153 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8148 passive-provider-chest 145,-152
+e fe6/8149 inserter 148,-159 S
+e fe6/8150 electric-furnace 148,-161
+e fe6/8151 inserter 148,-163 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8152 passive-provider-chest 148,-164
+e fe6/8153 inserter 148,-157
+e fe6/8154 electric-furnace 148,-155
+e fe6/8155 inserter 148,-153 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fe6/8156 passive-provider-chest 148,-152
+e fe6/8157 medium-electric-pole 139,-151
+e fe6/8158 medium-electric-pole 144,-157
+e fe6/8159 medium-electric-pole 134,-157
+e fe6/8160 medium-electric-pole 125,-157
+e fe6/8161 medium-electric-pole 119,-157
+e fe6/8162 medium-electric-pole 124,-151
+e fe6/8163 medium-electric-pole 136,-165
+e fe6/8164 medium-electric-pole 113,-156
+e fe6/8165 medium-electric-pole 150,-156
+e fe6/8166 medium-electric-pole 149,-323
+e fe6/8167 medium-electric-pole 156,-323
+e fe6/8168 medium-electric-pole 167,-323
+e fe6/8169 medium-electric-pole 145,-165
+e fe6/8170 medium-electric-pole 118,-165
+e fe6/8171 medium-electric-pole 127,-165
+e fe6/8172 medium-electric-pole 132,-157
+e fe6/8173 medium-electric-pole 137,-157
+e fe6/8174 medium-electric-pole 132,-153
+e fe6/8175 medium-electric-pole 143,-323
+e fe6/8176 medium-electric-pole 121,-151
+e fe6/8177 medium-electric-pole 142,-151
