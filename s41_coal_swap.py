@@ -146,3 +146,20 @@ def oil_goods_go():
     print(go_group("Oil goods", "plastic-bar"))
     print(calls("Oil goods", [("Oil goods", {"plastic-bar": 2500}, 90), ("Blue works goods", "empty", 90)], "Oil goods"))
     return lua("for _,t in pairs(game.train_manager.get_trains{}) do if t.get_schedule().group=='Oil goods' then for _,c in pairs(t.cargo_wagons) do local i=c.get_inventory(defines.inventory.cargo_wagon) for k=1,#i do i.set_filter(k,k<=36 and 'plastic-bar' or 'sulfur') end end end end P('ok')")
+def free_coal(least=1000):
+    """coal for the robots' store: the fullest coal chest of the iron smelter is lifted, its coal goes into storage, and the chest is set again"""
+    if stock("coal")["coal"] >= least: return "enough"
+    C = jl("R={} for _,e in pairs(S.find_entities_filtered{type='container',area={{95,65},{180,95}}}) do local n=e.get_inventory(1).get_item_count('coal') if n>700 then R[#R+1]={e.name,e.position.x,e.position.y,n} end end")
+    if not C: return "none"
+    c = max(C, key=lambda v: v[3]); lua(f"for _,e in pairs(S.find_entities_filtered{{type='container',position={{{c[1]},{c[2]}}}}}) do e.order_deconstruction(F) end P(1)")
+    for i in range(6):
+        run(300)
+        if not jl(f"R=S.count_entities_filtered{{type='container',position={{{c[1]},{c[2]}}}}}"): break
+    p = Plan("chest"); p.raw(*c[:3]); p.place(poles=False); return c
+def feed_low(low_rocket=4, low_coal=25):
+    """robots bring 100 coal to every engine that runs low within their reach; an engine without fuel on the ring stops all trains"""
+    return lua(f"""local n=0 for _,t in pairs(game.train_manager.get_trains{{surface=S}}) do for _,e in pairs(t.carriages) do if e.type=='locomotive' then local f=e.get_fuel_inventory()
+      if f.get_item_count('coal')<{low_coal} and f.get_item_count('rocket-fuel')<{low_rocket} and #S.find_logistic_networks_by_construction_area(e.position,F)>0 then
+      for _,q in pairs(S.find_entities_filtered{{name='item-request-proxy',position=e.position,radius=3}}) do q.destroy() end
+      local L={{}} for i=1,#f do if not f[i].valid_for_read and #L<2 then L[#L+1]={{inventory=1,stack=i-1,count=50}} end end
+      if #L>0 then S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='coal'}},items={{in_inventory=L}}}}}}}} n=n+1 end end end end end P(n)""")
