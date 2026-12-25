@@ -10,7 +10,7 @@ A rail city-block megabase, played by robots and build commands alone (no charac
 - Space Age on, Nauvis. The toolkit's starter kit, unchanged.
 - Benches (`lib/bench.py`, surface `flat` of `.game/raillab`) are **free**: ghosts are revived there from nothing. None of that is in the real game.
 
-## What stands (84.2 game hours at the close; all of this was seen in the real game)
+## What stands (84.5 game hours at the close; all of this was seen in the real game)
 1. **Seed base** (`seed/s01 .. s25`), near spawn: robots, robot frames, electric engines, solid and rocket fuel, concrete.
 2. **City** of 5 x 5 blocks (`city.py` PLAN), one-way streets every 96 tiles from x=137, y=-95, and a **north column** of two blocks. One locomotive, two wagons; about 69 trains, 40 depots.
    Rows from the north, columns from the west:
@@ -44,10 +44,10 @@ A rail city-block megabase, played by robots and build commands alone (no charac
 Measured in the real game (ten-minute windows of the game's own statistics, best seen, not all at once): red 117 a minute, green 105, blue 147, purple 136, yellow 87. Space: 614 packs landed by 66 h and about a hundred at 81 h, after the hub was cleared; no rate was measured (24 a minute is the free bench's figure, not the real game's).
 Labs used 222 a minute of each of four colours for one window and 182 in another, both out of stock; the lasting pace is set by purple, 32 to 108 a minute in the last hours (rails, electric furnaces, bricks and modules take turns at being short).
 Iron plates 5,300, copper plates 3,250, coal 5,350, stone 1,640, plastic 1,094, red circuits 669, engines 176, power 225 MW, about 1,110 building and 2,160 cargo robots.
-Research done since 74 h: physical damage 6, refined flammables 4, weapon speed 6, laser damage 5, braking force 7, mining productivity levels to 10 (11 a quarter done), steel productivity to 6 (7 begun).
+Research done since 74 h: physical damage 6, refined flammables 4, weapon speed 6, laser damage 5, braking force 7, mining productivity levels to 10 (11 a third done), steel productivity to 6 (7 begun).
 At the labs lie 13,000 yellow and 29,000 blue packs for want of purple.
 
-State at the close (real game, 84.2 h): 832 gun, about 240 laser and 116 flamethrower turrets, 8 guns empty; 67 trains; 128 boilers, 209 to 221 MW; 1,058 building and 2,140 cargo robots, the cargo robots all busy.
+State at the close (real game, 84.2 to 84.5 h): 832 gun, about 240 laser and 116 flamethrower turrets, 1 to 8 guns empty; 67 trains; 128 boilers, 178 to 221 MW; 1,058 building and 2,140 cargo robots, the cargo robots all busy.
 Ten-minute rates at the close: red 110, green 99, blue 113, purple 48, yellow 21; coal 4,745 dug, 4,288 burned. Raids at evolution 0.92 still take 50 to 200 parts now and then; robots mend them.
 **Not reached**: a megabase in the usual sense (1,000 packs of each colour a minute). What stands is a full city-block base at about a tenth of that.
 
