@@ -466,7 +466,8 @@ from rg
   when have steel-plate >= 20
   carry steel-plate 20 in @56,-11 --name iron-chest
 ]
-[ when made rocket-silo >= 1
+[ when built fo and built sb      # the ghost and its full chest wait for the silo
+  when research low-density-structure
   si: paste out/silo.fkp @0,0 ghosts
   when built si
   game --file orbit.lua

@@ -106,7 +106,7 @@ w.hand(53, -26, N); w.add(STORE, 53, -25)
 w.begin("found"); FOUND = [30, 34, 38, 42, 46, 50]               # six for the platform's floor, one for the pack
 for x in FOUND: w.mid(AM2, x, -11, 0, recipe="space-platform-foundation"); w.hand(x, -13, N, FAST); w.add("iron-chest", x, -14); w.hand(x, -9, N)
 w.run([(29, -8), (53, -8)]); w.hand(54, -8, W, FAST); w.mid(AM2, 56, -8, 0, recipe="space-platform-starter-pack"); w.hand(56, -10, N, FAST); w.add("iron-chest", 56, -11); w.hand(58, -8, W); w.add(STORE, 59, -8)
-w.begin("silo"); w.mid("rocket-silo", 62, -28, 0, recipe="rocket-part"); w.req(62, -22, processing_unit=20, low_density_structure=20, rocket_fuel=20); w.hand(62, -23, S, FAST); w.hand(64, -23, S, FAST)
+w.begin("silo"); w.mid("rocket-silo", 62, -28, 0, recipe="rocket-part"); w.req(62, -22, processing_unit=50, low_density_structure=50, rocket_fuel=50); w.hand(62, -23, S, FAST); w.hand(64, -23, S, FAST)
 w.begin("guard"); GUNS = []                                     # the nest 240 tiles north sends its first eighty at 1h21m
 for x in range(38, 98, 8):
     for dx in (0, 2): w.add("gun-turret", x + dx, -90); GUNS.append((x + dx + 1, -89))

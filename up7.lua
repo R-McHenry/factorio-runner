@@ -32,6 +32,9 @@ for _, e in pairs(s.find_entities_filtered{type = {"assembling-machine", "mining
       if #at > 0 then m[#m + 1] = {MO[k], e.position.x + e.position.y * 1e-3, e, at, inv.index} end end
   end
 end
+-- four modules wait for the silo while its study runs
+local silo = f.technologies["rocket-silo"] local wait = silo.researched == false and f.current_research and f.current_research.name == "rocket-silo" or silo.researched
+if wait then local has = false for _, e in pairs(s.find_entities_filtered{name = "rocket-silo", force = f}) do has = true end if not has then mfree = mfree - 4 end end
 table.sort(m, function(a, b) if a[1] ~= b[1] then return a[1] < b[1] end return a[2] < b[2] end)
 local g = 0
 for _, t in ipairs(m) do if mfree < #t[4] then break end
