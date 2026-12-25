@@ -1,0 +1,29 @@
+fkp 3 hq_wheel
+e hq_wheel/1 requester-chest 80,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"uncommon"},{"comparator":"=","count":20,"index":2,"name":"copper-plate","quality":"uncommon"},{"comparator":"=","count":100,"index":3,"name":"iron-plate","quality":"rare"},{"comparator":"=","count":20,"index":4,"name":"copper-plate","quality":"rare"}],"index":1}]}'
+e hq_wheel/2 assembling-machine-2 79,9 recipe=iron-gear-wheel
+e hq_wheel/3 fast-inserter 80,11 S
+e hq_wheel/4 assembling-machine-2 83,11 recipe=gun-turret
+e hq_wheel/5 fast-inserter 81,12 W
+e hq_wheel/6 assembling-machine-2 81,15 recipe=iron-gear-wheel
+e hq_wheel/7 fast-inserter 80,13 N
+e hq_wheel/8 assembling-machine-2 77,13 recipe=gun-turret
+e hq_wheel/9 fast-inserter 79,12 E
+e hq_wheel/10 fast-inserter 81,10 W
+e hq_wheel/11 fast-inserter 79,14 E
+e hq_wheel/12 fast-inserter 84,13 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"gun-turret","type":"item","quality":"uncommon"}}'
+e hq_wheel/13 passive-provider-chest 84,14
+e hq_wheel/14 fast-inserter 76,11 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"gun-turret","type":"item","quality":"rare"}}'
+e hq_wheel/15 passive-provider-chest 76,10
+e hq_wheel/16 medium-electric-pole 81,13
+e hq_wheel/17 medium-electric-pole 79,11
+e hq_wheel/18 medium-electric-pole 86,12
+e hq_wheel/19 medium-electric-pole 75,9
+e hq_wheel/20 medium-electric-pole 70,9
+e hq_wheel/21 medium-electric-pole 66,9
+e hq_wheel/22 big-electric-pole 90,12
+w 0 copper hq_wheel/18 hq_wheel/22
+w 0 copper hq_wheel/16 hq_wheel/18
+w 0 copper hq_wheel/17 hq_wheel/16
+w 0 copper hq_wheel/19 hq_wheel/17
+w 0 copper hq_wheel/20 hq_wheel/19
+w 0 copper hq_wheel/21 hq_wheel/20
