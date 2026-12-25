@@ -38,7 +38,7 @@ class Brain:
         lb = s.dec(ox-16, c-2, [cond("signal-C", "!=", 2, R)], [out("signal-P", nets=G)])     # so 1 there and 2 here are the same tick: no gap
         b.wire(R1[0], 3, la, 1); b.wire(la, 4, lb, 4); b.wire(lb, 4, lb, 2); b.wire(lb, 4, R2[0], 2)
         end = min(ox-17-n+1, ox-27 if any(RECIPES[x[0] if isinstance(x, tuple) else x]['fl'] for x in recipes) else 0); at = [ox-15]      # poles till the last column lies within three tiles of one
-        while at[-1]-3 > end: at.append(at[-1]-7)
+        while at[-1]-3 > end: at.append(max(at[-1]-7, end))
         ps = [E(b, "medium-electric-pole", x, c) for x in at]
         for p, q in zip(ps, ps[1:]): b.wire(p, 5, q, 5)
         # its own clock (signal-C, 1..dwell) and targets, in the pole row

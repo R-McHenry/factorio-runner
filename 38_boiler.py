@@ -9,7 +9,7 @@ def boiler():
 look = "for _,e in pairs(S.find_entities_filtered{name={'boiler','steam-turbine','nuclear-reactor'}}) do local s='' for k,v in pairs(e.get_fluid_contents()) do s=s..k..' '..math.floor(v)..' ' end local f=e.get_fluid(1) or {} rcon.print(e.name..' '..e.status..' '..s..' T '..tostring(f.temperature or e.temperature)) end"
 if __name__ == "__main__":
     g = Game(sys.argv[1]); learn(g); h = Hand(g)
-    targets(g, 5, boiler=1, pipe=30); print("boiler", bring(g, {"boiler": 1}, 20000), g.clock(), flush=True); targets(g, 5, boiler=0, pipe=20)
+    targets(g, 5, boiler=1, pipe=30, stone_furnace=1); print("boiler", bring(g, {"boiler": 1}, 20000), g.clock(), flush=True); targets(g, 5, boiler=0, pipe=20, stone_furnace=0)
     b = boiler(); print(g.paste(b), len(b.ents)); p = "defines.wire_connector_id.pole_copper"
     h.request(-16, -12, {"uranium-fuel-cell": 1, "solid-fuel": 100}); built(g, 1800, "boiler")
     g.lua(f"S.find_entity('medium-electric-pole',{{-16.5,-9.5}}).get_wire_connector({p},true).connect_to(S.find_entity('medium-electric-pole',{{-11.5,-9.5}}).get_wire_connector({p},true))"); g.run(300); print(g.lua(look)); g.save("s38")
