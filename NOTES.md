@@ -83,6 +83,8 @@ It is faster than both games before it:
 | all better modules in | h50 | h43 | h28 |
 | stone smelted, first military packs | h50–55 | | h29 (775 stone kept for rails, 4,558 bricks) |
 | all stone spent | h110 | | h51 |
+| engines and guns on (`s13`) | h63 | | h76 |
+| first Gleba and back, nothing lost | h68 | | h82.6–82.9 (`flight5.txt`) |
 
 ## What was learnt (measured in the game)
 - **A mixed ring hands things out in bunches.** 40 of one thing pass in five seconds, then none for a minute, so an ordinary hand takes a few and the machine starves beside a full hold. Big hands on what comes in bulk doubled the oil chain.
