@@ -2,7 +2,7 @@
 # from b52 (the Magpie home): robots again, lasers at the eastern iron field, then the field itself; the ship mended and filled
 import re
 s_=open('boot57.py').read(); a_=s_.index("k=0\nwhile True:") if "k=0\nwhile True:" in s_ else s_.index("while True:")
-exec(s_[:a_].replace("SV='b57'","SV='b67'"))
+exec(s_[:a_].replace("SV='b57'","SV='b68'"))
 far=lambda e:(e['y']<-104 and e['n']!='small-electric-pole') or (e['y']<-30 and e['x']>262)
 near=lambda e:e['y']<-104 and e['n']!='small-electric-pole'
 def hush(): g.lua("for _,p in pairs(s.find_entities_filtered{type='item-request-proxy',area={{262,-120},{340,-30}}}) do p.destroy() end")
@@ -10,10 +10,10 @@ DROP=far; EXTRA={'iron-plate':2000}; auto=Auto(); sent.clear()
 def auto2(): auto(); hush()
 def total(q): return int(g.lua(f"rcon.print(f.get_entity_count('{q}'))"))
 adv=lambda e:e['n']=='assembling-machine-1' and 139<e['x']<160 and 6<e['y']<11
-DROP=lambda e:far(e) or adv(e); hush(); EXTRA={'iron-plate':1300}; auto=Auto(); sent.clear(); WANT=int(os.environ.get('MAGS','1450'))
+DROP=lambda e:far(e) or adv(e); hush(); EXTRA={'iron-plate':1700}; auto=Auto(); sent.clear(); WANT=int(os.environ.get('MAGS','1450'))
 g.lua("for _,e in pairs(s.find_entities_filtered{name='assembling-machine-1',area={{139,6},{160,11}},force=f}) do e.order_deconstruction(f) end f.research_queue={'physical-projectile-damage-3','weapon-shooting-speed-3'}")
 g.lua("for _,p in pairs(s.find_entities_filtered{type='item-request-proxy'}) do p.destroy() end")
-o.tiles(W); o.build(W); o.wire(W); info('start',need()); shop.make({'firearm-magazine':800},idle=None,limit=240); st.t=0; st(); hush(); info('rounds')
+o.tiles(W); o.build(W); o.wire(W); info('start',need()); shop.make({'firearm-magazine':250},idle=None,limit=150); st.t=0; st(); hush(); info('rounds')
 def works():
     '''the rocket works' belts are bare (no ore from the east): steel, green and red circuits go in by hand'''
     if g.stock().get('advanced-circuit',0)<60: g.carry('advanced-circuit',200,157,13,'out')
@@ -32,10 +32,10 @@ while k<int(os.environ.get('TURNS','30')):
     c_=S.get('construction-robot',0)
     if c_: g.carry('construction-robot',min(25,c_),91,-15)
     w_=Counter({i:min(v,100) for i,v in n.items() if i not in EXTRA}); w_.update({q:min(v,15) for q,v in lack.items() if q not in('rocket-silo','cargo-landing-pad') and not (q=='roboport' and S.get('advanced-circuit',0)<45)})
-    w_['firearm-magazine']+=600; w_['piercing-rounds-magazine']+=100
+    w_['firearm-magazine']+=200; w_['piercing-rounds-magazine']+=100
     if not g.done('physical-projectile-damage-3'): w_['military-science-pack']=60
     if total('construction-robot')<100: w_['construction-robot']=10
     works(); shop.fetch({'processing-unit':50}) if S.get('processing-unit',0)<40 and k%3==1 else None; shop.make(dict(w_),idle=auto,limit=150); n_=g.stock().get('military-science-pack',0)
     if n_>=50: labpacks(g,'military-science-pack',n_)
-    info(k,'lack',dict(lack),'gone',sum(m.values()),'left',n,aboard(),'pu',g.stock().get('processing-unit'),'lds',g.stock().get('low-density-structure'),si.ready(),g.queue()); g.save('b67'+'wxyz'[k%4])
-g.save('b67')
+    info(k,'lack',dict(lack),'gone',sum(m.values()),'left',n,aboard(),'pu',g.stock().get('processing-unit'),'lds',g.stock().get('low-density-structure'),si.ready(),g.queue()); g.save('b68'+'wxyz'[k%4])
+g.save('b68')
