@@ -405,3 +405,10 @@ while _k < 14:
         for j in range(-2, 3):
             if (x + i, y + j) in _left: _left[x + i, y + j] *= .3
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('stw3', _k, dict(__import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g])), W.unpowered(g))
+g = 'cu6'      # the middle of the eastern copper, which no drill had reached: the first two rows had dug out 21 of their 37 places
+W.belt(g, [(554, -135), (512, -135), (512, -142)]); _n = 0
+for k in range(9):
+    for y, d in ((-137, 'S'), (-133, 'N')):
+        try: W.add(g, 'electric-mining-drill', 528 + 3 * k, y, d); _n += 1
+        except Clash as e_: print('cu6', e_)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('cu6', _n, W.unpowered(g))

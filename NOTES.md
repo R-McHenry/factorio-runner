@@ -59,6 +59,15 @@ By hand in p07: the silo pasted again with `use_transitional_requests`, two carr
   waited for then: purple and grey packs (no stone: the near patch dug out under its drills) and Vulcanus's.
 - 131h: six drills on what is left of the near stone (stone3); 132h: nine drills and six furnaces on the western stone (stw, stw2).
 - 132h: 48 technologies left of the frontier: 31,500 blue, 25,000 yellow, 20,200 grey, 10,250 Fulgora, 7,500 purple, 6,000 Vulcanus packs of work.
+- 134h: uranium outpost at 424,104 (four ports, big poles, a drill with acid out of barrels): uranium-processing, then nuclear-power, kovarex and the rest without grey or purple.
+- 136.4h: near-blackout: my own stone drills had cut the coal branch to the home boilers; mended. 141.9h: BLACKOUT for some minutes (52 MW asked of 59, then the hands
+  stopped). Not rewound: robots carried rocket fuel straight into the boilers (`lua/fuelup.lua`), and 52 MW stood within seconds. captain.lua does that by itself now.
+- 137h: second row on the eastern coal (coal6), joined by a splitter; 142h: four more boilers, eight engines in the east (steame2).
+- 142h: twelve more makers of advanced circuits (adv3), cables (cab3), productivity modules in pack, circuit, frame and plastic makers.
+- 144.4h: the ship took the spider from Fulgora to GLEBA (247,-228): iron and copper stromatolite, yumako and jellystem mined: agriculture, heating-tower, yumako,
+  jellynut. 146.7h: an assembler and five panels there made nutrients out of the spoiled fruit: biochamber. Next there would be artificial-soil (500 nutrients).
+- 146h: the middle of the eastern copper gets drills (cu6): the old rows had dug out 21 of 37 places. Dead drills taken up.
+- 146.8h: the great western stone (1.3M at -240,-215): four more ports, fourteen drills, seven furnaces (stwp, stw3).
 - Gleba: its eggs come only from nests' loot, and a map without enemies has no nests. So no agricultural packs, no Aquilo, nothing behind them.
   The frontier of this run is every technology open without those: 123 left at 91h, about 50,000 red packs of work.
 
@@ -81,5 +90,8 @@ By hand in p07: the silo pasted again with `use_transitional_requests`, two carr
 - A paste can cut copper wires between standing poles and split the network: `lua/rewire.lua` after every paste.
 - A plan's `end` stops the clock without a word: p38 stood still at 91h20 until I looked. `end +9000m`.
 - Pipes drawn by a path finder may come back over their own cell: check that every dive has a partner before pasting (it cost me an hour of game).
+- A drill's chest outside every port's reach fills and says only "waiting for space": check the network of each chest (it hid 7,200 stone and 14,400 bricks).
+- Drills die quietly when their own spot is dug out though the field is full: look at the count of `no_minable_resources`.
+- After a blackout empty boilers cannot refill themselves: the hands are electric. Fuel by robots, or burner hands, or a save.
 - What stands idle is the clue: robots all idle and stores full meant three pack types were missing, not materials.
 - Coal carried 350 tiles by robots took every robot home had, and light frames, circuits and packs stopped with it.
