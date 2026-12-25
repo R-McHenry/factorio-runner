@@ -82,6 +82,8 @@ The log above is the first game's. The second replays its steps with what they t
 - **284h36 the first rocket launched from Vulcanus** (step 88, about nine hours after the silo stood): 60 floor pieces, 20 processing units and 20 steel as a starter pack; the platform "Forge" is in orbit there. It is only the kit: hub and floor, no machines.
 - 285h26 (step 87) assembler 2's list swapped for production science: rails, electric furnaces, productivity modules. The two new combinators for cast iron sticks were never made (circuits at 48, half an hour lost waiting); assembler 2 cut 400 sticks by hand order instead.
 - 287h21 production packs of Vulcanus in the lab: elevated-rail (needs 100 of them).
+- 291h elevated-rail studied on Vulcanus' own production packs. 291h33 the list swapped again (step 87 `utility`): **292h first utility (yellow) packs, a colour this run had never made**; frames, processing units, density structure; worker-robots-speed-3 needs 150 of them.
+- 294h-297h my mistake: the steam target lowered from 30,500 to 24,000 to free plant turns. The turbine's tank takes the first 25,000, the plant's own tank ran dry, no water, all stood still for two hours. Set back.
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
