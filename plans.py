@@ -203,6 +203,12 @@ def stage13(hours, save):      # the old platform is lost: the thruster's resear
         mkx("solar-panel", 10, 9, copper_plate=5, steel_plate=5, electronic_circuit=15), GEARS(), ["  request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20"],
         mkx("asteroid-collector", 4, 5, processing_unit=5, electric_engine_unit=8, low_density_structure=20), mkx("crusher", 4, 5, steel_plate=10, electric_engine_unit=10, low_density_structure=20), mkx("thruster", 1, 3, steel_plate=10, processing_unit=10, electric_engine_unit=5), GEARS(), ["  save s14"], ask(64, 55, **PARTS), ["  request @67,115 requester-chest rocket-fuel=10"][:0])
     return o + ["on sup repeat 30s when made thruster >= 1 do " + G("supply.lua").strip(), f"end +{int(hours * 60)}m", ""]
+def stage15(hours, save, bench=False, surface="platform-2"):      # the ship: founded out of the bank, built stage by stage, stocked with rounds, sent to Nauvis (all by lua/supply.lua and lua/ship.lua)
+    o = ["from " + save] + ground(hours) + ([G("bank_bench.lua").strip()] if bench else [])
+    o += ["on sup repeat 30s when time >= 10s do " + G("supply.lua").strip(), f"on wir repeat 1m when time >= 10m do " + G(f"wireup.lua surface={surface}").strip(), "on col repeat 30s when time >= 10m do " + G("collect.lua -3=carbonic+oxide 2=metallic").strip()]
+    o += [f"on rp{n} repeat 2m when time >= 10m do paste out/orb{n}.fkp @0,0 ghosts on {surface}" for n in "gabcd"]
+    o += ["on shp repeat 1m when time >= 20m do " + G("ship.lua arm=700 cruise=25").strip(), "on gos repeat 10s when time >= 60m do " + G("ship.lua go=nauvis mags=450 plates=800 rounds=200 fill=20 cruise=25").strip()]
+    return o + [f"end +{int(hours * 60)}m", ""]
 def stage12(hours, save, tech="space-platform-thruster"):      # requester chests can be made once logistic-system is in: the blue bench and the labs get theirs back; the platform keeps flying
     o = ["from " + save]
     for b in stage10(hours):
@@ -222,6 +228,8 @@ B10 = os.environ.get("B10", "iron-gear-wheel >= 120,q3").split(",")
 open(os.path.join(HERE, "s10b.plan"), "w").write("\n".join(stage10b(H10, *B10)))
 open(os.path.join(HERE, "s10c.plan"), "w").write("\n".join(stage10c(H10, "r3")))
 open(os.path.join(HERE, "s12.plan"), "w").write("\n".join(stage12(H10, os.environ.get("B12", "m2"))))
+open(os.path.join(HERE, "s15.plan"), "w").write("\n".join(stage15(H10, os.environ.get("B15", "s14b"))))
+open(os.path.join(HERE, "p7.plan"), "w").write("\n".join(stage15(5, "bs14", True)))
 open(os.path.join(HERE, "s13.plan"), "w").write("\n".join(stage13(H10, os.environ.get("B13", "s11"))))
 open(os.path.join(HERE, "s10.plan"), "w").write("\n".join(["from s9"] + sum(stage10(H10), []) + [f"end +{int(H10 * 60)}m", ""]))
 H9 = float(os.environ.get("H9", "7"))
