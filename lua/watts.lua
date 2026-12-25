@@ -1,0 +1,5 @@
+-- what makes and what uses the power of each grid, MW over the last minute: on=
+local s=game.surfaces[ARGS.kv.on] local seen={}
+for _,p in pairs(s.find_entities_filtered{type="electric-pole",force="player"}) do local id=p.electric_network_id if id and not seen[id] then seen[id]=true local st=p.electric_network_statistics local function top(c,io) local t={} for n in pairs(c) do t[#t+1]={n,st.get_flow_count{name=n,category=io,precision_index=defines.flow_precision_index.one_minute}*60/1e6} end table.sort(t,function(a,b) return a[2]>b[2] end) local o={} for i=1,math.min(9,#t) do o[#o+1]=string.format("%s %.2f",t[i][1],t[i][2]) end return table.concat(o,", ") end
+rcon.print("grid "..id.." at "..p.position.x..","..p.position.y.." makes: "..top(st.output_counts,"output").." | uses: "..top(st.input_counts,"input")) end end
+local N={} for k,v in pairs(defines.entity_status) do N[v]=k end local c={} for _,e in pairs(s.find_entities_filtered{type={"generator","solar-panel","accumulator","boiler"},force="player"}) do local k=e.name.." "..tostring(N[e.status]) c[k]=(c[k] or 0)+1 end rcon.print(serpent.line(c))

@@ -1,0 +1,2 @@
+-- every geyser or oil well of a surface, with yield and whether a jack stands: on= name=
+local s=game.surfaces[ARGS.kv.on] for _,w in pairs(s.find_entities_filtered{name=ARGS.kv.name}) do rcon.print(w.position.x..","..w.position.y.." "..math.floor(w.amount/3000).."% "..(#s.find_entities_filtered{name="pumpjack",position=w.position,radius=1}>0 and "jack" or "free").." charted "..tostring(game.forces.player.is_chunk_charted(s,{math.floor(w.position.x/32),math.floor(w.position.y/32)}))) end
