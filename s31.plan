@@ -1,4 +1,4 @@
-from s30
+from s31r
 on seedi repeat 5m when have jellynut >= 40 do carry jellynut 30 in @20,94
 on unjam repeat 45s when time >= 1m do game --file lua/unjam.lua
 on seedc repeat 7m when have yumako >= 40 do carry yumako 15 in @4,94
@@ -3615,9 +3615,7 @@ request @58,76 requester-chest automation-science-pack=40 logistic-science-pack=
   at +30s
   h101: paste fast-inserter @49,95 E ghosts
   when built h101
-  when have production-science-pack >= 25
-  when have production-science-pack >= 30
-  at +4m
+  at +18m
   save s31a
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
@@ -3714,9 +3712,7 @@ request @58,76 requester-chest automation-science-pack=40 logistic-science-pack=
   at +30s
   h108: paste fast-inserter @49,95 E ghosts
   when built h108
-  when have production-science-pack >= 25
-  when have production-science-pack >= 30
-  at +4m
+  at +18m
   save s31b
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
@@ -3813,9 +3809,7 @@ request @58,76 requester-chest automation-science-pack=40 logistic-science-pack=
   at +30s
   h115: paste fast-inserter @49,95 E ghosts
   when built h115
-  when have production-science-pack >= 25
-  when have production-science-pack >= 30
-  at +4m
+  at +18m
   save s31c
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
@@ -3823,105 +3817,6 @@ request @58,76 requester-chest automation-science-pack=40 logistic-science-pack=
   at +30s
   h116: paste fast-inserter @49,95 E ghosts
   when built h116
-  recipe @47,95 assembling-machine-1 iron-gear-wheel
-  game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
-  when have iron-plate >= 188
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  request @50,95 requester-chest iron-plate=188
-  at +2m
-  request @50,95 requester-chest stone=1
-  recipe @47,95 assembling-machine-1 iron-stick
-  game --file lua/cap.lua at=47,97 item=iron-stick n=999
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  h117: paste fast-inserter @49,95 E ghosts
-  when built h117
-  when have iron-stick >= 188
-  when have iron-stick >= 375
-  when have stone >= 375 and have steel-plate >= 375 and have iron-stick >= 375
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  request @50,95 requester-chest stone=375 steel-plate=375 iron-stick=375
-  at +7m
-  request @50,95 requester-chest stone=1
-  recipe @47,95 assembling-machine-1 rail
-  game --file lua/cap.lua at=47,97 item=rail n=999
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  h118: paste fast-inserter @49,95 E ghosts
-  when built h118
-  when have rail >= 375
-  when have rail >= 750
-  request @50,95 requester-chest iron-plate=100 copper-plate=100
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  h119: paste fast-inserter @49,95 E ghosts
-  when built h119
-  recipe @47,95 assembling-machine-1 iron-gear-wheel
-  game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
-  when have stone-brick >= 260
-  when have steel-plate >= 250 and have advanced-circuit >= 125 and have stone-brick >= 250
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  request @50,95 requester-chest steel-plate=250 advanced-circuit=125 stone-brick=250
-  at +5m
-  request @50,95 requester-chest stone=1
-  recipe @47,95 assembling-machine-1 electric-furnace
-  game --file lua/cap.lua at=47,97 item=electric-furnace n=999
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  h120: paste fast-inserter @49,95 E ghosts
-  when built h120
-  when have electric-furnace >= 25
-  when have advanced-circuit >= 130
-  when have electronic-circuit >= 150
-  when have advanced-circuit >= 125
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  request @50,95 requester-chest electronic-circuit=125 advanced-circuit=125
-  at +4m
-  request @50,95 requester-chest stone=1
-  recipe @47,95 assembling-machine-1 productivity-module
-  game --file lua/cap.lua at=47,97 item=productivity-module n=999
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  h121: paste fast-inserter @49,95 E ghosts
-  when built h121
-  when have productivity-module >= 25
-  when have rail >= 750 and have electric-furnace >= 25 and have productivity-module >= 25
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  request @50,95 requester-chest rail=750 electric-furnace=25 productivity-module=25
-  at +7m
-  request @50,95 requester-chest stone=1
-  recipe @47,95 assembling-machine-1 production-science-pack
-  game --file lua/cap.lua at=47,97 item=production-science-pack n=999
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  h122: paste fast-inserter @49,95 E ghosts
-  when built h122
-  when have production-science-pack >= 25
-  when have production-science-pack >= 30
-  at +4m
-  save s31d
-  request @50,95 requester-chest iron-plate=100 copper-plate=100
-  when robots construction idle >= 15
-  decon 49,95,49,95
-  at +30s
-  h123: paste fast-inserter @49,95 E ghosts
-  when built h123
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   request @64,55 requester-chest electronic-circuit=100 advanced-circuit=20 iron-plate=20 sulfur=20 copper-plate=100 steel-plate=20 plastic-bar=30

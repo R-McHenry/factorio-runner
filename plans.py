@@ -269,7 +269,7 @@ def stage31(hours, save, batches=4):      # 300 production packs in four batches
     o += [G("cap.lua at=20,98 item=stone-brick n=400").strip(), G("cap.lua at=20,100 item=stone-brick n=400").strip(), "on br1 repeat 3m when have stone >= 200 do carry stone 50 in @19,98", "on br2 repeat 3m when have stone >= 200 do carry stone 50 in @19,100", "request @58,76 requester-chest automation-science-pack=40 logistic-science-pack=40 chemical-science-pack=40 production-science-pack=40"]
     b = ["  at +10s", "  request @64,55 requester-chest iron-plate=20 sulfur=20", G("front.lua worker-robots-storage-2")]
     for k in range(batches):
-        b += mkx("iron-stick", 188, 2, iron_plate=1) + ["  when have iron-stick >= 375"] + mkx("rail", 375, 7, stone=1, steel_plate=1, iron_stick=1) + ["  when have rail >= 750"] + GEARS() + ["  when have stone-brick >= 260"] + mkx("electric-furnace", 25, 5, steel_plate=10, advanced_circuit=5, stone_brick=10) + ["  when have advanced-circuit >= 130", "  when have electronic-circuit >= 150"] + mkx("productivity-module", 25, 4, electronic_circuit=5, advanced_circuit=5) + mkx("production-science-pack", 25, 7, rail=30, electric_furnace=1, productivity_module=1) + ["  when have production-science-pack >= 30", "  at +4m", f"  save s31{'abcd'[k]}"] + GEARS()
+        b += mkx("iron-stick", 188, 2, iron_plate=1) + ["  when have iron-stick >= 375"] + mkx("rail", 375, 7, stone=1, steel_plate=1, iron_stick=1) + ["  when have rail >= 750"] + GEARS() + ["  when have stone-brick >= 260"] + mkx("electric-furnace", 25, 5, steel_plate=10, advanced_circuit=5, stone_brick=10) + ["  when have advanced-circuit >= 130", "  when have electronic-circuit >= 150"] + mkx("productivity-module", 25, 4, electronic_circuit=5, advanced_circuit=5) + mkx("production-science-pack", 25, 7, rail=30, electric_furnace=1, productivity_module=1)[:-1] + ["  at +18m", f"  save s31{'abcd'[k]}"] + GEARS()
     o += block("production packs", b, ask(64, 55, **PARTS), ["  when research worker-robots-storage-2", "  save s32"])
     return o + [end, ""]
 def stage12(hours, save, tech="space-platform-thruster"):      # requester chests can be made once logistic-system is in: the blue bench and the labs get theirs back; the platform keeps flying
@@ -297,7 +297,7 @@ open(os.path.join(HERE, "s21.plan"), "w").write("\n".join(stage21(H10, os.enviro
 open(os.path.join(HERE, "s24.plan"), "w").write("\n".join(stage24(H10, os.environ.get("B24", "s23"))))
 open(os.path.join(HERE, "s28.plan"), "w").write("\n".join(stage28(H10, os.environ.get("B28", "s27x"))))
 for n, b in (("s30", "s29"), ("hold", "hold")): open(os.path.join(HERE, n + ".plan"), "w").write("\n".join(stage30(H10, b)))
-open(os.path.join(HERE, "s31.plan"), "w").write("\n".join(stage31(H10, os.environ.get("B31", "s30"))))
+open(os.path.join(HERE, "s31.plan"), "w").write("\n".join(stage31(H10, os.environ.get("B31", "s30"), int(os.environ.get("N31", "4")))))
 open(os.path.join(HERE, "s16.plan"), "w").write("\n".join(stage16(H10, os.environ.get("B16", "s15k"), "B16" in os.environ)))
 open(os.path.join(HERE, "s15.plan"), "w").write("\n".join(stage15(H10, os.environ.get("B15", "s14b"))))
 open(os.path.join(HERE, "p7.plan"), "w").write("\n".join(stage15(5, "bs15")))

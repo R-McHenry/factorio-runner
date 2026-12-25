@@ -3520,8 +3520,8 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h124: paste fast-inserter @49,95 E ghosts
-  when built h124
+  h117: paste fast-inserter @49,95 E ghosts
+  when built h117
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   when have iron-gear-wheel >= 120
@@ -3537,15 +3537,15 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h125: paste fast-inserter @49,95 E ghosts
-  when built h125
+  h118: paste fast-inserter @49,95 E ghosts
+  when built h118
   when have gun-turret >= 10
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h126: paste fast-inserter @49,95 E ghosts
-  when built h126
+  h119: paste fast-inserter @49,95 E ghosts
+  when built h119
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   when have iron-gear-wheel >= 120
@@ -3561,15 +3561,15 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h127: paste fast-inserter @49,95 E ghosts
-  when built h127
+  h120: paste fast-inserter @49,95 E ghosts
+  when built h120
   when have gun-turret >= 19
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h128: paste fast-inserter @49,95 E ghosts
-  when built h128
+  h121: paste fast-inserter @49,95 E ghosts
+  when built h121
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   when have iron-plate >= 36 and have iron-gear-wheel >= 20
@@ -3584,8 +3584,8 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h129: paste fast-inserter @49,95 E ghosts
-  when built h129
+  h122: paste fast-inserter @49,95 E ghosts
+  when built h122
   when have assembling-machine-1 >= 4
   when have assembling-machine-1 >= 4 and have iron-gear-wheel >= 20 and have steel-plate >= 8
   when robots construction idle >= 15
@@ -3599,8 +3599,8 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h130: paste fast-inserter @49,95 E ghosts
-  when built h130
+  h123: paste fast-inserter @49,95 E ghosts
+  when built h123
   when have assembling-machine-2 >= 4
   when have iron-plate >= 48
   when robots construction idle >= 15
@@ -3614,8 +3614,8 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h131: paste fast-inserter @49,95 E ghosts
-  when built h131
+  h124: paste fast-inserter @49,95 E ghosts
+  when built h124
   when have iron-stick >= 48
   when have iron-stick >= 56 and have steel-plate >= 28 and have copper-cable >= 28
   when robots construction idle >= 15
@@ -3629,15 +3629,15 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h132: paste fast-inserter @49,95 E ghosts
-  when built h132
+  h125: paste fast-inserter @49,95 E ghosts
+  when built h125
   when have medium-electric-pole >= 14
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h133: paste fast-inserter @49,95 E ghosts
-  when built h133
+  h126: paste fast-inserter @49,95 E ghosts
+  when built h126
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   when have stone-brick >= 20
@@ -3653,8 +3653,8 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h134: paste fast-inserter @49,95 E ghosts
-  when built h134
+  h127: paste fast-inserter @49,95 E ghosts
+  when built h127
   when have electric-furnace >= 2
   when have copper-plate >= 50 and have steel-plate >= 50
   when robots construction idle >= 15
@@ -3668,15 +3668,15 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h135: paste fast-inserter @49,95 E ghosts
-  when built h135
+  h128: paste fast-inserter @49,95 E ghosts
+  when built h128
   when have solar-panel >= 10
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h136: paste fast-inserter @49,95 E ghosts
-  when built h136
+  h129: paste fast-inserter @49,95 E ghosts
+  when built h129
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   request @60,105 requester-chest copper-plate=100 inserter=20 transport-belt=20
@@ -3692,8 +3692,8 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h137: paste fast-inserter @49,95 E ghosts
-  when built h137
+  h130: paste fast-inserter @49,95 E ghosts
+  when built h130
   when have asteroid-collector >= 4
   when have steel-plate >= 40 and have electric-engine-unit >= 40 and have low-density-structure >= 80
   when robots construction idle >= 15
@@ -3707,8 +3707,8 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h138: paste fast-inserter @49,95 E ghosts
-  when built h138
+  h131: paste fast-inserter @49,95 E ghosts
+  when built h131
   when have crusher >= 4
   when have steel-plate >= 10 and have processing-unit >= 10 and have electric-engine-unit >= 5
   when robots construction idle >= 15
@@ -3722,15 +3722,15 @@ request @64,42 requester-chest processing-unit=200 low-density-structure=200 roc
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h139: paste fast-inserter @49,95 E ghosts
-  when built h139
+  h132: paste fast-inserter @49,95 E ghosts
+  when built h132
   when have thruster >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h140: paste fast-inserter @49,95 E ghosts
-  when built h140
+  h133: paste fast-inserter @49,95 E ghosts
+  when built h133
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   save s14
