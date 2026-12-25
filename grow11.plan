@@ -326,4 +326,22 @@ on landf repeat 1m when done latef and stands burner-mining-drill < 1 do game --
   recipe @17,46 assembling-machine-2 lightning-rod
   carry steel-plate 120 in @14,45 --name iron-chest
 ]
+[ # 57 guns and 15 labs lie broken: the second bench makes both; the finished builders go west
+  when time >= 1045m
+  recipe @17,53 assembling-machine-2 gun-turret
+  carry iron-gear-wheel 420 in @14,54 --name iron-chest
+  carry iron-plate 400 in @20,53 --name iron-chest
+  carry construction-robot 10 in @-125,14 --name roboport
+  carry construction-robot 10 in @-110,45 --name roboport
+  carry construction-robot 10 in @-88,8 --name roboport
+  at +4m
+  carry transport-belt 64 in @14,52 --name iron-chest
+  carry electronic-circuit 160 in @20,52 --name iron-chest
+  at +4m
+  recipe @17,53 assembling-machine-2 lab
+  carry iron-gear-wheel 170 in @20,53 --name iron-chest
+  at +4m
+  recipe @17,53 assembling-machine-2 firearm-magazine
+  carry iron-plate 800 in @14,53 --name iron-chest
+]
 end +900m
