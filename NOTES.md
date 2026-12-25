@@ -55,6 +55,7 @@ Ten-minute rates then: blue 123, purple 91, yellow 13 (light structures), red an
 Building robots fall slowly (1,058 to 958 in an hour and a half): raids at evolution 0.92 take 50 to 200 parts now and then, and robots die mending.
 One window later (85.9 h) a raid had taken the building robots to 838, purple stood at 66 with rails at zero, 213 MW; the seed frame shop had just been set to building robots.
 At 86.3 h, last seen: building robots 1,004 again (the shop's chest had to ask for frames once more: `lib/engines.py builders`), purple 66 to 84, labs 74 to 85, yellow 6 to 12, 198 MW; raids took about 440 parts in the last five minutes, 6 guns empty.
+Last round of all: 86.4 h, 1202 building robots.
 **Not reached**: a megabase in the usual sense (1,000 packs of each colour a minute). What stands is a full city-block base at about a tenth of that.
 
 ## Times the game was loaded back (each lost work, each is a mark against this run)
