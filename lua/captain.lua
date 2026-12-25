@@ -47,7 +47,7 @@ local function go(to) clear() p.schedule={current=1,records={{station=to}}} p.pa
 if ARGS.kv.go then go(ARGS.kv.go) return end
 if C.off then rcon.print('captain off') return end
 if where=='nauvis' then
- local t=C.next=='vulcanus' and {carbon=2000,['rocket-fuel']=150,['processing-unit']=100,['low-density-structure']=100,['iron-plate']=1000} or {['iron-plate']=1000,['construction-robot']=C.gleba and 10 or 0}
+ local t=C.next=='vulcanus' and {carbon=2000,['rocket-fuel']=150,['processing-unit']=100,['low-density-structure']=100,['iron-plate']=1000} or {['iron-plate']=1000,['speed-module']=4,['construction-robot']=C.gleba and 10 or 0}
  ask('nauvis',50,t) local ok=rounds>=1300 if C.next=='vulcanus' then ok=ok and v.get_item_count('carbon')>=(mins>45 and 900 or 1900) and v.get_item_count('rocket-fuel')>=90 end
  if mins>=6 and (ok or (mins>90 and rounds>=700)) then local n=C.next C.next=n=='vulcanus' and 'fulgora' or 'vulcanus' go(n) return end
 elseif where=='vulcanus' then ask('vulcanus',100,{['metallurgic-science-pack']=3000,['construction-robot']=C.gleba and 8 or 0}) local have=v.get_item_count('metallurgic-science-pack')

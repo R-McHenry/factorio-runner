@@ -447,3 +447,4 @@ for x in (93, 110):
 cell(g, 119, 12, 'uranium-fuel-cell', 'uranium-fuel-cell', 100, iron_plate=50, uranium_235=2, uranium_238=40)
 W.rm(-16, -14, -16, -14); W.add(g, 'requester-chest', -16, -14, **reqs(uranium_fuel_cell=5))
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('nuke', W.unpowered(g))
+W.rm(512, -151, 512, -151)      # cu5 met the main head-on at 512,-150 and left it one lane; its row is nearly dug out
