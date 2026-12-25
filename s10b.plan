@@ -7,7 +7,7 @@ on supply repeat 10m when stands rocket-silo >= 1 do game --file lua/supply.lua 
 on dry repeat 3h when stands rocket-silo >= 1 do game --file lua/dry.lua
 on wire repeat 10m when stands rocket-silo >= 1 do game --file lua/hubwire.lua
 on toss repeat 10m when stands rocket-silo >= 1 do game --file lua/toss.lua keep=16
-on homebots repeat 1h when free construction-robot >= 20 do carry construction-robot 10 in @54,-36 --name steel-chest
+on homebots repeat 3h when free construction-robot >= 84 do carry construction-robot 10 in @54,-36 --name steel-chest
 on sp repeat 30m when have speed-module >= 6 do game --file lua/modules.lua in=pumpjack item=speed-module n=2
 on q1 repeat 1h when have quality-module >= 50 do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=72,20,84,32
 on q2 repeat 1h when have quality-module >= 55 do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=62,34,74,46
@@ -18,6 +18,7 @@ on land repeat 3m when done sail do game --file spider.lua deploy surface=fulgor
 on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=recycling entity=fulgoran-ruin-vault x=-41 y=-100 r=9
 [ when stands rocket-silo >= 1
   paste out/bricks.fkp @0,0 ghosts force
+  paste out/morebots.fkp @0,0 ghosts force
   request @58,26 requester-chest steel-plate=20 advanced-circuit=10 stone-brick=20
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-gear-wheel=20 electronic-circuit=12 assembling-machine-1=10
   decon 18,29,18,29
@@ -29,6 +30,43 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   paste out/mk_assembling-machine-2_2.fkp @0,0 ghosts
   when have assembling-machine-2 >= 2
   game --file spider.lua go 50,4
+  request @38,-11 requester-chest iron-plate=10 copper-plate=10 steel-plate=5 electronic-circuit=300 advanced-circuit=30 engine-unit=5
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=32
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 steel-chest
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_steel-chest_42.fkp @0,0 ghosts
+  when have steel-chest >= 42
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=180 iron-gear-wheel=180 advanced-circuit=180
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 roboport
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_roboport_2.fkp @0,0 ghosts
+  when have roboport >= 2
+  request @18,28 requester-chest copper-plate=40 iron-plate=60
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 iron-stick
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_iron-stick_150.fkp @0,0 ghosts
+  when have iron-stick >= 150
+  request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=10 iron-stick=16 copper-cable=40
+  decon 18,29,18,29
+  recipe @19,31 assembling-machine-2 medium-electric-pole
+  at +8s
+  paste fast-inserter @18,29 N ghosts
+  at +1m
+  paste fast-inserter @18,29 N ghosts
+  paste out/mk_medium-electric-pole_80.fkp @0,0 ghosts
+  when have medium-electric-pole >= 80
   request @18,28 requester-chest copper-plate=40 iron-plate=60 electronic-circuit=12 advanced-circuit=10 steel-chest=10
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 passive-provider-chest

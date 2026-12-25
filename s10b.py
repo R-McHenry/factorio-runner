@@ -13,6 +13,7 @@ if __name__=="__main__":
     l=L("bricks"); F="fast-inserter"; P="passive-provider-chest"
     l.add("electric-mining-drill",66,-21,"E"); l.add("electric-furnace",69,-21); l.hand(71,-21,"W",limit=("stone-brick",1500)); l.add(P,72,-21); l.pole(71,-20)
     l.add("electric-mining-drill",75,-9,"W"); l.add("electric-furnace",72,-9); l.hand(70,-9,"E",limit=("stone-brick",1500)); l.add(P,69,-9); l.pole(73,-11); l.save()
+    l=L("morebots"); l.hand(84,25,"S",limit=("construction-robot",85)); l.raw()
     plan("s10b",'''# Stage 10b: goods, flight, camp.
 from s10x
 on keep repeat 10m when alert no-research do research {{KEEP}}
@@ -22,7 +23,7 @@ on supply repeat 10m when stands rocket-silo >= 1 do game --file lua/supply.lua 
 on dry repeat 3h when stands rocket-silo >= 1 do game --file lua/dry.lua
 on wire repeat 10m when stands rocket-silo >= 1 do game --file lua/hubwire.lua
 on toss repeat 10m when stands rocket-silo >= 1 do game --file lua/toss.lua keep=16
-on homebots repeat 1h when free construction-robot >= 20 do carry construction-robot 10 in @54,-36 --name steel-chest
+on homebots repeat 3h when free construction-robot >= 84 do carry construction-robot 10 in @54,-36 --name steel-chest
 on sp repeat 30m when have speed-module >= 6 do game --file lua/modules.lua in=pumpjack item=speed-module n=2
 on q1 repeat 1h when have quality-module >= 50 do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=72,20,84,32
 on q2 repeat 1h when have quality-module >= 55 do game --file lua/modules.lua in=assembling-machine-2 item=quality-module n=2 box=62,34,74,46
@@ -33,9 +34,15 @@ on land repeat 3m when done sail do game --file spider.lua deploy surface=fulgor
 on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=recycling entity=fulgoran-ruin-vault x=-41 y=-100 r=9
 [ when stands rocket-silo >= 1
   paste out/bricks.fkp @0,0 ghosts force
+  paste out/morebots.fkp @0,0 ghosts force
   request @58,26 requester-chest steel-plate=20 advanced-circuit=10 stone-brick=20
   {{mk('assembling-machine-2',2)}}
   game --file spider.lua go 50,4
+  request @38,-11 requester-chest iron-plate=10 copper-plate=10 steel-plate=5 electronic-circuit=300 advanced-circuit=30 engine-unit=5
+  {{mk('steel-chest',42)}}
+  {{mk('roboport',2)}}
+  {{mk('iron-stick',150)}}
+  {{mk('medium-electric-pole',80,copper_cable=40)}}
   {{mk('passive-provider-chest',26)}}
   {{mk('requester-chest',15)}}
   {{mk('assembling-machine-1',7)}}

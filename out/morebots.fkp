@@ -1,0 +1,2 @@
+fkp 3 morebots
+e morebots/1 inserter 84,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":85,"first_signal":{"name":"construction-robot","type":"item"}}'
