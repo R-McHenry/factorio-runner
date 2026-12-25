@@ -8,6 +8,7 @@ T3 = {"advanced-circuit": 40, "electronic-circuit": 100, "copper-cable": 200, "i
       "production-science-pack": 10, "chemical-science-pack": 40, "logistic-science-pack": 40, "automation-science-pack": 40}
 for k in s13.BASIC: s9.AM2.remove(k)
 s9.AM2[4:4] = ["electric-mining-drill", "medium-electric-pole", "pipe-to-ground"]      # what else assembler 1 made, before it goes up to the platform
+s9.s7.AM1[-2:-2] = ["stone-furnace", "boiler"]; s9.s7.T1.update({"stone-furnace": 0, "boiler": 0})      # for step 37
 old = s9.whole
 def whole():
     b = old(); B = Brain(b); m = B.crafter(15, AM3, 3, T3, "assembling-machine-3", dwell_s=30, hand="fast-inserter")
