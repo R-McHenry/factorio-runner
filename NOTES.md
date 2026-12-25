@@ -26,6 +26,9 @@
 | s10 | 30h32m | platform `lantern` over Gleba, first 50 space packs on the ground |
 | s11 | 31h57m | **logistic-system researched**: 610 space packs made in orbit, 504 of each pack spent |
 | s13 | 35h00m | **space-platform-thruster researched** (500 of each pack; requester chests made, blue bench on robots again). The platform `lantern` was left without supply meanwhile and was destroyed at about 35h30m |
+| s14 | 39h38m | all goods for a second platform: thruster, chemical plants, 20 guns, collectors, crushers, panels |
+| s15a | 50h41m | second platform `lantern` founded out of a bank of 1,000 light structures, 1,000 processors, 1,300 rocket fuel, 9,000 plates |
+| s15 | 52h23m | **the ship is in Nauvis' orbit**: engine running 32 minutes after the founding, left Gleba at 84 min with 486 magazines and 1,400 plates, 6.5 minutes on the way, 14 of 14 guns and the hub unharmed, 880 space packs aboard |
 
 The flight was replayed five times from q3; what each lacked is under "learned". The last one waited until 750 processing
 units and light structures and 600 rocket fuel lay in store, and carried spare collectors and assemblers.
