@@ -34,7 +34,7 @@
 | s17 | 55h37m | **the ship is over Vulcanus**, 14 of 14 guns, hub unharmed, 983 magazines on arrival. No rocket was launched while it was away (checked in the play's record) |
 | s18 | 60h12m | from s16: Vulcanus and straight back to Nauvis; 740 space packs made in that orbit in 1.2 hours; to Gleba and back; **planet-discovery-fulgora researched** (accumulators first) |
 | s19 | 61h32m | **the ship over Fulgora**, 14 guns, hub unharmed, 621 magazines on arrival. Six crossings since s16, no gun lost, no rocket launched while it was away |
-| s20 | 61h28m | (replay from 61h18m, `s19.plan`) a heating tower at the reactor burns rocket fuel, so the last 9 uranium cells are a reserve; Fulgora and straight back to Nauvis with 1,750 magazines |
+| s20 | 61h28m | (replay from 61h18m, `s19.plan`) a heating tower at the reactor burns rocket fuel, so the last 9 uranium cells are a reserve; A second trip to Fulgora and back cost 9 of 14 guns and a quarter of the hub: that crossing needs more than 1,750 magazines both ways. Play goes on from before it |
 
 The flight was replayed five times from q3; what each lacked is under "learned". The last one waited until 750 processing
 units and light structures and 600 rocket fuel lay in store, and carried spare collectors and assemblers.
