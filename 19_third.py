@@ -4,8 +4,8 @@ import importlib; s18 = importlib.import_module("18_storage"); s9 = s18.s9; s13 
 Brain.TRUNK = True      # step 34 came first in the second game
 AM3 = [low(f"{k}-science-pack") for k in ("automation", "logistic", "chemical", "production")]+["speed-module", "productivity-module", "rocket-silo", "cargo-landing-pad", "space-platform-starter-pack", "crusher", "asteroid-collector", "thruster", "space-platform-foundation", "advanced-circuit", "electronic-circuit", "copper-cable", "iron-gear-wheel", "engine-unit", "pipe", "iron-stick", "transport-belt",
        "electric-furnace", "low-density-structure", ("rail", 12, None), "inserter", "bulk-inserter", "decider-combinator", "production-science-pack", "chemical-science-pack", "logistic-science-pack", "automation-science-pack"]
-T3 = {"advanced-circuit": 40, "electronic-circuit": 100, "copper-cable": 200, "iron-gear-wheel": 60, "engine-unit": 20, "pipe": 20, "iron-stick": 60, "transport-belt": 30, "electric-furnace": 6, "productivity-module": 6, "rail": 240, "inserter": 15,
-      "production-science-pack": 10, "chemical-science-pack": 40, "logistic-science-pack": 40, "automation-science-pack": 40}
+T3 = {"advanced-circuit": 40, "electronic-circuit": 100, "copper-cable": 200, "iron-gear-wheel": 60, "engine-unit": 20, "pipe": 20, "iron-stick": 60, "transport-belt": 30, "electric-furnace": 0, "productivity-module": 0, "rail": 0, "inserter": 15,
+      "production-science-pack": 0, "chemical-science-pack": 80, "logistic-science-pack": 60, "automation-science-pack": 60}
 for k in s13.BASIC: s9.AM2.remove(k)
 s9.AM2[4:4] = ["electric-mining-drill", "medium-electric-pole", "pipe-to-ground"]      # what else assembler 1 made, before it goes up to the platform
 s9.s7.AM1[-2:-2] = ["stone-furnace", "boiler", "assembling-machine-1"]; s9.s7.T1.update({"assembling-machine-1": 0, "stone-furnace": 0, "boiler": 0})      # for step 37
