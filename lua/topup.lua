@@ -1,6 +1,10 @@
 -- a rocket loaded by hand: [on=PLANET] platform=P x=X y=Y ITEM=N ...   Called every minute.
 -- The silo's own loading sends full tonnes of one item only. This asks the robots (an item request on the standing rocket's hold) for a mixed load of
 -- what the hub of P still lacks, once the stock can fill the tonne or holds all that is missing, and launches when they have brought it.
+-- the later loads, put on two lines the plan calls anyway
+do local a,L=ARGS.kv,storage.leg or 1 local function set(t) for k in pairs(a) do if prototypes.item[k] then a[k]=nil end end for k,n in pairs(t) do a[k]=n end a.leg=tostring(L) end
+ if a.leg=="32" and L==36 then set{["electric-engine-unit"]="200",["solar-panel"]="40"} elseif a.leg=="30" and L==38 then set{["steel-plate"]="1000",["stone-brick"]="500",["processing-unit"]="260",pipe="70",["low-density-structure"]="70",["rocket-fuel"]="70"}
+ elseif a.leg=="30" and L==42 then set{["electromagnetic-science-pack"]="700",["advanced-circuit"]="700",["low-density-structure"]="200"} end end
 if ARGS.kv.leg and (storage.leg or 1)~=tonumber(ARGS.kv.leg) then return end
 -- the wait over Vulcanus at leg 12 cost her the thruster and all spare deck: they ride along
 if ARGS.kv.leg=="12" then ARGS.kv["space-platform-foundation"]="30" ARGS.kv.thruster="1" ARGS.kv.pipe="8" ARGS.kv["pipe-to-ground"]="2" ARGS.kv["solar-panel"]="1" end

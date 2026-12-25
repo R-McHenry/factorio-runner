@@ -52,4 +52,15 @@ if G.k==21 and (near(12,9) or G.n>60) then G.home=has("pentapod-egg") slots(sp,{
 elseif G.k==22 and stock("pentapod-egg")>=3 and G.n>12 then chest(25,20,{{"pentapod-egg",1},{"nutrients",60}}) chest(20,0,{{"nutrients",20},{"landfill",2},{"iron-plate",60},{"electronic-circuit",20},{"pentapod-egg",1},{"yumako",20},{"jellynut",20}})
  if game.forces.player.recipes["agricultural-science-pack"].enabled then cell(20,"agricultural-science-pack") chest(17,20,{{"pentapod-egg",3},{"bioflux",20},{"nutrients",10}}) end nxt(23)
 elseif G.k==23 and chamber(20) and not chamber(4) and G.n>12 then cell(4,"bioflux") chest(1,20,{{"yumako-mash",60},{"jelly",48},{"nutrients",10}}) nxt(24) end
+if G.k==20 and chamber(4) and chamber(20) then nxt(24)
+elseif G.k==24 and G.n>40 and stock("yumako")<10 and stock("bioflux")<(G.goal or 400) then G.only=true G.trips=(G.trips or 0)+1 slots(sp,{}) go(-22,219) nxt(2) end
+-- once all four cells stand: the hub keeps spoilage for a cold start, breeding has eggs first, science gets three every two minutes (all it can take with G.full)
+if chamber(4) and chamber(20) and chamber(28) then
+ if G.full and G.lists~="full" or not G.full and G.lists~="slow" then G.lists=G.full and "full" or "slow" chest(20,0,{{"spoilage",200},{"nutrients",10},{"yumako",20},{"jellynut",20}}) chest(25,20,{{"pentapod-egg",1},{"nutrients",35}}) chest(1,20,{{"yumako-mash",45},{"jelly",36},{"nutrients",5}}) chest(9,20,{{"bioflux",10},{"nutrients",5}}) end
+ G.c=((G.c or 0)+1)%24 local e=stock("pentapod-egg") local n=(e>=4 and (G.full or G.c<2)) and 3 or 0 if n~=G.eg then G.eg=n chest(17,20,{{"pentapod-egg",n},{"bioflux",10},{"nutrients",5}}) end end
+-- what spoils: chests throw out what they do not ask for; a hand left holding spoilage is taken down and built again
+for _,x in pairs{1,9,17,25} do local e=s.find_entities_filtered{type="logistic-container",position={x+.5,20.5},radius=.4}[1] local p=e and e.get_requester_point() if p and not p.trash_not_requested then p.trash_not_requested=true end
+ local q={x+1.5,20.5} local h=s.find_entities_filtered{type="inserter",position=q,radius=.4}[1]
+ if h and h.held_stack.valid_for_read and h.held_stack.name=="spoilage" then G["stuck"..x]=(G["stuck"..x] or 0)+1 if G["stuck"..x]>3 then h.order_deconstruction("player") G["stuck"..x]=0 G.rebuilt=(G.rebuilt or 0)+1 end
+ elseif not h and #s.find_entities_filtered{name="entity-ghost",position=q,radius=.4}==0 then s.create_entity{name="entity-ghost",inner_name="inserter",position=q,direction=12,force="player"} end end
 if G.k>=11 then arm(22,18,18) end
