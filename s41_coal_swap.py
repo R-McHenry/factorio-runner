@@ -130,3 +130,19 @@ def more_stone():
     for x, y in ((61, -17), (64, -8)):
         p.add("storage-chest", x, y); p.raw("electric-mining-drill", x-1.5, y+.5, E); p.raw("electric-mining-drill", x+2.5, y+.5, W)
     p.add("medium-electric-pole", 61, -15); return p
+def purple_chest():
+    """the requester chest of the purple pod at (258,16): lost in two raids"""
+    p = Plan("purple chest"); p.chest(258, 16, "requester-chest", req={"rail": 60, "stone": 60, "stone-brick": 80, "steel-plate": 100, "advanced-circuit": 40, "iron-plate": 60, "iron-stick": 40, "electric-furnace": 4, "productivity-module": 4}); return p
+BLUE_EAST = [(274, 2), (274, 14), (274, 26), (274, 38), (258, 38), (256, -8), (258, -30), (246, -46), (222, -50), (200, -50), (180, -50), (168, -42)]
+def blue_east():
+    """lasers round the blue works and the stop `Home goods`"""
+    from s38_home_steam import ring
+    return ring(BLUE_EAST, "blue east")
+def oil_goods_train():
+    """the plastic and sulfur train, lost in the raids of minute ~2990, on its own loading stop with rocket fuel or coal"""
+    from s28_more_trains import train
+    p = Plan("train Oil goods"); train(p, dict(c=143, side="n", end=8), "plastic-bar", "Oil goods", "Blue works goods", group="Oil goods"); return p
+def oil_goods_go():
+    print(go_group("Oil goods", "plastic-bar"))
+    print(calls("Oil goods", [("Oil goods", {"plastic-bar": 2500}, 90), ("Blue works goods", "empty", 90)], "Oil goods"))
+    return lua("for _,t in pairs(game.train_manager.get_trains{}) do if t.get_schedule().group=='Oil goods' then for _,c in pairs(t.cargo_wagons) do local i=c.get_inventory(defines.inventory.cargo_wagon) for k=1,#i do i.set_filter(k,k<=36 and 'plastic-bar' or 'sulfur') end end end end P('ok')")
