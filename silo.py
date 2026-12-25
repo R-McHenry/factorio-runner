@@ -11,6 +11,7 @@ MOUTH = {     # own cells of the pipe mouths by direction, from the game (lua/fb
 WAY = {"oil-refinery": dict(water="SWNE", crude="SWNE", heavy="NESW", light="NESW", gas="NESW"), "chemical-plant": dict(in1="NESW", in2="NESW", out1="SWNE", out2="SWNE"), "assembling-machine-2": {"in": "NESW", "out": "SWNE"}}
 OLD = [tuple(c) for n in ("labs8", "labs16") for l in [read_layout(f"{OUT}/{n}.fkp")] for e in l.entities.values() if e.name != "lab" for c in l.cells(CAT, e)]
 OLD += [(x, y) for x in (61, 62) for y in (-23, -22, -21, -20)]      # and two old guards
+OLD += [tuple(c) for l in [read_layout(f"{OUT}/bricks.fkp")] for e in l.entities.values() for c in l.cells(CAT, e)]      # the brick shop goes when the works come
 T -= set(OLD)          # the first labs' poles go: these works stand on their ground
 S = Lay("silo_works"); ring.L = S
 def put(name, x, y, d=None, **a):

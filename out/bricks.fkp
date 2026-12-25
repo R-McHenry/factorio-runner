@@ -1,0 +1,9 @@
+fkp 3 bricks
+e a0 inserter 59,-13 E
+e a1 stone-furnace 58,-13 items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":50,"inventory":1,"stack":0}]}}]'
+e a2 inserter 58,-15 S
+e a3 storage-chest 58,-16
+e a4 inserter 60,-14 S
+e a5 stone-furnace 61,-15 items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"count":50,"inventory":1,"stack":0}]}}]'
+e a6 inserter 59,-16 E
+e a7 medium-electric-pole 57,-15

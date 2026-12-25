@@ -1,0 +1,7 @@
+local s=game.surfaces.nauvis for _,e in pairs(s.find_entities_filtered{name="spidertron"}) do local g=e.prototype.guns local o={} for k,v in pairs(g or {}) do local a=v.attack_parameters o[#o+1]=k.." range "..a.range.." cool "..a.cooldown end
+local am=e.get_inventory(defines.inventory.spider_ammo) local grid=e.grid local eq={} if grid then for _,q in pairs(grid.equipment) do eq[q.name]=(eq[q.name] or 0)+1 end end
+rcon.print("spider hp "..e.health.."/"..e.max_health.." ammo slots "..(am and #am or 0).." guns "..table.concat(o,"; ").." grid "..(grid and (grid.width.."x"..grid.height) or "none").." "..serpent.line(eq).." autotarget "..serpent.line(e.vehicle_automatic_targeting_parameters).." trunk "..serpent.line(e.get_inventory(defines.inventory.spider_trunk).get_contents())) end
+local function R(n) local r=prototypes.recipe[n] local o={} for _,i in pairs(r.ingredients) do o[#o+1]=i.name.."="..i.amount end return n.." "..r.energy.."s: "..table.concat(o," ").." -> "..r.products[1].amount.." cat "..r.category end
+for _,n in pairs{"rocket","explosives","explosive-rocket","repair-pack"} do if prototypes.recipe[n] then rcon.print(R(n)) end end
+for _,n in pairs{"medium-worm-turret","small-worm-turret","big-worm-turret"} do local p=prototypes.entity[n] rcon.print(n.." hp "..p.get_max_health().." range "..p.attack_parameters.range) end
+rcon.print("mil packs "..game.forces.player.get_item_production_statistics(s).get_input_count("military-science-pack"))

@@ -30,7 +30,14 @@ from h245
   game --file lua/stand.lua at=-6,95 n=8 rounds=13
   save guards
 ]
-on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=advanced-material-processing,military-science-pack,sulfur-processing,plastics,flammables,flamethrower,advanced-circuit,chemical-science-pack,military-science-pack,physical-projectile-damage-2,weapon-shooting-speed-2,physical-projectile-damage-3,research-speed-1,research-speed-2,weapon-shooting-speed-3,advanced-oil-processing,lubricant,electric-engine,robotics,logistic-robotics,worker-robots-speed-2,battery,refined-flammables-1,low-density-structure,concrete,processing-unit,rocket-fuel,advanced-material-processing-2,rocket-silo
+[ at +2s                                 # bricks for the walls of the military packs, on the stone drill's own chest
+  decon 59,-16,59,-16
+  decon 11,26,11,26                      # a second copper chest that nobody needs
+  at +12s
+  paste out/bricks.fkp @0,0 ghosts
+  game --file lua/poles.lua
+]
+on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=advanced-material-processing,military-science-pack,sulfur-processing,plastics,flammables,flamethrower,explosives,rocketry,advanced-circuit,chemical-science-pack,military-science-pack,physical-projectile-damage-2,weapon-shooting-speed-2,research-speed-1,research-speed-2,advanced-oil-processing,lubricant,electric-engine,robotics,logistic-robotics,worker-robots-speed-2,battery,low-density-structure,concrete,processing-unit,rocket-fuel,advanced-material-processing-2,rocket-silo,physical-projectile-damage-3
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
 on up repeat 30s when have assembling-machine-2 >= 6 do game --file lua/upg.lua box=26,20,63,36 from=assembling-machine-1 to=assembling-machine-2 keep=6

@@ -79,6 +79,10 @@ from h315
   request @16,27 requester-chest iron-plate=120 steel-plate=60 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10 advanced-circuit=6
   when have pipe-to-ground >= 60 and have pipe >= 53 and made gun-turret >= 530
   decon 3,20,3,20                        # its requester goes to the silo works: turrets come from the first shop from now on
+  decon 58,-13,61,-13                    # the brick shop makes room (its drill and chest stay)
+  decon 57,-16,59,-14
+  decon 60,-16,61,-14
+  at +20s
   paste out/silo_works.fkp @0,0 ghosts
   game --file lua/poles.lua
   save silo_laid
@@ -92,7 +96,7 @@ from h315
   decon 24,2,24,2
   recipe @22,1 assembling-machine-1 logistic-robot
   recipe @22,1 assembling-machine-2 logistic-robot
-  request @22,4 requester-chest iron-plate=80 iron-gear-wheel=40 copper-plate=30 copper-cable=20 steel-plate=30 iron-stick=20 electronic-circuit=30 flying-robot-frame=6 advanced-circuit=12
+  request @22,4 requester-chest iron-plate=80 iron-gear-wheel=40 copper-plate=30 copper-cable=20 steel-plate=30 iron-stick=20 electronic-circuit=30 flying-robot-frame=6 advanced-circuit=12 explosives=30
   at +8s
   paste out/m1w_flying-robot-frame.fkp @0,0 ghosts
   paste out/h1n_logistic-robot.fkp @0,0 ghosts
@@ -109,9 +113,40 @@ from h315
   game --file lua/poles.lua
   save steel2
 ]
+[ when research rocketry and made passive-provider-chest >= 12     # rockets for the spider
+  at +20s
+  paste out/explo.fkp @0,0 ghosts
+  game --file lua/poles.lua
+  decon 22,5,22,5
+  decon 20,7,20,7
+  recipe @22,7 assembling-machine-1 rocket
+  recipe @22,7 assembling-machine-2 rocket
+  request @22,4 requester-chest iron-plate=80 iron-gear-wheel=40 copper-plate=30 copper-cable=20 steel-plate=30 iron-stick=20 electronic-circuit=30 explosives=30
+  at +8s
+  paste out/h1s_rocket.fkp @0,0 ghosts
+  save rockets
+  when have rocket >= 100
+  game --file spider.lua requests clear rocket=200 firearm-magazine=100
+  at +60s
+  save strike_w
+  game --file spider.lua list
+  game --file spider.lua go -70,70 -120,62 -156,42
+  at +60s
+  game --file lua/spid.lua
+  at +30s
+  game --file spider.lua go -176,34
+  at +60s
+  game --file lua/spid.lua
+  game --file spider.lua go -190,24
+  at +60s
+  game --file lua/spid.lua
+  game --file lua/nests.lua
+  game --file spider.lua go -156,42 -120,62 -60,66 -30,62
+]
+on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50
 on conv repeat 20s when made chemical-plant >= 5 do game --file lua/conv.lua
 on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
-on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=worker-robots-storage-1,physical-projectile-damage-3,logistic-robotics,worker-robots-speed-2,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4,low-density-structure,processing-unit,rocket-fuel,advanced-material-processing-2,rocket-silo,construction-robotics,worker-robots-speed-2
+on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=explosives,rocketry,worker-robots-storage-1,physical-projectile-damage-3,logistic-robotics,worker-robots-speed-2,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4,low-density-structure,processing-unit,rocket-fuel,advanced-material-processing-2,rocket-silo,construction-robotics,worker-robots-speed-2
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
 on up3 repeat 30s when have assembling-machine-2 >= 1 do game --file lua/upg.lua box=-9,-12,30,35 from=assembling-machine-1 to=assembling-machine-2 keep=8
