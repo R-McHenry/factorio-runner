@@ -1,0 +1,8 @@
+-- on= x= y=: what enemies stand near; with n= it lays gun turret ghosts in a line at y=ty= about x (robots build them); arm=1 asks the robots to load each standing turret there with 10 piercing rounds
+local kv=ARGS.kv local s=game.surfaces[kv.on] local x,y=tonumber(kv.x),tonumber(kv.y) local o={}
+for _,e in pairs(s.find_entities_filtered{position={x,y},radius=40,force="enemy"}) do o[#o+1]=e.name.."@"..e.position.x..","..e.position.y.." "..math.floor(e.health or 0) end
+for _,e in pairs(s.find_entities_filtered{position={x,y},radius=30,name="gun-turret"}) do o[#o+1]="turret@"..e.position.x..","..e.position.y.." rounds "..e.get_inventory(defines.inventory.turret_ammo).get_item_count()
+ if kv.arm and #s.find_entities_filtered{position=e.position,radius=0.5,name="item-request-proxy"}==0 then s.create_entity{name="item-request-proxy",position=e.position,force="player",target=e,modules={{id={name="piercing-rounds-magazine",quality="normal"},items={in_inventory={{inventory=defines.inventory.turret_ammo,stack=0,count=10}}}}}} end end
+for _,e in pairs(s.find_entities_filtered{position={x,y},radius=30,type={"item-entity"}}) do o[#o+1]="ground "..e.stack.name.."@"..e.position.x..","..e.position.y end
+if kv.n then local c=0 for i=0,30 do local dx=(i%2==0 and 1 or -1)*math.ceil(i/2)*2 if c<tonumber(kv.n) then for _,ty in ipairs{tonumber(kv.ty),tonumber(kv.ty)-2} do if c<tonumber(kv.n) and s.can_place_entity{name="gun-turret",position={x+dx,ty},force="player"} then s.create_entity{name="entity-ghost",inner_name="gun-turret",position={x+dx,ty},force="player"} c=c+1 end end end end o[#o+1]="ghosts "..c end
+rcon.print(table.concat(o," | "))

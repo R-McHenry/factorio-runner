@@ -1,0 +1,1 @@
+for _,s in pairs(game.surfaces) do for _,e in pairs(s.find_entities_filtered{type={"spider-vehicle","character-corpse"}}) do rcon.print(s.name.." "..e.name.." "..e.position.x..","..e.position.y.." h "..tostring(e.health).." label "..tostring(e.entity_label)) end end
