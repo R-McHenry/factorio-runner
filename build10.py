@@ -272,3 +272,12 @@ for x, y, d in ((63, -14, 'N'), (65, -10, 'E'), (67, -16, 'E'), (69, -10, 'N'), 
     W.rm(x - 1, y - 1, x + 1, y + 1); W.rm(x + 2 * D[d][0], y + 2 * D[d][1], x + 2 * D[d][0], y + 2 * D[d][1])
     W.add(g, 'electric-mining-drill', x, y, d); W.add(g, 'passive-provider-chest', x + 2 * D[d][0], y + 2 * D[d][1])
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('stone3', W.unpowered(g))
+g = 'rf8'      # rocket fuel, what every flight waits for: eight makers on the light oil of the liquefiers
+for x in (87, 91, 95, 99):
+    for s_ in (1, -1):      # above and below one pipe at y=-7
+        y = -7 - 2 * s_ if s_ == 1 else -5
+        W.add(g, A2, x, y, 'S' if s_ == 1 else 'N', recipe='rocket-fuel')
+        a, b = ('S', 'N') if s_ == 1 else ('N', 'S')
+        W.add(g, 'requester-chest', x - 1, y - 3 * s_, **reqs(solid_fuel=40)); hand(g, x - 1, y - 2 * s_, 'N' if s_ == 1 else 'S'); hand(g, x + 1, y - 2 * s_, 'S' if s_ == 1 else 'N', **limit('rocket-fuel', 1000)); W.add(g, 'passive-provider-chest', x + 1, y - 3 * s_)
+NETS['rf'] = set(); port('rf', *[(x, -7) for x in range(87, 100)]); link('l1', 'rf', k=6, pad=20)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('rf8', W.unpowered(g))
