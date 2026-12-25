@@ -417,14 +417,30 @@ on calm repeat 1m when time >= 1138m do game --file lua/cancel.lua 8,8 4,49     
 ]
 [ # processing units bound the launches: circuits by robot, modules, and the furnaces of the northwest copper smelter
   when time >= 1179m
+  paste out/steam_home.fkp @0,0 ghosts          # the kit's hundred fuel cells are burnt by 20h20: coal takes over before that
   paste out/pufeed.fkp @0,0 ghosts
   recipe @17,46 assembling-machine-2 stone-furnace
-  carry stone 240 in @14,47 --name iron-chest
+  carry stone 330 in @14,47 --name iron-chest
+  carry iron-plate 460 in @14,45 --name iron-chest
+  recipe @17,53 assembling-machine-2 iron-gear-wheel
+  carry iron-plate 480 in @14,53 --name iron-chest
   carry speed-module 2 in @-30,17 --name assembling-machine-2
   carry speed-module 2 in @-24,17 --name assembling-machine-2
   carry speed-module 2 in @-18,17 --name assembling-machine-2
   carry productivity-module 3 in @6,34 --name rocket-silo
-  when made stone-furnace >= 326
+  at +4m
+  carry iron-gear-wheel 190 in @14,46 --name iron-chest
+  at +1m
+  recipe @17,53 assembling-machine-2 flying-robot-frame
+  when made stone-furnace >= 340
+  recipe @17,46 assembling-machine-2 pipe
+  carry stone-furnace 12 in @20,45 --name iron-chest
+  at +150s
+  carry pipe 200 in @20,46 --name iron-chest
+  recipe @17,46 assembling-machine-2 boiler
+  when made boiler >= 17
+  recipe @17,46 assembling-machine-2 steam-engine
+  when made steam-engine >= 31
   recipe @17,46 assembling-machine-2 gun-turret
   carry iron-gear-wheel 200 in @14,46 --name iron-chest
 ]
@@ -433,12 +449,6 @@ on calm repeat 1m when time >= 1138m do game --file lua/cancel.lua 8,8 4,49     
   recipe @-31,41 assembling-machine-2 low-density-structure
   recipe @-57,75 assembling-machine-2 copper-cable
   game --file lua/asks.lua on -32,38 -24,38
-  paste out/steam_home.fkp @0,0 ghosts          # the kit's hundred fuel cells were burnt at 21h02 and everything stood: coal takes over before that
-  recipe @17,53 assembling-machine-2 iron-gear-wheel
-  carry iron-plate 480 in @14,53 --name iron-chest
-  recipe @17,46 assembling-machine-2 stone-furnace
-  carry stone 60 in @14,47 --name iron-chest
-  carry iron-plate 460 in @14,45 --name iron-chest
   paste out/ldsfeed.fkp @0,0 ghosts
 ]
 on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -34,55 2,96
@@ -451,18 +461,5 @@ on calmer repeat 20s when time >= 1221m do game --file lua/cancel.lua 8,8 4,49 -
   recipe @17,46 assembling-machine-2 gun-turret
   at +8m
   recipe @17,53 assembling-machine-2 firearm-magazine
-]
-[ # the steam plant's engines and boilers
-  when made stone-furnace >= 338 and time >= 1224m
-  recipe @17,46 assembling-machine-2 pipe
-  carry stone-furnace 12 in @20,45 --name iron-chest
-  at +150s
-  carry pipe 200 in @20,46 --name iron-chest
-  carry iron-gear-wheel 190 in @14,46 --name iron-chest
-  recipe @17,46 assembling-machine-2 boiler
-  when made boiler >= 17
-  recipe @17,46 assembling-machine-2 steam-engine
-  when made steam-engine >= 31
-  recipe @17,46 assembling-machine-2 gun-turret
 ]
 end +900m
