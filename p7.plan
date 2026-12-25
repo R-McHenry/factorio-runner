@@ -1099,13 +1099,13 @@ on spe repeat 1h when time >= 20s do game --file lua/spent.lua
 on fee repeat 45s when time >= 20s do game --file lua/feedfix.lua
 request @38,46 cargo-landing-pad space-science-pack=100
 on sup repeat 30s when time >= 10s do game --file lua/supply.lua
-on wir repeat 1m when time >= 10m do game --file lua/wireup.lua surface=platform-1
-on col repeat 30s when time >= 10m do game --file lua/collect.lua -3=carbonic+oxide 2=metallic
-on rpg repeat 2m when time >= 10m do paste out/orbg.fkp @0,0 ghosts on platform-1
-on rpa repeat 2m when time >= 10m do paste out/orba.fkp @0,0 ghosts on platform-1
-on rpb repeat 2m when time >= 10m do paste out/orbb.fkp @0,0 ghosts on platform-1
-on rpc repeat 2m when time >= 10m do paste out/orbc.fkp @0,0 ghosts on platform-1
-on rpd repeat 2m when time >= 10m do paste out/orbd.fkp @0,0 ghosts on platform-1
-on shp repeat 1m when time >= 20m do game --file lua/ship.lua arm=700 cruise=25
+on wir repeat 1m when time >= 1m do game --file lua/wireup.lua surface=platform-1
+on col repeat 30s when time >= 1m do game --file lua/collect.lua -3=carbonic+oxide 2=metallic
+on rpg repeat 2m when time >= 1m do paste out/orbg.fkp @0,0 ghosts on platform-1
+on rpa repeat 2m when time >= 1m do paste out/orba.fkp @0,0 ghosts on platform-1
+on rpb repeat 2m when time >= 1m do paste out/orbb.fkp @0,0 ghosts on platform-1
+on rpc repeat 2m when time >= 1m do paste out/orbc.fkp @0,0 ghosts on platform-1
+on rpd repeat 2m when time >= 1m do paste out/orbd.fkp @0,0 ghosts on platform-1
+on shp repeat 1m when time >= 15m do game --file lua/ship.lua arm=600 cruise=25
 on gos repeat 10s when time >= 60m do game --file lua/ship.lua go=nauvis mags=450 plates=800 rounds=200 fill=20 cruise=25
 end +300m

@@ -206,9 +206,9 @@ def stage13(hours, save):      # the old platform is lost: the thruster's resear
     return o + ["on sup repeat 30s when made thruster >= 1 do " + G("supply.lua").strip(), f"end +{int(hours * 60)}m", ""]
 def stage15(hours, save, bench=False, surface="platform-1"):      # the ship: founded out of the bank, built stage by stage, stocked with rounds, sent to Nauvis (all by lua/supply.lua and lua/ship.lua)
     o = ["from " + save] + ground(hours) + ([G("bank_bench.lua").strip()] if bench else [])
-    o += ["request @38,46 cargo-landing-pad space-science-pack=100", "on sup repeat 30s when time >= 10s do " + G("supply.lua").strip(), f"on wir repeat 1m when time >= 10m do " + G(f"wireup.lua surface={surface}").strip(), "on col repeat 30s when time >= 10m do " + G("collect.lua -3=carbonic+oxide 2=metallic").strip()]
-    o += [f"on rp{n} repeat 2m when time >= 10m do paste out/orb{n}.fkp @0,0 ghosts on {surface}" for n in "gabcd"]
-    o += ["on shp repeat 1m when time >= 20m do " + G("ship.lua arm=700 cruise=25").strip(), "on gos repeat 10s when time >= 60m do " + G("ship.lua go=nauvis mags=450 plates=800 rounds=200 fill=20 cruise=25").strip()]
+    o += ["request @38,46 cargo-landing-pad space-science-pack=100", "on sup repeat 30s when time >= 10s do " + G("supply.lua").strip(), f"on wir repeat 1m when time >= 1m do " + G(f"wireup.lua surface={surface}").strip(), "on col repeat 30s when time >= 1m do " + G("collect.lua -3=carbonic+oxide 2=metallic").strip()]
+    o += [f"on rp{n} repeat 2m when time >= 1m do paste out/orb{n}.fkp @0,0 ghosts on {surface}" for n in "gabcd"]
+    o += ["on shp repeat 1m when time >= 15m do " + G("ship.lua arm=600 cruise=25").strip(), "on gos repeat 10s when time >= 60m do " + G("ship.lua go=nauvis mags=450 plates=800 rounds=200 fill=20 cruise=25").strip()]
     return o + [f"end +{int(hours * 60)}m", ""]
 def stage12(hours, save, tech="space-platform-thruster"):      # requester chests can be made once logistic-system is in: the blue bench and the labs get theirs back; the platform keeps flying
     o = ["from " + save]
