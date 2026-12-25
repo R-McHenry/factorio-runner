@@ -6,7 +6,7 @@ def line():
     b = BP(); belt(b, [(18, -206), (18, -176), (-5, -176), (-5, -30), (-8, -30), (-8, -16)])
     p = [(17, -205), (17, -197), (17, -189), (17, -181), (19, -175), (11, -175), (3, -175), (-4, -175)]+[(-4, y) for y in range(-166, -30, 9)]+[(-9, -26), (-9, -17)]
     poles(b, p, links=list(zip(p, p[1:]))); E(b, "electric-mining-drill", 17, -209, 8, w=3, h=3)
-    E(b, "inserter", -8, -15, 0); E(b, "storage-chest", -8, -14); return b
+    E(b, "inserter", -8, -15, 0); E(b, "storage-chest", -8, -14); return b      # its filter is set to copper ore by hand: 2,400 solid fuel filled it at 214h
 def grounds(g): return g.lua("local n,y0=0,0 for c in S.get_chunks() do if S.is_chunk_generated(c) then n=n+1 y0=math.min(y0,c.y) end end rcon.print('chunks '..n..' north to '..y0..' nests '..S.count_entities_filtered{force='enemy'})")
 def near(g, limit=200): return g.until("(function() local e=S.find_entities_filtered{name='spidertron'}[1] return (not e.autopilot_destination) and S.count_entities_filtered{type='entity-ghost',position=e.position,radius=19}==0 end)()", limit, 3, "ghosts near the spider")
 if __name__ == "__main__":
