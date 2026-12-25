@@ -7,8 +7,9 @@ def silo():
 def pad(): b = BP(); E(b, "cargo-landing-pad", 20, 21, w=8, h=8); return b
 if __name__ == "__main__":
     g = Game(sys.argv[1]); learn(g); h = Hand(g)
-    g.until("F.technologies['rocket-silo'].researched", 72000, 60, "rocket-silo known")
-    targets(g, 10, processing_unit=200, electric_engine_unit=200, concrete=1000, rocket_silo=0); targets(g, 15, rocket_silo=1); targets(g, 25, steel_plate=1100); targets(g, -3, steel_plate=1100); targets(g, 5, pipe=100)
+    targets(g, 10, processing_unit=200, electric_engine_unit=200, concrete=1000, rocket_silo=0); targets(g, 25, steel_plate=600)
+    g.until("F.technologies['rocket-silo'].researched", 200000, 60, "rocket-silo known"); print("known", g.clock(), flush=True)
+    targets(g, 15, rocket_silo=1); targets(g, 25, steel_plate=1100); targets(g, 30, steel_plate=1100); targets(g, 5, pipe=100)
     print("silo", bring(g, {"rocket-silo": 1}, 200000), g.clock(), flush=True)
-    targets(g, 15, rocket_silo=0); targets(g, 10, electric_engine_unit=40, concrete=0); targets(g, 25, steel_plate=300); targets(g, -3, steel_plate=300); targets(g, 5, pipe=20)
+    targets(g, 15, rocket_silo=0); targets(g, 10, electric_engine_unit=40, concrete=0); targets(g, 25, steel_plate=300); targets(g, 30, steel_plate=300); targets(g, 5, pipe=20)
     g.paste(silo()); built(g, 1200, "silo"); g.save("s26")
