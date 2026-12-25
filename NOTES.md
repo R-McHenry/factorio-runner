@@ -25,6 +25,7 @@
 | q3 | 26h17m | landing pad, foundations, poles, assemblers, solar energy researched (plan `s10.plan` as it then was; `s10b.plan` goes on from here) |
 | s10 | 30h32m | platform `lantern` over Gleba, first 50 space packs on the ground |
 | s11 | 31h57m | **logistic-system researched**: 610 space packs made in orbit, 504 of each pack spent |
+| s13 | 35h00m | **space-platform-thruster researched** (500 of each pack; requester chests made, blue bench on robots again). The platform `lantern` was left without supply meanwhile and was destroyed at about 35h30m |
 
 The flight was replayed five times from q3; what each lacked is under "learned". The last one waited until 750 processing
 units and light structures and 600 rocket fuel lay in store, and carried spare collectors and assemblers.
@@ -59,6 +60,16 @@ off, so the count of biochambers is fixed.
   `collect.lua` leaves out a kind the hub holds four of.
 - Solar panels need their own technology; collectors and crushers can only be made once a platform exists.
 
+- The base died four times between 33 h and 36 h, always the same way: the yumako seed chest (19,65) was full at 400 seeds, the
+  press could not lay its seeds down, so no mash, no bioflux, no nutrients. Surplus seeds now go into the heating towers
+  (rules `bu1`, `bu2` in `plans.py`). Since then copper, steel and circuits pile up for the first time.
+- Rot in the jellynut lane right before the ring's press stops the press. `feedfix.lua` has robots take up a belt tile with rot
+  on it and lay it again, and clears rot out of the jellynut requester.
+- The spider carried 7,000 rotten fruit; unloading everything kept the robots from the fresh fruit. It unloads fruit only now.
+- A platform must not be left without rockets: with flights held it was gone in about two hours, and a paste on a surface
+  that no longer exists ends the play.
+- Red, green and blue packs share chests with the pipe and cable makers: stop a bench by asking for less, not for nothing.
+
 ## Shown on the bench only (goods or technologies given free; `lua/*_bench.lua`)
 - Stage 9 (silo and its workshops) from s7, silo built.
 - Stage 10: `p1.plan` with `supply.lua` (one script every half minute: orders broken floor, counts what the platform lacks,
@@ -67,6 +78,13 @@ off, so the count of biochambers is fixed.
 - What had failed before: guns after science, one ordinary hand on the magazine maker, floor in front of the collectors,
   a chunk-filter inside a pasted collector, two or three solar panels.
 
+- The ship (`p5.plan`, from a copy of s11, goods for the engine and the rockets free): both tanks fill, it leaves by itself once guns,
+  magazines and plates are there (`ship.lua go=`), and **it reached Nauvis' orbit in five runs**, each time with most guns lost on the way.
+  A medium rock takes about 60 ordinary rounds. What helped, in order: a reserve before the forward guns go up (they fire at
+  everything), a slow crossing (`cruise=25`: rocks do no harm at 10 km/s), plates laid straight into the magazine makers,
+  the science machine making magazines during the voyage.
+
 ## Next
-Finish stage 9 for real, then `s10.plan`: goods, flights, pad, packs down, logistic-system. `H8`/`H9`/`H10` (hours) are
-read by `plans.py`; `H8=11 H9=9` were used.
+- `s13.plan` from s13: goods for a new platform with its engine and 14 guns, then a bank of rocket parts; `supply.lua` founds
+  the platform when all lies ready. Then `ship.lua arm= cruise=25` and `go=nauvis` in the real game.
+- After that: a landing on Nauvis, or science from there.
