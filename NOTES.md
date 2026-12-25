@@ -96,3 +96,12 @@ The first yard's west half lay outside every robot network (its port, -37,114, w
   advanced oil, six turrets a stand in place of two, and construction robotics early, since dead pieces leave no ghosts before it.
 - A water line drawn over an underground pipe is no joint: the refineries stood dry the moment they were set to the advanced recipe (`make_oil.py`, two cells of pipe at 19,67).
 - A bench's hand keeps the last job's item and blocks the next: `lua/bench.lua` orders such a hand up and puts its ghost back.
+
+## The second blackout (22h03, stepped back to 20h10)
+The coal steam plant (14 boilers, 28 engines) held the base from 20h00, but its coal comes from one mine at (40,-420),
+beyond every robot net and reached only by the spider. In the first telling the mine was overrun at ~20h30 and again at
+~21h30 while the spider was off duty; its poles were cut into dark islands, the store ran from 9,750 coal to none, and at
+22h03 all boilers were empty: power 0, robot ports dead, and so the requesters that could have fed rocket fuel dead too.
+Cause: the one power source hung on an outpost held by one repairer. The run was stepped back to 20h10. There the
+spider stays on duty, ten more guns are asked for the mine, and the robot highway to the mine (way_coal, 9 ports) comes
+an hour and a half earlier. The voyage waits for that highway.
