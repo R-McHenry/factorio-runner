@@ -182,5 +182,11 @@ for x in (28, 33):
 W.autopole(g); W.connect(g); W.flush(); trim(g)
 g = 'sci5'
 _u = dict(processing_unit=10, low_density_structure=15, flying_robot_frame=5)
-for x, y, rc, n, r in ((164, -23, 'utility-science-pack', 1000, _u), (173, -23, 'utility-science-pack', 1000, _u), (137, -19, 'utility-science-pack', 1000, _u), (146, -19, 'flying-robot-frame', 100, dict(steel_plate=20, battery=20, electronic_circuit=30, electric_engine_unit=10))): cell(g, x, y, rc, rc, n, **r)
+for x, y, rc, n, r in ((164, -23, 'utility-science-pack', 1000, _u), (173, -23, 'utility-science-pack', 1000, _u), (140, -19, 'utility-science-pack', 1000, _u), (151, -19, 'flying-robot-frame', 100, dict(steel_plate=20, battery=20, electronic_circuit=30, electric_engine_unit=10))): cell(g, x, y, rc, rc, n, **r)
 W.autopole(g); W.connect(g); W.flush(); trim(g)
+g = 'ports6'      # charging places where robots queued
+for x, y in ((112, -86), (112, -100), (88, -50), (128, -44), (164, -72), (72, -56), (100, -18)):
+    for dx, dy in ((0, 0), (2, 0), (0, 2), (-2, 0), (0, -2), (4, 0), (0, 4), (-4, 0), (0, -4), (4, 4), (-4, -4), (6, 0), (0, 6), (8, 0), (0, 8)):
+        try: W.add(g, 'roboport', x + dx, y + dy); break
+        except Clash: pass
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('ports6', [(W.ents[k]['x'], W.ents[k]['y']) for k in W.groups[g] if W.ents[k]['name'] == 'roboport'])

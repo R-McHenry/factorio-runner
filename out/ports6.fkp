@@ -1,0 +1,29 @@
+fkp 3 ports6
+w 0 copper oil2/3318 ports6/6715
+w 0 copper iron2p/3641 ports6/6714
+w 0 copper iron2p/3648 ports6/6715
+w 0 copper cu4/4750 ports6/6716
+w 0 copper cu4/4753 ports6/6716
+w 0 copper grn2/5035 ports6/6717
+w 0 copper fe5/6538 ports6/6717
+w 0 copper ports6/6718 sci4/6668
+e oil2/3318 big-electric-pole 94,-21
+e iron2p/3641 big-electric-pole 133,-38
+e iron2p/3648 big-electric-pole 100,-28
+e cu4/4750 medium-electric-pole 114,-79
+e cu4/4753 medium-electric-pole 120,-79
+e grn2/5035 medium-electric-pole 122,-101
+e fe5/6538 medium-electric-pole 122,-105
+e sci4/6668 medium-electric-pole 162,-65
+e ports6/6707 roboport 112,-86
+e ports6/6708 roboport 112,-100
+e ports6/6709 roboport 88,-50
+e ports6/6710 roboport 128,-42
+e ports6/6711 roboport 164,-76
+e ports6/6712 roboport 72,-58
+e ports6/6713 roboport 100,-18
+e ports6/6714 medium-electric-pole 132,-40
+e ports6/6715 medium-electric-pole 95,-21
+e ports6/6716 medium-electric-pole 114,-82
+e ports6/6717 medium-electric-pole 116,-105
+e ports6/6718 medium-electric-pole 162,-74

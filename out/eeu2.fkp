@@ -1,0 +1,11 @@
+fkp 3 eeu2
+e eeu2/6674 assembling-machine-2 28,-58 recipe=electric-engine-unit
+e eeu2/6675 requester-chest 28,-55 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e eeu2/6676 inserter 28,-56 S
+e eeu2/6677 inserter 29,-56 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e eeu2/6678 passive-provider-chest 29,-55
+e eeu2/6679 assembling-machine-2 33,-58 recipe=electric-engine-unit
+e eeu2/6680 requester-chest 33,-55 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e eeu2/6681 inserter 33,-56 S
+e eeu2/6682 inserter 34,-56 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"electric-engine-unit","type":"item"}}'
+e eeu2/6683 passive-provider-chest 34,-55

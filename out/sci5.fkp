@@ -1,0 +1,36 @@
+fkp 3 sci5
+w 0 copper oil2/3321 sci5/6704
+w 0 copper sci2/5580 sci5/6706
+w 0 copper sci2/5582 sci5/6706
+w 0 copper sci2/5584 sci5/6704
+w 0 copper sci2/5585 sci5/6705
+w 0 copper sci4/6666 sci5/6705
+e oil2/3321 big-electric-pole 174,-17
+e sci2/5580 medium-electric-pole 172,-30
+e sci2/5582 medium-electric-pole 171,-30
+e sci2/5584 medium-electric-pole 175,-29
+e sci2/5585 medium-electric-pole 141,-29
+e sci4/6666 medium-electric-pole 141,-25
+e sci5/6684 requester-chest 164,-23 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":15,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e sci5/6685 fast-inserter 165,-23 W filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","index":2,"name":"flying-robot-frame","quality":"normal"},{"comparator":"=","index":3,"name":"low-density-structure","quality":"normal"}]' use_filters=true
+e sci5/6686 assembling-machine-2 167,-23 recipe=utility-science-pack
+e sci5/6687 fast-inserter 169,-23 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e sci5/6688 passive-provider-chest 170,-23
+e sci5/6689 requester-chest 173,-23 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":15,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e sci5/6690 fast-inserter 174,-23 W filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","index":2,"name":"flying-robot-frame","quality":"normal"},{"comparator":"=","index":3,"name":"low-density-structure","quality":"normal"}]' use_filters=true
+e sci5/6691 assembling-machine-2 176,-23 recipe=utility-science-pack
+e sci5/6692 fast-inserter 178,-23 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e sci5/6693 passive-provider-chest 179,-23
+e sci5/6694 requester-chest 140,-19 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":15,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e sci5/6695 fast-inserter 141,-19 W filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","index":2,"name":"flying-robot-frame","quality":"normal"},{"comparator":"=","index":3,"name":"low-density-structure","quality":"normal"}]' use_filters=true
+e sci5/6696 assembling-machine-2 143,-19 recipe=utility-science-pack
+e sci5/6697 fast-inserter 145,-19 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e sci5/6698 passive-provider-chest 146,-19
+e sci5/6699 requester-chest 151,-19 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"battery","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"electric-engine-unit","quality":"normal"}],"index":1}]}'
+e sci5/6700 fast-inserter 152,-19 W filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","index":2,"name":"battery","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":4,"name":"electric-engine-unit","quality":"normal"}]' use_filters=true
+e sci5/6701 assembling-machine-2 154,-19 recipe=flying-robot-frame
+e sci5/6702 fast-inserter 156,-19 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e sci5/6703 passive-provider-chest 157,-19
+e sci5/6704 medium-electric-pole 175,-20
+e sci5/6705 medium-electric-pole 142,-22
+e sci5/6706 medium-electric-pole 168,-25

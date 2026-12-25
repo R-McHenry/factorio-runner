@@ -1,0 +1,11 @@
+# (goes on from p42 stopped at about 111h30 and saved as s43a) the keeper, with the ship's captain, and new robots put into the ports
+from s43a
+on captain repeat 2m when have wood >= 1 do game --file lua/captain.lua x=1
+on fillq repeat 5m when have wood >= 1 do game --file lua/fillq.lua first=physical-projectile-damage-6,worker-robots-speed-5,scrap-recycling-productivity,processing-unit-productivity,research-speed-6,worker-robots-storage-3,weapon-shooting-speed-6,mining-productivity-3,coal-liquefaction,worker-robots-speed-6
+on robots repeat 10m when have logistic-robot >= 50 do carry logistic-robot 50 in @134,-86 --name roboport
+on ore repeat 30m when have iron-ore >= 100 and have stone-brick >= 900 do carry iron-ore 50 in @48,-40 --name steel-chest
+on mods repeat 10m when have efficiency-module >= 6 do game --file lua/mods.lua item=efficiency-module of=electric-furnace,electric-mining-drill
+[ at +1m
+  save s43b
+]
+end +9000m
