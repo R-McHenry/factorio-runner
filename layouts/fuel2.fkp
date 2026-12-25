@@ -1,0 +1,93 @@
+fkp 3 fuel2
+inst b literal origin 0,0 rot 0
+w 0 copper b/43 b/49
+w 0 copper b/49 b/55
+w 0 copper b/55 b/61
+w 0 copper b/61 b/67
+w 0 copper b/67 b/73
+e b/1 pipe 229,132
+e b/2 pipe 229,131
+e b/3 pipe 229,130
+e b/4 pipe 230,130
+e b/5 pipe 231,130
+e b/6 pipe 232,130
+e b/7 pipe 233,130
+e b/8 pipe 234,130
+e b/9 pipe 235,130
+e b/10 pipe 236,130
+e b/11 pipe 237,130
+e b/12 pipe 238,130
+e b/13 pipe 239,130
+e b/14 pipe 240,130
+e b/15 pipe 241,130
+e b/16 pipe 242,130
+e b/17 pipe 243,130
+e b/18 pipe 244,130
+e b/19 pipe 245,130
+e b/20 pipe 246,130
+e b/21 pipe 247,130
+e b/22 pipe 248,130
+e b/23 pipe 249,130
+e b/24 pipe 250,130
+e b/25 pipe 251,130
+e b/26 pipe 252,130
+e b/27 pipe 253,130
+e b/28 pipe 254,130
+e b/29 pipe 255,130
+e b/30 pipe 256,130
+e b/31 pipe 257,130
+e b/32 pipe 258,130
+e b/33 pipe 259,130
+e b/34 pipe 260,130
+e b/35 pipe 261,130
+e b/36 pipe 262,130
+e b/37 pipe 263,130
+e b/38 assembling-machine-2 232,128 S recipe=rocket-fuel
+e b/39 requester-chest 235,127 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":100}]}]}'
+e b/40 fast-inserter 234,127 E
+e b/41 fast-inserter 234,129 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}'
+e b/42 passive-provider-chest 235,129
+e b/43 medium-electric-pole 235,128
+e b/44 assembling-machine-2 238,128 S recipe=rocket-fuel
+e b/45 requester-chest 241,127 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":100}]}]}'
+e b/46 fast-inserter 240,127 E
+e b/47 fast-inserter 240,129 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}'
+e b/48 passive-provider-chest 241,129
+e b/49 medium-electric-pole 241,128
+e b/50 assembling-machine-2 244,128 S recipe=rocket-fuel
+e b/51 requester-chest 247,127 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":100}]}]}'
+e b/52 fast-inserter 246,127 E
+e b/53 fast-inserter 246,129 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}'
+e b/54 passive-provider-chest 247,129
+e b/55 medium-electric-pole 247,128
+e b/56 assembling-machine-2 250,128 S recipe=rocket-fuel
+e b/57 requester-chest 253,127 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":100}]}]}'
+e b/58 fast-inserter 252,127 E
+e b/59 fast-inserter 252,129 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}'
+e b/60 passive-provider-chest 253,129
+e b/61 medium-electric-pole 253,128
+e b/62 assembling-machine-2 256,128 S recipe=rocket-fuel
+e b/63 requester-chest 259,127 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":100}]}]}'
+e b/64 fast-inserter 258,127 E
+e b/65 fast-inserter 258,129 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}'
+e b/66 passive-provider-chest 259,129
+e b/67 medium-electric-pole 259,128
+e b/68 assembling-machine-2 262,128 S recipe=rocket-fuel
+e b/69 requester-chest 265,127 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"solid-fuel","quality":"normal","comparator":"=","count":100}]}]}'
+e b/70 fast-inserter 264,127 E
+e b/71 fast-inserter 264,129 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}'
+e b/72 passive-provider-chest 265,129
+e b/73 medium-electric-pole 265,128
+e b/74 chemical-plant 236,132 recipe=solid-fuel-from-light-oil
+e b/75 fast-inserter 238,131 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":1000}'
+e b/76 passive-provider-chest 239,131
+e b/77 chemical-plant 242,132 recipe=solid-fuel-from-light-oil
+e b/78 fast-inserter 244,131 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":1000}'
+e b/79 passive-provider-chest 245,131
+e b/80 chemical-plant 248,132 recipe=solid-fuel-from-light-oil
+e b/81 fast-inserter 250,131 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":1000}'
+e b/82 passive-provider-chest 251,131
+e b/83 chemical-plant 254,132 recipe=solid-fuel-from-light-oil
+e b/84 fast-inserter 256,131 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":1000}'
+e b/85 passive-provider-chest 257,131
+e b/86 medium-electric-pole 229,127

@@ -1,0 +1,6 @@
+-- port.lua X,Y X0,Y0,X1,Y1: a roboport ghost on free, powered ground within 22 of X,Y, in the box
+local w=ARGS.words local X,Y=w[1]:match("(-?%d+),(-?%d+)") X,Y=tonumber(X),tonumber(Y) local B={} for a in w[2]:gmatch("-?%d+") do B[#B+1]=tonumber(a) end
+local s=game.surfaces.nauvis local f=game.forces.player local best for x=B[1],B[3] do for y=B[2],B[4] do if s.can_place_entity{name="roboport",position={x,y},force=f,build_check_type=defines.build_check_type.manual_ghost} and s.count_entities_filtered{area={{x-2.3,y-2.3},{x+2.3,y+2.3}},type={"unit","resource","corpse","tree","construction-robot","logistic-robot","simple-entity","item-entity"},invert=true}==0 then
+ local pole=false for _,p in pairs(s.find_entities_filtered{type="electric-pole",force=f,area={{x-10,y-10},{x+10,y+10}}}) do local r=p.name=="substation" and 9 or 3.5 if math.abs(p.position.x-x)<r+1.8 and math.abs(p.position.y-y)<r+1.8 then pole=true end end
+ local d=math.max(math.abs(x-X),math.abs(y-Y)) if pole and d<22 and (not best or d<best[1]) then best={d,x,y} end end end end
+if best then s.create_entity{name="entity-ghost",inner_name="roboport",position={best[2],best[3]},force=f,expires=false} rcon.print("port "..best[2]..","..best[3]) else rcon.print("none") end

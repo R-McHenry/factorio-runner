@@ -113,3 +113,18 @@ for x in (193, 194, 195, 200):
 for x in (112, 113, 114):
     cf.put("fast-inserter", x, 26, "N"); cf.put("passive-provider-chest", x, 27)
 cf.put("medium-electric-pole", 113, 28); cf.write()
+fu = Layer(W, "fuel2")                 # six more rocket fuel makers and four solid fuel ones, by robot: 860 a rocket, and four makers gave eight a minute
+for y in (132, 131): fu.put("pipe", 229, y)
+for x in range(229, 264): fu.put("pipe", x, 130)
+for cx in range(232, 263, 6):
+    fu.put("assembling-machine-2", cx, 128, "S", recipe="rocket-fuel")
+    fu.put("requester-chest", cx + 3, 127, **want(solid_fuel=100)); fu.put("fast-inserter", cx + 2, 127, "E")
+    fu.put("fast-inserter", cx + 2, 129, "W", **below("rocket-fuel", 300)); fu.put("passive-provider-chest", cx + 3, 129)
+    fu.put("medium-electric-pole", cx + 3, 128)
+for cx in range(236, 255, 6):
+    fu.put("chemical-plant", cx, 132, recipe="solid-fuel-from-light-oil")
+    fu.put("fast-inserter", cx + 2, 131, "W", **below("solid-fuel", 1000)); fu.put("passive-provider-chest", cx + 3, 131)
+fu.put("medium-electric-pole", 229, 127); fu.write()
+pc = Layer(W, "plasticcoal")           # coal for plastic by robot when the boilers take the belt's
+for y in (97, 98): pc.put("fast-inserter", 206, y, "E"); pc.put("requester-chest", 207, y, **want(coal=200))
+pc.put("medium-electric-pole", 206, 99); pc.write()

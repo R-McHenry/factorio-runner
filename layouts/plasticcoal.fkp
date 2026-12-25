@@ -1,0 +1,7 @@
+fkp 3 plasticcoal
+inst b literal origin 0,0 rot 0
+e b/1 fast-inserter 206,97 E
+e b/2 requester-chest 207,97 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":200}]}]}'
+e b/3 fast-inserter 206,98 E
+e b/4 requester-chest 207,98 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":200}]}]}'
+e b/5 medium-electric-pole 206,99
