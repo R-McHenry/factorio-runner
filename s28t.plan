@@ -3518,9 +3518,9 @@ on rpd repeat 2m when time >= 1m do paste out/orbd.fkp @0,0 ghosts on platform-1
 ]
 on hea repeat 30m when time >= 1m do game --file lua/heatwire.lua T=700
 request @58,76 requester-chest automation-science-pack=40 logistic-science-pack=40 chemical-science-pack=40 space-science-pack=40
-on tr6 repeat 10s when time >= 15s do game --file lua/ship.lua trip=6 go=fulgora from=nauvis packs=760 have=space-science-pack:760 mags=2500 cruise=25 fill=20 rounds=180
-on tr7 repeat 10s when time >= 15s do game --file lua/ship.lua trip=7 go=gleba from=fulgora mags=0 cruise=25 fill=20 rounds=180
-on tr8 repeat 10s when time >= 15s do game --file lua/ship.lua trip=8 go=nauvis from=gleba none=space-science-pack mags=600 cruise=25 fill=20 rounds=180
+on tr6 repeat 10s when time >= 15s do game --file lua/ship.lua trip=6 go=fulgora from=nauvis packs=760 have=space-science-pack:760 mags=2200 cruise=25 fill=60 rounds=180
+on tr7 repeat 10s when time >= 15s do game --file lua/ship.lua trip=7 go=gleba from=fulgora mags=0 cruise=25 fill=60 rounds=180
+on tr8 repeat 10s when time >= 15s do game --file lua/ship.lua trip=8 go=nauvis from=gleba none=space-science-pack mags=600 cruise=25 fill=60 rounds=180
 [ # what the packs buy
   when have space-science-pack >= 400
   save s28

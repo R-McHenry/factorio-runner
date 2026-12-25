@@ -38,6 +38,7 @@
 | s23 | 63h40m | **production science**: modules, logistics 2, productivity module, railway and the pack itself researched, 75 packs made in the mall (750 rails, 25 electric furnaces, 25 modules), spent on effect-transmission |
 | s24 | 64h29m | battery plant on the acid pipe, robot frames, 12 more logistic robots (62 now); the base runs on rocket fuel alone, core held at about 700 degrees by `heatwire.lua` |
 | s27 | 67h26m | **utility science**: 150 packs from the mall (50 frames, 100 processors, 150 light structures), spent on robot speed 3; the ship meanwhile stocked itself to 3,342 magazines at Nauvis |
+| s28 | 68h44m | **the round**: 760 space packs made at Nauvis, then Fulgora, Gleba (packs down), Nauvis, without a stop for supplies: 14 of 14 guns, hub unharmed. Left with 840 magazines in the guns and 3,171 in the hub, came back with 754 and 395 |
 
 The flight was replayed five times from q3; what each lacked is under "learned". The last one waited until 750 processing
 units and light structures and 600 rocket fuel lay in store, and carried spare collectors and assemblers.
@@ -90,7 +91,8 @@ off, so the count of biochambers is fixed.
 - In these layouts the letter of an inserter is the side it takes FROM. Two were drawn the other way round (tower, battery plant).
 - A reading that looks right can have another cause: the tower was warm because the reactor warmed it. Ask what was burnt.
 - Whoever stands beside a shared chest starves with it: with the processors' chest switched off the acid stopped, and with it the batteries.
-- Fulgora's crossing is the dearest: about 880 magazines one way, and 9 guns lost on a round trip with 1,750.
+- Fulgora's crossing is the dearest: about 880 magazines one way, and 9 guns lost on a round trip with 1,750. With 60 magazines laid
+  in every gun and 3,000 in the hub the round of three planets cost nothing but magazines.
 
 ## Shown on the bench only (goods or technologies given free; `lua/*_bench.lua`)
 - Stage 9 (silo and its workshops) from s7, silo built.
@@ -110,6 +112,7 @@ off, so the count of biochambers is fixed.
 ## Next
 - All three inner planets have been reached by the ship; none has been landed on. A landing needs hands on the ground: only the spider
   carries robots, and the jellynut farm lives by its rounds. A belt or a robot bridge to the farm (270,-103) would free it.
-- Robots are the base's ceiling (50). Batteries and robot frames would give more of them, and utility packs.
+- More robots (`stage24` shows how: a battery plant and the mall), then robot capacity 2 with 300 production packs (needs about 3,500 stone).
+- Agricultural packs again (breeding is off), for carbon fibre and the asteroid technologies.
 - To replay from nothing: `replay.sh` holds the chain of plans, saves and settings. It has not been run from end to end in one go
   (about an hour of machine time); each link was played in the real game, some from hourly saves, as its comments say.
