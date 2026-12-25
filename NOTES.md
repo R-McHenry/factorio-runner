@@ -142,6 +142,8 @@ Three tellings of the last hour were played; the plan as committed (`grow11.plan
   Meanwhile iron ran into steel: 14,752 in store.
 - The mine's repairs had stood as ghosts since the raids although everything was in store: `way_coal` had a **gap of 55 tiles** between its ports at y -297 and -352 (robots cross 50), so the
   two ports at the mine were a network of their own with no robot in it. The earlier line in these notes that "its own robots mend the mine since" was wrong. This is behind the fourth blackout too.
-- `out/way_coal_gap.fkp`, one port at 7,-325, was pasted at 25h52. By 26h02 all 14 coal drills stood. FUEL_LINE
+- `out/way_coal_gap.fkp`, one port at 7,-325, was pasted at 25h52. By 26h02 all 14 coal drills stood. The coal did **not** reach the copper furnaces in this job: see the next line.
+- **Do this first:** 25 belt tiles along y -100 (x -111 to -89) and 14 furnaces near them were lost to a raid and stand as ghosts; behind them 72 furnaces have no fuel while the
+  coal belt stands full. Not looked into: why robots do not build them (see whether a powered port reaches there, and how many belts are in store). The run stopped at 26h17; that state is `saves/packs.zip`.
 - Gun turrets are at 0 in store and 10 are still ghosts at the coal mine: make turrets next.
 - **Next:** see that the coal reaches the copper furnaces and processing units rise; turrets; then the ship's rounds and the labs, as in the list above.
