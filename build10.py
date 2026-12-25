@@ -190,3 +190,7 @@ for x, y in ((112, -86), (112, -100), (88, -50), (128, -44), (164, -72), (72, -5
         try: W.add(g, 'roboport', x + dx, y + dy); break
         except Clash: pass
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('ports6', [(W.ents[k]['x'], W.ents[k]['y']) for k in W.groups[g] if W.ents[k]['name'] == 'roboport'])
+g = 'boilcoal'      # a branch of the eastern coal belt to the boilers' own belt: the solid fuel they burnt is oil that plastic wants
+W.rm(70, -20, 70, -20); W.add(g, 'splitter', 70, -21, 'W')
+W.path(g, (69, -21), 'W', (46, 55), 'N', pad=40); W.autopole(g); W.connect(g); W.flush(); trim(g)
+print('boilcoal', __import__('collections').Counter(W.ents[k]['name'] for k in W.groups[g]))
