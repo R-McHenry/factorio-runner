@@ -77,3 +77,13 @@ for x in (196, 197, 198): c3.put("transport-belt", x, 8, "E")
 c3.put("transport-belt", 199, 8, "N"); c3.put("transport-belt", 199, 7, "N")
 c3.put("fast-inserter", 200, 7, "W"); c3.put("assembling-machine-2", 202, 7, recipe="copper-cable"); c3.put("fast-inserter", 202, 5, "S")
 c3.cover(MP); c3.write()
+sh2 = W.layer("sulfurhands")            # and the sulfur plant's one hand out gave 138 a minute, for acid and blue packs both
+for y in (97, 98): sh2.put("fast-inserter", 193, y, "E")
+sh2.cover(MP); sh2.write()
+def region(name, x0, y0, x1, y1):       # what stands in a box in the end, but the poles: to lay again after a raid
+    l = Layer(W, name)
+    for q in list(W.layers.values()):
+        for k, (n, x, y, d, a) in list(q.e.items()):
+            if x0 <= x <= x1 and y0 <= y <= y1 and "pole" not in n and any(W.occ.get(c, [0] * 5)[4] == q.name for c in foot(n, x, y, d)): l.e[k] = (n, x, y, d, a)
+    l.write()
+region("westroad", -329, 60, -62, 110); region("mallnorth", 80, -35, 172, 3)
