@@ -206,15 +206,16 @@ def _cand(net):
             if c in W.occ or c in W.block or c in W.reserve: continue
             if all((c[0] + ex, c[1] + ey) in NETS[net] or not W.at(c[0] + ex, c[1] + ey) or not any(w in W.at(c[0] + ex, c[1] + ey)['name'] for w in ('pipe', 'tank')) for ex, ey in D.values()): o.add(c)
     return o
+def _from(net, c):      # headings that leave the net's own pipe into cell c
+    return [d for d, (dx, dy) in D.items() if (c[0] - dx, c[1] - dy) in NETS[net] and (W.at(c[0] - dx, c[1] - dy) or {}).get('name') == 'pipe']
 def link(a, b, k=6, pad=14):
     A, B = _cand(a), _cand(b); pr = sorted(((abs(p[0] - q[0]) + abs(p[1] - q[1]), p, q) for p in A for q in B))[:k * k * 4]; best = None
     for dd, p, q in pr[::4] if len(pr) > 40 else pr:
         if best and dd >= len(best): continue
         r = None
-        for db in ('*',) if False else 'NESW':      # the last piece is a plain pipe: any heading that is reached first will do
-            try: r = W.path(g, p, '*', q, db, kind='pipe', pad=pad, dry=True); break
+        for da in _from(a, p)[:1]:
+            try: r = W.path(g, p, da, q, 'N' if da != 'S' else 'S', kind='pipe', pad=pad, dry=True)
             except Clash: pass
-            if db == 'N': break
         if r and len({q_[1:3] for q_ in r}) == len(r) and (best is None or len(r) < len(best)): best = r
     if best is None: raise Clash(f'no pipe {a}-{b} {len(A)} {len(B)}')
     bd_ = {}
@@ -231,9 +232,11 @@ port('steam', (86, -30), (87, -30), (87, -31), (87, -32), (87, -33)); port('st2'
 port('h1', (84, -39)); port('h1i', (85, -33)); port('h2', (84, -23)); port('h2i', (85, -17))
 port('l1', (86, -39), (86, -40)); port('l2', (86, -23), (86, -24)); port('g1', (88, -39)); port('g2', (88, -23)); port('wb', (84, -28))
 HC = W.add(g, 'chemical-plant', 94, -34, recipe='heavy-oil-cracking', **when('heavy-oil', 8000)); port('wh', (93, -36)); port('hh', (95, -36)); port('lh', (93, -32))
-for i, x in enumerate((93, 98)): W.add(g, 'chemical-plant', x, -25, recipe='light-oil-cracking'); port(f'w{i}', (x - 1, -27)); port(f'lc{i}', (x + 1, -27)); port(f'gc{i}', (x - 1, -23))
-TH2 = W.add(g, 'storage-tank', 98, -33); W.wire(TH2, HC, 'red'); port('ht', (97, -35))
-for c in ((84, -32), (95, -32), (94, -23), (99, -23), (96, -31), (99, -31), (100, -34)): W.reserve[c] = 'liq'      # openings that stay shut
+for i, x in enumerate((93, 98)):
+    W.add(g, 'chemical-plant', x, -25, recipe='light-oil-cracking'); port('w0', (x - 1, -27), (x - 1, -28)); W.add(g, 'pipe-to-ground', x + 1, -27, 'S'); W.add(g, 'pipe-to-ground', x + 1, -30, 'N'); port('gc0', (x - 1, -23))
+port('w0', *[(x, -29) for x in range(92, 98)]); port('lc0', *[(x, -31) for x in range(93, 100)]); port('gc0', *[(x, -23) for x in range(93, 97)]); NETS['lc0'].add((93, -32)); NETS['lh'] = NETS['lc0']
+TH2 = W.add(g, 'storage-tank', 102, -34); W.wire(TH2, HC, 'red'); port('ht', (101, -36))
+for c in ((84, -32), (95, -32), (99, -23), (103, -32), (100, -33), (104, -35)): W.reserve[c] = 'liq'      # openings that stay shut
 def _flood(x, y):
     seen = {(x, y)}; st = [(x, y)]
     while st:
@@ -244,7 +247,7 @@ def _flood(x, y):
     return seen
 NETS['HOMEh'] = _flood(34, -30); NETS['HOMEg'] = _flood(61, -30); NETS['HOMEw'] = _flood(40, -37)
 print({k: len(v) for k, v in NETS.items() if 'HOME' in k})
-LK = [('h1', 'h1i'), ('h2', 'h2i'), ('steam', 'st2'), ('hh', 'ht'), ('h1i', 'h2'), ('hh', 'h1'), ('lc0', 'lc1'), ('l2', 'lc0'), ('lh', 'lc0'), ('l1', 'lh'), ('gc0', 'gc1'), ('g2', 'gc0'), ('g1', 'g2'), ('w0', 'w1'), ('wh', 'w0'), ('wb', 'w0'), ('g1', 'HOMEg'), ('wh', 'HOMEw'), ('h1', 'HOMEh')]
+LK = [('h1', 'h1i'), ('h2', 'h2i'), ('steam', 'st2'), ('l2', 'lc0'), ('g2', 'gc0'), ('wb', 'w0'), ('wh', 'w0'), ('hh', 'ht'), ('h1i', 'h2'), ('l1', 'lc0'), ('hh', 'h1'), ('g1', 'g2'), ('g1', 'HOMEg'), ('w0', 'HOMEw'), ('h1', 'HOMEh')]
 _r = __import__('random').Random(5); _snap = (dict(W.occ), dict(W.ents), list(W.groups[g]), {k: set(v) for k, v in NETS.items()}); _ok = False; _w = {}
 for t_ in range(150):       # the order the pipes are laid in decides whether they all fit: what failed goes earlier
     try:
@@ -264,3 +267,8 @@ for y in (-142, -133, -124):
         if _n >= 20 or any(c in W.occ or c in W.block for c in cs): continue
         W.add(g, 'requester-chest', x, y, **reqs(iron_plate=200)); hand(g, x, y + 1, 'N', 'fast-inserter'); W.add(g, 'electric-furnace', x, y + 3); hand(g, x, y + 5, 'N', **limit('steel-plate', 4000)); W.add(g, 'passive-provider-chest', x, y + 6); _n += 1
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('steel4', _n, W.unpowered(g))
+g = 'stone3'      # drills on the ore left between the worked-out ones (their nine drills were taken up): places picked off the live map
+for x, y, d in ((63, -14, 'N'), (65, -10, 'E'), (67, -16, 'E'), (69, -10, 'N'), (60, -11, 'E'), (71, -16, 'E')):
+    W.rm(x - 1, y - 1, x + 1, y + 1); W.rm(x + 2 * D[d][0], y + 2 * D[d][1], x + 2 * D[d][0], y + 2 * D[d][1])
+    W.add(g, 'electric-mining-drill', x, y, d); W.add(g, 'passive-provider-chest', x + 2 * D[d][0], y + 2 * D[d][1])
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('stone3', W.unpowered(g))
