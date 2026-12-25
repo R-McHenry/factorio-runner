@@ -1,7 +1,7 @@
 """The purple works' cells (block (2,1), x 336-425, y 30-92) counted from the recipe for about 110 packs a minute, and each output hand held to a stock limit, so that no part eats what the others need.  purplebal.py"""
 from cluster import *; from g import *; import mall
 g=main()
-WANT={'electric-furnace':(7,150),'productivity-module':(11,150),'rail':(9,3000)}
+WANT={'electric-furnace':(11,150),'productivity-module':(11,150),'rail':(9,3000)}
 REQ={'electric-furnace':{'steel-plate':40,'advanced-circuit':20,'stone-brick':40},'productivity-module':{'advanced-circuit':20,'electronic-circuit':20},'rail':{'stone':60,'steel-plate':60,'iron-stick':60}}
 A="area={{336,30},{425,92}}"
 C=[(int(a),int(b),r) for a,b,r in (l.split() for l in g.lua("for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='assembling-machine',%s}) do local r=e.get_recipe() if r then rcon.print(math.floor(e.position.x)..' '..math.floor(e.position.y)..' '..r.name) end end"%A).split('\n') if l.strip())]

@@ -1,7 +1,7 @@
 """Stone brick for the electric furnaces of the purple works: crosses of a requester chest and four steel furnaces, coal and stone from the same chest; and one magazine cell of s58 turned to requester chests. s60.py [go|more]   (more: two crosses again, run once)"""
 from cluster import *; from g import *; import sys, mall
 g=main(); P,C=stands(g); L=Layout()
-Q=dict(request_filters=dict(sections=[dict(index=1,filters=[dict(index=1,name='stone',quality='normal',comparator='=',count=200),dict(index=2,name='coal',quality='normal',comparator='=',count=20)])]))
+Q=dict(request_filters=dict(sections=[dict(index=1,filters=[dict(index=1,name='stone',quality='normal',comparator='=',count=100),dict(index=2,name='coal',quality='normal',comparator='=',count=20)])]))
 n=0
 for y in range(36,88,2):
     for x in range(378,424,2):
