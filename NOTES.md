@@ -65,6 +65,12 @@ The log above is the first game's. The second replays its steps with what they t
 - 226:50 packs down to the lab there (step 76). 422 metallurgic packs out of rocks by 232h (step 70), then no copper ore within reach; 232:47-233:30 a lava line (step 77): 91 pipes and the pump cast and made there. Stone filled all chests and stopped the foundry for five hours.
 - **239:16 asteroid reprocessing studied: 500 red, green, blue, space and metallurgic packs.** The last science reached.
 - About 230h the ship, parked over Vulcanus with 288 rounds, was destroyed. The spidertron now stays on Vulcanus till a silo stands there, and home (0 copper ore, no spidertron) can make nothing that needs copper.
+- 239h50 landfill is known and turns 50 stone into one piece: 4,700 stone out of the chests in 12 minutes (assembler 2 by hand order). From then on lava has a sink.
+- 240h-243h48 (step 78) by hand orders on the two machines there: 1,300 cable, plates, gears, 200 circuits, 30 deciders, pumps. **243h50 Vulcanus lives on lava**: the foundry (nine recipes) and assembler 2 (twelve) switch by circuit; first green packs there. My mistakes: the flush button emptied the iron tank (23,000); the valves fed longer than the out hand could clear, so 40 iron barred the copper: they now feed for the first 12 s of a turn.
+- 245h30 quality module studied (red and green packs of both planets), then toolbelt, efficiency module, explosives.
+- 247h20 the repaste of step 78 had set the plant's steam target to 0: the turbine ran dry, half a day of low power. `vlay` keeps row 0's orders now.
+- 248h27 (step 79) **oil out of coal**: refinery (made there, bricks from a stone furnace beside the lab), the chemical plant moved north under five tanks with a bus of five valves. Three faults found and mended: request chest out of the robots' area; a valve opened for the plant's own product; steam with nowhere to go barred the light oil. 250h02 both crackings run.
+- 249h05 (step 80) the big mining drill on the calcite with two solar panels.
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
@@ -83,7 +89,7 @@ The spidertron stays one: the base's own flies to Vulcanus.
 
 ## Rebuild
 `fk sim start --kickoff --folder .game/main`, then `python challenge/NN_*.py main` in this order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 11 ...
-(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77. To step 9 it takes about fifteen minutes.
+(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77 78 79 80. To step 9 it takes about fifteen minutes.
 
 ## Learned
 - **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.
@@ -119,3 +125,7 @@ The spidertron stays one: the base's own flies to Vulcanus.
 - **Ore fields before science.** 1,000 packs of each colour burn 25,000 coal and 17,000 copper ore. Count what lies under the drills before an order of that size.
 - A chest full of a by-product stops a machine for good: lava gives 15 stone a run, rocks as much stone as ore. Plan the sink (or enough chests) before the flow.
 - A ship that waits in orbit goes on shooting: over Vulcanus 288 rounds lasted four hours. Send it away or feed it.
+- A valve that opens on what a machine *holds* also opens for what it *makes*. Let it follow the parts the row asks for.
+- The robots' area is 25 tiles from the port's centre; a chest outside it takes requests and gets nothing, and nothing says so.
+- A turn must outlast the robots' way: 20 seconds were too short for one piece of calcite with ten busy robots.
+- A drawing that is pasted again writes its own (zero) targets: always go through `vlay`/`relay`.
