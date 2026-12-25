@@ -100,4 +100,5 @@ off, so the count of biochambers is fixed.
 ## Next
 - `s18.plan` from s16: Vulcanus and straight back (its orbit costs 100 magazines in two minutes), 740 space packs made at Nauvis, to Gleba, Fulgora's discovery, the voyage there.
 - Three guns, spare parts and packs up by rocket at the next call at Gleba; then a landing (a pad and robots dropped from the hub).
-- To replay from nothing: `start.sh`, then the plans in the order of the table; `B13= B15= B16=` name the save each starts from.
+- To replay from nothing: `replay.sh` holds the chain of plans, saves and settings. It has not been run from end to end in one go
+  (about an hour of machine time); each link was played in the real game, some from hourly saves, as its comments say.
