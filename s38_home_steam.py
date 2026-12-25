@@ -59,3 +59,7 @@ def link_up(box):
         M.append(a)
     if p.ents: p.place(poles=False)
     return used
+def ring(pts, name):
+    """lasers on every free one of these places, each joined to the grid by link_up() afterwards"""
+    ok = [q for q in pts if not standing(laser_posts([q], "t"))]; p = laser_posts(ok, name); p.place(poles=False); return ok
+FE2_RING = [(322, 92), (322, 104), (322, 118), (322, 132), (332, 138), (344, 138), (356, 132), (358, 118), (358, 104), (352, 78), (326, 76), (364, 90)]
