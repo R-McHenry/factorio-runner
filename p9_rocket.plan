@@ -1,10 +1,32 @@
 # The silo made and set, its rocket, the floor and the starter pack, the platform
 from h700
-[ at +2s                                 # the mall's west side helps with low density structures; when the silo is made, better furnaces for its steel
+[ at +2s                                 # engines for the electric engines, at a shop near the head of the plate belt: the blue works at its end get no iron
+  decon 22,3,22,3
+  decon 24,2,24,2
+  recipe @22,1 assembling-machine-2 engine-unit
+  request @22,4 requester-chest iron-plate=80 iron-gear-wheel=40 copper-plate=30 copper-cable=20 steel-plate=30 iron-stick=20 electronic-circuit=30 explosives=30 pipe=60
+  at +8s
+  paste out/h1n_engine-unit.fkp @0,0 ghosts
+  when made electric-engine-unit >= 330
+  decon 22,3,22,3
+  decon 24,2,24,2
+  recipe @22,1 assembling-machine-2 repair-pack
+  at +8s
+  paste out/h1n_repair-pack.fkp @0,0 ghosts
+]
+on upf repeat 10s when made steel-furnace >= 18 and have steel-furnace >= 1 do game --file lua/upg.lua box=17,33,22,53 from=stone-furnace to=steel-furnace
+[ at +2s                                 # the mall's west side: better furnaces for the first steel works, then it helps with low density structures
+  decon 15,27,15,27
+  decon 13,25,13,25
+  recipe @13,27 assembling-machine-2 steel-furnace
+  request @16,27 requester-chest iron-plate=60 steel-plate=60 stone-brick=60 plastic-bar=30 iron-gear-wheel=30 electronic-circuit=20 firearm-magazine=40 copper-plate=100 pipe=30
+  at +8s
+  paste out/m1w_steel-furnace.fkp @0,0 ghosts
+  when made steel-furnace >= 35
   decon 15,27,15,27
   decon 13,25,13,25
   recipe @13,27 assembling-machine-2 low-density-structure
-  request @16,27 requester-chest iron-plate=60 steel-plate=60 plastic-bar=30 iron-gear-wheel=30 electronic-circuit=20 firearm-magazine=40 copper-plate=100 pipe=30 engine-unit=5
+  request @16,27 requester-chest iron-plate=60 steel-plate=60 plastic-bar=30 iron-gear-wheel=30 electronic-circuit=20 firearm-magazine=40 copper-plate=100 pipe=30
   decon 50,-36,50,-36
   at +8s
   paste out/m1w_low-density-structure.fkp @0,0 ghosts
@@ -39,7 +61,7 @@ on askhub repeat 60s when made crusher >= 2 do game --file lua/ask_hub.lua name=
   decon 16,26,16,26
   decon 14,24,14,24
   recipe @16,24 assembling-machine-2 rocket-silo
-  request @16,27 requester-chest iron-plate=60 steel-plate=200 concrete=300 processing-unit=100 electric-engine-unit=100 pipe=50 iron-gear-wheel=30 electronic-circuit=20 copper-plate=100 plastic-bar=30 firearm-magazine=20 engine-unit=5
+  request @16,27 requester-chest iron-plate=60 steel-plate=200 concrete=300 processing-unit=100 electric-engine-unit=100 pipe=50 iron-gear-wheel=30 electronic-circuit=20 copper-plate=100 plastic-bar=30 stone-brick=60 firearm-magazine=20
   at +8s
   paste out/m1n_rocket-silo.fkp @0,0 ghosts
   at +20s
@@ -51,7 +73,7 @@ on askhub repeat 60s when made crusher >= 2 do game --file lua/ask_hub.lua name=
   decon 16,26,16,26
   decon 14,24,14,24
   recipe @16,24 assembling-machine-2 space-platform-foundation
-  request @16,27 requester-chest iron-plate=120 steel-plate=200 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=5 copper-cable=100 plastic-bar=30 low-density-structure=40 electric-engine-unit=20 processing-unit=5
+  request @16,27 requester-chest iron-plate=120 steel-plate=200 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 copper-cable=100 plastic-bar=30 low-density-structure=40 electric-engine-unit=20 processing-unit=5
   at +10s
   paste out/m1n_space-platform-foundation.fkp @0,0 ghosts
   at +20s
@@ -61,7 +83,7 @@ on askhub repeat 60s when made crusher >= 2 do game --file lua/ask_hub.lua name=
   decon 16,26,16,26
   decon 14,24,14,24
   recipe @16,24 assembling-machine-2 space-platform-starter-pack
-  request @16,27 requester-chest iron-plate=120 steel-plate=60 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=5 processing-unit=20 space-platform-foundation=60 plastic-bar=30 low-density-structure=40 electric-engine-unit=20
+  request @16,27 requester-chest iron-plate=120 steel-plate=60 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 processing-unit=20 space-platform-foundation=60 plastic-bar=30 low-density-structure=40 electric-engine-unit=20
   at +8s
   paste out/m1n_space-platform-starter-pack.fkp @0,0 ghosts
   when have space-platform-starter-pack >= 1
@@ -70,7 +92,7 @@ on askhub repeat 60s when made crusher >= 2 do game --file lua/ask_hub.lua name=
   decon 16,26,16,26
   decon 14,24,14,24
   recipe @16,24 assembling-machine-2 space-platform-foundation
-  request @16,27 requester-chest iron-plate=60 steel-plate=200 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=100 pipe=30 engine-unit=5 copper-cable=100 plastic-bar=30 low-density-structure=40 electric-engine-unit=20 processing-unit=10
+  request @16,27 requester-chest iron-plate=60 steel-plate=200 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=100 pipe=30 copper-cable=100 plastic-bar=30 low-density-structure=40 electric-engine-unit=20 processing-unit=10
   at +8s
   paste out/m1n_space-platform-foundation.fkp @0,0 ghosts
   when have space-platform-foundation >= 70
@@ -82,7 +104,7 @@ on fill repeat 10s when research rocket-silo and made rocket-silo < 1 do game --
 on hunt repeat 1s when made rocket >= 60 do game --file lua/hunt.lua low=1300 full=110 fit=1700
 on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
 on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
-on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=rocket-silo,mining-productivity-1,physical-projectile-damage-4,refined-flammables-2,weapon-shooting-speed-3
+on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=rocket-silo
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=0,30 keep=40
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
 on watch repeat 20s when made gun-turret >= 1 do game --file lua/watch.lua

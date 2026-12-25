@@ -39,13 +39,16 @@ See the bottom of this file for the latest state.
 | 2:41 | `p4_blue` | flamethrowers known; military packs flow |
 | 3:15 | `p5_fire` (h245) | a ring main of crude to flame turrets, 24 labs busy for the whole half hour, robotics known |
 | 4:00 | `p6_silo` (h315) | advanced oil with cracking, coal on a belt to the plastic plant, 14 flame turrets, 74 logistic robots; low density structure known; nothing standing in ruins |
-| 5:00 | `p7_rocket` (h400) | 17 flame turrets on one ring main: no guard lost for an hour; processing units, rocket fuel, concrete known; silo science begun |
-| 6:00 | `p7_rocket`, an earlier version without the west field | 280 processing units and 1100 concrete in store, silo science 22%; the home iron field runs out (45k left, 400 plates a minute and falling) |
+| 5:00 | `p7_rocket` (h400) | the spider has cleared the west; the west iron field stands (20 drills, two roboports, 4 flame turrets, 40 guns); 40 builders and 30 carriers more; nothing in ruins |
+| 5:30 | `p7_rocket` | half an hour without one loss; 161 processing units, silo science 26% |
+| 6:00 | `p8_silo` (h530) | second copper rows, stone again: 1033 concrete, 227 processing units, silo science 42% |
+| 7:00 | `p8_silo` | silo science 96%; 74 spawners and 59 worms killed in all, the whole west, north and home side free of nests |
+@@LATER@@
 
-**Only drawn, not yet played to the end**: the silo itself (`out/silo.fkp`), foundations and starter pack (end of `p7_rocket`).
+@@DRAWN@@
 
 ### How the plans chain
-`p1_open` > `p2_science` > `p3_steel` > `p4_blue` > `p5_fire` > `p6_silo`. Each begins with `from SAVE`. Two drawings read what stands from the
+`p1_open` > `p2_science` > `p3_steel` > `p4_blue` > `p5_fire` > `p6_silo` > `p7_rocket` > `p8_silo` > `p9_rocket`. Each begins with `from SAVE`. Two drawings read what stands from the
 save before them: `lua/occ.lua` writes `occ-SAVE.txt`, then `python ring.py h245` draws the fire ring and `python silo.py h315 45,-21,52,-16` the silo works.
 All other drawings: `python make_*.py`.
 
@@ -57,6 +60,21 @@ West field: `lua/occ.lua` at h400, then `python west.py h400` (roboports, trunk 
 - Piercing rounds matter too: the same base without them lost 100 guns in an hour. But they eat a steel each two rounds: count them in the steel.
 - Kill nothing that plays: a helper's 300-second limit cut a long play and spoiled the save it had started from (made again from the save before, to the same tick and numbers).
 - The home iron (270k) is gone after six and a half hours at 900 a minute. The next field lies at (-160..-142,72..87), 360k.
+
+### Learned after 4:00: the spider's hunt (`lua/hunt.lua`)
+- **Hit and run clears nests.** Standing and shooting, the spider died among 60 small spitters with its rockets spent on them. Now it shoots from 33 cells, and when
+  25 enemies are near it walks home and the swarm dies on the home guns and flames; it mends (repair packs in its trunk, its own robots) and loads, and goes again. Its
+  rockets are off at home. 170 rockets took the first six spawners; 2,300 rockets the 74 of two hours, without the spider falling below 1,300 of 3,000.
+- It needs: rockets (one small shop makes 5 a minute), 40 repair packs in the trunk, and a resting place **inside** a roboport's 25 cells, or it never loads.
+- After the first hour of it the guards at home lost nothing any more, and an outpost 140 cells away stood where three tries had failed.
+- **Robots were the real brake at 4:30**: none free of 30 builders and 50 carriers, though every shop had goods. Forty more of each and the works moved.
+- A new port far out draws robots from home; if the port between dies, they are cut off there. Guard the middle port first.
+- Ghosts of turrets, belts and drills far out were all built in four minutes once the nests were gone.
+
+### Learned after 5:30
+- A shop's goods stop for one missing thing: the concrete for a chest under the stone drill, the oil for one rule left out of the next plan (`conv.lua`).
+- Robots can put one stack of each good straight into a machine (`lua/fill.lua`); past that its hands do it, 50 a minute for a plain one.
+- All that lies at the end of the plate belt starves first (engines at the blue works), while shops at its head are full.
 
 ### Learned after 1:45
 - **A wave breaks a base whose robots are busy.** With 500 ghosts laid at once the guards got neither rounds nor repairs and a wave of 160 went

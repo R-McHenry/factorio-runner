@@ -10,3 +10,4 @@ v = Lay("m1w_steel-furnace", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.in
 for it, lim in (("asteroid-collector", 2), ("crusher", 2)): v = Lay(f"m1w_{it}", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto(it, lim)); v.save()
 v = Lay("m1w_low-density-structure", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto("low-density-structure", 200)); v.save()
 v = Lay("m1w_steel-furnace", over=["mall1", "sc_red"]); v.ins(15, 27, "W"); v.ins(13, 25, "N", **upto("steel-furnace", 9)); v.save()
+v = Lay("h1n_engine-unit", over=["plant"]); v.ins(22, 3, "N"); v.ins(24, 2, "E", **upto("engine-unit", 40)); v.save()
