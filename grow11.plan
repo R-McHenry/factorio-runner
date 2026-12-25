@@ -111,6 +111,11 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   recipe @17,46 assembling-machine-2 gun-turret          # fifteen from what is left in its chests, for the southeast
   paste out/guard_se.fkp @0,0 ghosts
   carry speed-module 4 in @6,34 --name rocket-silo          # some 55 launches to come at three and a half minutes each: the silo is the narrow place
+  carry iron-plate 800 in @14,53 --name iron-chest          # then rounds: two hundred guns had emptied the store
+  when made speed-module >= 16
+  recipe @17,53 assembling-machine-2 firearm-magazine
+  at +4m
+  carry iron-plate 1200 in @14,53 --name iron-chest
 ]
 [ # the freighter: Spine's Swallow (the toolkit's own drawing), over Nauvis
   when made space-platform-starter-pack >= 2
