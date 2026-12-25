@@ -45,13 +45,6 @@ recipes and research. No item is made by script. No bench game has given the run
 | 20:41 | second workshop, sixteen benches off the bus's east end |
 | 22:46 | the south was broken into (24 furnaces, 6 labs, 21 guns, the poles of two ports); mended in five minutes of game |
 | 22:46 | the kit's 50 logistic robots taken out of the first port: none was ever used, none is in a port now |
-| 34:31-35:20 | 128 lasers; coal plant (13 boilers) with an island grid that starts it again after a brownout; several lines from here were lost and reloaded |
-| 36:00-36:19 | the nest beside the coal plant destroyed by 36 lasers massed, then stepping forward (`boot46`, `boot47`) |
-| 36:25 | **planet-discovery-vulcanus** researched (the labs had only wanted white packs) |
-| 37:11 | **the ship Magpie complete**: 444 tiles, nine guns, two thrusters, seven panels, ten rockets, all cargo hand-carried by construction robots (`boot56`) |
-| 37:54 | **planet-discovery-fulgora** researched; the base whole, one loss in half an hour |
-| 38:28-38:33 | **the Magpie flies to Vulcanus and back**: 1,500 rounds at departure, 1,074 over Vulcanus, 413 on return; 28 of 446 floor tiles and a flank with two guns lost (`boot52`, save b52) |
-
 | 27:43 | northern copper field: ore home over 200 cells; for a while the north was a robot network of its own, fed over one long hand |
 | 29:49 | first laser turrets: the nests by the copper, which 200 guns had not dented, gone in one minute by 12 lasers |
 | 30:25 | the southern nests (11) swept by lasers in two and a half minutes |
@@ -60,6 +53,12 @@ recipes and research. No item is made by script. No bench game has given the run
 | 31:01 | **second platform, "Magpie", founded**: it becomes the ship |
 | 32:25 | steam plant on surplus gas (chemical plant, solid fuel, belt, 7 boilers, 14 engines, 12.6 MW): the reactor's cells were nearly gone |
 | 33:58 | first rocket of floor up to Magpie, eight more to come |
+| 34:31-35:20 | 128 lasers; coal plant (13 boilers) with an island grid that starts it again after a brownout; several lines from here were lost and reloaded |
+| 36:00-36:19 | the nest beside the coal plant destroyed by 36 lasers massed, then stepping forward (`boot46`, `boot47`) |
+| 36:25 | **planet-discovery-vulcanus** researched (the labs had only wanted white packs) |
+| 37:11 | **the ship Magpie complete**: 444 tiles, nine guns, two thrusters, seven panels, a dozen rockets, all cargo hand-carried by construction robots (`boot56`) |
+| 37:54 | **planet-discovery-fulgora** researched; the base whole, one loss in half an hour |
+| 38:28-38:33 | **the Magpie flies to Vulcanus and back**: 1,500 rounds at departure, 1,074 over Vulcanus, 413 on return; 28 of 446 floor tiles and a flank with two guns lost (`boot52`, save b52) |
 
 The run goes back to a save whenever a play fails (about a dozen times by now, mostly around the copper field and its nests): the clock is that of the line that was kept.
 
