@@ -1,0 +1,3 @@
+-- TEST BENCH ONLY: the ship's goods given into the hold, its studies known
+local F=game.forces.player for _,t in pairs{"space-platform","space-science-pack","space-platform-thruster","planet-discovery-vulcanus"} do F.technologies[t].researched=true end
+local h=game.surfaces["platform-1"].platform.hub.get_inventory(defines.inventory.hub_main) for n,c in pairs{["space-platform-foundation"]=170,["assembling-machine-2"]=1,["solar-panel"]=6,inserter=30,["chemical-plant"]=3,thruster=1,pipe=40,["pipe-to-ground"]=4,["transport-belt"]=40,["gun-turret"]=8,["piercing-rounds-magazine"]=400,["iron-ore"]=200} do h.insert{name=n,count=c} end rcon.print("bench ship")

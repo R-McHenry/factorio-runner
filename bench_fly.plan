@@ -1,0 +1,15 @@
+# TEST BENCH, not the run: can the little station fly to Vulcanus
+from bench_sta
+[ at +2s
+  game --file lua/bench_ship.lua a=1
+  game --file lua/station2.lua surface=platform-1
+  game --file lua/flight.lua surface=platform-1 step=1
+  at +90s
+  game --file lua/flight.lua surface=platform-1 step=2
+  at +4m
+  game --file lua/ship.lua a=1
+  save bench_ship
+  game --file platform.lua go name=P to=vulcanus
+]
+on v repeat 15s when made gun-turret >= 1 do game --file lua/ship.lua a=1
+end 6h12m
