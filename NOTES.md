@@ -136,3 +136,12 @@ Three tellings of the last hour were played; the plan as committed (`grow11.plan
 2. Why the processing units stopped (the cells at -11,123, -22,132 and -9,57 were switched off and on again several times: `lua/asks.lua`), then the iron drills (`out/mine_iron2.fkp`) and the labs.
 3. Rounds for the ship: Fulgora has iron plates in store; an assembler there and its own silo can load her for the way home. Rocket fuel is the scarce part there (63 were sent, one rocket takes about 45).
 4. Packs home every trip, then the techs they open; Vulcanus is the next planet.
+
+## Third job (25 December, 01:20 to 01:22): why home was dying (played, 25h34 on)
+- Processing units stood at 0 because **copper plates and plastic were at 0**: 53 of 56 copper drills were backed up and 71 furnaces had **no fuel**. The coal mine was down to 4 of 14 drills.
+  Meanwhile iron ran into steel: 14,752 in store.
+- The mine's repairs had stood as ghosts since the raids although everything was in store: `way_coal` had a **gap of 55 tiles** between its ports at y -297 and -352 (robots cross 50), so the
+  two ports at the mine were a network of their own with no robot in it. The earlier line in these notes that "its own robots mend the mine since" was wrong. This is behind the fourth blackout too.
+- `out/way_coal_gap.fkp`, one port at 7,-325, was pasted at 25h52. By 26h02 all 14 coal drills stood. FUEL_LINE
+- Gun turrets are at 0 in store and 10 are still ghosts at the coal mine: make turrets next.
+- **Next:** see that the coal reaches the copper furnaces and processing units rise; turrets; then the ship's rounds and the labs, as in the list above.
