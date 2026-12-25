@@ -16,3 +16,9 @@
   clock each). New blocks at the end that begin with `when time >= N` resume at once.
 - The same rewind comes from a new block whose first wait is already true when the play resumes: put the time well ahead of the clock,
   and put it after every other statement (even one before the last `on` lines replays the whole plan).
+- **The clock of a long play goes to reading, not to the game.** Profiled at 20h34 of the real run (25 December): of 28 s the game ran 6 s; 17 s were `glance.pieces`
+  reading back every pasted piece twice a look (0.55 s each, through Lua, as this machine does not let the process memory be opened). `tools/fk5.py`, a wrapper that touches no toolkit
+  file, reuses one reading for a game minute, saves every 5 game minutes, looks every 30 s: 480 to about 1,150 updates a second.
+- The checkpoint key holds the **contents** of every script an acted line named: a change to `lua/beat.lua`, which a beat has called since the start, replays the whole plan. A changed
+  script needs a new name and a new line.
+- `carry` over a plan's stop is fine, but changing the text after a `when` that already waits goes back to where that wait began.

@@ -105,3 +105,14 @@ beyond every robot net and reached only by the spider. In the first telling the 
 Cause: the one power source hung on an outpost held by one repairer. The run was stepped back to 20h10. There the
 spider stays on duty, ten more guns are asked for the mine, and the robot highway to the mine (way_coal, 9 ports) comes
 an hour and a half earlier. The voyage waits for that highway.
+
+### After the step back (played, 20h10 on)
+- 20h15: the spider met a raid on the march at (4,-307) and died: it has no shields and no weapon. `walk2.lua` is the far builder with two rules more: it does not set out while ten or more
+  biters are within 60 tiles of its road, and it turns home when hurt or when a dozen are near and few guns are. It mended the coal mine by 20h32 (14 drills, 18 guns).
+- 21h11: the highway to the coal mine stood, 9 ports. Its own robots mend the mine since.
+- 21h10 to 21h27, first telling: a third blackout. Nine empty ports filling their buffers (100 MJ each) and the reactor gone cold put demand over the plant's 25 MW; the boilers are fed by
+  electric inserters, so a dip starves them beside full belts. Stepped back to 21h02 and shed load: iron mine 62 to 8 drills, the labs (31) taken down, three yard cells
+  off. Demand fell to 11 MW. The iron cut went too deep (processing units fell from 9 to 3 a minute, and a rocket part takes one), so the drills were put back at 22h44.
+  Worth doing next time: burner inserters at the boilers.
+- **21h39: the spider launched to the freighter; 21h51 it stood on Fulgora.** 22h06: ports, rods, chests and landing pad stand there; recycling researched from a broken vault.
+- Trips 2, 3 (half) and 4 were loaded together; she waited only on rocket parts, about 50 processing units a rocket.

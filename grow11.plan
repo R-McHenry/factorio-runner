@@ -271,10 +271,10 @@ on keep repeat 1m when alert no-research do research speed-module planet-discove
   at +5m
   game --file lua/spider.lua go -80,-95 -120,-90 -178,-66 unit=spider-f
   when made recycler >= 16
-  game --file out/cargo_f2.lua hub=swallow trip=3 as=t3
+  game --file out/cargo_f4.lua hub=swallow trip=3 as=t3
   when built fsilo
   game --file out/cargo_nauvis.lua hub=swallow trip=em as=packs
-  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100,carbon>60 fulgora:carbon>60,electromagnetic-science-pack>199
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1000,ice>100,carbon>60 fulgora:carbon>60,electromagnetic-science-pack>199
   game --file out/cargo_nauvis.lua pad=-118,45 trip=em as=packs
 ]
 [ when made logistic-robot >= 90
@@ -539,8 +539,15 @@ on walk2 repeat 30s when time >= 1264m do game --file lua/walk2.lua
 [ # the pipes she has are enough for the works; the silo maker's follow
   when time >= 1376m
   game --file lua/cargo_less.lua hub=swallow pipe=37
-  when time >= 1406m
-  game --file out/cargo_f2.lua hub=swallow trip=4 as=t4
+  when time >= 1399m
+  game --file out/cargo_f2.lua hub=swallow trip=0
+  game --file out/cargo_f2.lua hub=swallow trip=0 as=t4
+  game --file out/cargo_f4.lua hub=swallow trip=3 as=t3
+  game --file lua/cargo_less.lua hub=swallow repair-pack=10
   carry processing-unit 60 in @14,47 --name iron-chest
+]
+[ # the rehearsal flew with 800 rounds
+  when time >= 1386m
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1000,ice>100,carbon>60 fulgora:quiet>60,carbon>60
 ]
 end +900m
