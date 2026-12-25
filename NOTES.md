@@ -37,6 +37,7 @@
 | s20 | 61h28m | (replay from 61h18m, `s19.plan`) a heating tower set at the reactor (its hand was the wrong way round and fed nothing until 64h; the last uranium cells were burnt by then); A second trip to Fulgora and back cost 9 of 14 guns and a quarter of the hub: that crossing needs more than 1,750 magazines both ways. Play goes on from before it |
 | s23 | 63h40m | **production science**: modules, logistics 2, productivity module, railway and the pack itself researched, 75 packs made in the mall (750 rails, 25 electric furnaces, 25 modules), spent on effect-transmission |
 | s24 | 64h29m | battery plant on the acid pipe, robot frames, 12 more logistic robots (62 now); the base runs on rocket fuel alone, core held at about 700 degrees by `heatwire.lua` |
+| s27 | 67h26m | **utility science**: 150 packs from the mall (50 frames, 100 processors, 150 light structures), spent on robot speed 3; the ship meanwhile stocked itself to 3,342 magazines at Nauvis |
 
 The flight was replayed five times from q3; what each lacked is under "learned". The last one waited until 750 processing
 units and light structures and 600 rocket fuel lay in store, and carried spare collectors and assemblers.

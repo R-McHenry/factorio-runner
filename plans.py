@@ -251,6 +251,13 @@ def stage24(hours, save, surface="platform-1"):      # batteries, robot frames: 
         mkx("flying-robot-frame", 50, 7, steel_plate=1, battery=2, electronic_circuit=3, electric_engine_unit=1), ask(64, 55, **PARTS), ["  when research utility-science-pack", "  when have processing-unit >= 100", "  when have low-density-structure >= 150"], mkx("utility-science-pack", 50, 8, processing_unit=2, low_density_structure=3, flying_robot_frame=1), ["  save s25", "  when have utility-science-pack >= 149", "  save s26"], GEARS(),
         ["  request @58,76 requester-chest automation-science-pack=40 logistic-science-pack=40 chemical-science-pack=40 utility-science-pack=40", G("front.lua worker-robots-speed-2 worker-robots-speed-3"), "  when research worker-robots-speed-3", "  save s27"])
     return o + [end, ""]
+def stage28(hours, save, surface="platform-1"):      # the round: packs made at Nauvis, Fulgora, home to Gleba with them, back to the harbour
+    o = [l for l in stage18(hours, save, "planet-discovery-fulgora", surface) if not l.startswith("on tr") and "front.lua" not in l and "save s18" not in l and "@64,55 requester-chest stone=1" not in l]; end = o[-2]; o = o[:-2]
+    fly = "cruise=25 fill=20 rounds=180"; voyage = lambda k, what: f"on tr{k} repeat 10s when time >= 15s do " + G(f"ship.lua trip={k} {what} {fly}").strip()
+    o += ["on hea repeat 30m when time >= 1m do " + G("heatwire.lua T=700").strip(), "request @58,76 requester-chest automation-science-pack=40 logistic-science-pack=40 chemical-science-pack=40 space-science-pack=40"]
+    o += [voyage(6, "go=fulgora from=nauvis packs=760 have=space-science-pack:760 mags=2500"), voyage(7, "go=gleba from=fulgora mags=0"), voyage(8, "go=nauvis from=gleba none=space-science-pack mags=600")]
+    o += block("what the packs buy", ["  when have space-science-pack >= 400", "  save s28", G("front.lua landing-pad-unloading-bay"), "  when research landing-pad-unloading-bay", "  save s29"])
+    return o + [end, ""]
 def stage12(hours, save, tech="space-platform-thruster"):      # requester chests can be made once logistic-system is in: the blue bench and the labs get theirs back; the platform keeps flying
     o = ["from " + save]
     for b in stage10(hours):
@@ -274,6 +281,7 @@ open(os.path.join(HERE, "s18.plan"), "w").write("\n".join(stage18(H10, os.enviro
 open(os.path.join(HERE, "s19.plan"), "w").write("\n".join(stage19(H10, os.environ.get("B19", "s18w"))))
 open(os.path.join(HERE, "s21.plan"), "w").write("\n".join(stage21(H10, os.environ.get("B21", "s20"))))
 open(os.path.join(HERE, "s24.plan"), "w").write("\n".join(stage24(H10, os.environ.get("B24", "s23"))))
+open(os.path.join(HERE, "s28.plan"), "w").write("\n".join(stage28(H10, os.environ.get("B28", "s27x"))))
 open(os.path.join(HERE, "s16.plan"), "w").write("\n".join(stage16(H10, os.environ.get("B16", "s15k"), "B16" in os.environ)))
 open(os.path.join(HERE, "s15.plan"), "w").write("\n".join(stage15(H10, os.environ.get("B15", "s14b"))))
 open(os.path.join(HERE, "p7.plan"), "w").write("\n".join(stage15(5, "bs15")))

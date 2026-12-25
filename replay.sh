@@ -17,3 +17,4 @@ draw B18=s16; play s18                                                # Vulcanus
 draw B18=s16 B19=s18w; play s19                                        # from an hourly save an hour after s18 (s18w), before the ship leaves for Fulgora: the tower at the reactor, Fulgora and back
 draw; play s21                                                        # from s20, the ship staying at Nauvis: production science (s22, s23)
 draw; play s24                                                        # from s23: batteries, robot frames, utility science
+draw; play s28                                                        # from an hourly save after s27 (s27x, 67h40m): packs, Fulgora, Gleba, Nauvis
