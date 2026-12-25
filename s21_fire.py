@@ -3,7 +3,8 @@ Fifty packs teach the flamethrower turret, and since stage 18 crude runs through
 and the turrets stand in it like beads, each passing the crude to the next. Runs from s19f (43:40), when the iron mine still stood: the platform came first once (46:51), and the house fell round it."""
 from s19_power import *
 from fk.game import write as W
-LEARN21 = ["flamethrower", "refined-flammables-1", "laser-shooting-speed-1", "refined-flammables-2", "laser-weapons-damage-2", "laser-shooting-speed-2", "stronger-explosives-3", "logistic-system", "braking-force-1"]
+LEARN21 = ["logistic-system", "laser-weapons-damage-1", "refined-flammables-3", "laser-shooting-speed-3", "laser-weapons-damage-2", "military-3", "stronger-explosives-3", "laser-weapons-damage-3", "braking-force-1"]
+from parts import mine
 def begin21(name):
     r, sp, w, g = begin17(name); COAL.append(over); g.sheets["town 1"] = town1_now; g.sheets["depots"] = depot_yard; fleet(r, g, 7); w.only = False; w.farx = 330                    # what lies in ghosts beyond the iron mine waits for a walk of its own
     if name != "s19f": quads(w)
@@ -119,6 +120,15 @@ def mine22(r, sp, w, g):
         if n in ("town 1", "town 2"): S = f(); L = [k for k in lost(r, S) if k[0] not in ("gun-turret", "laser-turret")]; r.lay(patch(S, L), n)
     def ok(): w.first = {k: v for k, v in bill_of_ghosts(r, 195, -125, 345, 95).items() if "turret" not in k}; return not w.first
     w.until(ok, "the iron mine is whole", limit=60 * MIN, hook=look); w.first = {}; w.later = (); r.save("s21i")
+def mine_h(r):
+    """The rest of the home patch: a second row of drills on the old mine's own belt, behind the ring of fire. 149,000 ore at 58:15."""
+    no = power.taken(r, -45, 60, 5, 92); S = Sheet2(); ps = mine(S, -34, 71, 4); S.belt((-34, 71), (-2, 71))
+    for k in [k for k in S.e if k[0] == "electric-mining-drill" and set(tiles(*k)) & no]: del S.e[k]
+    S.wire(ps[-1], S.put(MP, -5.5, 73.5)); return S, ps, [k for k in S.e if set(tiles(*k)) & no]
+def keep21(r, sp, w, g, hours=1, name="s21j"):
+    """Hours of plain running: what is broken is laid again, robots and poles are kept on the shelf."""
+    w.want = {"repair-pack": 80, "construction-robot": 12, "medium-electric-pole": 30, "transport-belt": 150, "pipe": 60, "electric-mining-drill": 12}; w.first = {"construction-robot": 4}; w.later = ("gun-turret", "flamethrower-turret"); look = post(r, sp, w, g); t0 = r.tick
+    w.until(lambda: r.tick - t0 > hours * 60 * MIN, "an hour" if hours == 1 else f"{hours} h", limit=hours * 60 * MIN + MIN, hook=look); r.save(name)
 def tower(r):
     """Green circuits off the two plate belts beside the benches: a cable machine over a circuit machine, sixty a minute and not one plate carried by air."""
     S = Sheet2(); A = "assembling-machine-2"; S.tile(A, 104, 6, 0, recipe="copper-cable"); S.tile(A, 104, 10, 0, recipe="electronic-circuit")
@@ -153,6 +163,7 @@ if __name__ == "__main__":
     if a == "mine": mine21(r, sp, w, g); a = "space"
     if a == "crew": crew21(r, sp, w, g); a = "space"
     if a == "mine2": mine22(r, sp, w, g); a = "space"
+    if a[:4] == "keep": keep21(r, sp, w, g, float(a[4:] or 1)); a = "done"
     if a == "whole": whole(r, sp, w, g); a = "ship"
     if a == "all": fuel_fix(r); tidy(r); shop(r, w); hold(r, sp, w, g); a = "fire"
     if a == "s21a": bay_fix(r); a = "ring"
