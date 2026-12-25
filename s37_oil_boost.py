@@ -102,3 +102,30 @@ def pack_taps():
     p.ins(172, -25, S, "fast-inserter", **k("logistic-science-pack")); p.chest(172, -24, "storage-chest")
     p.ins(200, -42, N, "fast-inserter", **k("chemical-science-pack")); p.chest(200, -43, "storage-chest")
     poles(p, [(173, -25), (201, -42)]); return p
+def oil_lasers():
+    """a ring of lasers round the oil field: razed twice (minutes ~2320 and ~2500), each time from the south"""
+    Q = [(172, 251), (176, 251), (186, 250), (191, 247), (196, 243), (197, 236), (197, 230), (165, 241), (164, 247), (170, 231), (183, 228), (190, 250), (168, 254)]
+    ok = [q for q in Q if not standing(laser_posts([q], "t"))]; p = laser_posts(ok, "oil lasers"); p.place(); return ok
+def fill_beacons(box, mod="speed-module"):
+    return lua(f"local n=0 for _,e in pairs(S.find_entities_filtered{{name='beacon',area={{{{{box[0]},{box[1]}}},{{{box[2]},{box[3]}}}}}}}) do local i=e.get_module_inventory() if i.is_empty() then S.create_entity{{name='item-request-proxy',position=e.position,force=F,target=e,modules={{{{id={{name='{mod}'}},items={{in_inventory={{{{inventory=i.index,stack=0,count=1}},{{inventory=i.index,stack=1,count=1}}}}}}}}}}}} n=n+1 end end P('beacons asking',n)")
+def frames():
+    """robot frames hold yellow science back, and batteries hold the frames back: four beacons at the battery maker, a new pod for frames at (188,70)"""
+    p = Plan("battery beacons")
+    for x, y in ((42, -17), (45, -17), (39, -18), (42, -8)): p.add("beacon", x-1, y-1)
+    poles(p, [(44, -20), (44, -8)]); print(standing(p)); p.place()
+    q = fast_pod(188, 70, {k: ("flying-robot-frame", 60) for k in "NESW"}); q.name = "frame pod 2"
+    for e in q.ents:
+        if e["name"] == "passive-provider-chest": e["name"] = "storage-chest"
+    print(standing(q)); q.place()
+    return recipe(30.5, 18.5, "laser-turret", 32.5, 18.5, 20)
+def store_pod(cx, cy, mach, extra=None, name="store pod"):
+    """fast_pod with storage chests for its goods (they need no advanced circuits)"""
+    q = fast_pod(cx, cy, mach, extra); q.name = f"{name} {cx},{cy}"
+    for e in q.ents:
+        if e["name"] == "passive-provider-chest": e["name"] = "storage-chest"
+    return q
+def red_pods(a=(224, 68), b=(180, 64)):
+    """advanced circuits for the robots' shops, so that the blue works keep all of theirs: one pod of four makers, one of cable and circuits"""
+    P1 = fast_pod(*a, {k: ("advanced-circuit", 300) for k in "NESW"}, {"copper-cable": 160, "electronic-circuit": 60, "plastic-bar": 60})
+    P2 = fast_pod(*b, {"N": ("copper-cable", 800), "W": ("copper-cable", 800), "E": ("copper-cable", 800), "S": ("electronic-circuit", 600)}, {"copper-plate": 300, "copper-cable": 200, "iron-plate": 60})
+    return P1, P2
