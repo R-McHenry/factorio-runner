@@ -17,7 +17,7 @@ FIRST = 10               # pages 1 to 9 are cells
 STEM = (10, 9)           # the meristem's deployer
 WAIT = 600               # ticks the stock must hold the bill
 BRAIN = ("dep", "say", "if", "eye", "theirs")
-MAKES = {3: ("assembling-machine-1", "electric-mining-drill", "inserter", "blueprint-deployer", "firearm-magazine"),
+MAKES = {3: ("assembling-machine-1", "electric-mining-drill", "inserter", "blueprint-deployer"),
          6: ("constant-combinator", "decider-combinator", "area-scanner", "arithmetic-combinator")}
 KEEP = {"assembling-machine-1": 2, "electric-mining-drill": 4, "inserter": 20, "blueprint-deployer": 1,
         "constant-combinator": 1, "decider-combinator": 1, "area-scanner": 1}
@@ -249,7 +249,9 @@ LAP = [("rest", {}, {}),
        ("rest", {}, {}),
        ("turrets", {0: ("gun-turret", {"iron-plate": 40, "copper-plate": 20, "iron-gear-wheel": 20}, 24)}, {"gun-turret": 20}),
        ("rest", {}, {}),
-       ("home guard", {}, {}),      # drawn again every lap: what biters took comes back
+       ("magazines", {0: ("firearm-magazine", {"iron-plate": 60}, 250)}, {"firearm-magazine": 200}),
+       ("rest", {}, {}),
+       ("home guard", {}, {}),      # drawn again every lap: what biters took comes back, and every turret gets ten magazines more
        ("rest", {}, {}),
        ("poles", {0: POLES}, {"medium-electric-pole": 50}),
        ("rest", {}, {}),

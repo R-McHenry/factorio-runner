@@ -1,10 +1,10 @@
 """The territory of the main run: the cell of prospect.py (four brains for its neighbours, four for mines, one for guns)
-with the page numbers it has in the main genome. Behind the tape (pages 10 to 43) and the lap (44 to 66) stand the pages
+with the page numbers it has in the main genome. Behind the tape (pages 10 to 43) and the lap (44 to 68) stand the pages
 of the mining tile, for its four sides and for the four places where a cell plants the first, the guard post,
 and the second generation of the packs organ.
 """
 import flood, organs, prospect
-CELL, LOOP, TILE, PACKS2 = 9, 44, 67, 76        # pages: the cell, the first of the lap, the first mining tile
+CELL, LOOP, TILE, PACKS2 = 9, 44, 69, 78        # pages: the cell, the first of the lap, the first mining tile
 NEEDS = {"iron-ore": 5000, "copper-ore": 5000, "coal": 3000, "stone": 2000}     # an ore is dug while less than this lies in stock
 
 
