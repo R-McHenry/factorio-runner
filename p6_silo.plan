@@ -116,7 +116,13 @@ from h315
   when have repair-pack >= 15 and have rocket >= 60
   game --file spider.lua go -46,44
   game --file spider.lua requests clear rocket=400 repair-pack=40
-  at +40s
+  when made repair-pack >= 70             # packs enough: the small shop's north side makes rockets as well
+  decon 22,3,22,3
+  decon 24,2,24,2
+  recipe @22,1 assembling-machine-1 rocket
+  recipe @22,1 assembling-machine-2 rocket
+  at +8s
+  paste out/h1n_rocket.fkp @0,0 ghosts
   save hunt_begins
 ]
 on hunt repeat 1s when made rocket >= 60 and made repair-pack >= 15 do game --file lua/hunt.lua low=1500

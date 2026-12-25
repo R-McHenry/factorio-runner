@@ -2,7 +2,7 @@
 -- into the guns, mend and reload there, go again.   hunt.lua [sides=W,E,..] [low=1500 ammo=30 foes=25 full=70 fit=2700]
 -- Its state is the spider's colour (red: going home), so nothing is kept in the save. The sides are cleared in the order given.
 --   side = {box of nests, home (inside the robots' reach, behind the guns), the point outside the guns it goes by}
-local SIDES={ W={{-240,-80,-130,60},{-46,44},{-110,52}}, E={{125,-60,215,60},{62,22},{105,20}}, SE={{110,60,215,150},{62,50},{100,75}}, S={{-60,130,60,260},{-5,76},{0,120}},
+local SIDES={ W={{-310,-80,-130,110},{-46,44},{-110,52}}, E={{125,-60,215,60},{62,22},{105,20}}, SE={{110,60,215,150},{62,50},{100,75}}, S={{-60,130,60,260},{-5,76},{0,120}},
   NE={{110,-190,230,-90},{40,-34},{90,-85}}, SW={{-300,100,-90,260},{-46,70},{-95,115}}, NW={{-210,-210,-90,-120},{-14,-14},{-70,-80}}, N={{-90,-270,110,-150},{16,-34},{30,-110}} }
 local kv,s,F=ARGS.kv,game.surfaces.nauvis,game.forces.player
 local function nums(t) local o={} for w in tostring(t):gmatch("[%-%d%.]+") do o[#o+1]=tonumber(w) end return o end
@@ -21,7 +21,7 @@ local function hot(w) e.vehicle_automatic_targeting_parameters={auto_target_with
 local function say(w) rcon.print("H "..("%.2f"):format(game.tick/3600).." hp "..math.floor(e.health).." ammo "..ammo.." foes "..foes.."/"..near.." at "..math.floor(p.x)..","..math.floor(p.y).." "..side.." "..w) end
 local out=((v[1]-h[1])^2+(v[2]-h[2])^2)^0.5 hot(not back and d(p,h[1],h[2])>out-8)          -- at home the guns do it: its rockets are for the nests
 if back then
-  if home and near==0 and e.health>=tonumber(kv.fit or 2700) and ammo>=tonumber(kv.full or 70) then e.color={r=0,g=0.8,b=0.2} go({v[1],v[2]}) say("out") else if not home and #e.autopilot_destinations==0 then go({h[1],h[2]}) end say("resting") end return end
+  if home and near<6 and e.health>=tonumber(kv.fit or 2700) and ammo>=tonumber(kv.full or 70) then e.color={r=0,g=0.8,b=0.2} go({v[1],v[2]}) say("out") else if not home and #e.autopilot_destinations==0 then go({h[1],h[2]}) end say("resting") end return end
 if e.health<low or ammo<min or foes>=tonumber(kv.foes or 25) then e.color={r=1,g=0,b=0} if d(p,h[1],h[2])>out+4 then go({v[1],v[2]},{h[1],h[2]}) else go({h[1],h[2]}) end say("home") return end
 if #e.autopilot_destinations>0 then say("walking") return end
 if d(p,h[1],h[2])<30 then go({v[1],v[2]}) say("out") return end
