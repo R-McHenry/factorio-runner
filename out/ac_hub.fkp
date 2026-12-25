@@ -1,0 +1,3 @@
+fkp 3 ac_hub
+e a0 fast-inserter -8,20 W
+e a1 inserter -6,18 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"advanced-circuit","type":"item"}}'

@@ -20,6 +20,14 @@ from h400
   decon 22,3,22,3                        # robots enough: the engines are for the silo
   decon 15,27,15,27
 ]
+[ at +10s                                # the shop of drills makes red circuits for the processing units
+  decon -8,20,-8,20
+  decon -6,18,-6,18
+  recipe @-6,20 assembling-machine-2 advanced-circuit
+  request @-9,20 requester-chest electronic-circuit=30 plastic-bar=30 copper-cable=50
+  at +10s
+  paste out/ac_hub.fkp @0,0 ghosts
+]
 [ when research rocket-silo
   save silo_known
   decon 16,26,16,26
@@ -31,15 +39,23 @@ from h400
   when have rocket-silo >= 1
   save silo_made
   paste out/silo.fkp @0,0 ghosts
-  at +20s
+  at +90s
+  save silo_stands
   decon 16,26,16,26
   decon 14,24,14,24
-  recipe @16,24 assembling-machine-2 gun-turret
+  recipe @16,24 assembling-machine-2 space-platform-foundation
+  request @16,27 requester-chest iron-plate=120 steel-plate=200 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10 copper-cable=100
   at +8s
-  paste out/m1n_gun-turret.fkp @0,0 ghosts
-  request @16,27 requester-chest iron-plate=120 steel-plate=60 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10 electric-engine-unit=6 battery=10
-  when made rocket-silo >= 1
-  save silo_stands
+  paste out/m1n_space-platform-foundation.fkp @0,0 ghosts
+  when have space-platform-foundation >= 60
+  decon 16,26,16,26
+  decon 14,24,14,24
+  recipe @16,24 assembling-machine-2 space-platform-starter-pack
+  request @16,27 requester-chest iron-plate=120 steel-plate=60 iron-gear-wheel=60 electronic-circuit=20 firearm-magazine=40 copper-plate=60 pipe=30 engine-unit=10 processing-unit=20 space-platform-foundation=60
+  at +8s
+  paste out/m1n_space-platform-starter-pack.fkp @0,0 ghosts
+  when have space-platform-starter-pack >= 1
+  save pack_made
 ]
 on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
 on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=processing-unit,rocket-fuel,concrete,construction-robotics,rocket-silo,physical-projectile-damage-3,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4
@@ -53,5 +69,9 @@ on mach repeat 60s when made gun-turret >= 1 do game --file lua/mach.lua
 ]
 [ at 5h
   save h500
+  at 6h
+  save h600
+  at 7h
+  save h700
 ]
-end 5h0m10s
+end 7h0m10s
