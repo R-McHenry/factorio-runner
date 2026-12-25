@@ -125,7 +125,7 @@ on land repeat 3m when done sail do game --file spider.lua deploy surface=gleba 
   {{made}}
   when have solid-fuel >= 350
   game --file lua/cargo.lua on=swift list=2 from=nauvis {{GOODS}}
-  sail: game --file lua/route.lua name=swift nauvis:loaded,firearm-magazine>1500 gleba:spidertron<1,quiet>1800
+  sail: game --file lua/route.lua name=swift nauvis:loaded,firearm-magazine>1400 gleba:spidertron<1,time>150
   save s12a
   when arrived glider
   {{land(1).replace("unit=g-1","unit=glider")}}

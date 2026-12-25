@@ -129,6 +129,8 @@ on learn repeat 5m when done scrap do game --file lua/mined.lua on=fulgora tech=
   sail: game --file lua/route.lua name=swift nauvis:spidertron>0,loaded,firearm-magazine>1000 fulgora:spidertron<1,quiet>1800
   save s10a
   when arrived scout
+  game --file lua/untrash.lua on=fulgora
+  game --file lua/route.lua name=swift fulgora:firearm-magazine>1300,quiet>600 nauvis:quiet>600,firearm-magazine>1300
   game --file lua/spider.lua drop platform=swift over=fulgora x=-39 y=-106 spiders=0 requester-chest=1 fast-inserter=1
   at +1m
   game --file spider.lua empty x=-36 y=-108 radius=12 unit=scout

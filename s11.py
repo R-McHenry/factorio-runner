@@ -24,7 +24,6 @@ on f1 repeat 5m when done pq do game --file lua/flag.lua on=fulgora need=rocket-
 on back repeat 5m when done si do game --file lua/spider.lua board surface=fulgora x=-29 y=-87
 on back2 repeat 5m when done si do game --file lua/spider.lua launch surface=fulgora x=-29 y=-87 platform=swift with=spidertron
 [
-  game --file lua/route.lua name=swift nauvis:quiet>600,firearm-magazine>600 fulgora:quiet>300
   {{mk('recycler',24,hand='fast-inserter')}}
   {{mk('efficiency-module',100,hand='fast-inserter')}}
   {{mk('boiler',2,hand='fast-inserter')}}
@@ -41,6 +40,8 @@ on back2 repeat 5m when done si do game --file lua/spider.lua launch surface=ful
   when have quality-module >= 40
   game --file lua/cargo.lua on=swift list=2 from=nauvis {{NEW}}
   game --file lua/cargo.lua pad=fulgora list=1 {{NEW}}
+  at +5m
+  game --file lua/route.lua name=swift nauvis:loaded,firearm-magazine>1300 fulgora:time>150
   pq: paste out/fulgora_works.fkp @0,0 ghosts force on fulgora
   paste out/fulgora_steam.fkp @0,0 ghosts force on fulgora
   paste out/fulgora_accu.fkp @0,0 ghosts force on fulgora

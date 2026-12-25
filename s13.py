@@ -67,7 +67,7 @@ on qa repeat 30m when done qs do game --file lua/modules.lua in=assembling-machi
 [
   game --file lua/cargo.lua on=swift list=2 from=nauvis {{G2}}
   game --file lua/cargo.lua pad=gleba list=2 {{G2}}
-  game --file lua/route.lua name=swift nauvis:loaded,firearm-magazine>600 gleba:quiet>300 nauvis:quiet>300,firearm-magazine>600 fulgora:quiet>300
+  game --file lua/route.lua name=swift nauvis:loaded,firearm-magazine>1300 gleba:time>150 nauvis:quiet>300,firearm-magazine>1300 fulgora:time>150
   rs: decon -35,-305,-35,-305 on gleba
   recipe @-37,-304 assembling-machine-2 rocket-silo on gleba
   at +20s

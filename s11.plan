@@ -16,7 +16,6 @@ on f1 repeat 5m when done pq do game --file lua/flag.lua on=fulgora need=rocket-
 on back repeat 5m when done si do game --file lua/spider.lua board surface=fulgora x=-29 y=-87
 on back2 repeat 5m when done si do game --file lua/spider.lua launch surface=fulgora x=-29 y=-87 platform=swift with=spidertron
 [
-  game --file lua/route.lua name=swift nauvis:quiet>600,firearm-magazine>600 fulgora:quiet>300
   request @18,28 requester-chest copper-plate=40 iron-plate=60 steel-plate=80 iron-gear-wheel=160 processing-unit=24 concrete=80
   decon 18,29,18,29
   recipe @19,31 assembling-machine-2 recycler
@@ -137,6 +136,8 @@ on back2 repeat 5m when done si do game --file lua/spider.lua launch surface=ful
   when have quality-module >= 40
   game --file lua/cargo.lua on=swift list=2 from=nauvis recycler=19 quality-module=56 efficiency-module=100 boiler=2 steam-engine=4 accumulator=26 chemical-plant=4 assembling-machine-2=8 fast-inserter=62 requester-chest=20 passive-provider-chest=34 medium-electric-pole=60 pipe=100 refined-concrete=200 electric-engine-unit=200 electric-mining-drill=14 transport-belt=75 construction-robot=20 offshore-pump=1
   game --file lua/cargo.lua pad=fulgora list=1 recycler=19 quality-module=56 efficiency-module=100 boiler=2 steam-engine=4 accumulator=26 chemical-plant=4 assembling-machine-2=8 fast-inserter=62 requester-chest=20 passive-provider-chest=34 medium-electric-pole=60 pipe=100 refined-concrete=200 electric-engine-unit=200 electric-mining-drill=14 transport-belt=75 construction-robot=20 offshore-pump=1
+  at +5m
+  game --file lua/route.lua name=swift nauvis:loaded,firearm-magazine>1300 fulgora:time>150
   pq: paste out/fulgora_works.fkp @0,0 ghosts force on fulgora
   paste out/fulgora_steam.fkp @0,0 ghosts force on fulgora
   paste out/fulgora_accu.fkp @0,0 ghosts force on fulgora

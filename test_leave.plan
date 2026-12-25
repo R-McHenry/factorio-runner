@@ -1,0 +1,11 @@
+from s10z
+on w repeat 5s when stands rocket-silo >= 1 do game --file lua/watch.lua
+[
+  game --file lua/fasthands.lua on=swift
+  at +30s
+  game --file lua/fasthands.lua on=swift
+  game --file lua/route.lua name=swift nauvis:quiet>600,firearm-magazine>1300 fulgora:time>120
+  at +6m
+  stop
+]
+end +8m

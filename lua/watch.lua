@@ -1,0 +1,3 @@
+for _,p in pairs(game.forces.player.platforms) do if p.name=="swift" then local s=p.surface local t={} for _,e in pairs(s.find_entities_filtered{name="gun-turret"}) do t[#t+1]=e.get_item_count().."/"..math.floor(e.health) end
+local a={} for _,e in pairs(s.find_entities_filtered{type="asteroid"}) do a[e.name]=(a[e.name] or 0)+1 end
+rcon.print("st "..p.state.." d "..string.format("%.3f",p.distance or -1).." v "..string.format("%.2f",p.speed).." mags "..p.hub.get_item_count("firearm-magazine").." hub "..math.floor(p.hub.health).." tur "..table.concat(t," ").." tiles "..s.count_tiles_filtered{name="space-platform-foundation"}.." thr "..s.count_entities_filtered{name="thruster"}.." ast "..serpent.line(a)) end end

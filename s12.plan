@@ -199,7 +199,7 @@ on arm repeat 20s when done k2 do game --file lua/arm.lua on=gleba n=10 low=5
   when have assembling-machine-2 >= 3
   when have solid-fuel >= 350
   game --file lua/cargo.lua on=swift list=2 from=nauvis construction-robot=70 cargo-landing-pad=1 roboport=4 storage-chest=4 burner-inserter=4 offshore-pump=2 landfill=600 medium-electric-pole=62 solid-fuel=300 boiler=2 steam-engine=4 pipe=30 requester-chest=18 fast-inserter=27 big-electric-pole=13 logistic-robot=140 gun-turret=46 firearm-magazine=1200 repair-pack=100 iron-plate=1200 electronic-circuit=100 steel-plate=100 assembling-machine-2=2 passive-provider-chest=10
-  sail: game --file lua/route.lua name=swift nauvis:loaded,firearm-magazine>1500 gleba:spidertron<1,quiet>1800
+  sail: game --file lua/route.lua name=swift nauvis:loaded,firearm-magazine>1400 gleba:spidertron<1,time>150
   save s12a
   when arrived glider
   game --file lua/spider.lua drop platform=swift over=gleba x=-31 y=-306 spiders=0 boiler=2 steam-engine=4 pipe=30 requester-chest=5 fast-inserter=1 big-electric-pole=5 logistic-robot=40 solid-fuel=150
