@@ -63,6 +63,10 @@
   - Engines hold blue at 54 a minute: speed modules go to them first (`up7.lua`).
   - Iron is the ceiling under it all (1,400/min). `iron5` puts six more drills on the southern edge (oil10). Steel was made far past need (9,000 for about 6,000 wanted): its taps stop at 500.
   - While the first 72 blue packs pile up the labs study lab speed, concrete and modules, not the advanced oil that waits for blue. Mining productivity is dropped: 250 green packs.
+  - 1:00 real progress on 25 Dec: circuits row stands at 0:46 (was 0:51), first blue 0:50.5 (was 0:55), advanced oil 0:55 (was 1:00), processing units known 1:14 (was 1:24).
+  - **Iron bounds the end**: about 88,000 plates are wanted from 0:50 to the launch, 1,450 a minute are made. Steel taps that hold 1,800 in stock at the end waste 9,000 of them. Speed modules in the iron drills and mining productivity pay (oil21).
+  - A plan's `research` line replaces the whole queue; a tech it does not name is lost (labs stood idle at 1:20 for want of concrete). `queue.lua` with every tech named is safer.
+  - Twelve chemical plants, not ten: the solid fuel plant had none.
 - The tenth circuit bench stands where the circuits' tap had its chest: with both, processing units get nothing (`rctap2` puts the tap south of the belt).
 
 ## Next
