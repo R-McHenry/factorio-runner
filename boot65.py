@@ -12,18 +12,29 @@ def total(q): return int(g.lua(f"rcon.print(f.get_entity_count('{q}'))"))
 adv=lambda e:e['n']=='assembling-machine-1' and 139<e['x']<160 and 6<e['y']<11
 DROP=lambda e:far(e) or adv(e); hush(); EXTRA={'iron-plate':1300}; auto=Auto(); sent.clear(); WANT=int(os.environ.get('MAGS','1450'))
 g.lua("for _,e in pairs(s.find_entities_filtered{name='assembling-machine-1',area={{139,6},{160,11}},force=f}) do e.order_deconstruction(f) end f.research_queue={'physical-projectile-damage-3','weapon-shooting-speed-3'}")
-o.tiles(W); o.build(W); o.wire(W); info('start',need()); k=0
+o.tiles(W); o.build(W); o.wire(W); info('start',need())
+def works():
+    '''the rocket works' belts are bare (no ore from the east): steel, green and red circuits go in by hand'''
+    if g.stock().get('advanced-circuit',0)<60: g.carry('advanced-circuit',200,157,13,'out')
+    for l in g.lua("for _,e in pairs(s.find_entities_filtered{type='assembling-machine',force=f}) do local r=e.get_recipe() if r and (r.name=='low-density-structure' or r.name=='processing-unit') and #s.find_entities_filtered{type='item-request-proxy',position=e.position}==0 then local v=e.get_inventory(defines.inventory.crafter_input) rcon.print(r.name..' '..math.floor(e.position.x)..' '..math.floor(e.position.y)..' '..v.get_item_count('steel-plate')..' '..v.get_item_count('electronic-circuit')..' '..v.get_item_count('advanced-circuit')) end end").split('\n'):
+        if not l.strip(): continue
+        r,x,y,a,b,c=l.split(); x,y=int(x),int(y)
+        if r[0]=='l' and int(a)<12: g.carry('steel-plate',40,x,y)
+        if r[0]=='p':
+            if int(b)<60: g.carry('electronic-circuit',180,x,y)
+            if int(c)<8 and g.stock().get('advanced-circuit',0)>=20: g.carry('advanced-circuit',20,x,y)
+k=0
 while k<int(os.environ.get('TURNS','30')):
     k+=1; n=wants(); lack,m=fix(); S=g.stock(); A=aboard()
     if not need() and A.get('firearm-magazine',0)>=WANT: break
-    shop.fetch({'low-density-structure':140}) if k%2 else None
+    shop.fetch({'low-density-structure':60}) if g.lua("local e=s.find_entity('iron-chest',{217.5,14.5}) rcon.print(e and e.get_item_count('low-density-structure') or 0)")!='0' else None; g.carry('processing-unit',50,213,18,'out') if False else None
     c_=S.get('construction-robot',0)
     if c_: g.carry('construction-robot',min(25,c_),91,-15)
     w_=Counter({i:min(v,100) for i,v in n.items() if i not in EXTRA}); w_.update({q:min(v,15) for q,v in lack.items() if q not in('rocket-silo','cargo-landing-pad') and not (q=='roboport' and S.get('advanced-circuit',0)<45)})
     w_['piercing-rounds-magazine']+=60
     if not g.done('physical-projectile-damage-3'): w_['military-science-pack']=60
     if total('construction-robot')<100: w_['construction-robot']=10
-    shop.make(dict(w_),idle=auto,limit=200); n_=g.stock().get('military-science-pack',0)
+    works(); shop.fetch({'processing-unit':50}) if S.get('processing-unit',0)<40 and k%3==1 else None; shop.make(dict(w_),idle=auto,limit=150); n_=g.stock().get('military-science-pack',0)
     if n_>=50: labpacks(g,'military-science-pack',n_)
-    info(k,'lack',dict(lack),'gone',sum(m.values()),'left',n,aboard(),'lds',g.stock().get('low-density-structure'),si.ready(),g.queue()); g.save('b65'+'wxyz'[k%4])
+    info(k,'lack',dict(lack),'gone',sum(m.values()),'left',n,aboard(),'pu',g.stock().get('processing-unit'),'lds',g.stock().get('low-density-structure'),si.ready(),g.queue()); g.save('b65'+'wxyz'[k%4])
 g.save('b65')
