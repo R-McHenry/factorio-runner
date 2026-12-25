@@ -1,0 +1,2 @@
+-- every belt that carries ITEM ordered up, and its ghost laid with `again=yes` (remembered in the ghosts' tags no: printed)
+local s,f=game.surfaces.nauvis,game.forces.player local o={} for _,e in pairs(s.find_entities_filtered{type={'transport-belt'},force=f}) do local n=0 for i=1,2 do n=n+e.get_transport_line(i).get_item_count(ARGS.words[1]) end if n>0 then o[#o+1]=e.name..'@'..e.position.x..','..e.position.y..'/'..e.direction e.order_deconstruction(f) end end rcon.print(table.concat(o,' '))
