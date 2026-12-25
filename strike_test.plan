@@ -11,15 +11,15 @@ from h400
   game --file spider.lua requests clear rocket=600 repair-pack=60
   when have repair-pack >= 15
   at +90s
-  on hunt repeat 1s when made repair-pack >= 1 do game --file lua/hunt.lua box=-240,-80,-130,60 home=-52,40 via=-110,52
+  on hunt repeat 1s when made repair-pack >= 1 do game --file lua/hunt.lua low=1500
   save strike_go
 ]
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
-on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=repair-pack,processing-unit
-[ at 4h20m
+on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=repair-pack,stronger-explosives-1,processing-unit,low-density-structure,rocket-fuel
+[ at 4h40m
   game --file lua/nests.lua
   game --file lua/spinfo.lua
   save strike_t
 ]
-end 4h20m10s
+end 5h10s

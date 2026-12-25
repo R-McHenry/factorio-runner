@@ -106,10 +106,24 @@ from h315
   paste out/h1s_rocket.fkp @0,0 ghosts
   save rockets
 ]
+[ when research repair-pack and have steel-chest >= 14 and made passive-provider-chest >= 12     # repair packs, then the spider's hunt round the nests
+  decon 22,3,22,3
+  decon 24,2,24,2
+  recipe @22,1 assembling-machine-1 repair-pack
+  recipe @22,1 assembling-machine-2 repair-pack
+  at +8s
+  paste out/h1n_repair-pack.fkp @0,0 ghosts
+  when have repair-pack >= 15 and have rocket >= 60
+  game --file spider.lua go -46,44
+  game --file spider.lua requests clear rocket=400 repair-pack=40
+  at +40s
+  save hunt_begins
+]
+on hunt repeat 1s when made rocket >= 60 and made repair-pack >= 15 do game --file lua/hunt.lua low=1500
 on coal repeat 60s when made explosives >= 40 do game --file lua/load.lua at=-4,-41 item=coal n=50 enough=explosives:150
 on conv repeat 20s when made chemical-plant >= 5 do game --file lua/conv.lua
 on robin repeat 20s when made logistic-robot >= 1 do game --file lua/robin.lua
-on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=explosives,rocketry,worker-robots-storage-1,physical-projectile-damage-3,logistic-robotics,worker-robots-speed-2,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4,low-density-structure,processing-unit,rocket-fuel,advanced-material-processing-2,rocket-silo,construction-robotics,worker-robots-speed-2
+on keep repeat 20s when made gun-turret >= 1 do game --file lua/queue.lua to=repair-pack,explosives,rocketry,worker-robots-storage-1,physical-projectile-damage-3,logistic-robotics,worker-robots-speed-2,refined-flammables-1,weapon-shooting-speed-3,refined-flammables-2,physical-projectile-damage-4,low-density-structure,processing-unit,rocket-fuel,advanced-material-processing-2,rocket-silo,construction-robotics,worker-robots-speed-2
 on refill repeat 6s when made gun-turret >= 5 do game --file lua/refill.lua min=8 to=13 rich=400
 on pierce repeat 10s when have piercing-rounds-magazine >= 60 do game --file lua/pierce.lua at=80,30 keep=40
 on up3 repeat 30s when have assembling-machine-2 >= 1 do game --file lua/upg.lua box=-9,-12,30,35 from=assembling-machine-1 to=assembling-machine-2 keep=8
