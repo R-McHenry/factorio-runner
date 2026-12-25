@@ -71,15 +71,18 @@ warn "opening 1a76842b76c0"
   carry coal 45 in @67,0
   carry coal 45 in @69,0
   carry coal 45 in @71,0
-  at +4m
-  when made steel-furnace >= 16
+  when made steel-furnace >= 11
   at +60s
   wire @65,-6 small-electric-pole @70,-5 small-electric-pole copper
   wire @70,-5 small-electric-pole @70,-8 small-electric-pole copper
-  when have coal >= 160
+  wire @24,-3 small-electric-pole @22,-6 small-electric-pole copper
+  wire @22,-6 small-electric-pole @24,-9 small-electric-pole copper
+  when have coal >= 200
   carry coal 40 in @68,-6
   carry coal 40 in @70,-6
   carry coal 40 in @72,-6
+  carry coal 40 in @22,-7
+  carry coal 40 in @24,-7
   at +20m
   when have coal >= 150
   carry coal 25 in @61,0
@@ -93,6 +96,8 @@ warn "opening 1a76842b76c0"
   carry coal 30 in @68,-6
   carry coal 30 in @70,-6
   carry coal 30 in @72,-6
+  carry coal 30 in @22,-7
+  carry coal 30 in @24,-7
 ]
 [ when research advanced-oil-processing
   paste out/taps0b.fkp @0,0 force
@@ -857,13 +862,13 @@ warn "opening 1a76842b76c0"
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  when made steel-chest >= 32
+  when made steel-chest >= 34
   recipe @58,-1 assembling-machine-2 passive-provider-chest
   remove 57,-3,57,-3
   at +15s
   paste out/t58.fkp @0,0 force
-  carry steel-chest 32 in @58,-1
-  when made passive-provider-chest >= 32
+  carry steel-chest 34 in @58,-1
+  when made passive-provider-chest >= 34
   recipe @58,-1 assembling-machine-2 speed-module
   remove 57,-3,57,-3
   at +15s

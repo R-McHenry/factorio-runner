@@ -211,7 +211,8 @@ if __name__ == "__main__":
     _e = []
     for x, h in ((67, 68), (69, 69), (71, 71)): _e += [f"steel-furnace {x + 1},-6", f"inserter {h},-5 S", f"inserter {h},-8 S", f"passive-provider-chest {h},-9"]
     _e += ["small-electric-pole 70,-8", "small-electric-pole 70,-5"]
-    open(os.path.join(HERE, "out", "st1.fkp"), "w").write("fkp 3 st1\ninst s module origin 0,0 rot 0 box -300,-300,300,300\n" + "".join(f"e s/m{i} {l}\n" for i, l in enumerate(_e)))      # three steel furnaces across the mall's standing iron belt, their steel straight into the network
+    _e += ["steel-furnace 22,-7", "steel-furnace 24,-7", "inserter 21,-6 S", "inserter 23,-6 S", "inserter 22,-9 S", "inserter 23,-9 S", "passive-provider-chest 22,-10", "passive-provider-chest 23,-10", "small-electric-pole 22,-6", "small-electric-pole 24,-9"]
+    open(os.path.join(HERE, "out", "st1.fkp"), "w").write("fkp 3 st1\ninst s module origin 0,0 rot 0 box -300,-300,300,300\n" + "".join(f"e s/m{i} {l}\n" for i, l in enumerate(_e)))      # five steel furnaces across the mall's standing iron belts, their steel straight into the network
     open(os.path.join(HERE, "out", "t32c.fkp"), "w").write("fkp 3 t32c\ninst s module origin 0,0 rot 0 box -300,-300,300,300\n" + "".join(f"e s/m{i} long-handed-inserter {x},1 S use_filters=true filters='{_q((C_,))}'\n" for i, x in enumerate((32, 33))))      # the hands beside the round-maker held gears left from the turrets: circuits alone now
     _t = next(l for l in open(os.path.join(HERE, "out", "taps.fkp")) if "inserter 45,-50 E" in l).split("45,-50 E")[1]
     open(os.path.join(HERE, "out", "etap.fkp"), "w").write("fkp 3 etap\ninst s module origin 0,0 rot 0 box -300,-300,300,300\ne s/m0 inserter 73,-49" + _t + "e s/m1 passive-provider-chest 73,-48\ne s/m2 small-electric-pole 74,-49\n")      # engines for the electric ones, before the last nine blue benches take them all
