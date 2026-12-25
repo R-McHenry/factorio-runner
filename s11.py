@@ -12,14 +12,10 @@ on arm repeat 10m when have firearm-magazine >= 20 do game --file lua/fort2.lua 
 on keep repeat 10m when alert no-research do research {{KEEP}}
 on auto repeat 30m when stands rocket-silo >= 1 do game --file lua/autosilo.lua
 on hand repeat 10m when free fast-inserter >= 1 do paste fast-inserter @18,29 N ghosts
-on west repeat 2h when free firearm-magazine >= 300 do carry firearm-magazine 200 in @-105,139 --name steel-chest
-on west2 repeat 4h when free gun-turret >= 6 do carry gun-turret 5 in @-105,139 --name steel-chest
-on west3 repeat 4h when free construction-robot >= 6 do carry construction-robot 5 in @-105,139 --name steel-chest
+on supply repeat 15m when stands rocket-silo >= 1 do game --file lua/supply.lua robots=14
+on dry repeat 3h when stands rocket-silo >= 1 do game --file lua/dry.lua
 on wire repeat 10m when stands rocket-silo >= 1 do game --file lua/hubwire.lua
 on toss repeat 10m when stands rocket-silo >= 1 do game --file lua/toss.lua keep=16
-on east1 repeat 6h when free firearm-magazine >= 500 do carry firearm-magazine 200 in @136,-63 --name steel-chest
-on east2 repeat 4h when free gun-turret >= 6 do carry gun-turret 4 in @136,-63 --name steel-chest
-on east3 repeat 4h when free construction-robot >= 6 do carry construction-robot 4 in @136,-63 --name steel-chest
 on mq repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=recycler item=quality-module n=4 box=-54,-108,-28,-96
 on me repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=electric-mining-drill item=efficiency-module n=3
 on mr repeat 5m when done pq do game --file lua/modules.lua on=fulgora in=recycler item=efficiency-module n=3 box=-72,-108,-55,-96
