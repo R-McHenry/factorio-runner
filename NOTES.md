@@ -10,7 +10,7 @@ A rail city-block megabase, played by robots and build commands alone (no charac
 - Space Age on, Nauvis. The toolkit's starter kit, unchanged.
 - Benches (`lib/bench.py`, surface `flat` of `.game/raillab`) are **free**: ghosts are revived there from nothing. None of that is in the real game.
 
-## What stands (about 81 game hours; all of this was seen in the real game)
+## What stands (84.2 game hours at the close; all of this was seen in the real game)
 1. **Seed base** (`seed/s01 .. s25`), near spawn: robots, robot frames, electric engines, solid and rocket fuel, concrete.
 2. **City** of 5 x 5 blocks (`city.py` PLAN), one-way streets every 96 tiles from x=137, y=-95, and a **north column** of two blocks. One locomotive, two wagons; about 69 trains, 40 depots.
    Rows from the north, columns from the west:
@@ -42,10 +42,14 @@ A rail city-block megabase, played by robots and build commands alone (no charac
 14. **Platform Star** works again: its hub had filled with carbon and ore, so packs had nowhere to go. The landing pad now asks for the surplus too (`s52.py ... ask`).
 
 Measured in the real game (ten-minute windows of the game's own statistics, best seen, not all at once): red 117 a minute, green 105, blue 147, purple 136, yellow 87, space about 24 on the platform.
-Labs used 222 a minute of each of four colours for one window and 182 in another, both out of stock; the lasting pace is set by purple, 86 to 108 a minute in the last windows.
-Iron plates 5,300, copper plates 3,250, coal 5,350, stone 1,640, plastic 907, red circuits 548 to 588, engines 176, power 225 MW, about 1,110 building and 2,160 cargo robots.
-Research done since 76 h: physical damage 6, refined flammables 4, weapon speed 6, laser damage 5, braking force 7, mining productivity to level 9.
+Labs used 222 a minute of each of four colours for one window and 182 in another, both out of stock; the lasting pace is set by purple, 32 to 108 a minute in the last hours (rails, electric furnaces, bricks and modules take turns at being short).
+Iron plates 5,300, copper plates 3,250, coal 5,350, stone 1,640, plastic 1,094, red circuits 669, engines 176, power 225 MW, about 1,110 building and 2,160 cargo robots.
+Research done since 74 h: physical damage 6, refined flammables 4, weapon speed 6, laser damage 5, braking force 7, mining productivity levels to 10 (11 a quarter done), steel productivity to 6 (7 begun).
 At the labs lie 13,000 yellow and 29,000 blue packs for want of purple.
+
+State at the close (real game, 84.2 h): 832 gun, about 240 laser and 116 flamethrower turrets, 8 guns empty; 67 trains; 128 boilers, 209 to 221 MW; 1,058 building and 2,140 cargo robots, the cargo robots all busy.
+Ten-minute rates at the close: red 110, green 99, blue 113, purple 48, yellow 21; coal 4,745 dug, 4,288 burned. Raids at evolution 0.92 still take 50 to 200 parts now and then; robots mend them.
+**Not reached**: a megabase in the usual sense (1,000 packs of each colour a minute). What stands is a full city-block base at about a tenth of that.
 
 ## Times the game was loaded back (each lost work, each is a mark against this run)
 1. 20.33 h -> 19.15 h: biters killed the 1,000 degree reactor and its explosion took the seed base.
@@ -68,6 +72,8 @@ At the labs lie 13,000 yellow and 29,000 blue packs for want of purple.
 - Provider chests outside every roboport's orange square look the same as the others, and nothing says so: 3,300 purple packs and 6,000 bricks lay in such chests while the labs and furnaces starved,
   and two stacks of boilers got no coal. `find_logistic_network_by_position` over all chests finds them.
 - Stock can hide a limit: 200 a minute of light structures were used up in ten minutes, and the yellow packs fell back to what the block makes.
+- Opening a station's chests to robots takes the cargo from the trains: the yellow block got no plastic until robots served it too.
+- Fixing one short item in the purple works made the next one short, five times. A works fed by robots alone wants its cells counted from the recipe, not turned over by hand.
 - Two refineries stood full of light oil while plastic, sulfur and acid starved: speed modules in the cracking plants cured all three.
 - The kit's spidertron was lost in a raid at (507,103): `raid.py` has no rule for turning back.
 - Reactor stopped with 50 spent cells (no hand took them out): black start from six solar panels (`seed/s29.py`, `island.py`). It is out of fuel for good.
@@ -96,6 +102,6 @@ Each round: `KEEP=1 ARMS=all bash dl.sh ROUNDS WIDTH` (workshops, defence, laser
 The whole was never rebuilt from these files in one go; each script ran once in the real game, in this order, against what stood then.
 
 ## Next
-Copper: 3,200 plates a minute is the ceiling for light structures (yellow) and red circuits. Then a second plastic line (one lane of a red belt, 900 a minute, held it; the blue belt laid at 80 h did not lift it, so something else holds it too).
+Copper: 3,200 plates a minute is the ceiling for light structures (yellow) and red circuits. Then a second plastic line (one lane of a red belt, 900 a minute, held it; the plants' coal belt held it as well; with both on blue belts it made 1,094).
 Purple: rails and electric furnaces share stone and swap places as the short item. The robots draw 70 to 100 MW and every one of them is often busy: long hauls (coal to the second steam plant, stone from the seed) belong on trains.
 Not started: other planets, thrusters, nuclear power after the first reactor.
