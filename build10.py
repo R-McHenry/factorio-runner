@@ -360,3 +360,18 @@ for x, y, d in ((66, -18, 'S'), (58, -18, 'E'), (70, -7, 'N'), (66, -22, 'N'), (
     try: W.add(g, 'electric-mining-drill', x, y, d); W.add(g, 'passive-provider-chest', x + 2 * D[d][0], y + 2 * D[d][1])
     except Clash as e_: print('stone4', e_)
 W.autopole(g); W.connect(g); W.flush(); trim(g); print('stone4', W.unpowered(g))
+g = 'adv3'      # twelve more makers of advanced circuits from robots' chests: with the liquefiers plastic was no longer the narrow place
+W.add(g, 'roboport', 103, 17)
+for i in range(12): cell(g, (84, 93, 110)[i % 3], 12 + 4 * (i // 3), 'advanced-circuit', 'advanced-circuit', 4000, plastic_bar=30, copper_cable=60, electronic_circuit=30)
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('adv3', W.unpowered(g))
+g = 'steame2'      # the eastern plant made twice as long: ten more boilers, twenty more engines, more drills on its belt (a blackout at 141.9h: 52 MW asked of 59)
+B = 350; _K = 4; W.belt(g, [(B, -128), (B, -129 + 3 * _K)]); _n = 0
+for k in range(5, 5 + _K):
+    y = -142 + 3 * k
+    for m, a, b in ((-1, 'E', 'W'),):      # a cliff on the east side
+        hand(g, B + m, y, a); W.add(g, 'boiler', B + 2 * m, y, b); W.add(g, 'steam-engine', B + 6 * m, y, b); W.add(g, 'steam-engine', B + 11 * m, y, b)
+for k in range(10):
+    try: W.add(g, 'electric-mining-drill', 382 + 3 * k, -144, 'N'); _n += 1
+    except Clash as e_: print(e_)
+W.belt(g, [(407, -146), (404, -146)]) if all((x, -146) not in W.occ for x in range(404, 408)) else None
+W.autopole(g); W.connect(g); W.flush(); trim(g); print('steame2', _n, W.unpowered(g))

@@ -1,0 +1,89 @@
+fkp 3 adv3
+w 0 copper adv3/7575 mil2/7432
+w 0 copper adv3/7575 adv3/7576
+w 0 copper adv3/7575 mil2/7434
+w 0 copper adv3/7575 adv3/7577
+w 0 copper adv3/7575 adv3/7579
+w 0 copper adv3/7576 adv3/7578
+w 0 copper adv3/7576 adv3/7580
+w 0 copper adv3/7576 adv3/7579
+w 0 copper adv3/7578 adv3/7580
+w 0 copper adv3/7581 adv3/7583
+w 0 copper adv3/7581 mil2/7433
+w 0 copper adv3/7581 adv3/7582
+w 0 copper adv3/7582 adv3/7583
+w 0 copper adv3/7583 adv3/7584
+e mil2/7432 medium-electric-pole 91,4
+e mil2/7433 medium-electric-pole 104,0
+e mil2/7434 medium-electric-pole 88,5
+e adv3/7514 roboport 103,17
+e adv3/7515 requester-chest 84,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e adv3/7516 fast-inserter 85,12 W filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e adv3/7517 assembling-machine-2 87,12 recipe=advanced-circuit
+e adv3/7518 fast-inserter 89,12 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e adv3/7519 passive-provider-chest 90,12
+e adv3/7520 requester-chest 93,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e adv3/7521 fast-inserter 94,12 W filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e adv3/7522 assembling-machine-2 96,12 recipe=advanced-circuit
+e adv3/7523 fast-inserter 98,12 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e adv3/7524 passive-provider-chest 99,12
+e adv3/7525 requester-chest 110,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e adv3/7526 fast-inserter 111,12 W filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e adv3/7527 assembling-machine-2 113,12 recipe=advanced-circuit
+e adv3/7528 fast-inserter 115,12 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e adv3/7529 passive-provider-chest 116,12
+e adv3/7530 requester-chest 84,16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e adv3/7531 fast-inserter 85,16 W filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e adv3/7532 assembling-machine-2 87,16 recipe=advanced-circuit
+e adv3/7533 fast-inserter 89,16 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e adv3/7534 passive-provider-chest 90,16
+e adv3/7535 requester-chest 93,16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e adv3/7536 fast-inserter 94,16 W filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e adv3/7537 assembling-machine-2 96,16 recipe=advanced-circuit
+e adv3/7538 fast-inserter 98,16 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e adv3/7539 passive-provider-chest 99,16
+e adv3/7540 requester-chest 110,16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e adv3/7541 fast-inserter 111,16 W filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e adv3/7542 assembling-machine-2 113,16 recipe=advanced-circuit
+e adv3/7543 fast-inserter 115,16 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e adv3/7544 passive-provider-chest 116,16
+e adv3/7545 requester-chest 84,20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e adv3/7546 fast-inserter 85,20 W filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e adv3/7547 assembling-machine-2 87,20 recipe=advanced-circuit
+e adv3/7548 fast-inserter 89,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e adv3/7549 passive-provider-chest 90,20
+e adv3/7550 requester-chest 93,20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e adv3/7551 fast-inserter 94,20 W filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e adv3/7552 assembling-machine-2 96,20 recipe=advanced-circuit
+e adv3/7553 fast-inserter 98,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e adv3/7554 passive-provider-chest 99,20
+e adv3/7555 requester-chest 110,20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e adv3/7556 fast-inserter 111,20 W filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e adv3/7557 assembling-machine-2 113,20 recipe=advanced-circuit
+e adv3/7558 fast-inserter 115,20 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e adv3/7559 passive-provider-chest 116,20
+e adv3/7560 requester-chest 84,24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e adv3/7561 fast-inserter 85,24 W filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e adv3/7562 assembling-machine-2 87,24 recipe=advanced-circuit
+e adv3/7563 fast-inserter 89,24 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e adv3/7564 passive-provider-chest 90,24
+e adv3/7565 requester-chest 93,24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e adv3/7566 fast-inserter 94,24 W filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e adv3/7567 assembling-machine-2 96,24 recipe=advanced-circuit
+e adv3/7568 fast-inserter 98,24 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e adv3/7569 passive-provider-chest 99,24
+e adv3/7570 requester-chest 110,24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e adv3/7571 fast-inserter 111,24 W filters='[{"comparator":"=","index":1,"name":"plastic-bar","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","index":3,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e adv3/7572 assembling-machine-2 113,24 recipe=advanced-circuit
+e adv3/7573 fast-inserter 115,24 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+e adv3/7574 passive-provider-chest 116,24
+e adv3/7575 medium-electric-pole 91,13
+e adv3/7576 medium-electric-pole 91,21
+e adv3/7577 medium-electric-pole 98,13
+e adv3/7578 medium-electric-pole 95,22
+e adv3/7579 medium-electric-pole 88,14
+e adv3/7580 medium-electric-pole 88,22
+e adv3/7581 medium-electric-pole 109,7
+e adv3/7582 medium-electric-pole 109,8
+e adv3/7583 medium-electric-pole 112,14
+e adv3/7584 medium-electric-pole 112,22

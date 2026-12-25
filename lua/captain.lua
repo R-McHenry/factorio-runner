@@ -1,3 +1,6 @@
+-- (before all: a watch on the boilers. Hands and drills stop with the power, so empty boilers never fill again by themselves: robots bring rocket fuel into them)
+do local s=game.surfaces.nauvis local E={} local B=s.find_entities_filtered{name='boiler',force='player'} for _,b in pairs(B) do if b.get_fuel_inventory().is_empty() then E[#E+1]=b end end
+if #E>=5 then local k=0 for _,b in pairs(E) do if #s.find_entities_filtered{type='item-request-proxy',position=b.position,radius=.6}==0 then s.create_entity{name='item-request-proxy',position=b.position,force='player',target=b,modules={{id={name='rocket-fuel',quality='normal'},items={in_inventory={{inventory=b.get_fuel_inventory().index,stack=0,count=5}}}}}} k=k+1 end end rcon.print('BOILERS EMPTY '..#E..', fuel asked for '..k) end end
 -- (then the research queue, as fillq.lua does it)
 ;(function()
 -- the research queue kept to what the packs in stock can pay for: first=a,b,c are taken first when they can be paid; else the cheapest open one.  Never an agricultural, cryogenic or promethium one
@@ -47,7 +50,7 @@ if where=='nauvis' then
  local t=C.next=='vulcanus' and {carbon=2000,['rocket-fuel']=150,['iron-plate']=1000} or {['iron-plate']=1000,['construction-robot']=C.gleba and 10 or 0,['rocket-fuel']=nil}
  ask('nauvis',50,t) local ok=rounds>=1300 if C.next=='vulcanus' then ok=ok and v.get_item_count('carbon')>=(mins>45 and 900 or 1900) and v.get_item_count('rocket-fuel')>=90 end
  if mins>=6 and (ok or (mins>90 and rounds>=700)) then local n=C.next C.next=n=='vulcanus' and 'fulgora' or 'vulcanus' go(n) return end
-elseif where=='vulcanus' then ask('vulcanus',100,{['metallurgic-science-pack']=3000}) local have=v.get_item_count('metallurgic-science-pack')
+elseif where=='vulcanus' then ask('vulcanus',100,{['metallurgic-science-pack']=3000,['construction-robot']=C.gleba and 8 or 0}) local have=v.get_item_count('metallurgic-science-pack')
  if rounds<650 or mins>=60 or (have>=900 and mins>=25) then go('nauvis') return end
 elseif where=='fulgora' then ask('fulgora',100,{['electromagnetic-science-pack']=2000,['advanced-circuit']=1000,['low-density-structure']=800,['processing-unit']=600,['spidertron']=C.gleba and 1 or 0,['construction-robot']=C.gleba and 8 or 0,['assembling-machine-2']=C.gleba and 2 or 0})
  if rounds<650 or free<=3 or mins>=60 then go('nauvis') return end end
