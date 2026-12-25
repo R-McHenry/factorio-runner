@@ -906,3 +906,10 @@ h = site.layer("qchip3")      # four more processing-unit makers in a ring of ac
 hub(h, 16, 97, {"electronic-circuit": 400, "advanced-circuit": 60}, {z: ("assembling-machine-2", "processing-unit", 1000) for z in "NWES"}, hand="fast-inserter")
 h.line("pipe", 21, 102, 21, 92); h.line("pipe", 20, 92, 11, 92); h.line("pipe", 11, 93, 11, 102); h.line("pipe", 12, 102, 16, 102)
 print("    qchip3 poles", polechain(h, (29, 95), (18, 95) if 0 else (22, 95))); h.pole(22, 95); h.write()
+q = site.layer("iron3")      # a third iron works by the lava: the melter's stone goes straight over the edge, two casters give to the robots
+q.add("foundry", -20, -74, "S", recipe="molten-iron-from-lava"); q.add("fast-inserter", -23, -74, "E"); q.add("long-handed-inserter", -23, -73, "E")
+q.add("fast-inserter", -17, -74, "E"); q.add("requester-chest", -16, -74, **requests({"calcite": 100})); q.pole(-23, -72); q.pole(-17, -72); q.pole(-20, -65)
+q.line("pipe", -24, -71, -16, -71); q.line("pipe", -21, -77, -19, -77)
+for x in (-23, -17): q.add("foundry", x, -68, "S", recipe="casting-iron")
+for x in (-23, -22, -18, -17): q.add("fast-inserter", x, -65, "N", **below("iron-plate", 6000)); q.add("passive-provider-chest", x, -64)
+print("    iron3 lava", pipehop(q, (-32, -62), (-18, -77), box=(-34, -90, 5, -54))); q.write()

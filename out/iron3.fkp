@@ -1,0 +1,54 @@
+fkp 3 iron3
+e iron31 foundry -20,-74 S recipe=molten-iron-from-lava
+e iron32 fast-inserter -23,-74 E
+e iron33 long-handed-inserter -23,-73 E
+e iron34 fast-inserter -17,-74 E
+e iron35 requester-chest -16,-74 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
+e iron36 medium-electric-pole -23,-72
+e iron37 medium-electric-pole -17,-72
+e iron38 medium-electric-pole -20,-65
+e iron39 pipe -24,-71
+e iron310 pipe -23,-71
+e iron311 pipe -22,-71
+e iron312 pipe -21,-71
+e iron313 pipe -20,-71
+e iron314 pipe -19,-71
+e iron315 pipe -18,-71
+e iron316 pipe -17,-71
+e iron317 pipe -16,-71
+e iron318 pipe -21,-77
+e iron319 pipe -20,-77
+e iron320 pipe -19,-77
+e iron321 foundry -23,-68 S recipe=casting-iron
+e iron322 foundry -17,-68 S recipe=casting-iron
+e iron323 fast-inserter -23,-65 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e iron324 passive-provider-chest -23,-64
+e iron325 fast-inserter -22,-65 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e iron326 passive-provider-chest -22,-64
+e iron327 fast-inserter -18,-65 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e iron328 passive-provider-chest -18,-64
+e iron329 fast-inserter -17,-65 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e iron330 passive-provider-chest -17,-64
+e iron331 pipe -32,-62
+e iron332 pipe -31,-62
+e iron333 pipe -30,-62
+e iron334 pipe-to-ground -29,-62 W
+e iron335 pipe-to-ground -19,-62 E
+e iron336 pipe -18,-62
+e iron337 pipe -17,-62
+e iron338 pipe -16,-62
+e iron339 pipe -15,-62
+e iron340 pipe -15,-63
+e iron341 pipe-to-ground -15,-64 S
+e iron342 pipe-to-ground -15,-74
+e iron343 pipe -15,-75
+e iron344 pipe -15,-76
+e iron345 pipe -15,-77
+e iron346 pipe -16,-77
+e iron347 pipe -17,-77
+e iron348 pipe -18,-77
+e fnd1124 medium-electric-pole -29,-69
+w 0 copper iron37 iron36
+w 0 copper iron36 fnd1124
+w 0 copper iron38 iron36
+w 0 copper iron38 iron37

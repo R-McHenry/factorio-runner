@@ -42,6 +42,7 @@ SETS["fast28"] = every("util", "assembling-machine-2")
 SETS["fast29"] = [("eng", "chemical-plant 71,-63"), ("oil", "chemical-plant 35,63")]
 SETS["fast30"] = [("metal2", "foundry -42,-40"), ("fnd3", "foundry -30,-40")]
 SETS["fast31"] = every("qchip3", "assembling-machine-2")
+SETS["fast32"] = every("iron3", "foundry")
 for n, L in SETS.items():
     R = []
     for l, k in L:
