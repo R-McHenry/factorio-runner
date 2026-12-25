@@ -101,10 +101,10 @@ game --file lua/limit.lua 33 -51 advanced-circuit 300
   at +90s
   h1: paste inserter @25,3 W ghosts
   when built h1
-  request @24,3 requester-chest steel-chest=8 electronic-circuit=24 advanced-circuit=8
-  game --file lua/limit.lua 29 3 passive-provider-chest 8
-  when made passive-provider-chest >= 8
-  warn "b1: 8 passive-provider-chest"
+  request @24,3 requester-chest steel-chest=4 electronic-circuit=12 advanced-circuit=4
+  game --file lua/limit.lua 29 3 passive-provider-chest 5
+  when made passive-provider-chest >= 5
+  warn "b1: 5 passive-provider-chest"
   decon 25,3,25,3
   recipe @27,3 assembling-machine-1 construction-robot
   at +90s
@@ -171,7 +171,8 @@ game --file lua/limit.lua 33 -51 advanced-circuit 300
   request @30,31 requester-chest copper-plate=200
   game --file lua/limit.lua 25 31 copper-cable 1500
 ]
-[ decon 34,52,34,52
+[ request @4,-80 cargo-landing-pad space-science-pack=2000 construction-robot=60
+  decon 34,52,34,52
   at +2m
   game --file lua/ghost.lua surface=nauvis transport-belt@34.5,52.5/12 transport-belt@45.5,53.5/12 transport-belt@44.5,53.5/8
   at +1m
@@ -273,6 +274,9 @@ game --file lua/limit.lua 0 -61 concrete 1500
 game --file lua/limit.lua 33 -51 advanced-circuit 300
 ]
 on robs repeat 5m when have logistic-robot >= 5 do carry logistic-robot 5 in @8,8 --name roboport
+[ at +50m
+  game --file lua/ghost.lua surface=nauvis solar-panel@-55.5,-18.5 solar-panel@-51.5,-18.5 solar-panel@-55.5,-15.5 solar-panel@-51.5,-15.5 solar-panel@-55.5,-12.5 solar-panel@-51.5,-12.5 solar-panel@-55.5,-9.5 solar-panel@-51.5,-9.5 solar-panel@-55.5,-6.5 solar-panel@-51.5,-6.5 solar-panel@-55.5,-3.5 solar-panel@-51.5,-3.5 solar-panel@-55.5,-0.5 solar-panel@-51.5,-0.5 small-electric-pole@-53.5,-17.5 small-electric-pole@-53.5,-11.5 small-electric-pole@-53.5,-5.5 small-electric-pole@-53.5,0.5
+]
 [ at +30m
   save s30a
   at +60m

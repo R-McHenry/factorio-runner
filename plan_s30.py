@@ -5,10 +5,11 @@ FR = S(steel_plate=10, battery=20, electronic_circuit=30, electric_engine_unit=1
 SP = S(copper_plate=50, steel_plate=50, electronic_circuit=150)
 if __name__ == "__main__": open("s30.plan", "w").write(f"""# day 18 once more, with guns round the coal plant and three more coal drills on its belt: the far east's plates by robot to the old rows' strand; Fulgora studied; crews for Vulcanus
 from s27y
-{standing()}{shop.rules()}{guns()}{LIM}{SHELF}{track('b1', [("passive-provider-chest", 8, S(steel_chest=8, electronic_circuit=24, advanced_circuit=8)), ("construction-robot", 2000, S(flying_robot_frame=20, electronic_circuit=40))])}{track('b3', [("gun-turret", 700, S(iron_gear_wheel=100, copper_plate=100, iron_plate=200))])}{track('b2', [("roboport", 22, S(steel_plate=45, iron_gear_wheel=45, advanced_circuit=45)), ("flying-robot-frame", 900, FR)])}{track('b4', [("steel-chest", 14, S(steel_plate=80)), ("gun-turret", 700, S(iron_gear_wheel=100, copper_plate=100, iron_plate=200))])}[ {hop('b5', 'copper-cable', copper_plate=200).strip()}
+{standing()}{shop.rules()}{guns()}{LIM}{SHELF}{track('b1', [("passive-provider-chest", 5, S(steel_chest=4, electronic_circuit=12, advanced_circuit=4)), ("construction-robot", 2000, S(flying_robot_frame=20, electronic_circuit=40))])}{track('b3', [("gun-turret", 700, S(iron_gear_wheel=100, copper_plate=100, iron_plate=200))])}{track('b2', [("roboport", 22, S(steel_plate=45, iron_gear_wheel=45, advanced_circuit=45)), ("flying-robot-frame", 900, FR)])}{track('b4', [("steel-chest", 14, S(steel_plate=80)), ("gun-turret", 700, S(iron_gear_wheel=100, copper_plate=100, iron_plate=200))])}[ {hop('b5', 'copper-cable', copper_plate=200).strip()}
   {B('b5', 'copper-cable', 1500)}
 ]
-[ decon 34,52,34,52
+[ request @4,-80 cargo-landing-pad space-science-pack=2000 construction-robot=60
+  decon 34,52,34,52
   at +2m
   game --file lua/ghost.lua surface=nauvis transport-belt@34.5,52.5/12 transport-belt@45.5,53.5/12 transport-belt@44.5,53.5/8
   at +1m
@@ -39,6 +40,9 @@ from s27y
   {SHELF.strip()}
 ]
 on robs repeat 5m when have logistic-robot >= 5 do carry logistic-robot 5 in @8,8 --name roboport
+[ at +50m
+  game --file lua/ghost.lua surface=nauvis {open('sun.txt').read()}
+]
 [ at +30m
   save s30a
   at +60m
