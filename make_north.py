@@ -29,8 +29,7 @@ third_row()
 def top_row():
     """Hour 50: nine of the fifteen drills are dug out; the rest of the field lies north of them, round a stand of turrets the belt dives under."""
     for x, y, d in ((18, -216, "N"), (21, -216, "N"), (18, -220, "S"), (21, -220, "S"), (29, -216, "N"), (29, -220, "S")): L.put("electric-mining-drill", x, y, d, tag="north.drills")
-    belts([(x, -218) for x in range(31, 28, -1)], "W"); L.put("underground-belt", 28, -218, "W", tag="north.belt", ug="in"); L.put("underground-belt", 23, -218, "W", tag="north.belt", ug="out")
-    belts([(x, -218) for x in range(22, 16, -1)], "W"); belts([(16, y) for y in range(-218, -213)], "S"); belts([(16, -213)], "W"); belts([(15, y) for y in (-213, -212)], "S")
+    belts([(x, -218) for x in range(31, 16, -1)], "W"); L.put("electric-mining-drill", 25, -216, "N", tag="north.drills")      # the turrets over it moved north; belts([(16, y) for y in range(-218, -213)], "S"); belts([(16, -213)], "W"); belts([(15, y) for y in (-213, -212)], "S")
     for x, y in ((23, -216), (23, -220), (17, -222), (31, -216), (31, -220)): L.pole(x, y, tag="north.line")
 top_row()
 # home's copper runs out at hour 58: eyes for another field
