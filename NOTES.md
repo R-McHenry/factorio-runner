@@ -69,6 +69,10 @@ By minute 440 `m7` stood still at the iron: 23 of 83 drills on dug-out ground. T
   from minute 450: 282 small biters killed, 119 by the west and 122 by the oil posts. Lost in all: one roboport, one pole, three robots. The home turrets
   held more magazines after them than before (`out/map_m16.svg`). What later hours bring was not seen.
 
+- `m17` (`out/m17.log`): the tape in this folder from the kit, cut off by the end of the job: page 27 laid at minute 128, nothing amiss up to there. Everything after that page is
+  seen only in `m16`. `run.py` now saves every game hour (`h1`, `h2`, ...); `m16` had no save after page 42, so it could not be taken further. `resume` was written for saves
+  along the tape: from an `h` save in the lap it must first be taught where the lap stands.
+
 ### On free benches (things, research or a map given by script)
 
 | script | idea | what the game did |
@@ -183,7 +187,7 @@ Traps
 
 `python` 3.12 in the toolkit folder, `cd challenge/tools`:
 
-    ./bg.sh m17 1500                    # the last tape
+    ./bg.sh m18 1500                    # the last tape
     ./bg.sh m8 900                      # the main run from the kit; lines in /tmp/m8.log, a row a minute in out/m8.jsonl
     ./bg.sh m8 900 resume p24 25        # from the save at page 24, page 25 next
     python program.py                   # the pages, their bills
@@ -198,7 +202,7 @@ Traps
 
 1. A guard that grows with the attacks. Four turrets on each side were too few at 450 (`m15`); seven posts held at 476 (`m16`), but their number is fixed. The brain exists: `guard.py` counts its own cartridges, and `solar.py`
    shows how a cell copies itself while something runs low. A post that lays another post beside it whenever its cartridges fell would be both.
-2. `m16`'s tape in one piece from the kit: `./bg.sh m17 1500`.
+2. `m16`'s tape in one piece from the kit (`m17` began it): `./bg.sh m18 1500`.
 3. More iron furnaces (301 plates a minute feed everything), then circuits.
 4. Not seen yet in the main run: a mine planted by the territory. The first far iron came under a port's eyes in `m11` and `m15`, when the stock had no poles or deployers left.
 
