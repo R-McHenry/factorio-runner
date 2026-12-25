@@ -1,0 +1,4 @@
+local s=game.surfaces.nauvis local o={} for _,e in pairs(s.find_entities_filtered{name='steel-chest',area={{100,28},{135,42}}}) do o[#o+1]=e.position.x..','..e.position.y..'='..e.get_item_count('coal') end
+for _,e in pairs(s.find_entities_filtered{type='furnace',area={{98,-2},{156,4}}}) do o[#o+1]='F'..e.position.x..','..e.position.y..' i'..e.get_item_count('iron-plate')..' c'..e.get_item_count('coal') end
+local c={} for _,e in pairs(s.find_entities_filtered{type='transport-belt',area={{96,-6},{160,8}}}) do local k=e.position.y..'d'..e.direction c[k]=c[k] or {} for _,q in pairs({1,2}) do for _,i in pairs(e.get_transport_line(q).get_contents()) do local z=i.name..q c[k][z]=(c[k][z] or 0)+i.count end end end for k,v in pairs(c) do o[#o+1]=k..serpent.line(v) end
+rcon.print(table.concat(o,' '))

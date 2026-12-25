@@ -10346,3 +10346,136 @@
 59:11:00  quad 1: 4 machines -> firearm-magazine, up to 323
 59:11:00  quad 2: 4 machines -> firearm-magazine, up to 323
 59:11:00  bench 0: iron-gear-wheel -> firearm-magazine, up to 323
+59:12:20  quad 0: 4 machines -> repair-pack, up to 82
+59:13:00  quad 0: 4 machines -> electronic-circuit, up to 457
+59:13:00  quad 1: 4 machines -> iron-gear-wheel, up to 142
+59:13:00  quad 2: 4 machines -> electronic-circuit, up to 457
+59:13:00  bench 0: firearm-magazine -> electronic-circuit, up to 457
+59:13:40  robots to the ports {'construction-robot': 3}
+59:14:20  bench 0: electronic-circuit -> electronic-circuit, up to 472
+59:14:20  quad 0: 4 machines -> electronic-circuit, up to 472
+59:14:20  quad 2: 4 machines -> electronic-circuit, up to 472
+59:17:00  quad 0: 4 machines -> repair-pack, up to 82
+59:17:40  quad 0: 4 machines -> electronic-circuit, up to 472
+59:17:40  quad 1: 4 machines -> electronic-circuit, up to 472
+59:21:00  quad 0: 4 machines -> repair-pack, up to 82
+59:22:20  quad 0: 4 machines -> iron-gear-wheel, up to 142
+59:22:20  quad 1: 4 machines -> iron-gear-wheel, up to 142
+59:22:20  quad 2: 4 machines -> iron-gear-wheel, up to 142
+59:22:20  bench 0: electronic-circuit -> iron-gear-wheel, up to 142
+59:24:20  quad 0: 4 machines -> firearm-magazine, up to 383
+59:24:20  quad 1: 4 machines -> firearm-magazine, up to 383
+59:28:20  quad 0: 4 machines -> repair-pack, up to 82
+59:29:00  quad 0: 4 machines -> electronic-circuit, up to 512
+59:29:00  quad 1: 4 machines -> iron-gear-wheel, up to 142
+59:29:00  quad 2: 4 machines -> electronic-circuit, up to 512
+59:35:00  quad 0: 4 machines -> repair-pack, up to 82
+59:35:40  quad 0: 4 machines -> electronic-circuit, up to 532
+59:35:40  quad 1: 4 machines -> electronic-circuit, up to 532
+59:35:40  bench 0: iron-gear-wheel -> electronic-circuit, up to 532
+59:38:20  quad 0: 4 machines -> electric-mining-drill, up to 22
+59:38:20  quad 1: 4 machines -> storage-chest, up to 4
+59:39:00  quad 2: 4 machines -> electronic-circuit, up to 712
+59:39:00  quad 0: 4 machines -> advanced-circuit, up to 93
+59:39:00  quad 1: 4 machines -> transport-belt, up to 177
+59:39:40  quad 0: 4 machines -> iron-gear-wheel, up to 142
+59:39:40  quad 1: 4 machines -> iron-gear-wheel, up to 142
+59:39:40  quad 2: 4 machines -> iron-gear-wheel, up to 142
+59:39:40  bench 0: electronic-circuit -> iron-gear-wheel, up to 142
+59:40:20  quad 0: 4 machines -> underground-belt, up to 10
+59:41:00  quad 0: 4 machines -> transport-belt, up to 190
+59:41:00  quad 1: 4 machines -> inserter, up to 5
+59:41:00  quad 2: 4 machines -> transport-belt, up to 190
+59:41:00  bench 0: iron-gear-wheel -> transport-belt, up to 190
+59:41:40  quad 0: 4 machines -> electronic-circuit, up to 534
+59:41:40  quad 1: 4 machines -> iron-gear-wheel, up to 143
+59:41:40  quad 2: 4 machines -> fast-inserter, up to 6
+59:41:40  bench 0: transport-belt -> long-handed-inserter, up to 4
+59:42:20  quad 1: 4 machines -> inserter, up to 4
+59:42:20  bench 0: long-handed-inserter -> electronic-circuit, up to 538
+59:43:00  quad 1: 4 machines -> iron-gear-wheel, up to 147
+59:43:40  quad 1: 4 machines -> inserter, up to 6
+59:44:20  ok: 1.5 h
+59:44:20  saved s21j
+59:44:20  after Fuel to a Depot 0
+59:44:20  lay town 1 import 0 entities 7 ghosts 0 revived 0 bad 0
+59:44:20    REFUSED by the ground: 7 [('electric-mining-drill', 281.5, -47.5, 0), ('electric-mining-drill', 299.5, -60.5, 8), ('electric-mining-drill', 299.5, -47.5, 0), ('electric-mining-drill', 302.5, -60.5, 8), ('transport-belt', 132.5, 11.5, 4), ('transport-belt', 156.5, 5.5, 4), ('transport-belt', 165.5, 5.5, 4)]
+59:44:20  lay town 2 import 0 entities 10 ghosts 10 revived 0 bad 0
+59:44:20  quad 0: 4 machines -> iron-gear-wheel, up to 324
+59:44:20  quad 1: 4 machines -> fast-inserter, up to 14
+59:44:20  quad 2: 4 machines -> iron-gear-wheel, up to 324
+59:44:20  bench 0: electronic-circuit -> iron-gear-wheel, up to 324
+59:45:00  quad 1: 4 machines -> fast-inserter, up to 20
+59:45:40  quad 1: 4 machines -> copper-cable, up to 402
+59:45:40  quad 2: 4 machines -> inserter, up to 7
+59:46:20  quad 2: 4 machines -> copper-cable, up to 402
+59:47:00  quad 0: 4 machines -> copper-cable, up to 402
+59:47:00  bench 0: iron-gear-wheel -> copper-cable, up to 402
+59:51:40  quad 0: 4 machines -> advanced-circuit, up to 182
+59:51:40  quad 1: 4 machines -> iron-stick, up to 330
+59:51:40  quad 2: 4 machines -> firearm-magazine, up to 424
+59:51:40  bench 0: copper-cable -> assembling-machine-1, up to 28
+59:53:40  quad 1: 4 machines -> iron-gear-wheel, up to 317
+59:54:20  bench 0: assembling-machine-1 -> copper-cable, up to 174
+59:55:00  quad 0: 4 machines -> copper-cable, up to 166
+59:55:00  quad 1: 4 machines -> copper-cable, up to 166
+59:55:00  quad 2: 4 machines -> copper-cable, up to 166
+59:57:00  quad 0: 4 machines -> firearm-magazine, up to 451
+59:57:00  quad 1: 4 machines -> assembling-machine-1, up to 30
+59:57:00  quad 2: 4 machines -> repair-pack, up to 42
+59:57:00  bench 0: copper-cable -> firearm-magazine, up to 451
+59:58:20  quad 1: 4 machines -> iron-gear-wheel, up to 331
+59:58:20  quad 2: 4 machines -> iron-gear-wheel, up to 331
+59:59:00  quad 0: 4 machines -> repair-pack, up to 42
+59:59:00  quad 1: 4 machines -> assembling-machine-1, up to 30
+59:59:40  quad 0: 4 machines -> iron-gear-wheel, up to 322
+59:59:40  quad 1: 4 machines -> iron-gear-wheel, up to 322
+59:59:40  bench 0: firearm-magazine -> iron-gear-wheel, up to 322
+60:01:40  quad 0: 4 machines -> firearm-magazine, up to 458
+60:10:20  quad 0: 4 machines -> repair-pack, up to 42
+60:11:00  quad 0: 4 machines -> iron-gear-wheel, up to 322
+60:21:00  quad 0: 4 machines -> repair-pack, up to 42
+60:22:20  quad 0: 4 machines -> electronic-circuit, up to 86
+60:22:20  quad 1: 4 machines -> electronic-circuit, up to 86
+60:22:20  quad 2: 4 machines -> electronic-circuit, up to 86
+60:22:20  bench 0: iron-gear-wheel -> electronic-circuit, up to 86
+60:23:00  quad 0: 4 machines -> copper-cable, up to 166
+60:23:00  quad 1: 4 machines -> copper-cable, up to 166
+60:23:00  quad 2: 4 machines -> copper-cable, up to 166
+60:23:00  bench 0: electronic-circuit -> copper-cable, up to 166
+60:28:20  quad 0: 4 machines -> repair-pack, up to 42
+60:29:00  quad 0: 4 machines -> medium-electric-pole, up to 85
+60:29:00  quad 1: 4 machines -> roboport, up to 7
+60:29:00  quad 2: 4 machines -> assembling-machine-2, up to 33
+60:29:00  bench 0: copper-cable -> big-electric-pole, up to 5
+60:30:20  bench 0: big-electric-pole -> copper-cable, up to 1229
+60:35:00  quad 0: 4 machines -> electronic-circuit, up to 543
+60:35:00  quad 1: 4 machines -> iron-gear-wheel, up to 483
+60:35:00  quad 2: 4 machines -> iron-stick, up to 203
+60:35:40  quad 0: 4 machines -> medium-electric-pole, up to 53
+60:35:40  quad 1: 4 machines -> assembling-machine-2, up to 33
+60:35:40  quad 2: 4 machines -> medium-electric-pole, up to 53
+60:35:40  bench 0: copper-cable -> assembling-machine-2, up to 33
+60:41:40  quad 0: 4 machines -> iron-gear-wheel, up to 223
+60:41:40  quad 1: 4 machines -> iron-stick, up to 147
+60:41:40  quad 2: 4 machines -> electronic-circuit, up to 27
+60:41:40  bench 0: assembling-machine-2 -> iron-gear-wheel, up to 223
+60:42:20  quad 0: 4 machines -> medium-electric-pole, up to 39
+60:42:20  quad 1: 4 machines -> assembling-machine-2, up to 7
+60:42:20  quad 2: 4 machines -> piercing-rounds-magazine, up to 501
+60:42:20  bench 0: iron-gear-wheel -> firearm-magazine, up to 500
+60:43:00  quad 1: 4 machines -> firearm-magazine, up to 500
+60:43:40  quad 1: 4 machines -> iron-stick, up to 130
+60:43:40  quad 2: 4 machines -> iron-stick, up to 130
+60:44:20  bench 0: firearm-magazine -> repair-pack, up to 42
+60:45:00  quad 1: 4 machines -> electronic-circuit, up to 5
+60:46:20  quad 1: 4 machines -> copper-cable, up to 54
+60:47:23  after Fuel to a Depot 0
+61:20:10  quad 0: 4 machines -> medium-electric-pole, up to 17
+61:20:10  quad 1: 4 machines -> roboport, up to 4
+61:22:10  quad 2: 4 machines -> copper-cable, up to 473
+61:22:10  bench 0: repair-pack -> iron-gear-wheel, up to 47
+61:26:10  quad 0: 4 machines -> iron-stick, up to 83
+61:26:10  quad 1: 4 machines -> copper-cable, up to 473
+61:28:10  quad 2: 4 machines -> iron-gear-wheel, up to 48
+61:28:10  bench 0: iron-gear-wheel -> copper-cable, up to 493

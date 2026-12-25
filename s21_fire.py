@@ -68,7 +68,7 @@ def plain(r):
 def post(r, sp, w, g, at=(284, -55)):
     """The guard's round without its hunts; the spider stands at the mine and goes home only to be mended."""
     def hook():
-        g.small(); defence.staff(r)
+        g.small(); defence.staff(r); stoke(r)
         if r.lua("rcon.print(game.surfaces.nauvis.count_entities_filtered{type='spider-vehicle',force='player'})") == "0": return                    # it fell at the mine at 55:20, while a rocket was being loaded and nobody looked after it
         g.tubes()
         if int(r.lua("local c=game.surfaces.nauvis.find_entities_filtered{name='steel-chest',position={120.5,35.5},radius=.4}[1] rcon.print(c and c.get_inventory(1).get_item_count('coal') or 999)")) < 400 and r.stock("coal") > 600: r.carry(120, 35, "coal", 300, name="steel-chest")
@@ -125,6 +125,27 @@ def mine_h(r):
     no = power.taken(r, -45, 60, 5, 92); S = Sheet2(); ps = mine(S, -34, 71, 4); S.belt((-34, 71), (-2, 71))
     for k in [k for k in S.e if k[0] == "electric-mining-drill" and set(tiles(*k)) & no]: del S.e[k]
     S.wire(ps[-1], S.put(MP, -5.5, 73.5)); return S, ps, [k for k in S.e if set(tiles(*k)) & no]
+def side_door(r):
+    """The Drop's coal also for the robots: a long hand over the pole into a provider chest. Until 59:37 a coal train at home meant no coal in any furnace that is not on the main."""
+    S = Sheet2(); S.tile("long-handed-inserter", 108, 35, 4); S.tile("passive-provider-chest", 106, 35, bar=16); return S
+STEEL = [x for x in range(100, 119, 2)] + [x for x in range(127, 154, 2)]
+def stoke(r, n=10, low=3):
+    """The steel furnaces of the opening lost their coal with the home field: robots bring it."""
+    if r.stock("coal") < 60: return
+    dry = r.js(f"local o={{}} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{{type='furnace',force='player',area={{{{98,-1}},{{156,3}}}}}}) do if e.get_item_count('coal')<{low} and game.surfaces.nauvis.count_entities_filtered{{type='item-request-proxy',position=e.position,radius=1}}==0 then o[#o+1]={{e.position.x,e.position.y}} end end return o")
+    for x, y in (dry or [])[:max(0, r.stock("coal") // n)]: r.carry(int(x), int(y), "coal", n)
+def reach(r, sp, w, g, x=330, y=52):
+    """One pole fell at (357,36), outside every roboport, and the copper mine, the steel station and the depots' east were dark for hours, with 7437 steel behind it.
+    A port for that stretch: whatever carries the railway's current has to stand within reach of robots."""
+    w.want = {}; w.only = True; look = post(r, sp, w, g)
+    have = lambda: r.lua(f"rcon.print(game.surfaces.nauvis.count_entities_filtered{{name='roboport',force='player',position={{{x},{y}}},radius=16}})") != "0"
+    w.first = {"roboport": 1, "big-electric-pole": 3, "medium-electric-pole": 14}
+    if not have():
+        w.until(lambda: r.stock("roboport") > 0 and r.stock("medium-electric-pole") >= 6, "a roboport for the railway's pole", limit=90 * MIN, hook=look); laser_post(r, x, y, port=True)
+        w.until(have, "it stands", limit=20 * MIN, hook=look)
+    w.first = {"big-electric-pole": 3, "medium-electric-pole": 20}
+    lit = lambda: r.lua("local s=game.surfaces.nauvis local a=s.find_entities_filtered{type='electric-pole',position={424,47},radius=4}[1] local b=s.find_entities_filtered{type='electric-pole',position={109.5,35.5},radius=1}[1] rcon.print(tostring(a and b and a.electric_network_id==b.electric_network_id))") == "true"
+    w.until(lit, "the east has current", limit=60 * MIN, hook=look); w.first = {}; w.only = False; r.save("s21k")
 def keep21(r, sp, w, g, hours=1, name="s21j"):
     """Hours of plain running: what is broken is laid again, robots and poles are kept on the shelf."""
     w.want = {"repair-pack": 80, "construction-robot": 12, "medium-electric-pole": 30, "transport-belt": 150, "pipe": 60, "electric-mining-drill": 12}; w.first = {"construction-robot": 4}; w.later = ("gun-turret", "flamethrower-turret"); look = post(r, sp, w, g); t0 = r.tick
@@ -163,8 +184,9 @@ if __name__ == "__main__":
     if a == "mine": mine21(r, sp, w, g); a = "space"
     if a == "crew": crew21(r, sp, w, g); a = "space"
     if a == "mine2": mine22(r, sp, w, g); a = "space"
+    if a == "reach": reach(r, sp, w, g); a = "whole"
     if a[:4] == "keep": keep21(r, sp, w, g, float(a[4:] or 1)); a = "done"
-    if a == "whole": whole(r, sp, w, g); a = "ship"
+    if a == "whole": whole(r, sp, w, g); a = "done"
     if a == "all": fuel_fix(r); tidy(r); shop(r, w); hold(r, sp, w, g); a = "fire"
     if a == "s21a": bay_fix(r); a = "ring"
     if a == "hold": hold(r, sp, w, g); a = "fire"

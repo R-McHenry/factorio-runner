@@ -1,0 +1,5 @@
+local s=game.surfaces.nauvis local o={} local N={} for k,v in pairs(defines.entity_status) do N[v]=k end
+local c={} for _,e in pairs(s.find_entities_filtered{type='furnace',force='player'}) do local r=e.get_recipe() or e.previous_recipe local n=r and (r.name and (type(r.name)=='string' and r.name or r.name.name)) or '-' if n=='steel-plate' then local k=N[e.status] local q=c[k] or {n=0,x=999,X=-999,y=999,Y=-999,out=0} q.n=q.n+1 q.x=math.min(q.x,e.position.x) q.X=math.max(q.X,e.position.x) q.y=math.min(q.y,e.position.y) q.Y=math.max(q.Y,e.position.y) q.out=q.out+e.get_output_inventory().get_item_count('steel-plate') c[k]=q end end
+for k,q in pairs(c) do o[#o+1]=k..' '..q.n..' ['..q.x..'..'..q.X..' '..q.y..'..'..q.Y..'] out '..q.out end
+local t={} for _,e in pairs(s.find_entities_filtered{force='player',type={'container','logistic-container','transport-belt','assembling-machine','cargo-wagon'}}) do local n=e.get_item_count('steel-plate') if n>0 then local k=e.name..math.floor(e.position.x/30)*30 ..','..math.floor(e.position.y/30)*30 t[k]=(t[k] or 0)+n end end for k,v in pairs(t) do o[#o+1]=k..'='..v end
+rcon.print(table.concat(o,'\n'))
