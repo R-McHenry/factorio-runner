@@ -71,6 +71,12 @@ The log above is the first game's. The second replays its steps with what they t
 - 247h20 the repaste of step 78 had set the plant's steam target to 0: the turbine ran dry, half a day of low power. `vlay` keeps row 0's orders now.
 - 248h27 (step 79) **oil out of coal**: refinery (made there, bricks from a stone furnace beside the lab), the chemical plant moved north under five tanks with a bus of five valves. Three faults found and mended: request chest out of the robots' area; a valve opened for the plant's own product; steam with nowhere to go barred the light oil. 250h02 both crackings run.
 - 249h05 (step 80) the big mining drill on the calcite with two solar panels.
+- 250h08 first 12 blue packs made on Vulcanus; 255h45 advanced combinators, then construction robotics and electric distribution 2 studied with packs of lava, coal and acid alone (step 81 keeps the base going, calcite and coal by the spider).
+- 259h21 (step 82) assembler 2 has a door for acid, water, lubricant and light oil. 259h29 the lava recipes are chosen by circuit at last (their first product is stone).
+- 262h-264h concrete, low density structure, 1,100 steel. 101+32 iron ore for concrete out of the last safe rocks (step 84). 264h36 a combinator with wires of the old layout doubled the clock for five hours.
+- 266h20 twelve more robots made there (22 now). 267h blackout for an hour: gas in the plant's door barred the acid. `unbar` in step 81 looks at the three doors every two minutes and uses the flush button (about 1 to 3 times an hour at first).
+- 268h30 all chests full of stone and calcite: landfill back on the list.
+- **275h07 a rocket silo stands on Vulcanus** (step 85): 206 processing units, 202 electric engines, 1,040 concrete, 1,211 steel, all made there by one foundry, one assembler 2, one chemical plant, one refinery and one stone furnace.
 - **Productivity modules leave assemblers 2 and 3 by themselves**: a recipe that does not allow them (inserters, combinators) throws them out. Step 57 lasted minutes.
 - Assembler lists (step 51, 53): 31 recipes is the most a row can hold (bits of one signal). With 33 the best ones never ran.
 
@@ -89,7 +95,7 @@ The spidertron stays one: the base's own flies to Vulcanus.
 
 ## Rebuild
 `fk sim start --kickoff --folder .game/main`, then `python challenge/NN_*.py main` in this order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 11 ...
-(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77 78 79 80. To step 9 it takes about fifteen minutes.
+(04 and 06_fix belong to the first game.) Second game's order: 01 02 03 05 06_parts 06_brain 07 08 10 `09 go` 31 32 15 16 36 33 34 35 `19 go` 37 38 39 40 41 42 43 44 26 45 46 47 27 48 49 51 52 53 56 54 60 62 63 64 65 66 69 71 72 73 61 67 (board and launch the spidertron: `spider board`, `launch`) 74 75 68 58 59 76 70 77 78 79 80 82 83 84 85 (81 runs in between). To step 9 it takes about fifteen minutes.
 
 ## Learned
 - **A machine pushes what is in its fluid box back into the pipe when its recipe changes**, and a recipe whose only fluid is water joins both input ports of a plant, so water ran out of the second. An open pump right at the port stops both: the leftover is voided.
@@ -129,3 +135,5 @@ The spidertron stays one: the base's own flies to Vulcanus.
 - The robots' area is 25 tiles from the port's centre; a chest outside it takes requests and gets nothing, and nothing says so.
 - A turn must outlast the robots' way: 20 seconds were too short for one piece of calcite with ten busy robots.
 - A drawing that is pasted again writes its own (zero) targets: always go through `vlay`/`relay`.
+- **Pasting over a combinator adds wires and never takes any away.** When a layout moves a combinator onto the place of another, take the old one up first.
+- A list of parts needs its by-products' sink on it all the time, not only while it is short.
