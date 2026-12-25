@@ -48,7 +48,7 @@ from h315
   paste out/h1n_steel-chest.fkp @0,0 ghosts
   recipe @16,24 assembling-machine-1 passive-provider-chest
   recipe @16,24 assembling-machine-2 passive-provider-chest
-  request @16,27 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=60 transport-belt=20 firearm-magazine=40 copper-plate=40 pipe=30 assembling-machine-1=4 advanced-circuit=6 steel-chest=6
+  request @16,27 requester-chest iron-plate=60 steel-plate=60 iron-gear-wheel=40 electronic-circuit=60 transport-belt=20 firearm-magazine=40 copper-plate=40 pipe=30 assembling-machine-1=4 advanced-circuit=6 steel-chest=6 engine-unit=10
   paste out/m1n_passive-provider-chest.fkp @0,0 ghosts
   game --file lua/poles.lua
   game --file lua/stand.lua at=54,-61 n=8 rounds=12
@@ -64,12 +64,11 @@ from h315
   recipe @-6,28 assembling-machine-1 firearm-magazine
   recipe @-6,28 assembling-machine-2 firearm-magazine
   paste out/mags3.fkp @0,0 ghosts
-  when have chemical-plant >= 5 and have pipe-to-ground >= 60 and have pipe >= 53
-  decon 3,20,3,20                        # turrets come from the first shop from now on
+  when have chemical-plant >= 7 and have pipe-to-ground >= 60 and have pipe >= 53
   paste out/silo_works.fkp @0,0 ghosts
   game --file lua/poles.lua
   save silo_laid
-  when made chemical-plant >= 9
+  when made chemical-plant >= 11
   decon 16,26,16,26
   decon 14,24,14,24
   recipe @16,24 assembling-machine-1 gun-turret
