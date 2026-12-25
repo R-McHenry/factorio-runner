@@ -1,0 +1,94 @@
+fkp 3 flat
+cover w
+w 0 copper +w/k4_k_81 +w/k4_k_82
+w 0 copper +w/k4_k_82 +w/k4_k_83
+w 0 copper +w/k4_k_83 +w/k4_k_84
+w 0 copper +w/k4_k_84 +w/k4_k_85
+w 0 copper +w/k4_k_85 +w/k4_k_86
+e +w/k4_k_0 transport-belt -48,90 E
+e +w/k4_k_1 transport-belt -47,90 E
+e +w/k4_k_2 transport-belt -46,90 E
+e +w/k4_k_3 transport-belt -45,90 E
+e +w/k4_k_4 transport-belt -44,90 E
+e +w/k4_k_5 transport-belt -43,90 E
+e +w/k4_k_6 transport-belt -42,90 E
+e +w/k4_k_7 transport-belt -41,90 E
+e +w/k4_k_8 transport-belt -40,90 E
+e +w/k4_k_9 transport-belt -39,90 E
+e +w/k4_k_10 transport-belt -38,90 E
+e +w/k4_k_11 transport-belt -37,90 E
+e +w/k4_k_12 transport-belt -36,90 E
+e +w/k4_k_13 transport-belt -35,90 E
+e +w/k4_k_14 transport-belt -34,90 E
+e +w/k4_k_15 transport-belt -33,90 E
+e +w/k4_k_16 transport-belt -32,90 E
+e +w/k4_k_17 transport-belt -31,90 E
+e +w/k4_k_18 transport-belt -30,90 E
+e +w/k4_k_19 transport-belt -29,90 E
+e +w/k4_k_20 transport-belt -28,90 E
+e +w/k4_k_21 transport-belt -27,90 E
+e +w/k4_k_22 transport-belt -26,90 E
+e +w/k4_k_23 transport-belt -25,90 E
+e +w/k4_k_24 transport-belt -24,90 E
+e +w/k4_k_25 transport-belt -23,90 E
+e +w/k4_k_26 transport-belt -22,90 E
+e +w/k4_k_27 transport-belt -21,90 E
+e +w/k4_k_28 transport-belt -20,90 E
+e +w/k4_k_29 transport-belt -19,90 E
+e +w/k4_k_30 transport-belt -18,90 E
+e +w/k4_k_31 transport-belt -17,90 E
+e +w/k4_k_32 transport-belt -16,90 E
+e +w/k4_k_33 transport-belt -15,90 E
+e +w/k4_k_34 transport-belt -14,90 E
+e +w/k4_k_35 transport-belt -13,90 E
+e +w/k4_k_36 transport-belt -12,90 E
+e +w/k4_k_37 transport-belt -11,90 E
+e +w/k4_k_38 transport-belt -10,90 E
+e +w/k4_k_39 transport-belt -9,90 E
+e +w/k4_k_40 transport-belt -8,90 E
+e +w/k4_k_41 transport-belt -7,90 E
+e +w/k4_k_42 transport-belt -6,90 E
+e +w/k4_k_43 transport-belt -5,90 E
+e +w/k4_k_44 transport-belt -4,90 E
+e +w/k4_k_45 transport-belt -3,90 E
+e +w/k4_k_46 transport-belt -2,90 E
+e +w/k4_k_47 transport-belt -1,90 E
+e +w/k4_k_48 transport-belt 0,90 E
+e +w/k4_k_49 transport-belt 1,90
+e +w/k4_k_50 transport-belt 1,89
+e +w/k4_k_51 transport-belt 1,88
+e +w/k4_k_52 transport-belt 1,87
+e +w/k4_k_53 transport-belt 1,86
+e +w/k4_k_54 transport-belt 1,85
+e +w/k4_k_55 transport-belt 1,84
+e +w/k4_k_56 transport-belt 1,83
+e +w/k4_k_57 electric-mining-drill -46,88 S resource=coal
+e +w/k4_k_58 electric-mining-drill -46,92 resource=coal
+e +w/k4_k_59 electric-mining-drill -42,88 S resource=coal
+e +w/k4_k_60 electric-mining-drill -42,92 resource=coal
+e +w/k4_k_61 electric-mining-drill -38,88 S resource=coal
+e +w/k4_k_62 electric-mining-drill -38,92 resource=coal
+e +w/k4_k_63 electric-mining-drill -34,88 S resource=coal
+e +w/k4_k_64 electric-mining-drill -34,92 resource=coal
+e +w/k4_k_65 electric-mining-drill -30,88 S resource=coal
+e +w/k4_k_66 electric-mining-drill -30,92 resource=coal
+e +w/k4_k_67 electric-mining-drill -26,88 S resource=coal
+e +w/k4_k_68 electric-mining-drill -26,92 resource=coal
+e +w/k4_k_69 electric-mining-drill -22,88 S resource=coal
+e +w/k4_k_70 electric-mining-drill -22,92 resource=coal
+e +w/k4_k_71 electric-mining-drill -18,88 S resource=coal
+e +w/k4_k_72 electric-mining-drill -18,92 resource=coal
+e +w/k4_k_73 electric-mining-drill -14,88 S resource=coal
+e +w/k4_k_74 electric-mining-drill -14,92 resource=coal
+e +w/k4_k_75 electric-mining-drill -10,88 S resource=coal
+e +w/k4_k_76 electric-mining-drill -10,92 resource=coal
+e +w/k4_k_77 electric-mining-drill -6,88 S resource=coal
+e +w/k4_k_78 electric-mining-drill -6,92 resource=coal
+e +w/k4_k_79 electric-mining-drill -2,88 S resource=coal
+e +w/k4_k_80 electric-mining-drill -2,92 resource=coal
+e +w/k4_k_81 medium-electric-pole -44,88
+e +w/k4_k_82 medium-electric-pole -36,88
+e +w/k4_k_83 medium-electric-pole -28,88
+e +w/k4_k_84 medium-electric-pole -20,88
+e +w/k4_k_85 medium-electric-pole -12,88
+e +w/k4_k_86 medium-electric-pole -4,88

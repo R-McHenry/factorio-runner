@@ -1,0 +1,2 @@
+-- the circuit gate of a hand, shown or set: on= at=x,y [n=N]
+local x,y=ARGS.kv.at:match("([^,]+),([^,]+)") for _,e in pairs(game.surfaces[ARGS.kv.on].find_entities_filtered{type="inserter",position={tonumber(x),tonumber(y)},radius=0.4}) do local c=e.get_control_behavior() if ARGS.kv.n then local k=c.circuit_condition k.constant=tonumber(ARGS.kv.n) c.circuit_condition=k end rcon.print(serpent.line(c.circuit_condition)) end
