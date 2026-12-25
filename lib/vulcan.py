@@ -22,7 +22,7 @@ def base(foundry=True, lab=True):
     a2 = B.crafter(5, AM2, .75, {"foundry": 0, "lubricant": 0, "tungsten-carbide": 0}, "assembling-machine-2", dwell_s=30)
     m = B.row(15, FOUNDRY, 4, {"big-mining-drill": 0, "metallurgic-science-pack": 0, "tungsten-plate": 0, "molten-copper": 0, "molten-iron": 0}, dwell_s=30, hold=True); c = 15
     f = E(b, "foundry", -11, c-2, w=5, h=5, control_behavior=dict(set_recipe=True, **WORK)); q = E(b, "requester-chest", REQ_X, c, **req(circuit=True)); b.wire(m["recipe"], 4, f, 2); b.wire(m["parts"], 4, q, 2)
-    E(b, "fast-inserter", INS_X, c, 12); E(b, "fast-inserter", -6, c, 12); E(b, "passive-provider-chest", -5, c)
+    E(b, "fast-inserter", INS_X, c, 12); E(b, "fast-inserter", -6, c, 12); E(b, "storage-chest", -5, c)
     # power and the stock line
     pole(-15, 10, B.rows[5]["pole"], B.rows[15]["pole"], red=True); pole(-7, 6, B.rows[5]["pole"], red=True); pole(-6, 1, (-7, 6), red=True); pole(-1, 9, (-7, 6), red=True); pole(-6, 13, (-7, 6), red=True); pole(-9, 20, (-6, 13), red=True); pole(-12, 11, (-15, 10)); pole(0, -1, (-6, 1), red=True); pole(5, -2, (0, -1)); pole(7, 12, (-1, 9))
     rp = E(b, "roboport", 0, 5, w=4, h=4, control_behavior=dict(read_items_mode=1)); b.wire(rp, 1, P[-1, 9], 1)
@@ -43,6 +43,8 @@ def base(foundry=True, lab=True):
     pole(12, 13, (7, 12))
     for x, y in ((6, 18), (9, 18), (12, 18), (6, 21), (9, 21), (12, 21)): E(b, "solar-panel", x, y, w=3, h=3)
     pole(15, 17, (12, 13)); pole(15, 21, (15, 17)); pole(9, 17, (12, 13)); pole(8, 24, (9, 17))
+    for e in b.ents:
+        if e["name"] == "passive-provider-chest": e["name"] = "storage-chest"      # none left at home
     return b if foundry else b.part(lambda x, y, n: n != "foundry")
 TX = -16.5
 def vset(g, row, d=SITE, **t):
