@@ -124,4 +124,4 @@ From then on nothing was created by script: robots built the pad, silos lifted t
 - BENCH with research 25 at 300 km/s: 95 % **arrived** at the shattered planet with 3312 of 3500 floor left; 50 % sound after 1400 s; 80 % lost all front rails at once after 800 s, with full stores.
 - Inner legs: rocket making must be switched off entirely, not only limited; with an empty store even a limit of 100 eats all the carbon and the engines starve (REAL attempts 12 and 13).
 - **The spare that ran out was the asteroid collector.** Attempts 12 for certain (the log names the missing parts), and by the same signs (carbon and iron to 0 together, a few parts that never came back) 9 and 11. About 24 are gone by 46 % at 200 km/s.
-- REAL, spare floor used per 1 % of the last leg: 331 km/s before 30 %: 5; 331 between 46 % and 53 %: about 220; 300 between 54 % and 67 %: 26; 250 to 270 after 70 %: 25. Full throttle pays only in the first 40 to 45 %.
+- REAL, spare floor used per 1 % of the last leg: 331 km/s before 33 %: 4; 331 between 46 % and 53 %: about 220; 300 between 54 % and 67 %: 26; 250 to 270 after 73 %: 22. Full throttle pays only in the first 40 to 45 %.

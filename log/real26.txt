@@ -1,0 +1,64 @@
+kickoff: ok; {"ok": true, "failed": [], "nature_cleared": 0, "built": 16, "robots": 350, "oil_wells": 3, "chests": 56, "short": [], "robot_speed_bonus": 3.6999999999999997, "robot_cargo_bonus": 3, "spider": {"x": 14, "y": 4, "robots": 10}, "tick": 25}
+planner started in /home/runner/factorio-toolkit/.game/real26/planner at tick 25 (pid 269280); `fk sim stop` stops it
+pasted 44 ghosts, moved -17,4
+tick 3625 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1} launched 0
+tick 3625 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1} launched 0
+pasted 91 ghosts, moved -6,34
+tick 7225 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo item_ingredient_shortage"] = 2, ["rocket-silo waiting_to_launch_rocket"] = 12, ["rocket-silo working"] = 2} launched 0
+tick 7225 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo item_ingredient_shortage"] = 2, ["rocket-silo waiting_to_launch_rocket"] = 12, ["rocket-silo working"] = 2} launched 0
+asked for
+tick 10825 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 16} launched 1
+pasted 3581 ghosts, moved -0,10
+tick 32425 at nauvis tiles 3583 left 0 {}
+  {["assembling-machine-3 item_ingredient_shortage"] = 1, ["cryogenic-plant fluid_ingredient_shortage"] = 1, ["fusion-generator no_input_fluid"] = 8, ["fusion-reactor no_input_fluid"] = 2, ["solar-panel working"] = 4}
+  hub free 307: pipe2 fusion-power-cell1
+tick 32425 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 16} launched 78
+asked for 2 things
+tick 37825 left 0 {} | {["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["rocket-silo waiting_to_launch_rocket"] = 16} launched 88
+ten barrels asked for
+tick 42145 at nauvis tiles 3583 left 0 {}
+  {["assembling-machine-3 full_output"] = 1, ["cryogenic-plant fluid_ingredient_shortage"] = 1, ["fusion-generator no_input_fluid"] = 4, ["fusion-generator working"] = 4, ["fusion-reactor full_output"] = 1, ["fusion-reactor no_input_fluid"] = 1, ["solar-panel working"] = 4}
+  hub free 291: pipe2 fluoroketone-cold-barrel80 fusion-power-cell1 firearm-magazine800
+asked for 34 things
+pasted over: 1070 ghosts
+tick 96145 at nauvis tiles 3583 left 0 {}
+  {["assembling-machine-3 full_output"] = 1, ["assembling-machine-3 item_ingredient_shortage"] = 14, ["cryogenic-plant fluid_ingredient_shortage"] = 1, ["cryogenic-plant item_ingredient_shortage"] = 1, ["fusion-generator working"] = 8, ["fusion-reactor full_output"] = 1, ["fusion-reactor low_input_fluid"] = 1, ["solar-panel working"] = 4}
+  hub free 159: turbo-transport-belt556 turbo-underground-belt11 turbo-splitter12 long-handed-inserter12 fast-inserter30 bulk-inserter190 stack-inserter101 substation50 pipe421 pipe-to-ground104 pump12 solar-panel8 fusion-reactor4 fusion-generator15 foundry44 assembling-machine-336 chemical-plant6 cryogenic-plant9 beacon57 speed-module-3156 efficiency-module-312 productivity-module-3100 iron-ore36 copper-ore16 fluoroketone-cold-barrel180 fusion-power-cell50 space-platform-foundation3400 asteroid-collector104 crusher16 thruster41 stone-wall98 gun-turret30 rocket-turret90 railgun-turret144
+tick 96145 left 0 {} | {["fusion-generator full_output"] = 1, ["fusion-generator working"] = 3, ["fusion-reactor working"] = 1, ["rocket-silo launching_rocket"] = 3, ["rocket-silo preparing_rocket_for_launch"] = 3, ["rocket-silo waiting_to_launch_rocket"] = 10} launched 433
+changed 6
+rockets below 1000: 4 hands
+speed limit 250, wires that did not reach: 0
+asked for 40 things
+waiting 99745 tanks 0.76 rockets 0 rounds 0 mags 0 free 144 short {carbon = "0/250", ice = "0/1", ["iron-ore"] = "92/550", ["railgun-ammo"] = "0/200", ["repair-pack"] = "0/2900"}
+waiting 103345 tanks 1.00 rockets 0 rounds 0 mags 0 free 138 short {carbon = "0/250", ["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200", ["repair-pack"] = "100/2900"}
+waiting 106945 tanks 1.00 rockets 0 rounds 0 mags 220 free 104 short {["iron-ore"] = "296/550", ["railgun-ammo"] = "0/200", ["repair-pack"] = "1200/2900"}
+waiting 110545 tanks 1.00 rockets 0 rounds 0 mags 928 free 80 short {["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200", ["repair-pack"] = "1200/2900"}
+waiting 114145 tanks 1.00 rockets 0 rounds 0 mags 928 free 72 short {["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200", ["repair-pack"] = "2700/2900"}
+waiting 117745 tanks 1.00 rockets 16 rounds 0 mags 928 free 87 short {carbon = "0/250", ["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200"}
+waiting 121345 tanks 1.00 rockets 244 rounds 0 mags 928 free 84 short {carbon = "0/250", ["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200"}
+waiting 124945 tanks 1.00 rockets 624 rounds 0 mags 928 free 79 short {carbon = "112/250", ["iron-ore"] = "216/550", ["railgun-ammo"] = "0/200"}
+waiting 128545 tanks 1.00 rockets 672 rounds 0 mags 928 free 34 short {carbon = "0/250", ["iron-ore"] = "468/550", ["railgun-ammo"] = "0/200"}
+waiting 132145 tanks 1.00 rockets 1088 rounds 0 mags 928 free 46 short {carbon = "0/250", ["iron-ore"] = "0/550", ["railgun-ammo"] = "0/200"}
+waiting 135745 tanks 1.00 rockets 1088 rounds 356 mags 928 free 7 short {["iron-ore"] = "24/550"}
+READY 139345 tanks 1.00 rockets 1088 rounds 356 mags 928 free 2 short {}
+rockets below 0: 4 hands
+changed 6
+route set; 2
+tick 141145 on_the_path at nil on nauvis-gleba d 0.5008 v 252 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 1040 mags 928 Fe 528 C 586 Cu 0 floor 3400 walls 1498 coll 104 rails 144 S 242 free 4 repair 3000 dry {}
+tick 142945 on_the_path at nil on gleba-aquilo d 0.0019 v 248 tiles 3583 lost 0+0 hub 5000 rounds 356 rockets 752 mags 928 Fe 516 C 794 Cu 0 floor 3400 walls 1498 coll 104 rails 144 S 338 free 2 repair 3000 dry {}
+tick 144745 on_the_path at nil on gleba-aquilo d 0.2528 v 249 tiles 3583 lost 0+0 hub 5000 rounds 348 rockets 624 mags 928 Fe 488 C 986 Cu 0 floor 3400 walls 1498 coll 104 rails 144 S 402 free 1 repair 3000 dry {}
+tick 146545 on_the_path at nil on gleba-aquilo d 0.5037 v 257 tiles 3583 lost 0+0 hub 5000 rounds 324 rockets 384 mags 928 Fe 468 C 1066 Cu 0 floor 3400 walls 1498 coll 104 rails 144 S 450 free 5 repair 3000 dry {}
+tick 148345 on_the_path at nil on gleba-aquilo d 0.7553 v 248 tiles 3583 lost 0+0 hub 5000 rounds 284 rockets 128 mags 928 Fe 384 C 1050 Cu 2 floor 3400 walls 1498 coll 104 rails 144 S 402 free 14 repair 3000 dry {}
+tick 150145 on_the_path at nil on aquilo-solar-system-edge d 0.0019 v 251 tiles 3583 lost 0+0 hub 5000 rounds 340 rockets 0 mags 928 Fe 436 C 1098 Cu 0 floor 3400 walls 1498 coll 104 rails 144 S 434 free 12 repair 3000 dry {}
+tick 151945 on_the_path at nil on aquilo-solar-system-edge d 0.0772 v 252 tiles 3583 lost 0+0 hub 5000 rounds 300 rockets 0 mags 928 Fe 408 C 1258 Cu 0 floor 3400 walls 1498 coll 104 rails 144 S 514 free 12 repair 3000 dry {}
+tick 153745 on_the_path at nil on aquilo-solar-system-edge d 0.1525 v 249 tiles 3583 lost 0+0 hub 5000 rounds 366 rockets 0 mags 928 Fe 396 C 1166 Cu 6 floor 3400 walls 1498 coll 104 rails 144 S 466 free 9 repair 3000 dry {["rocket-turret"] = 1}
+tick 155545 on_the_path at nil on aquilo-solar-system-edge d 0.2277 v 250 tiles 3583 lost 0+0 hub 5000 rounds 308 rockets 0 mags 928 Fe 576 C 1294 Cu 80 floor 3400 walls 1498 coll 104 rails 144 S 530 free 8 repair 3000 dry {["rocket-turret"] = 13}
+tick 157345 on_the_path at nil on aquilo-solar-system-edge d 0.3030 v 252 tiles 3583 lost 0+0 hub 5000 rounds 316 rockets 0 mags 912 Fe 564 C 1234 Cu 160 floor 3400 walls 1498 coll 104 rails 144 S 498 free 7 repair 3000 dry {["rocket-turret"] = 18}
+tick 159145 on_the_path at nil on aquilo-solar-system-edge d 0.3783 v 249 tiles 3583 lost 0+0 hub 5000 rounds 318 rockets 0 mags 896 Fe 332 C 1262 Cu 38 floor 3400 walls 1498 coll 104 rails 144 S 514 free 14 repair 3000 dry {["rocket-turret"] = 20}
+tick 160945 on_the_path at nil on aquilo-solar-system-edge d 0.4535 v 250 tiles 3583 lost 0+0 hub 5000 rounds 324 rockets 0 mags 1072 Fe 488 C 1354 Cu 166 floor 3400 walls 1498 coll 104 rails 144 S 546 free 4 repair 3000 dry {["rocket-turret"] = 20}
+tick 162745 on_the_path at nil on aquilo-solar-system-edge d 0.5288 v 252 tiles 3583 lost 0+0 hub 5000 rounds 340 rockets 0 mags 928 Fe 450 C 1566 Cu 166 floor 3400 walls 1498 coll 104 rails 144 S 626 free 0 repair 3000 dry {["rocket-turret"] = 20}
+tick 164545 on_the_path at nil on aquilo-solar-system-edge d 0.6040 v 250 tiles 3583 lost 0+0 hub 5000 rounds 310 rockets 0 mags 816 Fe 350 C 1850 Cu 166 floor 3400 walls 1498 coll 104 rails 144 S 730 free 0 repair 3000 dry {["rocket-turret"] = 20}
+tick 166345 on_the_path at nil on aquilo-solar-system-edge d 0.6793 v 249 tiles 3583 lost 0+0 hub 5000 rounds 310 rockets 0 mags 1100 Fe 300 C 1922 Cu 0 floor 3400 walls 1498 coll 104 rails 144 S 746 free 0 repair 3000 dry {["rocket-turret"] = 20}
+tick 168145 on_the_path at nil on aquilo-solar-system-edge d 0.7546 v 252 tiles 3583 lost 0+0 hub 5000 rounds 310 rockets 0 mags 1008 Fe 340 C 1950 Cu 0 floor 3400 walls 1498 coll 104 rails 144 S 750 free 0 repair 3000 dry {["rocket-turret"] = 20}
+tick 169945 on_the_path at nil on aquilo-solar-system-edge d 0.8298 v 251 tiles 3583 lost 0+0 hub 5000 rounds 292 rockets 0 mags 896 Fe 400 C 1982 Cu 132 floor 3400 walls 1498 coll 104 rails 144 S 806 free 0 repair 3000 dry {["rocket-turret"] = 20}
+tick 171745 on_the_path at nil on aquilo-solar-system-edge d 0.9051 v 248 tiles 3583 lost 0+0 hub 5000 rounds 244 rockets 0 mags 1048 Fe 450 C 2074 Cu 106 floor 3400 walls 1498 coll 104 rails 144 S 850 free 1 repair 2998 dry {["rocket-turret"] = 20}
