@@ -4367,7 +4367,6 @@ on rpd repeat 2m when time >= 1m do paste out/orbd.fkp @0,0 ghosts on platform-1
   request @75,119 requester-chest iron-plate=30
 ]
 on shp repeat 1m when time >= 15s do game --file lua/ship.lua cruise=25
-game --file lua/turn.lua at=78,73 dir=12
 game --file lua/heatwire.lua T=700
 on hea repeat 30m when time >= 1m do game --file lua/heatwire.lua T=700
 [ # utility science
@@ -4378,27 +4377,36 @@ on hea repeat 30m when time >= 1m do game --file lua/heatwire.lua T=700
   at +10s
   request @64,55 requester-chest stone=1
   when have electronic-circuit >= 250
+  request @50,95 requester-chest iron-plate=100 copper-plate=100
+  when robots construction idle >= 15
+  decon 49,95,49,95
+  at +30s
+  h83: paste fast-inserter @49,95 E ghosts
+  when built h83
+  recipe @47,95 assembling-machine-1 iron-gear-wheel
+  game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
+  when have iron-gear-wheel >= 120
   when have steel-plate >= 5 and have iron-gear-wheel >= 5 and have pipe >= 5
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
   request @50,95 requester-chest steel-plate=5 iron-gear-wheel=5 electronic-circuit=5 pipe=5
-  at +2m
+  at +5m
   request @50,95 requester-chest stone=1
   recipe @47,95 assembling-machine-1 chemical-plant
   game --file lua/cap.lua at=47,97 item=chemical-plant n=999
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h83: paste fast-inserter @49,95 E ghosts
-  when built h83
+  h84: paste fast-inserter @49,95 E ghosts
+  when built h84
   when have chemical-plant >= 1
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h84: paste fast-inserter @49,95 E ghosts
-  when built h84
+  h85: paste fast-inserter @49,95 E ghosts
+  when built h85
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   ba: paste out/batt.fkp @0,0 ghosts
@@ -4418,8 +4426,8 @@ on hea repeat 30m when time >= 1m do game --file lua/heatwire.lua T=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h85: paste fast-inserter @49,95 E ghosts
-  when built h85
+  h86: paste fast-inserter @49,95 E ghosts
+  when built h86
   when have flying-robot-frame >= 12
   when have advanced-circuit >= 24 and have flying-robot-frame >= 12
   when robots construction idle >= 15
@@ -4433,16 +4441,16 @@ on hea repeat 30m when time >= 1m do game --file lua/heatwire.lua T=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h86: paste fast-inserter @49,95 E ghosts
-  when built h86
+  h87: paste fast-inserter @49,95 E ghosts
+  when built h87
   when have logistic-robot >= 12
   carry logistic-robot 12 in @57,58
   request @50,95 requester-chest iron-plate=100 copper-plate=100
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h87: paste fast-inserter @49,95 E ghosts
-  when built h87
+  h88: paste fast-inserter @49,95 E ghosts
+  when built h88
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   when have battery >= 100
@@ -4458,8 +4466,8 @@ on hea repeat 30m when time >= 1m do game --file lua/heatwire.lua T=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h88: paste fast-inserter @49,95 E ghosts
-  when built h88
+  h89: paste fast-inserter @49,95 E ghosts
+  when built h89
   when have flying-robot-frame >= 50
   request @64,55 requester-chest electronic-circuit=100 advanced-circuit=20 iron-plate=20 sulfur=20 copper-plate=100 steel-plate=20 plastic-bar=30
   when research utility-science-pack
@@ -4477,8 +4485,8 @@ on hea repeat 30m when time >= 1m do game --file lua/heatwire.lua T=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h89: paste fast-inserter @49,95 E ghosts
-  when built h89
+  h90: paste fast-inserter @49,95 E ghosts
+  when built h90
   when have utility-science-pack >= 50
   save s25
   when have utility-science-pack >= 149
@@ -4487,8 +4495,8 @@ on hea repeat 30m when time >= 1m do game --file lua/heatwire.lua T=700
   when robots construction idle >= 15
   decon 49,95,49,95
   at +30s
-  h90: paste fast-inserter @49,95 E ghosts
-  when built h90
+  h91: paste fast-inserter @49,95 E ghosts
+  when built h91
   recipe @47,95 assembling-machine-1 iron-gear-wheel
   game --file lua/cap.lua at=47,97 item=iron-gear-wheel n=300
   request @58,76 requester-chest automation-science-pack=40 logistic-science-pack=40 chemical-science-pack=40 utility-science-pack=40

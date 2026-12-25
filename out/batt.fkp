@@ -1,6 +1,6 @@
 fkp 3 batt
 e batt0 chemical-plant 63,48 S recipe=battery
 e batt1 requester-chest 66,48 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"iron-plate","quality":"normal","comparator":"=","count":20},{"index":2,"name":"copper-plate","quality":"normal","comparator":"=","count":20}]}]}'
-e batt2 inserter 65,48 W
-e batt3 inserter 63,46 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"battery","type":"item"}}'
+e batt2 inserter 65,48 E
+e batt3 inserter 63,46 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"battery","type":"item"}}'
 e batt4 active-provider-chest 63,45
