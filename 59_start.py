@@ -42,7 +42,11 @@ if __name__ == "__main__":
         g.run(10)
         if g.lua(f"local a={V}.find_entities_filtered{{name='assembling-machine-2',force=F}}[1] rcon.print(a.get_recipe() and a.get_recipe().name or '-')") == "foundry": door(g); g.run(5)
         if net(g, "foundry")["foundry"]: break
-    wait(g, "foundry", 60); vset(g, 5, foundry=0, lubricant=0); b = works(True); print(paste_on(g, "vulcanus", b)); spid(g, "requests", "clear", "construction-robot=10:10", "foundry=1:1"); L.ghosts(g, 200); door(g, lube=True); g.run(2); door(g, lube=True); spid(g, "requests", "clear", "construction-robot=10:10")
-    vset(g, 0, steam=15000, carbon=60); vset(g, 5, tungsten_carbide=60); vset(g, 15, molten_iron=2000, molten_copper=4000, big_mining_drill=1); wait(g, "big-mining-drill", 60); wait(g, "tungsten-steel", 1800)
+    wait(g, "foundry", 60); vset(g, 5, foundry=0, lubricant=0); b = works(True); print(paste_on(g, "vulcanus", b)); spid(g, "requests", "clear", "construction-robot=10:10", "foundry=1:1"); L.ghosts(g, 200);  spid(g, "requests", "clear", "construction-robot=10:10")
+    vset(g, 0, steam=15000, carbon=60); vset(g, 5, tungsten_carbide=60); vset(g, 15, molten_iron=2000, molten_copper=4000, big_mining_drill=1); wait(g, "big-mining-drill", 60)
+    for _ in range(24):      # the machine pushes its rest of lubricant back into the door when the recipe goes: flush after that, not before
+        g.run(5)
+        if g.lua(f"local a={V}.find_entities_filtered{{name='assembling-machine-2',force=F}}[1] rcon.print(a.get_recipe() and a.get_recipe().name or '-')") == "tungsten-carbide": g.run(1); door(g, lube=True); break
+    wait(g, "tungsten-steel", 1800)
     vset(g, 15, big_mining_drill=0, tungsten_plate=40); wait(g, "metallurgic-science-pack", 1800); vset(g, 15, metallurgic_science_pack=500)
     print(g.clock(), net(g, "metallurgic-science-pack", "calcite", "tungsten-ore", "copper-ore", "carbon"))
